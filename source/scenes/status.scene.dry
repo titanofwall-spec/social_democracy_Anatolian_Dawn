@@ -18,8 +18,10 @@ Q.agricultural_index_formatted = AnatolianRules.number(Q.agricultural_production
 // Format agricultural market data
 Q.agricultural_prices_formatted = AnatolianRules.number(Q.agricultural_product_prices, 1.00).toFixed(2);
 
-Q.external_finance_summary = Q.macro_model && Q.macro_model.version >= 4 ?
-  "Foreign reserves: " + AnatolianRules.number(Q.external_reserves).toFixed(3) + " billion USD. External debt: " + AnatolianRules.number(Q.external_debt).toFixed(3) + " billion USD. Import cover: " + (Q.import_cover_months == null ? "no imports required" : Q.import_cover_months.toFixed(2) + " months") + "." : "";
+Q.external_finance_summary = !!(Q.macro_model && Q.macro_model.version >= 4);
+Q.external_reserves_formatted = AnatolianRules.number(Q.external_reserves).toFixed(3);
+Q.external_debt_formatted = AnatolianRules.number(Q.external_debt).toFixed(3);
+Q.import_cover_formatted = Q.import_cover_months == null ? "no imports required" : Q.import_cover_months.toFixed(2) + " months";
 // Format forex pressure and determine status
 Q.forex_pressure_formatted = AnatolianRules.number(Q.forex_pressure).toFixed(2);
 if (Q.forex_pressure <= 20) {
@@ -528,7 +530,7 @@ Cyprus Problem: [? if cyprus_problem == 0: Unresolved ?][? if cyprus_problem == 
 
 [? if external_financing_crisis: **External financing crisis:** scheduled debt service exceeds available foreign currency. Imports are unfunded; unpaid debt is retained as arrears. ?]
 
-[? if external_finance_summary: [+ external_finance_summary +] ?]
+[? if external_finance_summary: Foreign reserves: [+ external_reserves_formatted +] billion USD.{!<br>!}External debt: [+ external_debt_formatted +] billion USD.{!<br>!}Import cover: [+ import_cover_formatted +]. ?]
 
 
 Inflation: [+ inflation_2 +]%
