@@ -337,7 +337,7 @@
     const sectorWeights = record(Object.keys(p.sectorShares), j => p.sectorShares[j] * grow(p.sectorGrowth[j], t)), weightSum = sum(Object.values(sectorWeights));
     const sectorOutput = record(Object.keys(sectorWeights), j => realGdp * sectorWeights[j] / weightSum), population = p.population0 * grow(p.populationGrowth, t);
     const exportsUsd = 1000 / 12 * exportPrice * exports, oilPaid = im.oilUsd * allocation.ratios.IZ * productionRatio;
-    const result = { month, t, modelVersion: 5, ...policies, savingsRate, averageSavings: average('savingsRate', 12, 23), averageUnemployment,
+    const result = { month, t, modelVersion: 5, ...policies, savingsRate, fiscalContribution: f, averageSavings: average('savingsRate', 12, 23), averageUnemployment,
       investmentEfficiency, effectiveInvestment, laborFactor, capacityGrowth, potentialGdp, creditDemand, creditCeiling, outputCeiling: creditCeiling,
       centralBankRate, lendingSpread, lendingRate, expectedInflation, realLendingRate, circulationPressure, publicDeficitRatio, deficit,
       centralBankFinancing, oilBurden, governmentDeficit, fxLiquidity, moneySupply,

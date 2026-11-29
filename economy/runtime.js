@@ -104,7 +104,7 @@
   // the published indicator monthly, while retaining the queued change.
   function captureFx(Q, model) {
     const value = number(Q.forex_pressure, model.lastPublishedFx);
-    model.pendingFx = Math.max(-model.history.at(-1).fx, model.pendingFx + value - model.lastPublishedFx);
+    model.pendingFx += value - model.lastPublishedFx;
     model.lastPublishedFx = value;
   }
 
@@ -113,7 +113,12 @@
     Q.inflation = row.inflation;
     Q.economic_growth = row.realGdpGrowth;
     Q.unemployed = row.unemployment;
-    Q.forex_pressure = model.lastPublishedFx = Math.max(0, row.fx + model.pendingFx);
+    Q.forex_pressure = model.lastPublishedFx = Math.min(100, Math.max(0, row.fx + model.pendingFx));
+    Q.external_financing_crisis = row.unpaidService > 0 ? 1 : 0;
+    Q.external_debt_service_gap = number(row.unpaidService) / 1000;
+    Q.external_reserves = row.reserves / 1000;
+    Q.external_debt = row.totalDebt / 1000;
+    Q.import_cover_months = Number.isFinite(row.importCover) ? row.importCover : null;
     Q.central_bank_interest_rate = row.centralBankRate;
     Q.industrial_production_index = row.industrialProduction;
     Q.agricultural_production_index = row.agriculturalProduction;
@@ -142,7 +147,9 @@
           // Old FX modifiers are percentage-point interventions in the nominal
           // exchange rate. Crisis severity itself is calculated from accounts.
           exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
-            number(Q.forex_pressure_delayed_reduction) / 12) / 100),
+            number(Q.forex_pressure_delayed_reduction) / 12) / 100 + number(Q.macro_exchange_rate_change)),
+          longLoanBonus: 1000 * number(Q.macro_requested_loan),
+          exportCapacityAction: number(Q.macro_export_capacity_action),
           // Monthly equations derive M2 and rates; retain explicit policy limits and one-off M2 levels.
           moneySupply: positive(Q.macro_m2_level),
           moneyGrowthLimit: Number.isFinite(Q.macro_m2_growth) ? Q.macro_m2_growth : undefined,
@@ -174,6 +181,9 @@
         Q.unemployment_modifier = decay(employmentModifier, 0.7, 0.9);
       }
       delete Q.macro_m2_level;
+      delete Q.macro_requested_loan;
+      delete Q.macro_export_capacity_action;
+      delete Q.macro_exchange_rate_change;
     }
     publish(Q, model);
     return model;
@@ -190,7 +200,19 @@
     return true;
   }
 
-  const api = { ensure, step, headlines };
+  function requestLoan(Q, amount = 0.2) {
+    if (!ensure(Q)) return;
+    Q.macro_requested_loan = number(Q.macro_requested_loan) + Math.max(0, number(amount, 0.2));
+  }
+  function promoteExports(Q, amount = 0.01) {
+    Q.macro_export_capacity_action = number(Q.macro_export_capacity_action) + amount;
+  }
+  function transitionExports(Q) {
+    const second = number(Q.Tiger) > 0;
+    promoteExports(Q, second ? 0.06 : 0.04);
+    Q.macro_exchange_rate_change = (1 + number(Q.macro_exchange_rate_change)) * (second ? 1.4 : 1.3) - 1;
+  }
+  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports };
   root.AnatolianMacro = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

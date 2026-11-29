@@ -16210,9 +16210,10 @@
               },
               {
                 "type": "conditional",
-                "content": "Total TÜRK-İŞ Dominance",
+                "content": "Total TÜRK-İŞ Dominance ",
                 "predicate": 34
-              }
+              },
+              ""
             ]
           }
         ],
@@ -23489,7 +23490,8 @@
               {
                 "type": "insert",
                 "insert": 73
-              }
+              },
+              ""
             ]
           }
         ],
@@ -29017,10 +29019,10 @@
       "unavailableSubtitle": "The general air of coldness between the western governments and us prevent us from taking debt from the international organizations!",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q);"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.requestLoan(Q,0.2);"
         },
         {
-          "$code": "Q['forex_pressure'] = (Q['forex_pressure'] || 0) - 5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.5;\nQ['budget'] = (Q['budget'] || 0) + 1;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) + 1;\nQ['economicaction'] = (Q['economicaction'] || 0) + 1;"
+          "$code": "Q['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.5;\nQ['budget'] = (Q['budget'] || 0) + 1;\nQ['economicaction'] = (Q['economicaction'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -30479,7 +30481,8 @@
               {
                 "type": "insert",
                 "insert": 16
-              }
+              },
+              ""
             ]
           }
         ],
@@ -33089,7 +33092,12 @@
                 "type": "insert",
                 "insert": 1
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -33173,10 +33181,11 @@
                     "type": "insert",
                     "insert": 10
                   },
-                  ""
+                  " "
                 ],
                 "predicate": 9
-              }
+              },
+              ""
             ]
           }
         ],
@@ -34832,40 +34841,43 @@
           {
             "type": "paragraph",
             "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "emphasis-2",
+                    "content": "External financing crisis:"
+                  },
+                  " scheduled debt service exceeds available foreign currency. Imports are unfunded; unpaid debt is retained as arrears. "
+                ],
+                "predicate": 5
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "insert",
+                    "insert": 7
+                  },
+                  " "
+                ],
+                "predicate": 6
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               "Inflation: ",
-              {
-                "type": "insert",
-                "insert": 5
-              },
-              "%"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Unemployment: ",
-              {
-                "type": "insert",
-                "insert": 6
-              },
-              "%"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Real GDP Growth (Annualized): ",
-              {
-                "type": "insert",
-                "insert": 7
-              },
-              "%"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Central Bank Interest Rate: ",
               {
                 "type": "insert",
                 "insert": 8
@@ -34876,10 +34888,43 @@
           {
             "type": "paragraph",
             "content": [
-              "Industrial Production Index (1972=1.00): ",
+              "Unemployment: ",
               {
                 "type": "insert",
                 "insert": 9
+              },
+              "%"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Real GDP Growth (Annualized): ",
+              {
+                "type": "insert",
+                "insert": 10
+              },
+              "%"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Central Bank Interest Rate: ",
+              {
+                "type": "insert",
+                "insert": 11
+              },
+              "%"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Industrial Production Index (1972=1.00): ",
+              {
+                "type": "insert",
+                "insert": 12
               },
               ""
             ]
@@ -34890,7 +34935,7 @@
               "Agricultural Production Index (1972=1.00): ",
               {
                 "type": "insert",
-                "insert": 10
+                "insert": 13
               },
               ""
             ]
@@ -34901,12 +34946,12 @@
               "Real Agricultural Product Prices: ",
               {
                 "type": "insert",
-                "insert": 11
+                "insert": 14
               },
               " (",
               {
                 "type": "insert",
-                "insert": 12
+                "insert": 15
               },
               ")"
             ]
@@ -34923,10 +34968,13 @@
           },
           {
             "type": "paragraph",
-            "content": {
-              "type": "insert",
-              "insert": 13
-            }
+            "content": [
+              {
+                "type": "insert",
+                "insert": 16
+              },
+              ""
+            ]
           }
         ],
         "stateDependencies": [
@@ -34958,6 +35006,24 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['forex_pressure_status'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (((Q['external_financing_crisis'] || 0)) !== 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (((Q['external_finance_summary'] || 0)) !== 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['external_finance_summary'] || 0);"
             }
           },
           {
@@ -36802,7 +36868,12 @@
                 "type": "magic",
                 "content": "</em>)<br>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -36831,7 +36902,12 @@
                 ],
                 "predicate": 14
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<span style=\"color: #c76083;\">&#9632;</span> Left-Wing Kemalist: "
@@ -36852,7 +36928,12 @@
                 "type": "magic",
                 "content": "</em>)<br>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -36881,7 +36962,12 @@
                 ],
                 "predicate": 19
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -36910,7 +36996,12 @@
                 ],
                 "predicate": 22
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div>"
@@ -36937,7 +37028,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -36958,7 +37054,12 @@
                 ],
                 "predicate": 26
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -36971,7 +37072,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -36992,7 +37098,12 @@
                 ],
                 "predicate": 29
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37013,7 +37124,12 @@
                 ],
                 "predicate": 31
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> <div style=\"border: 1px solid #ccc; padding: 4px; border-radius: 3px;\"> <div style=\"font-weight: bold;\">The Base (15%)</div> <div><span style=\"color: #701616;\">Kemalist Marxists:</span> "
@@ -37026,7 +37142,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37047,7 +37168,12 @@
                 ],
                 "predicate": 34
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -37060,7 +37186,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37081,7 +37212,12 @@
                 ],
                 "predicate": 37
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37102,7 +37238,12 @@
                 ],
                 "predicate": 39
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> <div style=\"border: 1px solid #ccc; padding: 4px; border-radius: 3px;\"> <div style=\"font-weight: bold;\">Party Bureaucracy (25%)</div> <div><span style=\"color: #701616;\">Kemalist Marxists:</span> "
@@ -37115,7 +37256,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37136,7 +37282,12 @@
                 ],
                 "predicate": 42
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -37149,7 +37300,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37170,7 +37326,12 @@
                 ],
                 "predicate": 45
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37191,7 +37352,12 @@
                 ],
                 "predicate": 47
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> <div style=\"border: 1px solid #ccc; padding: 4px; border-radius: 3px;\"> <div style=\"font-weight: bold;\">TBMM Delegation (20%)</div> <div><span style=\"color: #701616;\">Kemalist Marxists:</span> "
@@ -37204,7 +37370,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37225,7 +37396,12 @@
                 ],
                 "predicate": 50
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -37238,7 +37414,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37259,7 +37440,12 @@
                 ],
                 "predicate": 53
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37280,7 +37466,12 @@
                 ],
                 "predicate": 55
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> <div style=\"border: 1px solid #ccc; padding: 4px; border-radius: 3px;\"> <div style=\"font-weight: bold;\">Party Intelligentsia (10%)</div> <div><span style=\"color: #701616;\">Kemalist Marxists:</span> "
@@ -37293,7 +37484,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37314,7 +37510,12 @@
                 ],
                 "predicate": 58
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -37327,7 +37528,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37348,7 +37554,12 @@
                 ],
                 "predicate": 61
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37369,7 +37580,12 @@
                 ],
                 "predicate": 63
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> <div style=\"border: 1px solid #ccc; padding: 4px; border-radius: 3px;\"> <div style=\"font-weight: bold;\">Local Leaderships (10%)</div> <div><span style=\"color: #701616;\">Kemalist Marxists:</span> "
@@ -37382,7 +37598,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37403,7 +37624,12 @@
                 ],
                 "predicate": 66
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "<div><span style=\"color: #c76083;\">Left-Wing Kemalist:</span> "
@@ -37416,7 +37642,12 @@
                 "type": "magic",
                 "content": "</div>"
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37437,7 +37668,12 @@
                 ],
                 "predicate": 69
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37458,7 +37694,12 @@
                 ],
                 "predicate": 71
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "magic",
                 "content": "</div> </div>"
@@ -37555,7 +37796,12 @@
                 "type": "insert",
                 "insert": 81
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37588,7 +37834,12 @@
                 "type": "insert",
                 "insert": 84
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37601,7 +37852,12 @@
                 ],
                 "predicate": 85
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -37610,10 +37866,11 @@
                     "type": "magic",
                     "content": "<span style=\"color: #7A3C00;\">Satır's compromise keeps the Right-Wing Kemalists inside the CHP, at least for now.</span>"
                   },
-                  ""
+                  " "
                 ],
                 "predicate": 86
-              }
+              },
+              ""
             ]
           }
         ],
@@ -39413,7 +39670,7 @@
                   "",
                   {
                     "type": "magic",
-                    "content": " <div id=\"cyprus-diplomacy-header\"> <div class=\"cyprus-diplomacy-top\"> <button id=\"cyprus-greece-btn\" onclick=\"window.openCyprusDiplomacy('greece')\" class=\"cyprus-diplomacy-btn\" type=\"button\"> <img src=\"cyprusgame/greek.webp\" alt=\"Greece\"> <span class=\"cyprustext\">"
+                    "content": "  <div id=\"cyprus-diplomacy-header\"> <div class=\"cyprus-diplomacy-top\"> <button id=\"cyprus-greece-btn\" onclick=\"window.openCyprusDiplomacy('greece')\" class=\"cyprus-diplomacy-btn\" type=\"button\"> <img src=\"cyprusgame/greek.webp\" alt=\"Greece\"> <span class=\"cyprustext\">"
                   },
                   {
                     "type": "conditional",
@@ -39479,13 +39736,23 @@
                 ],
                 "predicate": 8
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": "Selected proposal: Güneş Plan. ",
                 "predicate": 10
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": "Selected proposal: Denktaş Plan. ",
@@ -39576,7 +39843,12 @@
                 ],
                 "predicate": 21
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
@@ -39585,10 +39857,11 @@
                     "type": "insert",
                     "insert": 24
                   },
-                  "."
+                  ". "
                 ],
                 "predicate": 23
-              }
+              },
+              ""
             ]
           }
         ],
@@ -40683,10 +40956,13 @@
           },
           {
             "type": "paragraph",
-            "content": {
-              "type": "insert",
-              "insert": 3
-            }
+            "content": [
+              {
+                "type": "insert",
+                "insert": 3
+              },
+              ""
+            ]
           }
         ],
         "stateDependencies": [
@@ -41339,10 +41615,13 @@
       "content": {
         "content": {
           "type": "paragraph",
-          "content": {
-            "type": "insert",
-            "insert": 0
-          }
+          "content": [
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            ""
+          ]
         },
         "stateDependencies": [
           {
@@ -42821,10 +43100,13 @@
       "content": {
         "content": {
           "type": "paragraph",
-          "content": {
-            "type": "insert",
-            "insert": 0
-          }
+          "content": [
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            ""
+          ]
         },
         "stateDependencies": [
           {
@@ -42987,7 +43269,7 @@
       "subtitle": "First export transition: +11 inflation pressure initially, -12 exchange pressure immediately, -7 annual exchange drift, industrial capacity and growth ↑.",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q);"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.transitionExports(Q);"
         },
         {
           "$code": "Q['Tiger'] = (Q['Tiger'] || 0) + 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 12;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 11;\nQ['disk_relation'] = (Q['disk_relation'] || 0) - 15;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 7;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 2;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 4;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 3;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 3;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) - 3;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 3;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;"
@@ -43584,10 +43866,13 @@
       "content": {
         "content": {
           "type": "paragraph",
-          "content": {
-            "type": "insert",
-            "insert": 0
-          }
+          "content": [
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            ""
+          ]
         },
         "stateDependencies": [
           {
@@ -43607,7 +43892,7 @@
       "isSpecial": true,
       "onArrival": [
         {
-          "$code": "AnatolianRules.refreshPartyNames(Q,this.state.visits);\nAnatolianRules.ensureKurdishIssue(Q);\n// Format economic indicators with proper fallbacks only for display\nQ.unemployed_2 = (Q.unemployed !== undefined && Q.unemployed !== null) ? Q.unemployed.toFixed(2) : AnatolianEconomyBaseline.settings.initialUnemployment.toFixed(2);\nQ.inflation_2 = (Q.inflation !== undefined && Q.inflation !== null) ? Q.inflation.toFixed(2) : AnatolianEconomyBaseline.settings.initialInflation.toFixed(2);\nQ.economic_growth_2 = (Q.economic_growth !== undefined && Q.economic_growth !== null) ? Q.economic_growth.toFixed(2) : AnatolianEconomyBaseline.settings.initialGrowth.toFixed(2);\n\nQ.central_bank_interest_rate_formatted = AnatolianRules.number(Q.central_bank_interest_rate).toFixed(2);\n\n// Format production indices\nQ.industrial_index_formatted = AnatolianRules.number(Q.industrial_production_index, 1.0).toFixed(2);\nQ.agricultural_index_formatted = AnatolianRules.number(Q.agricultural_production_index, 1.0).toFixed(2);\n\n// Format agricultural market data\nQ.agricultural_prices_formatted = AnatolianRules.number(Q.agricultural_product_prices, 1.00).toFixed(2);\n\n// Format forex pressure and determine status\nQ.forex_pressure_formatted = AnatolianRules.number(Q.forex_pressure).toFixed(2);\nif (Q.forex_pressure <= 20) {\n    Q.forex_pressure_status = \"Low\";\n} else if (Q.forex_pressure > 20 && Q.forex_pressure <= 40) {\n    Q.forex_pressure_status = \"Manageable\";\n} else if (Q.forex_pressure > 40 && Q.forex_pressure <= 60) {\n    Q.forex_pressure_status = \"Straining\";\n} else if (Q.forex_pressure > 60 && Q.forex_pressure <= 80) {\n    Q.forex_pressure_status = \"Damaging\";\n} else if (Q.forex_pressure > 80) {\n    Q.forex_pressure_status = \"Crushing\";\n}\n\nif (typeof Q.chp_seats === 'undefined') {\n    Q.chp_seats = 143;\n    Q.AP_seats = 224;\n    Q.TIP_seats = 2;\n    Q.CGP_seats = 26;\n    Q.DP_seats = 36;\n    Q.MSP_seats = 0;\n    Q.MHP_seats = 1;\n    Q.IND_seats = 10;Q.TBP_seats = 5;Q.MP_seats = 3;\n}\n\nif (typeof Q.majority_threshold === 'undefined') {\n    Q.majority_threshold = 226;\n}\nif (typeof Q.right_kemalist_split === 'undefined') {\n    Q.right_kemalist_split = 0;\n}\nif (typeof Q.orthodox_kemalist_destruction === 'undefined') {\n    Q.orthodox_kemalist_destruction = 0;\n}\nif (typeof Q.right_kemalist_deal === 'undefined') {\n    Q.right_kemalist_deal = 0;\n}\nif (typeof Q.right_kemalists_resign === 'undefined') {\n    Q.right_kemalists_resign = 0;\n}\n\n// Initialize per-quarter strengths if they don't exist (backward compatibility with saves)\nif (typeof Q.q0_km_str === 'undefined') {\n    var _qWInit = [0.20, 0.15, 0.25, 0.20, 0.10, 0.10];\n    var _fKeysInit = ['km', 'lk', 'ok', 'rk'];\n    var _fGlobalsInit = ['kemalist_marxists_strength', 'left_kemalists_strength', 'orthodox_kemalists_strength', 'right_kemalists_strength'];\n    for (var _fii = 0; _fii < 4; _fii++) {\n        var _val = Q[_fGlobalsInit[_fii]] || 0;\n        for (var _qii = 0; _qii < 6; _qii++) {\n            Q['q' + _qii + '_' + _fKeysInit[_fii] + '_str'] = _val;\n        }\n        Q['_last_' + _fKeysInit[_fii] + '_str'] = _val;\n    }\n}\n\n// Third Worldists: backward compatibility with saves created before this faction existed.\nif (typeof Q.third_worldists_enabled === 'undefined') {\n    Q.third_worldists_enabled = 0;\n}\nif (typeof Q.third_worldists_color === 'undefined') {\n    Q.third_worldists_color = '#b31f3b';\n}\nif (typeof Q.third_worldists_dissent === 'undefined') {\n    Q.third_worldists_dissent = 20;\n}\nif (typeof Q.q0_tw_str === 'undefined') {\n    var _twDefaults = [3, 2, 1, 2, 2, 1];\n    for (var _twi = 0; _twi < 6; _twi++) {\n        Q['q' + _twi + '_tw_str'] = _twDefaults[_twi];\n    }\n}\n\n// Per-quarter faction strengths are the source of truth and are only\n// modified by direct assignment in game events/advisors (not by global sync).\n// Global faction strengths are normalized independently by post_event.\n\nvar factionModel = AnatolianRules.factionModel(Q);\nvar _kmAvg = factionModel.averages.km, _lkAvg = factionModel.averages.lk, _okAvg = factionModel.averages.ok, _rkAvg = factionModel.averages.rk, _twAvg = factionModel.averages.tw;\n\nfunction _strengthLabel(score, myAvg, othersAvg) {\n    if (score >= 5.5 && myAvg > othersAvg) return \"Hegemonic\";\n    if (score >= 4.5) return \"Very High\";\n    if (score >= 3.5) return \"High\";\n    if (score >= 2.5) return \"Medium\";\n    if (score >= 1.5) return \"Weak\";\n    if (score >= 0.5) return \"Very weak\";\n    return \"Nonexistant\";\n}\n\nvar _rkAvgActive = factionModel.active.rk ? _rkAvg : 0;\nvar _okAvgActive = Q.orthodox_kemalist_destruction ? 0 : _okAvg;\nvar _twAvgActive = Q.third_worldists_enabled ? _twAvg : 0;\n\nQ.km_strength_label = _strengthLabel(_kmAvg, _kmAvg, _lkAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.lk_strength_label = _strengthLabel(_lkAvg, _lkAvg, _kmAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.ok_strength_label = Q.orthodox_kemalist_destruction ? \"Nonexistant\" : _strengthLabel(_okAvg, _okAvg, _kmAvg + _lkAvg + _rkAvgActive + _twAvgActive);\nQ.rk_strength_label = !factionModel.active.rk ? \"Nonexistant\" : _strengthLabel(_rkAvg, _rkAvg, _kmAvg + _lkAvg + _okAvgActive + _twAvgActive);\nQ.tw_strength_label = Q.third_worldists_enabled ? _strengthLabel(_twAvg, _twAvg, _kmAvg + _lkAvg + _okAvgActive + _rkAvgActive) : \"Nonexistant\";"
+          "$code": "AnatolianRules.refreshPartyNames(Q,this.state.visits);\nAnatolianRules.ensureKurdishIssue(Q);\n// Format economic indicators with proper fallbacks only for display\nQ.unemployed_2 = (Q.unemployed !== undefined && Q.unemployed !== null) ? Q.unemployed.toFixed(2) : AnatolianEconomyBaseline.settings.initialUnemployment.toFixed(2);\nQ.inflation_2 = (Q.inflation !== undefined && Q.inflation !== null) ? Q.inflation.toFixed(2) : AnatolianEconomyBaseline.settings.initialInflation.toFixed(2);\nQ.economic_growth_2 = (Q.economic_growth !== undefined && Q.economic_growth !== null) ? Q.economic_growth.toFixed(2) : AnatolianEconomyBaseline.settings.initialGrowth.toFixed(2);\n\nQ.central_bank_interest_rate_formatted = AnatolianRules.number(Q.central_bank_interest_rate).toFixed(2);\n\n// Format production indices\nQ.industrial_index_formatted = AnatolianRules.number(Q.industrial_production_index, 1.0).toFixed(2);\nQ.agricultural_index_formatted = AnatolianRules.number(Q.agricultural_production_index, 1.0).toFixed(2);\n\n// Format agricultural market data\nQ.agricultural_prices_formatted = AnatolianRules.number(Q.agricultural_product_prices, 1.00).toFixed(2);\n\nQ.external_finance_summary = Q.macro_model && Q.macro_model.version >= 4 ?\n  \"Foreign reserves: \" + AnatolianRules.number(Q.external_reserves).toFixed(3) + \" billion USD. External debt: \" + AnatolianRules.number(Q.external_debt).toFixed(3) + \" billion USD. Import cover: \" + (Q.import_cover_months == null ? \"no imports required\" : Q.import_cover_months.toFixed(2) + \" months\") + \".\" : \"\";\n// Format forex pressure and determine status\nQ.forex_pressure_formatted = AnatolianRules.number(Q.forex_pressure).toFixed(2);\nif (Q.forex_pressure <= 20) {\n    Q.forex_pressure_status = \"Low\";\n} else if (Q.forex_pressure > 20 && Q.forex_pressure <= 40) {\n    Q.forex_pressure_status = \"Manageable\";\n} else if (Q.forex_pressure > 40 && Q.forex_pressure <= 60) {\n    Q.forex_pressure_status = \"Straining\";\n} else if (Q.forex_pressure > 60 && Q.forex_pressure <= 80) {\n    Q.forex_pressure_status = \"Damaging\";\n} else if (Q.forex_pressure > 80) {\n    Q.forex_pressure_status = \"Crushing\";\n}\n\nif (typeof Q.chp_seats === 'undefined') {\n    Q.chp_seats = 143;\n    Q.AP_seats = 224;\n    Q.TIP_seats = 2;\n    Q.CGP_seats = 26;\n    Q.DP_seats = 36;\n    Q.MSP_seats = 0;\n    Q.MHP_seats = 1;\n    Q.IND_seats = 10;Q.TBP_seats = 5;Q.MP_seats = 3;\n}\n\nif (typeof Q.majority_threshold === 'undefined') {\n    Q.majority_threshold = 226;\n}\nif (typeof Q.right_kemalist_split === 'undefined') {\n    Q.right_kemalist_split = 0;\n}\nif (typeof Q.orthodox_kemalist_destruction === 'undefined') {\n    Q.orthodox_kemalist_destruction = 0;\n}\nif (typeof Q.right_kemalist_deal === 'undefined') {\n    Q.right_kemalist_deal = 0;\n}\nif (typeof Q.right_kemalists_resign === 'undefined') {\n    Q.right_kemalists_resign = 0;\n}\n\n// Initialize per-quarter strengths if they don't exist (backward compatibility with saves)\nif (typeof Q.q0_km_str === 'undefined') {\n    var _qWInit = [0.20, 0.15, 0.25, 0.20, 0.10, 0.10];\n    var _fKeysInit = ['km', 'lk', 'ok', 'rk'];\n    var _fGlobalsInit = ['kemalist_marxists_strength', 'left_kemalists_strength', 'orthodox_kemalists_strength', 'right_kemalists_strength'];\n    for (var _fii = 0; _fii < 4; _fii++) {\n        var _val = Q[_fGlobalsInit[_fii]] || 0;\n        for (var _qii = 0; _qii < 6; _qii++) {\n            Q['q' + _qii + '_' + _fKeysInit[_fii] + '_str'] = _val;\n        }\n        Q['_last_' + _fKeysInit[_fii] + '_str'] = _val;\n    }\n}\n\n// Third Worldists: backward compatibility with saves created before this faction existed.\nif (typeof Q.third_worldists_enabled === 'undefined') {\n    Q.third_worldists_enabled = 0;\n}\nif (typeof Q.third_worldists_color === 'undefined') {\n    Q.third_worldists_color = '#b31f3b';\n}\nif (typeof Q.third_worldists_dissent === 'undefined') {\n    Q.third_worldists_dissent = 20;\n}\nif (typeof Q.q0_tw_str === 'undefined') {\n    var _twDefaults = [3, 2, 1, 2, 2, 1];\n    for (var _twi = 0; _twi < 6; _twi++) {\n        Q['q' + _twi + '_tw_str'] = _twDefaults[_twi];\n    }\n}\n\n// Per-quarter faction strengths are the source of truth and are only\n// modified by direct assignment in game events/advisors (not by global sync).\n// Global faction strengths are normalized independently by post_event.\n\nvar factionModel = AnatolianRules.factionModel(Q);\nvar _kmAvg = factionModel.averages.km, _lkAvg = factionModel.averages.lk, _okAvg = factionModel.averages.ok, _rkAvg = factionModel.averages.rk, _twAvg = factionModel.averages.tw;\n\nfunction _strengthLabel(score, myAvg, othersAvg) {\n    if (score >= 5.5 && myAvg > othersAvg) return \"Hegemonic\";\n    if (score >= 4.5) return \"Very High\";\n    if (score >= 3.5) return \"High\";\n    if (score >= 2.5) return \"Medium\";\n    if (score >= 1.5) return \"Weak\";\n    if (score >= 0.5) return \"Very weak\";\n    return \"Nonexistant\";\n}\n\nvar _rkAvgActive = factionModel.active.rk ? _rkAvg : 0;\nvar _okAvgActive = Q.orthodox_kemalist_destruction ? 0 : _okAvg;\nvar _twAvgActive = Q.third_worldists_enabled ? _twAvg : 0;\n\nQ.km_strength_label = _strengthLabel(_kmAvg, _kmAvg, _lkAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.lk_strength_label = _strengthLabel(_lkAvg, _lkAvg, _kmAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.ok_strength_label = Q.orthodox_kemalist_destruction ? \"Nonexistant\" : _strengthLabel(_okAvg, _okAvg, _kmAvg + _lkAvg + _rkAvgActive + _twAvgActive);\nQ.rk_strength_label = !factionModel.active.rk ? \"Nonexistant\" : _strengthLabel(_rkAvg, _rkAvg, _kmAvg + _lkAvg + _okAvgActive + _twAvgActive);\nQ.tw_strength_label = Q.third_worldists_enabled ? _strengthLabel(_twAvg, _twAvg, _kmAvg + _lkAvg + _okAvgActive + _rkAvgActive) : \"Nonexistant\";"
         }
       ],
       "content": {
@@ -43730,7 +44015,12 @@
                 "content": "caretaker government ",
                 "predicate": 16
               },
-              " ",
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": "Kemalist Coalition ",
@@ -44163,7 +44453,8 @@
               {
                 "type": "insert",
                 "insert": 74
-              }
+              },
+              ""
             ]
           }
         ],
@@ -44859,7 +45150,7 @@
       "subtitle": "Complete the export transition: +8 inflation pressure initially, -18 exchange pressure immediately, -9 annual exchange drift; lasting export capacity and growth ↑.",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q);"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.transitionExports(Q);"
         },
         {
           "$code": "Q['Tiger'] = (Q['Tiger'] || 0) + 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 18;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 8;\nQ['disk_relation'] = (Q['disk_relation'] || 0) - 15;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 9;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 2;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 6;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 3;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 3;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) - 3;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 3;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;"
