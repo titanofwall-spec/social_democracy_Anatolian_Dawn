@@ -35,8 +35,10 @@ compiler.compileGame(files,(err,game)=>{
   // Preserve the macro model include when Dendry regenerates index.html.
   if(!versioned.includes('src="macro-economy.js')) {
     versioned=versioned.replace(/(<script src="rules\.js(?:\?[^"]*)?"(?:\s+defer)?\s*><\/script>)/,
-      '<script src="economy-equations.js"></script>\n    <script src="economy-baseline.js"></script>\n    <script src="macro-economy.js"></script>\n    $1');
+      '<script src="economy-baseline.js"></script>\n    <script src="economy-equations.js"></script>\n    <script src="macro-economy.js"></script>\n    $1');
   }
+  // Baseline data must be available before the equations module initializes.
+  versioned=versioned.replace(/(<script\b[^>]*src="economy-equations\.js(?:\?[^"]*)?"[^>]*><\/script>)(\s*)(<script\b[^>]*src="economy-baseline\.js(?:\?[^"]*)?"[^>]*><\/script>)/,'$3$2$1');
   if(!versioned.includes('src="dynamic-demographics.js')) {
     versioned=versioned.replace(/(<script src="provinces\.js(?:\?[^"]*)?"(?:\s+defer)?\s*><\/script>)/,
       '$1\n     <script src="dynamic-demographics.js"></script>\n     <script src="mission.js"></script>');

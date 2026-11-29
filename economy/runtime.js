@@ -25,99 +25,78 @@
     };
   }
 
-  function initialHistory() {
-    const neutralSectors = sectors({});
-    return baseline.pregameHistory.map((source, index, history) => {
-      // GDP and consumption growth are annualized from adjacent observed levels.
-      // The first row has no earlier observation; its unused growth rates use the next pair.
-      const earlier = history[index - 1] || source;
-      const later = index === 0 ? history[1] : source;
-      const growth = key => 100 * (Math.pow(later[key] / earlier[key], 12) - 1);
-      return {
-        ...neutralSectors,
-        ...source,
-        realGdpGrowth: growth('realGdp'),
-        consumptionGrowth: growth('consumption'),
-        // These series are absent from the workbook; retain neutral pre-game assumptions.
-        fx: equations.defaults.initialFx, fxStress: 0,
-        investmentEfficiency: equations.defaults.initialInvestmentEfficiency,
-        unmetDemand: 0, smoothedUnmetDemand: 0,
-        counterfactualGdp: source.realGdp,
-        agriculturalProduction: equations.defaults.initialAgriculturalProduction,
-        industrialProduction: equations.defaults.initialIndustrialProduction,
-        realAgriculturalPrice: 1, nominalAgriculturalPrice: source.cpi,
-        realCredit: source.nominalCredit / source.cpi
-      };
-    });
-  }
-
   function initialize(Q, month) {
-    if (month === 0) {
-      const history = initialHistory();
-      const previous = history.at(-1);
-      return {
-        version: 3, lastMonth: -1, history,
-        initialMoneySupply: settings.initialMoneySupply,
-        lastPublishedFx: number(Q.forex_pressure, equations.defaults.initialFx), pendingFx: 0,
-        lastEmploymentModifier: 0,
-        initialRealCreditToPotential: previous.nominalCredit / (previous.cpi * previous.potentialGdp)
-      };
+    const legacy = Q.macro_model;
+    const history = baseline.createInitialHistory();
+    // Old saves have no external accounts. Reconstruct those accounts along the
+    // neutral path, retain the old model for inspection, and carry its latest
+    // observed domestic levels forward without replaying policy cards.
+    const through = Number.isInteger(legacy?.lastMonth) ? legacy.lastMonth :
+      (legacy || month > 0) ? month : -1;
+    for (let m = 0; m <= through; m++) {
+      history.push(equations.calculateMonth({ month: m, history }));
+      if (history.length > 30) history.shift();
     }
-    // Legacy saves without monthly history still migrate from their saved economy.
-    const old = Q.macro_model || {};
-    const migrating = month > 0;
-    const growth = migrating ? number(old.growth, number(Q.economic_growth, settings.initialGrowth)) : settings.initialGrowth;
-    const inflation = migrating ? number(old.inflation, number(Q.inflation, settings.initialInflation)) : settings.initialInflation;
-    const unemployment = migrating ? number(old.unemployment, number(Q.unemployed, settings.initialUnemployment)) : settings.initialUnemployment;
-    const gdp = positive(old.y, settings.initialRealGdp);
-    const potential = positive(old.potential, gdp);
-    const consumption = positive(old.consumption, gdp * settings.initialConsumptionShare);
-    const cpi = positive(old.price, settings.initialCpi);
-    const money = positive(old.m2, settings.initialMoneySupply);
-    const agriculturalPrice = 1; // Legacy saves held a consumption/production ratio here.
-    const fx = migrating ? number(Q.forex_pressure, equations.defaults.initialFx) : equations.defaults.initialFx;
-    const fxStress = migrating ? Math.max(0, (fx - 40) / 60) : 0;
-    const annualGrowth = Math.max(0.05, 1 + growth / 100);
-    const annualInflation = Math.max(0.05, 1 + inflation / 100);
-    const levels = sectors(migrating ? Q : {});
-    const history = Array.from({ length: 24 }, (_, i) => {
-      const offset = i - (migrating ? 23 : 24);
-      const time = offset / 12;
-      const rowCpi = cpi * Math.pow(annualInflation, time);
-      const rowGdp = gdp * Math.pow(annualGrowth, time);
-      return {
-        ...levels,
-        month: month + offset,
-        savingsRate: number(Q.macro_savings_rate, settings.savingsRate),
-        unemployment, inflation, realGdpGrowth: growth, consumptionGrowth: growth,
-        fx, fxStress, investmentEfficiency: 1, creditAdequacy: 0,
-        lendingRate: baseline.initialLendingRate, centralBankRate: settings.centralBankRate,
-        nextExpectedInflation: inflation, unmetDemand: 0, smoothedUnmetDemand: 0,
-        realGdp: rowGdp, counterfactualGdp: rowGdp,
-        potentialGdp: potential * Math.pow(annualGrowth, time),
-        consumption: consumption * Math.pow(annualGrowth, time),
-        cpi: rowCpi,
-        moneySupply: baseline.moneySupplyForMonth(offset, money),
-        nominalCredit: settings.initialNominalCredit,
-        agriculturalProduction: migrating ? positive(old.agriculture, positive(Q.agricultural_production_index, 100)) / 100 : 1,
-        industrialProduction: migrating ? positive(old.industry, positive(Q.industrial_production_index, 100)) / 100 : 1,
-        realAgriculturalPrice: agriculturalPrice,
-        nominalAgriculturalPrice: agriculturalPrice * rowCpi
-      };
-    });
+    const saved = legacy?.history?.at(-1) || (legacy ? {
+      realGdp: legacy.y, potentialGdp: legacy.potential, cpi: legacy.price,
+      moneySupply: legacy.m2, unemployment: legacy.unemployment,
+      inflation: number(legacy.inflation, Q.inflation),
+      agriculturalProduction: positive(legacy.agriculture, positive(Q.agricultural_production_index, 100)) / 100,
+      industrialProduction: positive(legacy.industry, positive(Q.industrial_production_index, 100)) / 100
+    } : null);
+    const last = history.at(-1);
+    if (saved) {
+      for (const key of ['realGdp', 'potentialGdp', 'consumption', 'cpi', 'moneySupply',
+        'nominalCredit', 'inflation', 'expectedInflation', 'unemployment', 'centralBankRate',
+        'lendingRate', 'realGdpGrowth', 'consumptionGrowth', 'agriculturalProduction',
+        'industrialProduction', 'nominalAgriculturalPrice']) {
+        if (Number.isFinite(saved[key])) last[key] = saved[key];
+      }
+      Object.assign(last, sectors(Q));
+      last.desiredConsumption = last.consumption;
+      last.absorption = last.consumption + last.investment + last.government;
+      last.nominalGdp = settings.nominalScale * last.cpi * last.realGdp;
+      last.realCredit = last.nominalCredit / last.cpi;
+      last.creditAdequacy = 100 * Math.log(last.realCredit / last.potentialGdp /
+        last.initialRealCreditToPotential);
+      last.nextExpectedInflation = (1 - settings.expectationSpeed) *
+        last.expectedInflation + settings.expectationSpeed * last.inflation;
+    }
     return {
-      version: 3, lastMonth: migrating ? month : -1, history,
-      initialMoneySupply: money, lastPublishedFx: number(Q.forex_pressure, fx), pendingFx: 0,
-      lastEmploymentModifier: migrating ? number(Q.unemployment_modifier) : 0,
-      initialRealCreditToPotential: settings.initialNominalCredit / (cpi * potential)
+      version: 5, lastMonth: through, history,
+      initialMoneySupply: baseline.initial.moneySupply,
+      lastPublishedFx: number(Q.forex_pressure, last.fx), pendingFx: 0,
+      lastEmploymentModifier: legacy ? number(Q.unemployment_modifier) : 0,
+      initialRealCreditToPotential: baseline.initial.nominalCredit / baseline.initial.potentialGdp,
+      ...(legacy ? { legacyModel: legacy } : {})
     };
   }
 
   function ensure(Q) {
     const month = monthOf(Q);
     if (!Number.isInteger(month) || month < 0 || month >= 120 || !Q.started) return null;
-    // Preserve the complete played history in existing version 3 saves.
-    if (Q.macro_model?.version !== 3) Q.macro_model = initialize(Q, month);
+    // Preserve played accounts while removing the retired test debt category.
+    if (Q.macro_model?.version === 4) {
+      for (const row of Q.macro_model.history) {
+        for (const key of Object.keys(row)) {
+          if (/dcm|guarantee|^externalMoney$|^externalCredit$/i.test(key)) delete row[key];
+        }
+        for (const key of ['debt', 'maturity', 'interest']) {
+          if (row[key]) row[key] = Object.fromEntries(['L', 'S', 'F', 'A']
+            .filter(kind => Object.hasOwn(row[key], kind)).map(kind => [kind, row[key][kind]]));
+        }
+        row.totalDebt = Object.values(row.debt).reduce((a, b) => a + b, 0);
+        if (row.maturity && row.interest && row.fxIncome > 0) {
+          const serviceDue = [...Object.values(row.maturity), ...Object.values(row.interest)]
+            .reduce((a, b) => a + b, 0);
+          row.structuralServiceRatio = 12 * Math.max(0, serviceDue - 0.95 * row.maturity.S) /
+            Math.max(1, row.fxIncome);
+        }
+        row.modelVersion = 5;
+      }
+      Q.macro_model.version = 5;
+    }
+    if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
     return Q.macro_model;
   }
 
@@ -147,7 +126,6 @@
     captureFx(Q, model);
     const target = monthOf(Q);
     for (let month = model.lastMonth + 1; month <= target; month++) {
-      const [previous, older] = [model.history.at(-1), model.history.at(-2)];
       const year = 1972 + Math.floor(month / 12);
       const tiger = year >= 1978 && year <= 1980 &&
         (number(Q.Tiger) >= 2 || Q['tiger_' + year + '_effect_applied']);
@@ -155,21 +133,20 @@
       // Policy amounts remain authored with the choices. Translate their units
       // here once, before handing the inputs to Onat's monthly equations.
       const policyFxDrift = settings.fxPolicyDriftMultiplier * (number(Q.forex_pressure_drift, 2) - 2) / 12;
-      const fx = month === 0 ? equations.defaults.initialFx :
-        Math.max(0, previous.fx + equations.defaults.monthlyFxChange + policyFxDrift +
-          model.pendingFx - number(Q.forex_pressure_delayed_reduction) / 12);
       const row = equations.calculateMonth({
         month,
         history: model.history,
         initialRealCreditToPotential: model.initialRealCreditToPotential,
         inputs: {
           ...sectors(Q),
-          fx,
+          // Old FX modifiers are percentage-point interventions in the nominal
+          // exchange rate. Crisis severity itself is calculated from accounts.
+          exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
+            number(Q.forex_pressure_delayed_reduction) / 12) / 100),
           // Monthly equations derive M2 and rates; retain explicit policy limits and one-off M2 levels.
           moneySupply: positive(Q.macro_m2_level),
           moneyGrowthLimit: Number.isFinite(Q.macro_m2_growth) ? Q.macro_m2_growth : undefined,
-          savingsRate: number(Q.macro_savings_rate, settings.savingsRate),
-          nominalCredit: baseline.nominalCreditForMonth(month, previous, older),
+          savingsRate: number(Q.macro_savings_rate, settings.investmentRate),
           fiscalContribution: number(Q.macro_fiscal_impulse, number(Q.growth_modifier)) +
             settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
             (tiger ? 3 : 0),
@@ -183,13 +160,13 @@
       if (month % 12 === 11) {
         model.lastCalendarYear = equations.calculateCalendarYear(model.history.slice(-12), model.history.slice(-24, -12));
       }
-      if (model.history.length > 24) model.history.shift();
+      if (model.history.length > 30) model.history.shift();
       model.initialRealCreditToPotential = row.initialRealCreditToPotential;
       model.lastMonth = month;
       model.lastEmploymentModifier = employmentModifier;
       Q.last_economy_month = Q.year * 12 + Q.month;
+      model.pendingFx = 0;
       if (month > 0) {
-        model.pendingFx = 0;
         Q.forex_pressure_delayed_reduction = 0;
         const sanctions = Q.cyprus_economic_sanctions_active ? -0.5 : 0;
         Q.inflation_modifier = decay(number(Q.inflation_modifier), 0.5, 0.9);
