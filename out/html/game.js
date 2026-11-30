@@ -1,6 +1,15 @@
 // Auxiliary screens reuse their existing launchers and replace the game view.
 window.AnatolianScreens = (function() {
   var active = null;
+  function sizeToMenu() {
+    if (!active) return;
+    var style = getComputedStyle(document.getElementById('content'));
+    var width = parseFloat(style.maxWidth);
+    if (style.boxSizing !== 'border-box') width += parseFloat(style.paddingLeft) +
+      parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+    active.element.style.setProperty('--asset-menu-width', Number.isFinite(width) ? width + 'px' : '100%');
+  }
+  window.addEventListener('resize', sizeToMenu);
   document.addEventListener('keydown', function(event) {
     if (active && event.key === 'Escape' && !document.querySelector('.province-detail-backdrop')) {
       event.preventDefault(); active.close();
@@ -18,6 +27,7 @@ window.AnatolianScreens = (function() {
       active = { element: element, close: close, parent: parent, next: next,
         menu: menu, items: items, back: back, x: window.scrollX, y: window.scrollY };
       element.classList.add('game-asset-view');
+      sizeToMenu();
       document.getElementById('mid_panel').appendChild(element);
       document.body.classList.add('game-asset-screen');
       window.scrollTo(0, 0);
