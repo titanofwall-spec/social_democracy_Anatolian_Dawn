@@ -234,7 +234,7 @@
     window.AnatolianScreens.open(overlay(),window.hideColdWarMap);
     overlay().hidden=false;document.body.classList.add('cold-war-map-open');
     fitGlobe();
-    document.getElementById('cold-war-map-close').focus();
+    window.AnatolianScreens.focus();
     setup();
   };
   window.hideColdWarMap=function(){
@@ -257,7 +257,7 @@
     const stage=document.querySelector('.cold-war-map-stage');
     if(window.ResizeObserver)new ResizeObserver(fitGlobe).observe(stage);
     window.addEventListener('resize',fitGlobe);
-    document.getElementById('cold-war-map-close').addEventListener('click',window.hideColdWarMap);
+
     document.addEventListener('keydown',event=>{
       if(overlay().hidden)return;
       if(event.key==='Escape'){event.preventDefault();window.hideColdWarMap();}

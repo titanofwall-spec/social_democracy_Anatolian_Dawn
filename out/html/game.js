@@ -1,20 +1,32 @@
 // Auxiliary screens reuse their existing launchers and replace the game view.
 window.AnatolianScreens = (function() {
   var active = null;
+  document.addEventListener('keydown', function(event) {
+    if (active && event.key === 'Escape' && !document.querySelector('.province-detail-backdrop')) {
+      event.preventDefault(); active.close();
+    }
+  });
   return {
     open: function(element, close) {
       if (active) active.close();
       var parent = element.parentNode, next = element.nextSibling;
+      var menu = document.getElementById('header-links'), items = document.createDocumentFragment();
+      while (menu.firstChild) items.appendChild(menu.firstChild);
+      var back = document.createElement('button');
+      back.type = 'button'; back.className = 'asset-main-menu'; back.textContent = 'Main Menu';
+      back.onclick = close; menu.appendChild(back);
       active = { element: element, close: close, parent: parent, next: next,
-        x: window.scrollX, y: window.scrollY };
+        menu: menu, items: items, back: back, x: window.scrollX, y: window.scrollY };
       element.classList.add('game-asset-view');
       document.getElementById('mid_panel').appendChild(element);
       document.body.classList.add('game-asset-screen');
       window.scrollTo(0, 0);
     },
+    focus: function() { active?.back.focus(); },
     close: function(element) {
       if (!active || active.element !== element) return;
       var view = active; active = null;
+      view.menu.replaceChildren(view.items);
       element.classList.remove('game-asset-view');
       if (view.parent) view.parent.insertBefore(element, view.next?.parentNode === view.parent ? view.next : null);
       else element.remove();
