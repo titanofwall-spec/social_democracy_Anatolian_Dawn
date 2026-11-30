@@ -76,6 +76,7 @@ window.AnatolianScreens = (function() {
     AnatolianSaveStorage.install(ui);
     AnatolianEndgame.install(ui);
     AnatolianCardActions.install(ui.dendryEngine);
+    AnatolianNationalCoalition.install(ui.dendryEngine);
     AnatolianCoalitions.install(ui.dendryEngine);
 
     // Preserve hands while the Cyprus calendar owns play; do not draw/play

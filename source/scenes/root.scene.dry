@@ -31,6 +31,7 @@ set-bg: img/banner.jpg
 @start
 on-arrival: {!
 Q.started = 1;
+AnatolianNationalCoalition.install(this);
 // time elapsed (in half-months/bi-weekly periods)
 Q.time = 1;
 Q.rubicon_mode = 1;

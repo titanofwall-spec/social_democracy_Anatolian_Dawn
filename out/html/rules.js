@@ -422,6 +422,7 @@
         Object.keys(projection.classShares).forEach(function(key) {
             Q[key+'_display']=Math.round(projection.classShares[key]*1000)/1000;
         });
+        root.AnatolianNationalCoalition?.projectedResult(Q,projection.fractions.chp);
     }
     /** @param {GameState} Q */
     function ensureSecurity(Q) {

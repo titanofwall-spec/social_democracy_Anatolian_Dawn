@@ -84,7 +84,61 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
   }
  }
  });
- test('Koykent rallies give 0.5 to 1.5 national points based on rural potential and wait six months',()=>{for(const [gap,expected]of [[.12,.015],[.05,.01],[0,.005]]){const e=fresh(),Q=e.state.qualities;Q.land_reform=3;Q.koykent_rally_timer=0;provinces.sync(Q);Q.national_coalition.groups.rural.reach=Q.rural_chp/100+gap;const before=provinces.compute(Q,true).fractions.chp;e.goToScene('rally.koykent_rally');near(provinces.compute(Q,true).fractions.chp-before,expected,'national rally gain',.000001);assert.equal(Q.koykent_rally_timer,6);assert(Q.national_coalition.groups.rural.reach>=Math.min(.75,Q.rural_chp/100+.02)-1e-8);const rallyReach=Q.national_coalition.groups.rural.reach;const after=JSON.stringify(Q.province_pools);assert(!N.koykentRally(Q));assert.equal(Q.national_coalition.groups.rural.reach,rallyReach);assert.equal(JSON.stringify(Q.province_pools),after);assert(Q.timers.includes('koykent_rally'));e.goToScene('rally.main_rally');assert.equal(e.getCurrentChoices().find(x=>x.id==='rally.koykent_rally').canChoose,false);Q.koykent_rally_timer=0;e.goToScene('rally.main_rally');assert.equal(e.getCurrentChoices().find(x=>x.id==='rally.koykent_rally').canChoose,true);}});
+ test('Koykent rallies apply credibility to their authored gain and wait six months',()=>{for(const [gap,expected]of [[.12,.015],[.05,.01],[0,.005]]){const e=fresh(),Q=e.state.qualities;Q.land_reform=3;Q.koykent_rally_timer=0;provinces.sync(Q);Q.national_coalition.groups.rural.reach=Q.rural_chp/100+gap;const before=provinces.compute(Q,true).fractions.chp;e.goToScene('rally.koykent_rally');near(provinces.compute(Q,true).fractions.chp-before,expected*.5,'credibility-reduced national rally gain',.000001);assert.equal(Q.koykent_rally_timer,6);assert(Q.national_coalition.groups.rural.reach>=Math.min(.75,Q.rural_chp/100+.02)-1e-8);const rallyReach=Q.national_coalition.groups.rural.reach;const after=JSON.stringify(Q.province_pools);assert(!N.koykentRally(Q));assert.equal(Q.national_coalition.groups.rural.reach,rallyReach);assert.equal(JSON.stringify(Q.province_pools),after);assert(Q.timers.includes('koykent_rally'));e.goToScene('rally.main_rally');assert.equal(e.getCurrentChoices().find(x=>x.id==='rally.koykent_rally').canChoose,false);Q.koykent_rally_timer=0;e.goToScene('rally.main_rally');assert.equal(e.getCurrentChoices().find(x=>x.id==='rally.koykent_rally').canChoose,true);}});
+
+ test('Electoral reductions apply once at all tiers while authored campaign values remain intact',()=>{
+  for(let tier=0;tier<4;tier++){
+   const e=fresh(),Q=e.state.qualities;Q.national_coalition.credibility=tier;Q.dissent=0;
+   provinces.sync(Q);const control=JSON.parse(JSON.stringify(Q)),action=game.scenes['media.campaign'].onArrival;
+   const authored=action.map(fn=>fn.toString()).join('');
+   e._runActions(action);
+   for(const c of ['workers','petty_bourgeoisie','state_employees'])control[c+'_chp']+=2*(1-N.config.electoralReduction[tier]);
+   provinces.sync(control);
+   for(const c of ['workers','petty_bourgeoisie','state_employees'])near(Q[c+'_chp'],control[c+'_chp'],'tier '+tier+' '+c);
+   assert.equal(action.map(fn=>fn.toString()).join(''),authored);
+   assert.equal(N.electoralMultiplier(Q),1,'context cleared after action');
+  }
+ });
+ test('Government policy rewards and campaign losses are excluded from the electoral reduction',()=>{
+  const e=fresh(),Q=e.state.qualities;Q.national_coalition.credibility=0;Q.dissent=0;provinces.sync(Q);
+  const control=JSON.parse(JSON.stringify(Q));
+  e._runActions(game.scenes['campaigning_ecevit.kurds'].onArrival);
+  control.state_employees_chp-=1;provinces.sync(control);
+  near(Q.state_employees_chp,control.state_employees_chp,'campaign loss remains intact');
+  const before=Q.workers_chp;assert(AnatolianCardActions.applyGovernmentPolicy(Q,'education_science.curriculum'));
+  near(Q.workers_chp-before,3,'authored government reward');
+  assert.equal(N.electoralMultiplier(Q),1);
+ });
+ test('Challenger requires a projection above 30 percent and rural or organization actions cannot unlock it',()=>{
+  const Q=fresh().state.qualities;N.ruralRally(Q,'strong');N.developOrganization(Q,'threshold-test');
+  assert.equal(Q.national_coalition.credibility,0);
+  N.projectedResult(Q,.30);assert.equal(Q.national_coalition.credibility,0);
+  N.projectedResult(Q,.300001);assert.equal(Q.national_coalition.credibility,1);
+  Q.national_coalition.credibility=0;
+  for(const cell of Object.values(Q.province_pools))for(const c of Q.classes)N.setShare(cell.preferences[c],.32);
+  delete Q.province_aggregate_mirror;provinces.sync(Q);rules.refreshPolls(Q);
+  assert(Q.chp_poll_votes>30);assert.equal(Q.national_coalition.credibility,1);
+ });
+ test('Every active tier adds two consolidated percentage points without adding votes or repeated rewards',()=>{
+  const Q=fresh().state.qualities;const before=JSON.stringify(Q.province_pools);
+  for(const c of Q.classes)Q.national_coalition.groups[c].consolidated=0;
+  for(let tier=0;tier<4;tier++){
+   Q.national_coalition.credibility=tier;
+   for(const c of Q.classes)near(N.consolidatedCore(Q,c),.02*(tier+1),'tier core '+c);
+   N.html(Q);N.html(Q);assert.equal(JSON.stringify(Q.province_pools),before);
+  }
+  Q.national_coalition.credibility=0;
+  for(const c of Q.classes)near(N.consolidatedCore(Q,c),.02,'downgrade core '+c);
+  assert.equal(N.tierNames[0],'Discredited with 27 May');
+ });
+
+ test('A later general-election win restores governing credibility after a downgrade',()=>{
+  const Q=fresh().state.qualities;
+  N.election(Q,{kind:'general',key:'first-win',year:1973,votes:{chp:33,AP:30}});
+  Q.national_coalition.credibility=1;
+  N.election(Q,{kind:'general',key:'second-win',year:1977,votes:{chp:40,AP:35}});
+  assert.equal(Q.national_coalition.credibility,2);
+ });
  output('PASS '+count+' National Coalition scenarios.');
 });
 
