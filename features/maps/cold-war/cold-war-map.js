@@ -231,14 +231,13 @@
     clear();selectedMode='political';updateModeControls();
     window.ColdWarDecorations.reset();
     overlay().classList.toggle('is-loading',!mapReady);
-    window.AnatolianScreens.open(overlay(),window.hideColdWarMap);
     overlay().hidden=false;document.body.classList.add('cold-war-map-open');
     fitGlobe();
-    window.AnatolianScreens.focus();
+    document.getElementById('cold-war-map-close').focus();
     setup();
   };
   window.hideColdWarMap=function(){
-    clear();window.ColdWarDecorations.reset();overlay().hidden=true;window.AnatolianScreens.close(overlay());document.body.classList.remove('cold-war-map-open');
+    clear();window.ColdWarDecorations.reset();overlay().hidden=true;document.body.classList.remove('cold-war-map-open');
     const button=document.getElementById('cold-war-map-button');if(button)button.focus();
   };
   document.addEventListener('DOMContentLoaded',()=>{
@@ -257,11 +256,16 @@
     const stage=document.querySelector('.cold-war-map-stage');
     if(window.ResizeObserver)new ResizeObserver(fitGlobe).observe(stage);
     window.addEventListener('resize',fitGlobe);
-
+    document.getElementById('cold-war-map-close').addEventListener('click',window.hideColdWarMap);
     document.addEventListener('keydown',event=>{
       if(overlay().hidden)return;
       if(event.key==='Escape'){event.preventDefault();window.hideColdWarMap();}
-
+      if(event.key==='Tab'){
+        const controls=Array.from(overlay().querySelectorAll('button,select,input')).filter(el=>!el.disabled && el.tabIndex>=0 && el.getClientRects().length);
+        const first=controls[0],last=controls[controls.length-1];
+        if(event.shiftKey && (document.activeElement===first || !overlay().contains(document.activeElement))){event.preventDefault();last.focus();}
+        else if(!event.shiftKey && (document.activeElement===last || !overlay().contains(document.activeElement))){event.preventDefault();first.focus();}
+      }
     });
   });
 }());
