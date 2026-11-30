@@ -62,6 +62,20 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  const saved=JSON.stringify(Q);M.step(Q);assert.equal(JSON.stringify(Q),saved);
  assert.equal(Q.macro_savings_rate,undefined);assert.equal(Q.macro_fiscal_impulse,undefined);
  });
+ test('Rubicon appointments use quarter months and saved profiles refresh without restarting ramps',()=>{
+ const P=require('../economy/ministry-passives.js');
+ for(let week=1;week<=4;week++){
+  const Q={year:1972,month:5,week:week<=2?1:2,rubicon_mode:1,rubicon_week:week,economic_minister_party:'AP'},model={};
+  P.observe(Q,model);
+  near(model.ministryPassives.offices.economic.start,4+(week-1)/4,'appointment date');
+  near(P.effects(model,5).a,P.profiles.parties.Ekonomi.AP.a[0]*(1-(week-1)/4)/12,'partial month');
+  const saved=copy(model),start=saved.ministryPassives.offices.economic.start;
+  saved.ministryPassives.offices.economic.profile.a[0]=999;
+  P.observe(Q,saved);
+  assert.equal(saved.ministryPassives.offices.economic.start,start);
+  assert.deepEqual(P.effects(saved,5),P.effects(model,5));
+ }
+ });
  test('Old saved policy records remain readable but never resume execution',()=>{
  const Q=opposition().state.qualities;N.ensure(Q).governmentPolicies={history:[{id:'industrial_policy.industry1',label:'Basic industrialization push',party:'AP',partyName:'AP',year:1974,month:1,parties:['AP']}],lastActionTick:0};
  const history=JSON.stringify(Q.national_coalition.governmentPolicies);

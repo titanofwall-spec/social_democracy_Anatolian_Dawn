@@ -1501,7 +1501,8 @@
   const technocrats={economic:'Teknokrat Ekonomi Bakanı',agriculture:'Teknokrat Tarım Bakanı',foreign:'Teknokrat Dışişleri Bakanı',interior:'Teknokrat İçişleri Bakanı',justice:'Teknokrat Adalet Bakanı',defense:'Teknokrat Millî Savunma Bakanı',labor:'Teknokrat Çalışma Bakanı',industrial:'Teknokrat Sanayi Bakanı'};
   const keys=['a','omegaN','consflex','invflex','xi','f','gG','spread','credit','kappa','loan','E','ag','agprice','j','Eedu','subst','money'];
   const party=(value,Q)=>value&&(['MGP','GP','CGP',Q.CGP_name].includes(value)?'CGP':value);
-  const date=Q=>(Q.year-1972)*12+Q.month-1+(Math.max(1,Q.week||1)-1)/2;
+  const date=Q=>(Q.year-1972)*12+Q.month-1+(Q.rubicon_mode?
+    (Math.max(1,Q.rubicon_week||1)-1)/4:(Math.max(1,Q.week||1)-1)/2);
   function premier(Q){
     if(Q.prime_minister_party==='CHP')return null;
     const name=Q.prime_minister||'';
@@ -1536,6 +1537,7 @@
     for(const office of Object.keys(state.offices))if(!current[office])delete state.offices[office];
     for(const [office,entry]of Object.entries(current)){
       if(state.offices[office]?.id!==entry.id)state.offices[office]={...entry,start:at};
+      else state.offices[office].profile=entry.profile;
     }
     return state;
   }
