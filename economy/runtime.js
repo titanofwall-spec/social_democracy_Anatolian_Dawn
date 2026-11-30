@@ -146,38 +146,27 @@
         month,
         history: model.history,
         initialRealCreditToPotential: model.initialRealCreditToPotential,
-        inputs: {
+        inputs: passives.apply({
           ...sectors(Q),
           // Old FX modifiers are percentage-point interventions in the nominal
           // exchange rate. Crisis severity itself is calculated from accounts.
           exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
             number(Q.forex_pressure_delayed_reduction) / 12) / 100 + number(Q.macro_exchange_rate_change)),
-          longLoanBonus: 1000 * number(Q.macro_requested_loan) + passive.loan,
+          longLoanBonus: 1000 * number(Q.macro_requested_loan),
           exportCapacityAction: number(Q.macro_export_capacity_action),
-          exportCapacityPassive: passive.xi,
-          lendingSpread: settings.lendingSpread + passive.spread,
-          moneyPolicy: passive.money,
-          creditPolicy: passive.credit,
-          governmentTargetBonus: passive.gG,
-          investmentEfficiencyBonus: passive.E + passive.Eedu,
-          agriculturalProductivity: passive.ag,
-          agriculturalPriceGrowth: passive.agprice,
-          finalPriorityDelta: passive.omegaN,
-          consumptionImportAdjustment: passive.consflex,
-          investmentImportAdjustment: passive.invflex,
-          importSubstitution: passive.subst,
+          lendingSpread: settings.lendingSpread,
           // Monthly equations derive M2 and rates; retain explicit policy limits and one-off M2 levels.
           moneySupply: positive(Q.macro_m2_level),
           moneyGrowthLimit: Number.isFinite(Q.macro_m2_growth) ? Q.macro_m2_growth : undefined,
-          savingsRate: Math.max(0,Math.min(100,number(Q.macro_savings_rate, settings.investmentRate) + passive.a)),
+          savingsRate: number(Q.macro_savings_rate, settings.investmentRate),
           fiscalContribution: number(Q.macro_fiscal_impulse, number(Q.growth_modifier)) +
             settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
-            (tiger ? 3 : 0) + passive.f,
-          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier + passive.j,
+            (tiger ? 3 : 0),
+          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier,
           outputShock: number(Q.macro_output_shock),
           costShock: number(Q.macro_price_shock) +
             (number(Q.inflation_modifier) - number(Q.oil_inflation_effect) - (tiger ? 30 : 0)) / 12
-        }
+        }, passive)
       });
       row.ministryPassiveEffects = passive;
       model.history.push(row);

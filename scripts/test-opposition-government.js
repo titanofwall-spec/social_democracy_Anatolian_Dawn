@@ -70,11 +70,73 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
   near(model.ministryPassives.offices.economic.start,4+(week-1)/4,'appointment date');
   near(P.effects(model,5).a,P.profiles.parties.Ekonomi.AP.a[0]*(1-(week-1)/4)/12,'partial month');
   const saved=copy(model),start=saved.ministryPassives.offices.economic.start;
-  saved.ministryPassives.offices.economic.profile.a[0]=999;
+  saved.ministryPassives.version=1;
+  delete saved.ministryPassives.offices.economic.source;
+  saved.ministryPassives.offices.economic.profile={a:[999,0,12]};
   P.observe(Q,saved);
   assert.equal(saved.ministryPassives.offices.economic.start,start);
+  assert.equal(saved.ministryPassives.version,2);
+  assert(!('profile' in saved.ministryPassives.offices.economic));
   assert.deepEqual(P.effects(saved,5),P.effects(model,5));
  }
+ });
+ test('Every workbook coefficient reaches its intended equation with its original units',()=>{
+ const P=require('../economy/ministry-passives.js'),E=require('../economy/equations.js');
+ const run=(passive={},inputs={})=>E.calculateMonth({month:0,history:E.createInitialHistory(),inputs:P.apply({savingsRate:E.defaults.investmentRate,lendingSpread:E.defaults.lendingSpread,...inputs},passive)});
+ const base=run();
+ assert(run({a:1}).desiredInvestment>base.desiredInvestment);
+ assert(run({f:1}).desiredConsumption>base.desiredConsumption);
+ assert(run({f:1}).centralBankFinancing>base.centralBankFinancing);
+ near(run({gG:1}).desiredGovernment,base.desiredGovernment*1.01,'government target percent');
+ near(run({loan:1}).longDemand,base.longDemand+1,'million USD monthly loan reference');
+ near(run({xi:.001}).exportCapacityShare,base.exportCapacityShare+.001,'monthly export capacity');
+ assert(run({money:1}).moneySupply>base.moneySupply);
+ assert(run({credit:1}).nominalCredit>base.nominalCredit);
+ assert(run({spread:-.1}).lendingRate<base.lendingRate);
+ assert(run({omegaN:-.5},{reserveFloor:800}).allocation.finalBudget<run({},{reserveFloor:800}).allocation.finalBudget);
+ assert(run({consflex:-.1}).importDemand.cells.C.quantities.CF<base.importDemand.cells.C.quantities.CF);
+ assert(run({invflex:.1}).importDemand.cells.I.quantities.K>base.importDemand.cells.I.quantities.K);
+ near(run({E:.01,Eedu:.02}).investmentEfficiency,base.investmentEfficiency+.03,'combined efficiency ratios');
+ near(run({ag:1}).agriculturalProduction,base.agriculturalProduction*Math.exp(1/1200),'agricultural annual percentage points');
+ near(run({agprice:1}).nominalAgriculturalPrice,base.nominalAgriculturalPrice*Math.exp(1/1200),'agricultural annual price points');
+ near(run({j:.001}).unemployment,base.unemployment-.001,'monthly unemployment points');
+ const substituted=run({subst:.1});
+ for(const sector of ['C','I','G','EX']){
+  assert(substituted.importDemand.cells[sector].quantities.IF<base.importDemand.cells[sector].quantities.IF);
+  near(substituted.importDemand.cells[sector].quantities.IZ,base.importDemand.cells[sector].quantities.IZ,'compulsory imports');
+ }
+ assert.throws(()=>P.apply({}, {kappa:1}),/kappa/);
+ });
+ test('Party aliases and named technocrats select the workbook profiles for their offices',()=>{
+ const P=require('../economy/ministry-passives.js');
+ const labels={economic:'Ekonomi',finance:'Maliye',industrial:'Sanayi',agriculture:'Tarım',labor:'Çalışma',foreign:'Dışişleri',education:'Millî Eğitim',defense:'Millî Savunma',interior:'İçişleri',justice:'Adalet'};
+ for(const [office,label]of Object.entries(labels))for(const party of ['AP','MHP','MSP','DP','CGP','MGP','GP']){
+  const Q={year:1972,month:1,week:1,[office+'_minister_party']:party},model={};P.observe(Q,model);
+  const profile=P.profiles.parties[label][['MGP','GP'].includes(party)?'CGP':party];
+  for(const [key,[value]]of Object.entries(profile))near(P.effects(model,120)[key],value,office+' '+party+' '+key);
+ }
+ const Q={year:1972,month:1,week:1,education_minister_party:'I',education_minister:'Erim Millî Eğitim Bakanı'},model={};P.observe(Q,model);
+ near(P.effects(model,84).Eedu,P.profiles.ministers['Erim Millî Eğitim Bakanı'].Eedu[0],'named minister');
+ Q.education_minister_party='CHP';P.observe(Q,model);assert(Object.values(P.effects(model,84)).every(x=>x===0));
+ });
+ test('Real cabinet formation and normal game turns activate and remove passive effects',()=>{
+ const C=require('../out/html/coalitions.js');
+ const e=fresh({year:1976,month:3,week:1}),Q=e.state.qualities;
+ Q.cyprus_mode=0;Q.rubicon_mode=0;
+ C.majority(Q,'AP');
+ const before=Q.macro_model.lastMonth;
+ for(let i=0;i<2;i++){Q.month_actions=1;e.goToScene('post_event');}
+ assert(Q.macro_model.lastMonth>before);
+ let row=Q.macro_model.history.at(-1);
+ assert(row.ministryPassiveEffects.a>0&&row.ministryPassiveEffects.loan>0);
+ assert.equal(Q.external_reserves,row.reserves/1000);
+ const saved=JSON.stringify(Q.macro_model);
+ e._runActions(game.scenes.status.onArrival);
+ assert.equal(JSON.stringify(Q.macro_model),saved,'render must not advance appointments or the economy');
+ C.majority(Q,'CHP');
+ for(let i=0;i<2;i++){Q.month_actions=1;e.goToScene('post_event');}
+ row=Q.macro_model.history.at(-1);
+ assert(Object.values(row.ministryPassiveEffects).every(value=>value===0));
  });
  test('Old saved policy records remain readable but never resume execution',()=>{
  const Q=opposition().state.qualities;N.ensure(Q).governmentPolicies={history:[{id:'industrial_policy.industry1',label:'Basic industrialization push',party:'AP',partyName:'AP',year:1974,month:1,parties:['AP']}],lastActionTick:0};
