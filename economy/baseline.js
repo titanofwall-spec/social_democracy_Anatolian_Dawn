@@ -175,8 +175,120 @@
     agriculturalDemandPerConsumptionPoint: 0.1,
     fxPolicyDriftMultiplier: 1.5
   });
+  // Outside-world inputs: Surekli_Dis_Ekonomik_Girdiler_1972_1981_Guncel.xlsx.
+  // 1974–1981 retains the workbook's 1973 references. TR is the exact monthly
+  // series, replacing the former remittance growth approximation. References
+  // belonging to the removed debt category are deliberately inactive.
+  const externalReferences=freeze([
+  {
+    "other_external": 9.833333333333334,
+    "longRef": 23.204319229943493,
+    "shortNewRef": 48.65910515833534,
+    "rollST": 0.95,
+    "longNeed": 0.08,
+    "shortNeed": 0.15,
+    "creditBaseFX": 1147.6,
+    "creditGrowth": 0.6,
+    "longRisk": 0.5,
+    "shortRisk": 1,
+    "shortReserveTarget": 4,
+    "shortReserveFloor": 0.35,
+    "rateLong": 0.021475494633550474,
+    "rateShort": 0.06,
+    "rateIMF": 0.03,
+    "rateArrear": 0.06,
+    "rateScale": 0.5237293713366773,
+    "riskFX": 0.6,
+    "riskDS": 1.5,
+    "riskStock": 0.35,
+    "riskArrears": 3,
+    "dsNormal": 0.2,
+    "stockNormal": 3,
+    "longMonths": 180,
+    "shortMonths": 12,
+    "imfMonths": 36,
+    "worldGrowth": 4.5,
+    "priceX": 3,
+    "priceM": 3,
+    "priceOil": 3,
+    "foreignPrice": 3,
+    "oilIntensity": 0.5,
+    "epsEX": 0.5,
+    "alphaEX": 0.5,
+    "etaWorld": 1,
+    "importScale": 1.1028823790985671
+  },
+  {
+    "other_external": 25.333333333333332,
+    "longRef": 33.39467031415907,
+    "shortNewRef": 25,
+    "rollST": 0.7166118830584446,
+    "longNeed": 0.08,
+    "shortNeed": 0.15,
+    "creditBaseFX": 1147.6,
+    "creditGrowth": 0.6,
+    "longRisk": 0.5,
+    "shortRisk": 1,
+    "shortReserveTarget": 4,
+    "shortReserveFloor": 0.35,
+    "rateLong": 0.021475494633550474,
+    "rateShort": 0.06,
+    "rateIMF": 0.03,
+    "rateArrear": 0.06,
+    "rateScale": 0.4720120470536324,
+    "riskFX": 0.6,
+    "riskDS": 1.5,
+    "riskStock": 0.35,
+    "riskArrears": 3,
+    "dsNormal": 0.2,
+    "stockNormal": 3,
+    "longMonths": 180,
+    "shortMonths": 12,
+    "imfMonths": 36,
+    "worldGrowth": 4.5,
+    "priceX": 3,
+    "priceM": 3,
+    "priceOil": 3,
+    "foreignPrice": 3,
+    "oilIntensity": 0.5,
+    "epsEX": 0.5,
+    "alphaEX": 0.5,
+    "etaWorld": 1,
+    "importScale": 1.1028823790985671
+  }
+]);
+  const monthlyRemittances=freeze([
+    39.88293778602573, 40.52112047226416, 41.1645480587153, 41.81322054537914, 42.46713793225568, 43.12630021934493, 43.790707406646874, 44.46035949416152, 45.13525648188888, 45.81539836982894, 46.5007851579817, 47.19141684634717,
+    47.88729343492534, 48.588414923716215, 49.29478131271979, 50.00639260193607, 50.72324879136505, 51.44534988100674, 52.172695870861126, 52.90528676092822, 53.643122551208016, 54.38620324170052, 55.13452883240572, 55.88809932332363,
+    56.64691471445424, 57.41097500579755, 58.18028019735357, 58.95483028912229, 59.73462528110371, 60.51966517329784, 61.30994996570467, 62.10547965832421, 62.90625425115644, 63.71227374420138, 64.52353813745903, 65.34004743092937,
+    66.16180162461242, 66.98880071850817, 67.82104471261664, 68.6585336069378, 69.50126740147167, 70.34924609621822, 71.2024696911775, 72.06093818634947, 72.92465158173415, 73.79360987733153, 74.66781307314162, 75.54726116916441,
+    76.4319541653999, 77.32189206184809, 78.217074858509, 79.1175025553826, 80.0231751524689, 80.9340926497679, 81.85025504727962, 82.77166234500403, 83.69831454294115, 84.63021164109098, 85.5673536394535, 86.50974053802874,
+    87.45737233681666, 88.4102490358173, 89.36837063503064, 90.33173713445669, 91.30034853409543, 92.27420483394687, 93.25330603401103, 94.23765213428788, 95.22724313477744, 96.22207903547971, 97.22215983639467, 98.22748553752234,
+    99.23805613886272, 100.2538716404158, 101.27493204218158, 102.30123734416006, 103.33278754635124, 104.36958264875513, 105.41162265137172, 106.45890755420102, 107.51143735724303, 108.56921206049772, 109.63223166396513, 110.70049616764524,
+    111.77400557153805, 112.85275987564357, 113.93675907996179, 115.02600318449271, 116.12049218923634, 117.22022609419267, 118.32520489936171, 119.43542860474345, 120.5508972103379, 121.67161071614503, 122.79756912216487, 123.92877242839742,
+    125.06522063484269, 126.20691374150064, 127.3538517483713, 128.50603465545467, 129.66346246275074, 130.8261351702595, 131.99405277798098, 133.16721528591515, 134.34562269406203, 135.52927500242163, 136.7181722109939, 137.91231431977891,
+    139.1117013287766, 140.316333237987, 141.5262100474101, 142.7413317570459, 143.9616983668944, 145.18730987695562, 146.41816628722955, 147.65426759771617, 148.89561380841548, 150.1422049193275, 151.39404093045223, 152.65112184178966
+  ]);
+  const externalParameterFields=freeze({
+    longRef:'longLoan',shortNewRef:'shortLoan',rollST:'shortRoll',
+    longNeed:'longNeed',shortNeed:'shortNeed',creditBaseFX:'creditBaseFx',creditGrowth:'creditGrowth',
+    longRisk:'longRiskPower',shortRisk:'shortRiskPower',shortReserveTarget:'shortReserveTarget',shortReserveFloor:'shortReserveFloor',
+    riskFX:'riskFx',riskDS:'riskService',riskStock:'riskStock',riskArrears:'riskArrears',dsNormal:'normalServiceRatio',stockNormal:'normalDebtRatio',
+    worldGrowth:'worldGrowth',priceX:'exportPriceGrowth',priceM:'importPriceGrowth',priceOil:'oilPriceGrowth',foreignPrice:'foreignPriceGrowth',
+    oilIntensity:'oilIntensityGrowth',epsEX:'exportFxElasticity',alphaEX:'exportCapacityElasticity',etaWorld:'worldElasticity',importScale:'importScale'
+  });
+  function externalInputsFor(month){
+    if(!Number.isInteger(month)||month<0||month>=monthlyRemittances.length)throw new RangeError('External inputs require a month in 1972–1981.');
+    const reference=externalReferences[month<12?0:1];
+    const parameters=Object.fromEntries(Object.entries(externalParameterFields).map(([column,key])=>[key,reference[column]]));
+    parameters.maturities={L:reference.longMonths,S:reference.shortMonths,F:reference.imfMonths};
+    // Scale annual rate references once, before conversion into monthly interest.
+    parameters.debtRates={L:reference.rateLong*reference.rateScale,S:reference.rateShort*reference.rateScale,
+      F:reference.rateIMF*reference.rateScale,A:reference.rateArrear*reference.rateScale};
+    return {parameters,inputs:{otherExternalFlow:reference.other_external,remittanceFlow:monthlyRemittances[month]}};
+  }
   const baseline = Object.freeze({ initial, defaults, importCoefficients, settings,
-    pregameHistory, settingsFor, createInitialHistory,
+    pregameHistory, settingsFor, createInitialHistory, externalInputsFor,
     initialLendingRate: initial.lendingRate });
   if (typeof module !== 'undefined' && module.exports) module.exports = baseline;
   else root.AnatolianEconomyBaseline = baseline;

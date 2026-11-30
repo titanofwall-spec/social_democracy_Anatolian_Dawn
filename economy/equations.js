@@ -137,7 +137,9 @@
     const creditRisk = Math.exp(-p.riskFx * prev.fxStress - p.riskService * Math.max(0, prev.structuralServiceRatio - p.normalServiceRatio) -
       p.riskArrears * old.A / income - p.riskStock * Math.max(0, prev.totalDebt / income - p.normalDebtRatio));
     const shortRenewal = maturity.S * p.shortRoll * Math.pow(creditRisk, p.shortRiskPower);
-    const financingGap = Math.max(0, desiredImportsUsd + serviceDue - shortRenewal - exportCash - remittances);
+    const otherExternalFlow = inputs.otherExternalFlow ?? 0;
+    number('otherExternalFlow', otherExternalFlow);
+    const financingGap = Math.max(0, desiredImportsUsd + serviceDue - shortRenewal - exportCash - remittances - otherExternalFlow);
     const creditSupplyScale = Math.pow(income / p.creditBaseFx, p.creditGrowth);
     const longReference = p.longLoan + (inputs.longLoanBonus ?? 0);
     const longDemand = longReference + p.longNeed * financingGap;
@@ -149,7 +151,7 @@
     const shortDemand = p.shortLoan * clip(p.shortReserveTarget / Math.max(0.01, previousCover), p.shortReserveFloor, 1) + p.shortNeed * financingGap;
     const shortSupply = p.shortLoan * creditSupplyScale * Math.pow(creditRisk, p.shortRiskPower), shortLoan = Math.min(shortDemand, shortSupply);
     const newLoans = longLoan + shortLoan + shortRenewal;
-    const reservesPre = prev.reserves + exportCash + remittances + newLoans;
+    const reservesPre = prev.reserves + exportCash + remittances + otherExternalFlow + newLoans;
     const servicePaid0 = Math.min(reservesPre, serviceDue), paymentRatio = serviceDue > 0 ? servicePaid0 / serviceDue : 1;
     const unpaidService = serviceDue - servicePaid0, reserveFloor = inputs.reserveFloor ?? p.reserveFloor;
     number('reserveFloor', reserveFloor, 0);
@@ -161,7 +163,7 @@
     const totalDebt = sum(Object.values(debt));
     return { debt, totalDebt, maturity, interest, principalDue, interestDue, serviceDue, creditRisk,
       shortRenewal, financingGap, creditSupplyScale, longDemand, longSupply,
-      longLoan, shortDemand, shortSupply, shortLoan, newLoans, reservesPre, servicePaid0, paymentRatio,
+      longLoan, shortDemand, shortSupply, shortLoan, newLoans, otherExternalFlow, reservesPre, servicePaid0, paymentRatio,
       unpaidService, arrearsPaid, principalPaid, interestPaid, servicePaid,
       serviceRatio: 12 * Math.max(0, serviceDue - shortRenewal) / income,
       structuralServiceRatio: 12 * Math.max(0, serviceDue - 0.95 * maturity.S) / income,
@@ -184,6 +186,13 @@
   function calculateMonth({ month, history, inputs = {}, initialRealCreditToPotential, parameters = {} }) {
     if (!Number.isInteger(month) || month < 0) throw new RangeError('month must be a nonnegative campaign month.');
     validateHistory(history, month);
+    const outside = month < 120 ? baseline.externalInputsFor(month) : null;
+    if (outside) {
+      inputs = { ...outside.inputs, ...inputs };
+      parameters = { ...outside.parameters, ...parameters,
+        debtRates: { ...outside.parameters.debtRates, ...parameters.debtRates },
+        maturities: { ...outside.parameters.maturities, ...parameters.maturities } };
+    }
     const p = settingsFor(parameters), b = p.initial, t = month + 1, lag = n => history[history.length - n];
     const average = (key, first, last) => mean(Array.from({ length: last - first + 1 }, (_, i) => lag(first + i)[key]));
     const prev = lag(1), yearAgo = lag(12), twoYearsAgo = lag(24);
@@ -259,8 +268,10 @@
     const exportCollection = inputs.exportCollection ?? 1, remitCollection = inputs.remitCollection ?? 1;
     number('exportCollection', exportCollection, 0, 1); number('remitCollection', remitCollection, 0, 1);
     const exportCash = exportCollection * prev.exportsUsd;
-    const remitGrowth = p.remitFloor + (p.remitStart - p.remitFloor) * Math.exp(-(t - 1) / p.remitTau);
-    const baseRemittances = prev.baseRemittances * grow(remitGrowth, 1);
+    const legacyRemitGrowth = p.remitFloor + (p.remitStart - p.remitFloor) * Math.exp(-(t - 1) / p.remitTau);
+    const baseRemittances = inputs.remittanceFlow ?? prev.baseRemittances * grow(legacyRemitGrowth, 1);
+    number('baseRemittances', baseRemittances, 0);
+    const remitGrowth = inputs.remittanceFlow === undefined ? legacyRemitGrowth : annualize(baseRemittances, prev.baseRemittances);
     const remittances = remitCollection * baseRemittances * (1 + (inputs.remittanceShock ?? 0)); number('remittances', remittances, 0);
     const desired = { C: desiredConsumption, I: desiredInvestment, G: desiredGovernment, EX: desiredExports };
     const im = importDemand(desired, prev.realExchangeRate, t, inputs, p);
@@ -363,7 +374,7 @@
       agriculturalProduction, industrialProduction, nominalAgriculturalPrice, realAgriculturalPrice: nominalAgriculturalPrice * b.cpi / cpi,
       sectorOutput, population, realGdpPerCapita: 1000 * realGdp / population,
       gdpResidual: realGdp - consumption - investment - government - exports + imports,
-      reserveResidual: reserves - prev.reserves - exportCash - remittances - external.newLoans + external.servicePaid + importsUsd };
+      reserveResidual: reserves - prev.reserves - exportCash - remittances - external.otherExternalFlow - external.newLoans + external.servicePaid + importsUsd };
     for (const [key, x] of Object.entries(result)) if (typeof x === 'number' && !(key === 'importCover' && x === Infinity)) number(key, x);
     return result;
   }
