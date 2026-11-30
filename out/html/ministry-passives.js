@@ -457,6 +457,34 @@
     j:'publicEmployment',subst:'importSubstitution'
   });
   const keys=[...Object.keys(inputFields),'kappa'];
+  const officeTitles={economic:'Trade',finance:'Finance',industrial:'Industry',agriculture:'Agriculture',
+    labor:'Labor',foreign:'Foreign Affairs',education:'National Education',defense:'National Defense',
+    interior:'Interior',justice:'Justice'};
+  function historicalAppointments(name){
+    if(!['Nihat Erim','Ferit Melen','Naim Talu'].includes(name))return null;
+    const talu=name==='Naim Talu',prefix=name==='Nihat Erim'?'Erim':'Melen';
+    return Object.fromEntries(Object.entries(offices).map(([office,definition])=>{
+      const owner=talu?(['foreign','interior','justice'].includes(office)?'I':office==='defense'?'CGP':'AP'):'I';
+      const special=!talu&&(name==='Nihat Erim'?definition.erim:definition.melen);
+      const minister=special?prefix+"'s "+officeTitles[office]+' Minister':
+        owner==='I'?'Technocrat Minister of '+officeTitles[office]:owner+' Minister of '+officeTitles[office];
+      return [office,{owner,minister}];
+    }));
+  }
+  function assignCabinet(Q,name){
+    const appointments=historicalAppointments(name);
+    if(!appointments)throw new Error('Unknown historical cabinet: '+name);
+    resetCabinet(Q);
+    Q.prime_minister=name;Q.prime_minister_party=name==='Ferit Melen'?'CGP':'I';
+    Q.I_in_government=1;
+    if(name==='Ferit Melen'||name==='Naim Talu')Q.CGP_in_government=1;
+    if(name==='Naim Talu')Q.AP_in_government=1;
+    for(const [office,{owner,minister}]of Object.entries(appointments)){
+      Q[office+'_minister_party']=owner;Q[office+'_minister']=minister;
+    }
+    // The game represents the Trade portfolio as economic in its economy module.
+    Q.trade_minister_party=Q.economic_minister_party;Q.trade_minister=Q.economic_minister;
+  }
   const own=(object,key)=>Object.hasOwn(object,key);
   function resolve(source){
     let profile=profiles;
@@ -507,7 +535,9 @@
       if(owner==='I'){
         // The historical cabinet scenes use vacant names for technocrat portfolios.
         if((!name||name==='Vacant')&&!technical)continue;
-        const named=Object.values(definition).find(label=>label===name&&own(profiles.ministers,label));
+        const named=Object.values(definition).find(label=>label===name&&own(profiles.ministers,label))||
+          (name==="Erim's "+officeTitles[office]+' Minister'?definition.erim:null)||
+          (name==="Melen's "+officeTitles[office]+' Minister'?definition.melen:null);
         const special=named||(pm==='Nihat Erim'?definition.erim:pm==='Ferit Melen'?definition.melen:null)||definition.technocrat;
         source=['ministers',special];id='I:'+special+':'+name;
       }
@@ -516,13 +546,26 @@
     return result;
   }
   function observe(Q,model){
+    const filled=new Set(),appointments=historicalAppointments(Q.prime_minister);
+    // Backfill the unassigned historical portfolios in older saves. Explicit
+    // appointments, including CHP portfolios in the optional Melen coalition, win.
+    for(const [office,{owner,minister}]of Object.entries(appointments||{})){
+      const oldOwner=Q[office+'_minister_party'],oldName=Q[office+'_minister'];
+      if((!oldOwner||oldOwner==='I')&&(!oldName||oldName==='Vacant'||oldName==='Independent minister')){
+        Q[office+'_minister_party']=owner;Q[office+'_minister']=minister;filled.add(office);
+      }
+    }
+    if(filled.has('economic')){Q.trade_minister_party=Q.economic_minister_party;Q.trade_minister=Q.economic_minister;}
     const current=cabinet(Q),at=date(Q);
     if(!Number.isFinite(at))throw new Error('Invalid ministry appointment date.');
     const previous=model.ministryPassives?.offices||{},offices={};
     for(const [office,entry]of Object.entries(current)){
       const saved=previous[office];
       // Preserve existing appointment dates while migrating version-one saves.
-      const start=saved?.id===entry.id&&Number.isFinite(saved.start)?saved.start:at;
+      const sameProfile=JSON.stringify(saved?.source)===JSON.stringify(entry.source)||
+        (saved?.profile&&JSON.stringify(saved.profile)===JSON.stringify(resolve(entry.source)));
+      const retained=saved?.id===entry.id||(filled.has(office)&&sameProfile);
+      const start=retained&&Number.isFinite(saved?.start)?saved.start:at;
       offices[office]={...entry,start};
     }
     // Coefficients have one authority: the workbook profiles above. Saves retain
@@ -559,7 +602,7 @@
     return result;
   }
   function resetCabinet(Q){if(Q.macro_model?.ministryPassives)Q.macro_model.ministryPassives.offices={};}
-  const api=Object.freeze({profiles,inputFields,observe,effects,apply,resetCabinet});
+  const api=Object.freeze({profiles,inputFields,assignCabinet,observe,effects,apply,resetCabinet});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.AnatolianMinistryPassives=api;
 })(globalThis);

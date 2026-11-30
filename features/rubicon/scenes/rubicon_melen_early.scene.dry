@@ -2,7 +2,7 @@ title: Ferit Melen Takes Charge
 subtitle: April 11, 1972
 new-page: true
 max-visits: 1
-on-arrival: prime_minister = "Ferit Melen"; prime_minister_party = "CGP"
+on-arrival: {! AnatolianMinistryPassives.assignCabinet(Q, "Ferit Melen"); !}
 
 = Ferit Melen Takes Charge
 

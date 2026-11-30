@@ -138,6 +138,44 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  row=Q.macro_model.history.at(-1);
  assert(Object.values(row.ministryPassiveEffects).every(value=>value===0));
  });
+ test('Erim and Melen appoint their named ministers with technocrat fallbacks',()=>{
+ const P=require('../economy/ministry-passives.js');
+ for(const [pm,prefix]of [['Nihat Erim','Erim'],['Ferit Melen','Melen']]){
+  const Q={year:1972,month:1,week:1};P.assignCabinet(Q,pm);const model={};P.observe(Q,model);
+  assert.equal(Q.finance_minister,prefix+"'s Finance Minister");
+  assert.equal(Q.education_minister,prefix+"'s National Education Minister");
+  assert.equal(model.ministryPassives.offices.finance.source[1],prefix+' Maliye Bakanı');
+  assert.equal(model.ministryPassives.offices.education.source[1],prefix+' Millî Eğitim Bakanı');
+  for(const office of ['foreign','interior','justice','labor','defense','economic','agriculture','industrial']){
+   assert.equal(Q[office+'_minister_party'],'I');assert(Q[office+'_minister'].startsWith('Technocrat Minister of '));
+   assert(model.ministryPassives.offices[office].source[1].startsWith('Teknokrat '));
+  }
+  assert.equal(Object.keys(model.ministryPassives.offices).length,11);
+ }
+ });
+ test('Talu receives the supplied party allocations through the actual government event',()=>{
+ const e=fresh(),Q=e.state.qualities;
+ e._runActions(game.scenes['naimtalu.vote'].onArrival);
+ assert.equal(Q.prime_minister,'Naim Talu');assert.equal(Q.prime_minister_party,'I');
+ for(const office of ['foreign','interior','justice'])assert.equal(Q[office+'_minister_party'],'I');
+ for(const office of ['labor','economic','finance','agriculture','education','industrial','trade'])assert.equal(Q[office+'_minister_party'],'AP');
+ assert.equal(Q.defense_minister_party,'CGP');
+ const P=require('../economy/ministry-passives.js'),model={};P.observe(Q,model);
+ assert.deepEqual(model.ministryPassives.offices.finance.source,['parties','Maliye','AP']);
+ assert.deepEqual(model.ministryPassives.offices.defense.source,['parties','Millî Savunma','CGP']);
+ assert.deepEqual(model.ministryPassives.offices.economic.source,['parties','Ekonomi','AP']);
+ assert(!model.ministryPassives.offices.trade);
+ });
+ test('Old historical cabinet placeholders acquire assignments without removing explicit CHP ministries',()=>{
+ const P=require('../economy/ministry-passives.js');
+ const Q={year:1973,month:5,week:1,prime_minister:'Naim Talu',prime_minister_party:'I',labor_minister_party:'CHP',labor_minister:'Sav',finance_minister_party:'I',finance_minister:'Vacant'},model={};
+ P.observe(Q,model);
+ assert.equal(Q.finance_minister_party,'AP');assert.equal(Q.defense_minister_party,'CGP');
+ assert.equal(Q.labor_minister_party,'CHP');assert.equal(Q.labor_minister,'Sav');
+ assert(!model.ministryPassives.offices.labor);
+ const saved=JSON.stringify(Q),state=JSON.stringify(model);P.observe(Q,model);
+ assert.equal(JSON.stringify(Q),saved);assert.equal(JSON.stringify(model),state);
+ });
  test('Old saved policy records remain readable but never resume execution',()=>{
  const Q=opposition().state.qualities;N.ensure(Q).governmentPolicies={history:[{id:'industrial_policy.industry1',label:'Basic industrialization push',party:'AP',partyName:'AP',year:1974,month:1,parties:['AP']}],lastActionTick:0};
  const history=JSON.stringify(Q.national_coalition.governmentPolicies);

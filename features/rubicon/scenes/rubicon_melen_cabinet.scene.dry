@@ -11,6 +11,7 @@ Q.CGP_in_government = 1;
 Q.AP_in_government = 1;
 Q.prime_minister = "Ferit Melen";
 Q.prime_minister_party = "CGP";
+AnatolianMinistryPassives.assignCabinet(Q, "Ferit Melen");
 if (Q.rubicon_melen_join) {
     Q.CHP_in_government = 1;
     Q.labor_minister_party = "CHP";

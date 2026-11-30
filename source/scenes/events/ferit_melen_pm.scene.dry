@@ -31,6 +31,7 @@ on-arrival: {!
   Q.CGP_in_government = 1;
   Q.prime_minister = "Ferit Melen";
   Q.prime_minister_party = "CGP";
+  AnatolianMinistryPassives.assignCabinet(Q, "Ferit Melen");
 !}
 
 Ferit Melen begins his government with the parliamentary support of CHP, CGP and AP.

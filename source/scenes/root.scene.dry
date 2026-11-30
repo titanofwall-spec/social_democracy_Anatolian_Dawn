@@ -671,6 +671,7 @@ Q.trade_minister = 'Independent minister';
 Q.trade_minister_party = 'I';
 Q.education_minister = 'Independent minister';
 Q.education_minister_party = 'I';
+AnatolianMinistryPassives.assignCabinet(Q, "Nihat Erim");
 
 // Events: what has occurred?
 Q.unemployment_insurance_seen = 0;

@@ -114,7 +114,7 @@ function next(Q){const f=Q.coalition_formation;f.lastFailure={year:f.year,larges
  if(f.leader==='CHP'&&f.round==='second'){f.stage='right_final';return;}
  f.stage='caretaker';}
 function returnMandate(Q){const f=Q.coalition_formation;f.leader=f.leader==='CHP'?'AP':'CHP';f.round='second';f.attempts=f.year===1973&&f.leader==='AP'?['CHP']:attempts(f);f.index=0;f.stage='attempt';}
-function afterTalu(Q){const f=Q.coalition_formation;f.stage='waiting_local';Q.I_in_government=1;Q.prime_minister='Naim Talu';Q.prime_minister_party='I';}
+function afterTalu(Q){const f=Q.coalition_formation;f.stage='waiting_local';root.AnatolianMinistryPassives.assignCabinet(Q,'Naim Talu');}
 function afterLocal(Q){const f=Q.coalition_formation;if(!f||f.year!==1973||Q.year!==1973)return false;
  if(f.largest==='CHP'&&!f.localBoost){if(root.AnatolianNationalCoalition)root.AnatolianNationalCoalition.policy(Q,'local-1973-momentum',['workers','state_employees','petty_bourgeoisie'],.012);f.localBoost=true;}
  if(f.stage!=='waiting_local')return false;
