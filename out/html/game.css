@@ -1890,3 +1890,19 @@ body #cold-war-map-tooltip.choice-tooltip {
 .projected-poll-flag:focus-visible { outline:2px solid var(--text-color);outline-offset:3px; }
 .projected-poll-percent { font-size:.85em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap; }
 .projected-poll-others { margin:4px 0 12px; }
+
+/* Main-game asset screens, opened by the existing navigation buttons. */
+body.game-asset-screen{overflow:auto}
+body.game-asset-screen #tools_wrapper,body.game-asset-screen #content,body.game-asset-screen #mid_panel>footer{display:none!important}
+body.game-asset-screen #mid_panel{margin:0 auto;width:100%;max-width:1600px;min-width:0}
+#mid_panel>.game-asset-view{position:relative;inset:auto;z-index:auto;display:block;width:100%;padding:0;background:transparent;box-sizing:border-box;isolation:isolate}
+#mid_panel>.game-asset-view .coalition-window,#mid_panel>.game-asset-view .province-map-window{width:100%;max-width:100%;max-height:none;margin:0;box-shadow:none;box-sizing:border-box}
+#mid_panel>.game-asset-view .coalition-body{overflow:visible}
+#mid_panel>.game-asset-view .province-close{position:static;float:right;width:auto;height:auto;min-height:36px;padding:6px 12px;font:inherit}
+#mid_panel>#cold-war-map-overlay.game-asset-view{height:max(680px,calc(100dvh - 130px));padding:0;background:#050b18}
+body.game-asset-screen #cold-war-map-close{width:auto;min-width:0;font:inherit;white-space:normal}
+@media(max-width:760px){body.game-asset-screen #mid_panel{width:100%;margin:0}#mid_panel>.game-asset-view .coalition-window,#mid_panel>.game-asset-view .province-map-window{padding-left:8px;padding-right:8px}#mid_panel>#cold-war-map-overlay.game-asset-view{height:max(760px,calc(100dvh - 100px))}}
+
+.game-asset-view .coalition-heading{display:flex;justify-content:space-between;text-align:left;padding:14px 16px}
+.game-asset-view .coalition-heading h1{width:auto;min-width:0;text-align:left;font-size:1.4em}
+.game-asset-view .coalition-close{position:static;transform:none;flex:none;max-width:8em;text-align:right}

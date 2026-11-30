@@ -1,3 +1,29 @@
+// Auxiliary screens reuse their existing launchers and replace the game view.
+window.AnatolianScreens = (function() {
+  var active = null;
+  return {
+    open: function(element, close) {
+      if (active) active.close();
+      var parent = element.parentNode, next = element.nextSibling;
+      active = { element: element, close: close, parent: parent, next: next,
+        x: window.scrollX, y: window.scrollY };
+      element.classList.add('game-asset-view');
+      document.getElementById('mid_panel').appendChild(element);
+      document.body.classList.add('game-asset-screen');
+      window.scrollTo(0, 0);
+    },
+    close: function(element) {
+      if (!active || active.element !== element) return;
+      var view = active; active = null;
+      element.classList.remove('game-asset-view');
+      if (view.parent) view.parent.insertBefore(element, view.next?.parentNode === view.parent ? view.next : null);
+      else element.remove();
+      document.body.classList.remove('game-asset-screen');
+      window.scrollTo(view.x, view.y);
+    }
+  };
+})();
+
 (function() {
   var game;
   var ui;
