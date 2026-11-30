@@ -9,7 +9,7 @@ window.AnatolianScreens = (function() {
       parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
     active.element.style.setProperty('--asset-menu-width', Number.isFinite(width) ? width + 'px' : '100%');
   }
-  window.addEventListener('resize', sizeToMenu);
+  window.addEventListener?.('resize', sizeToMenu);
   document.addEventListener('keydown', function(event) {
     if (active && event.key === 'Escape' && !document.querySelector('.province-detail-backdrop')) {
       event.preventDefault(); active.close();
