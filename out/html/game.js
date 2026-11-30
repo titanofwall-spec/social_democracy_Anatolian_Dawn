@@ -15,6 +15,9 @@ window.AnatolianScreens = (function() {
     if (hidden) document.body.classList.add('game-asset-screen');
     active.element.style.setProperty('--asset-menu-width', Math.max(0, right - left) + 'px');
     active.element.style.setProperty('--asset-menu-left', (left - middle.left) + 'px');
+    var header = active.menu.closest('header').getBoundingClientRect();
+    active.menu.style.setProperty('--asset-command-width', Math.max(0, right - left) + 'px');
+    active.menu.style.setProperty('--asset-command-left', (left - header.left) + 'px');
   }
   window.addEventListener?.('resize', sizeToMenu);
   document.addEventListener('keydown', function(event) {
@@ -44,6 +47,8 @@ window.AnatolianScreens = (function() {
       if (!active || active.element !== element) return;
       var view = active; active = null;
       view.menu.replaceChildren(view.items);
+      view.menu.style.removeProperty('--asset-command-width');
+      view.menu.style.removeProperty('--asset-command-left');
       element.classList.remove('game-asset-view');
       if (view.parent) view.parent.insertBefore(element, view.next?.parentNode === view.parent ? view.next : null);
       else element.remove();
