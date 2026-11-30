@@ -1264,7 +1264,7 @@ h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:inherit}
   background: var(--tab-bg-color);
   box-shadow: none;
 }
-#mid_panel > header.ad-command-header #header-links.ad-command-links > a {
+#mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu) {
   flex: 1 1 auto;
   box-sizing: border-box;
   display: inline-flex;
@@ -1287,14 +1287,14 @@ h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:inherit}
   text-decoration: none;
   cursor: pointer;
 }
-#mid_panel > header.ad-command-header #header-links.ad-command-links > a:hover,
-#mid_panel > header.ad-command-header #header-links.ad-command-links > a:focus-visible {
+#mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu):hover,
+#mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu):focus-visible {
   background: var(--tab-hover-color);
 }
-#mid_panel > header.ad-command-header #header-links.ad-command-links > a:active {
+#mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu):active {
   background: var(--content-bg-color);
 }
-#mid_panel > header.ad-command-header #header-links.ad-command-links > a:focus-visible {
+#mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu):focus-visible {
   outline: 2px solid var(--border-color);
   outline-offset: -2px;
 }
@@ -1327,7 +1327,7 @@ h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:inherit}
   #mid_panel > header.ad-command-header .ad-game-ribbon { width: 89%; }
   #mid_panel > header.ad-command-header #game-title { font-size: 1.25em; }
   #mid_panel > header.ad-command-header #header-links.ad-command-links { gap: 2px; padding: 3px 4px 0; }
-  #mid_panel > header.ad-command-header #header-links.ad-command-links > a { font-size: .87em; padding: 7px 5px; }
+  #mid_panel > header.ad-command-header #header-links.ad-command-links > :is(a, .asset-main-menu) { font-size: .87em; padding: 7px 5px; }
 }
 
 /* ANATOLIAN DAWN CYPRUS MAP DAY CONTROLS v1
@@ -1900,8 +1900,6 @@ body.game-asset-screen #tools_wrapper,body.game-asset-screen #content,body.game-
 @media(max-width:760px){#mid_panel>.game-asset-view .coalition-window,#mid_panel>.game-asset-view .province-map-window{padding-left:8px;padding-right:8px}}
 
 
-#header-links .asset-main-menu{display:block;width:100%;padding:.6em 1em;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:center}
-#header-links .asset-main-menu:hover,#header-links .asset-main-menu:focus-visible{background:var(--link-hover-color);outline:2px solid var(--link-color);outline-offset:-3px}
 
 /* These screens share the main menu column rather than the full viewport. */
 .game-asset-view .coalition-constituencies{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
