@@ -3,11 +3,18 @@ window.AnatolianScreens = (function() {
   var active = null;
   function sizeToMenu() {
     if (!active) return;
-    var style = getComputedStyle(document.getElementById('content'));
-    var width = parseFloat(style.maxWidth);
-    if (style.boxSizing !== 'border-box') width += parseFloat(style.paddingLeft) +
-      parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
-    active.element.style.setProperty('--asset-menu-width', Number.isFinite(width) ? width + 'px' : '100%');
+    var hidden = document.body.classList.contains('game-asset-screen');
+    if (hidden) document.body.classList.remove('game-asset-screen');
+    var panels = ['content', 'stats_sidebar', 'party_sidebar'].map(function(id) {
+      return document.getElementById(id)?.getBoundingClientRect();
+    }).filter(function(rect) { return rect && rect.width > 0; });
+    var middle = document.getElementById('mid_panel').getBoundingClientRect();
+    var left = Math.max(8, Math.min.apply(null, panels.map(function(rect) { return rect.left; })));
+    var right = Math.min(document.documentElement.clientWidth - 8,
+      Math.max.apply(null, panels.map(function(rect) { return rect.right; })));
+    if (hidden) document.body.classList.add('game-asset-screen');
+    active.element.style.setProperty('--asset-menu-width', Math.max(0, right - left) + 'px');
+    active.element.style.setProperty('--asset-menu-left', (left - middle.left) + 'px');
   }
   window.addEventListener?.('resize', sizeToMenu);
   document.addEventListener('keydown', function(event) {
