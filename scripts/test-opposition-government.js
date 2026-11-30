@@ -25,7 +25,7 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/government-policy-effects.json'),'utf8'));
  for(const p of expected){const Q=opposition().state.qualities;Q.CHP_in_government=1;Q.forex_pressure=50;const before=copy(Q);assert(A.applyGovernmentPolicy(Q,p.id));for(const [k,v]of Object.entries(p.effects))near(Q[k]-(before[k]||0),v,p.id+' '+k);for(const [k,v]of Object.entries(p.sets))assert.equal(Q[k],v);for(const [c,v]of Object.entries(p.support))near(Q[c+'_chp']-before[c+'_chp'],v,p.id+' reward '+c);}
  });
- test('Non-CHP cabinets cannot execute player policies or alter the economy and voters',()=>{
+ test('Non-CHP cabinets cannot execute player policies or collect their rewards',()=>{
  for(const party of ['AP','MSP','DP','CGP']){
   const Q=opposition(party).state.qualities;N.governmentTurn(Q);
   const before=JSON.stringify(Q);
@@ -34,6 +34,33 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
   assert.equal(JSON.stringify(Q),before);
   assert(!Q.national_coalition.governmentPolicies);
  }
+ });
+ test('Ministry passives preserve workbook timing, survive saves and stop with CHP ownership',()=>{
+ const P=require('../economy/ministry-passives.js');
+ const Q={year:1972,month:1,week:1,economic_minister_party:'AP',economic_minister:'Coalition nominee'},model={};
+ P.observe(Q,model);
+ const profile=P.profiles.parties.Ekonomi.AP;
+ near(P.effects(model,1).a,profile.a[0]/12,'first month ramp');
+ near(P.effects(model,24).xi,0,'export delay');
+ near(P.effects(model,25).xi,profile.xi[0]/24,'export ramp');
+ near(P.effects(model,48).xi,profile.xi[0],'full export effect');
+ assert.deepEqual(P.effects(copy(model),25),P.effects(model,25));
+ Q.year=1974;Q.economic_minister_party='MSP';P.observe(Q,model);
+ near(P.effects(model,25).a,P.profiles.parties.Ekonomi.MSP.a[0]/12,'replacement ramp');
+ Q.economic_minister_party='CHP';P.observe(Q,model);
+ assert(Object.values(P.effects(model,25)).every(x=>x===0));
+ });
+ test('Monthly ministry effects reach the economy once and leave player policy fields intact',()=>{
+ const M=require('../out/html/macro-economy.js'),B=require('../economy/baseline.js');
+ const Q={started:1,year:1972,month:1,week:1,economic_minister_party:'AP',finance_minister_party:'AP'};
+ M.step(Q);
+ const row=Q.macro_model.history.at(-1),effect=row.ministryPassiveEffects;
+ assert(effect.a>0&&effect.f>0&&effect.loan>0);
+ near(row.savingsRate,B.settings.investmentRate+effect.a,'investment input');
+ near(row.fiscalContribution,effect.f,'fiscal input');
+ near(row.lendingSpread,B.settings.lendingSpread+effect.spread,'spread input');
+ const saved=JSON.stringify(Q);M.step(Q);assert.equal(JSON.stringify(Q),saved);
+ assert.equal(Q.macro_savings_rate,undefined);assert.equal(Q.macro_fiscal_impulse,undefined);
  });
  test('Old saved policy records remain readable but never resume execution',()=>{
  const Q=opposition().state.qualities;N.ensure(Q).governmentPolicies={history:[{id:'industrial_policy.industry1',label:'Basic industrialization push',party:'AP',partyName:'AP',year:1974,month:1,parties:['AP']}],lastActionTick:0};

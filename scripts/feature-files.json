@@ -176,6 +176,7 @@
     "actions/card-actions.js": "card-actions.js",
     "economy/equations.js": "economy-equations.js",
     "economy/baseline.js": "economy-baseline.js",
+    "economy/ministry-passives.js": "ministry-passives.js",
     "economy/runtime.js": "macro-economy.js"
   }
 }

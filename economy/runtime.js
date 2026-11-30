@@ -6,6 +6,8 @@
   const baseline = typeof module !== 'undefined' && module.exports
     ? require('./economy-baseline.js') : root.AnatolianEconomyBaseline;
   const { settings } = baseline;
+  const passives = typeof module !== 'undefined' && module.exports
+    ? require('./ministry-passives.js') : root.AnatolianMinistryPassives;
   const number = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
   const positive = (value, fallback) => value > 0 && Number.isFinite(value) ? value : fallback;
   const monthOf = Q => (Q.year - 1972) * 12 + Q.month - 1;
@@ -97,6 +99,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
+    passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }
 
@@ -131,6 +134,7 @@
     captureFx(Q, model);
     const target = monthOf(Q);
     for (let month = model.lastMonth + 1; month <= target; month++) {
+      const passive = passives.effects(model, month + 1);
       const year = 1972 + Math.floor(month / 12);
       const tiger = year >= 1978 && year <= 1980 &&
         (number(Q.Tiger) >= 2 || Q['tiger_' + year + '_effect_applied']);
@@ -148,21 +152,34 @@
           // exchange rate. Crisis severity itself is calculated from accounts.
           exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
             number(Q.forex_pressure_delayed_reduction) / 12) / 100 + number(Q.macro_exchange_rate_change)),
-          longLoanBonus: 1000 * number(Q.macro_requested_loan),
+          longLoanBonus: 1000 * number(Q.macro_requested_loan) + passive.loan,
           exportCapacityAction: number(Q.macro_export_capacity_action),
+          exportCapacityPassive: passive.xi,
+          lendingSpread: settings.lendingSpread + passive.spread,
+          moneyPolicy: passive.money,
+          creditPolicy: passive.credit,
+          governmentTargetBonus: passive.gG,
+          investmentEfficiencyBonus: passive.E + passive.Eedu,
+          agriculturalProductivity: passive.ag,
+          agriculturalPriceGrowth: passive.agprice,
+          finalPriorityDelta: passive.omegaN,
+          consumptionImportAdjustment: passive.consflex,
+          investmentImportAdjustment: passive.invflex,
+          importSubstitution: passive.subst,
           // Monthly equations derive M2 and rates; retain explicit policy limits and one-off M2 levels.
           moneySupply: positive(Q.macro_m2_level),
           moneyGrowthLimit: Number.isFinite(Q.macro_m2_growth) ? Q.macro_m2_growth : undefined,
-          savingsRate: number(Q.macro_savings_rate, settings.investmentRate),
+          savingsRate: Math.max(0,Math.min(100,number(Q.macro_savings_rate, settings.investmentRate) + passive.a)),
           fiscalContribution: number(Q.macro_fiscal_impulse, number(Q.growth_modifier)) +
             settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
-            (tiger ? 3 : 0),
-          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier,
+            (tiger ? 3 : 0) + passive.f,
+          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier + passive.j,
           outputShock: number(Q.macro_output_shock),
           costShock: number(Q.macro_price_shock) +
             (number(Q.inflation_modifier) - number(Q.oil_inflation_effect) - (tiger ? 30 : 0)) / 12
         }
       });
+      row.ministryPassiveEffects = passive;
       model.history.push(row);
       if (month % 12 === 11) {
         model.lastCalendarYear = equations.calculateCalendarYear(model.history.slice(-12), model.history.slice(-24, -12));

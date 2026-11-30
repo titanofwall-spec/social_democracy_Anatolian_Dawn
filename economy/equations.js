@@ -65,7 +65,12 @@
     for (const j of spending) {
       const raw = {}; let forcedSum = 0, flexibleSum = 0;
       for (const k of ['final', 'intermediate']) {
-        const [originalForced, flexible] = p.importCoefficients[j][k];
+        const [originalForced, baseFlexible] = p.importCoefficients[j][k];
+        // Flexible-share changes are proportional; compulsory requirements stay intact.
+        const change = k === 'intermediate' ? -(inputs.importSubstitution ?? 0) :
+          j === 'C' ? (inputs.consumptionImportAdjustment ?? 0) :
+          j === 'I' ? (inputs.investmentImportAdjustment ?? 0) : 0;
+        const flexible = baseFlexible * Math.max(0, 1 + change);
         const forced = originalForced * (k === 'intermediate' ? 1 + oilShare * (oilIntensity - 1) : 1);
         const adjusted = flexible * Math.pow(realExchangeRate / 100, -(k === 'final' ? p.finalElasticity : p.intermediateElasticity));
         raw[k] = { forced, adjusted }; forcedSum += forced; flexibleSum += adjusted;
@@ -221,14 +226,14 @@
     const creditDemand = 0.10 * (prev.creditAdequacy - lag(13).creditAdequacy);
     const averageUnemployment = average('unemployment', 13, 24);
     const laborFactor = clip(1 - 0.08 * Math.max(0, averageUnemployment - p.referenceUnemployment) / 100, 0.90, 1);
-    const investmentEfficiency = 1 + 0.02 * (policies.cooperativization - 1) + 0.02 * (policies.cooperativeBank - 1) + 0.04 * policies.peoplesSectorIntegration;
+    const investmentEfficiency = 1 + 0.02 * (policies.cooperativization - 1) + 0.02 * (policies.cooperativeBank - 1) + 0.04 * policies.peoplesSectorIntegration + (inputs.investmentEfficiencyBonus ?? 0);
     const effectiveInvestment = mean(Array.from({ length: 12 }, (_, i) => { const r = lag(12 + i); return 100 * r.investment / Math.max(epsY, r.potentialGdp) * r.investmentEfficiency; }));
     const capacityGrowth = 0.60 + 0.32 * laborFactor * (effectiveInvestment <= 30 ? effectiveInvestment : 30 + 10 * (1 - Math.exp(-(effectiveInvestment - 30) / 10)));
     const potentialGdp = prev.potentialGdp * grow(capacityGrowth, 1);
     const creditCeiling = potentialGdp * Math.exp(-p.creditCapacityCoefficient * Math.max(0, -prev.creditAdequacy) / 100);
     const desiredInvestment = savingsRate / 100 * prev.realGdp * clip(Math.exp(0.21509 * Math.min(0, prev.creditAdequacy / 100) - 0.00566 * (realLendingRate + 5)), 0.50, 1.25);
     const governmentBase = b.government * grow(p.governmentGrowth, t);
-    const desiredGovernment = governmentBase * (1 + (inputs.governmentBonus ?? 0) * Math.min(1, t / 24) / 100) + (inputs.governmentAction ?? 0);
+    const desiredGovernment = governmentBase * (1 + ((inputs.governmentBonus ?? 0) * Math.min(1, t / 24) + (inputs.governmentTargetBonus ?? 0)) / 100) + (inputs.governmentAction ?? 0);
     number('desiredGovernment', desiredGovernment, 0);
     const consumptionShare = prev.consumption / Math.max(epsY, prev.absorption);
     const weightedGrowth = 0.65899 * prev.realGdpGrowth + 0.34101 * prev.realGdpGrowth12;
@@ -247,7 +252,7 @@
     positive('exchangeRate', exchangeRate);
     const foreignPrice = grow(p.foreignPriceGrowth, t);
     const delayedExportAction = p.exportLag === 0 ? policies.exportCapacityAction : lag(p.exportLag).exportCapacityAction;
-    const exportCapacityShare = clip(prev.exportCapacityShare + delayedExportAction - (inputs.exportCapacityDecay ?? 0), 0, p.maxExportCapacityShare);
+    const exportCapacityShare = clip(prev.exportCapacityShare + delayedExportAction + (inputs.exportCapacityPassive ?? 0) - (inputs.exportCapacityDecay ?? 0), 0, p.maxExportCapacityShare);
     const exportCapacity = exportCapacityShare * b.potentialGdp * Math.pow(potentialGdp / b.potentialGdp, p.exportCapacityElasticity);
     const desiredExports = Math.min(exportCapacity, b.exports * Math.pow(grow(p.worldGrowth, t), p.worldElasticity) * Math.pow(prev.realExchangeRate / 100, p.exportFxElasticity) * (inputs.worldDemand ?? 1));
     const exportPrice = b.exportPrice * grow(p.exportPriceGrowth, t);
@@ -328,12 +333,12 @@
     // 103–106 and the sector/population satellite, without feedback to capacity.
     const penalty = Math.pow(Math.max(0, (averageSectorFx - 65) / 35), 2);
     const agriculturalProduction = prev.agriculturalProduction * Math.exp((0.025 * (yearAgo.cooperativization - twoYearsAgo.cooperativization) * (1 + 0.10 * (yearAgo.cooperativeBank - 1)) +
-      0.015 * (yearAgo.cooperativeBank - twoYearsAgo.cooperativeBank) + 0.035 * (yearAgo.koykentInvestment - twoYearsAgo.koykentInvestment) + 0.015 * (yearAgo.cooperativeUnions - twoYearsAgo.cooperativeUnions) - 0.015 * penalty) / 12);
+      0.015 * (yearAgo.cooperativeBank - twoYearsAgo.cooperativeBank) + 0.035 * (yearAgo.koykentInvestment - twoYearsAgo.koykentInvestment) + 0.015 * (yearAgo.cooperativeUnions - twoYearsAgo.cooperativeUnions) - 0.015 * penalty + (inputs.agriculturalProductivity ?? 0) / 100) / 12);
     const industrialProduction = prev.industrialProduction * Math.exp((0.060 * (1 + 0.04 * yearAgo.peoplesSectorIntegration) * (yearAgo.highTechPolicy - twoYearsAgo.highTechPolicy) +
       0.025 * (yearAgo.stateEnterpriseRestructuring - twoYearsAgo.stateEnterpriseRestructuring) - 0.050 * penalty) / 12);
     const agriculturalPriceFactor = Math.pow((moneySupply / (cpi * realGdp)) / (prev.moneySupply / (prev.cpi * prev.realGdp)), 0.35) *
       Math.pow((consumption / realGdp) / (prev.consumption / prev.realGdp), 0.25) * Math.pow(prev.agriculturalProduction / agriculturalProduction, 0.65);
-    const nominalAgriculturalPrice = prev.nominalAgriculturalPrice * cpi / prev.cpi * agriculturalPriceFactor;
+    const nominalAgriculturalPrice = prev.nominalAgriculturalPrice * cpi / prev.cpi * agriculturalPriceFactor * Math.exp((inputs.agriculturalPriceGrowth ?? 0) / 1200);
     const sectorWeights = record(Object.keys(p.sectorShares), j => p.sectorShares[j] * grow(p.sectorGrowth[j], t)), weightSum = sum(Object.values(sectorWeights));
     const sectorOutput = record(Object.keys(sectorWeights), j => realGdp * sectorWeights[j] / weightSum), population = p.population0 * grow(p.populationGrowth, t);
     const exportsUsd = 1000 / 12 * exportPrice * exports, oilPaid = im.oilUsd * allocation.ratios.IZ * productionRatio;
