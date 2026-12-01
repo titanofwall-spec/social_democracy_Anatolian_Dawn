@@ -15898,36 +15898,37 @@
           {
             "type": "paragraph",
             "content": [
-              "<span class=\"tooltip-text\" title=\"",
+              {
+                "type": "magic",
+                "content": "<span class=\"tooltip-text\" title=\""
+              },
               {
                 "type": "insert",
                 "insert": 1
               },
-              "\" style=\"color: var(--party-CGP-color);\">",
               {
-                "type": "emphasis-2",
+                "type": "magic",
+                "content": "\" style=\"color: var(--party-CGP-color);\"><strong>"
+              },
+              {
+                "type": "conditional",
+                "content": "CGP",
+                "predicate": 2
+              },
+              {
+                "type": "conditional",
                 "content": [
+                  "",
                   {
-                    "type": "conditional",
-                    "content": "CGP",
-                    "predicate": 2
-                  },
-                  {
-                    "type": "conditional",
-                    "content": [
-                      "",
-                      {
-                        "type": "insert",
-                        "insert": 4
-                      }
-                    ],
-                    "predicate": 3
+                    "type": "insert",
+                    "insert": 4
                   }
-                ]
+                ],
+                "predicate": 3
               },
               {
                 "type": "magic",
-                "content": "</span></span>"
+                "content": "</strong></span>"
               },
               ": ",
               {
@@ -15972,20 +15973,27 @@
           {
             "type": "paragraph",
             "content": [
-              "<span class=\"tooltip-text\" title=\"",
+              {
+                "type": "magic",
+                "content": "<span class=\"tooltip-text\" title=\""
+              },
               {
                 "type": "insert",
                 "insert": 8
               },
-              "\" style=\"color: var(--party-MSP-color);\">",
               {
-                "type": "emphasis-2",
-                "content": {
-                  "type": "insert",
-                  "insert": 9
-                }
+                "type": "magic",
+                "content": "\" style=\"color: var(--party-MSP-color);\"><strong>"
               },
-              "</span>: ",
+              {
+                "type": "insert",
+                "insert": 9
+              },
+              {
+                "type": "magic",
+                "content": "</strong></span>"
+              },
+              ": ",
               {
                 "type": "insert",
                 "insert": 10

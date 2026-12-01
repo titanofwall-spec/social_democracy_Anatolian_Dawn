@@ -163,13 +163,13 @@ Next Senate election: [+ {! return AnatolianSenate.nextElectionHtml(Q); !} +]
 
 <span class="tooltip-text" title="Turkish Worker's Party" style="color: var(--party-TIP-color);">**TİP**</span>: [+ TIP_relation : party_relationships +]
 
-<span class="tooltip-text" title="[+ CGP_full_name +]" style="color: var(--party-CGP-color);">**[? if not CGP_name: CGP?][? if CGP_name != 0 : [+ CGP_name +]?]**{!</span></span>!}: [+ CGP_relation : party_relationships +]
+{!<span class="tooltip-text" title="!}[+ CGP_full_name +]{!" style="color: var(--party-CGP-color);"><strong>!}[? if not CGP_name: CGP?][? if CGP_name != 0 : [+ CGP_name +]?]{!</strong></span>!}: [+ CGP_relation : party_relationships +]
 
 <span class="tooltip-text" title="Justice Party" style="color: var(--party-AP-color);">**AP**</span>: [+AP_relation : party_relationships +]
 
 <span class="tooltip-text" title="Democratic Party" style="color: var(--party-DP-color);">**DP**</span>: [+ DP_relation : party_relationships +]
 
-<span class="tooltip-text" title="[+ MSP_full_name +]" style="color: var(--party-MSP-color);">**[+ MSP_name +]**</span>: [+ MSP_relation : party_relationships +]
+{!<span class="tooltip-text" title="!}[+ MSP_full_name +]{!" style="color: var(--party-MSP-color);"><strong>!}[+ MSP_name +]{!</strong></span>!}: [+ MSP_relation : party_relationships +]
 
 <span class="tooltip-text" title="Nationalist Movement Party" style="color: var(--party-MHP-color);">**MHP**</span>: [+ MHP_relation : party_relationships +]
 
