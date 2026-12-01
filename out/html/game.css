@@ -1104,6 +1104,9 @@ body #leader-tooltip-layer{z-index:2147483600!important}
 .coalition-demographic{position:absolute;width:240px;height:216px;box-sizing:border-box;font-size:1rem;padding:12px 14px;margin:0;background:var(--content-bg-color);transform:translateX(-50%)}
 .coalition-demographic h2{margin:0 0 8px;min-height:2.8em;display:flex;align-items:center;justify-content:center}
 .coalition-demographic dl{margin:0}.coalition-demographic dl div{display:flex;justify-content:space-between;gap:8px}.coalition-demographic dd{margin:0;font-variant-numeric:tabular-nums}.coalition-demographic p{font-size:.85em;margin:8px 0 0}
+.coalition-demographic{display:flex;flex-direction:column}
+.coalition-demographic dl{flex:none}
+.coalition-demographic-logo{display:block;flex:1 1 72px;min-height:0;max-height:72px;width:min(140px,100%);height:72px;margin:8px auto 0;background-color:#E3000F;-webkit-mask:var(--demographic-logo) center/contain no-repeat;mask:var(--demographic-logo) center/contain no-repeat}
 .coalition-position-0{left:11%;top:0}.coalition-position-1{left:89%;top:0}
 .coalition-position-2{left:11%;top:240px}.coalition-position-3{left:89%;top:240px}
 .coalition-position-4{left:27%;top:480px}.coalition-position-5{left:50%;top:480px}.coalition-position-6{left:73%;top:480px}
