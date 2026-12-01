@@ -30,7 +30,7 @@ d3.parliament = function() {
     function parliament(data) {
         data.each(function(d) {
             d = d.filter(function(p) { return (typeof p.seats === 'number' ? Math.floor(p.seats) : p.seats.length) > 0; });
-            if (globalThis.AnatolianRules) d.sort(function(a,b) { return globalThis.AnatolianRules.compareParties(a.id,b.id); });
+            if (globalThis.AnatolianRules) d = globalThis.AnatolianRules.orderPartySeats(d,globalThis.dendryUI?.dendryEngine?.state?.qualities);
 
 
             // if user did not provide, fill the svg:

@@ -4,7 +4,7 @@
     'use strict';
     const partyPalette=root.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null);
     const partyColors=partyPalette.current.parties;
-    const partyDisplayOrder=Object.freeze(['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','MP','CGP','AP','DP','IND','MSP','MHP']);
+    const partyDisplayOrder=Object.freeze(['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','CP','MP','CGP','AP','DP','IND','MSP','MHP']);
     /** Presentation order only: never reorder simulation or election inputs.
      * @param {string} a @param {string} b */
     function compareParties(a,b){
@@ -13,6 +13,12 @@
     }
     /** @param {string[]} parties */
     function orderedParties(parties){return parties.slice().sort(compareParties);}
+    /** @param {GameState} Q @param {string} party */
+    function partyDisplayAvailable(Q,party){return ['TKP','TEP','TSIP','SDP'].indexOf(partyPalette.alias[party]||party)<0||!!Q.socialist_left_formed;}
+    /** Sort a copy of the actual chart input, omitting parties that have not formed.
+     * @param {any[]} data @param {GameState} [Q] */
+    function orderPartySeats(data,Q){return data.filter(function(p){return (!Q||partyDisplayAvailable(Q,p.id))&&(typeof p.seats==='number'?Math.floor(p.seats)>0:p.seats.length>0);}).sort(function(a,b){return compareParties(a.id,b.id);});}
+
 
     /** @typedef {Record<string, any>} GameState */
     /** @typedef {{year?:number,oil_inflation_effect?:number,tiger_1978_effect_applied?:boolean,tiger_1979_effect_applied?:boolean,tiger_1980_effect_applied?:boolean,inflation_modifier?:number,inflation?:number,growth_modifier?:number,economic_growth?:number,unemployment_modifier?:number,unemployed?:number,industry_modifier?:number,industrial_production_index?:number,agriculture_modifier?:number,agricultural_production_index?:number,forex_pressure?:number,agricultural_consumption?:number,agricultural_product_prices?:number}} EconomyState */
@@ -488,7 +494,7 @@
     }
     root.AnatolianRules = {number: number, clamp: clamp, migrateStateAliases: migrateStateAliases, agriculturalPriceStatus: agriculturalPriceStatus, interiorPolicyStatuses: interiorPolicyStatuses, refreshEconomy: refreshEconomy, factionModel: factionModel,
         refreshFactions: refreshFactions, adjustFactionStrength: adjustFactionStrength, resetCabinet: resetCabinet,
-        partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
+        partyDisplayAvailable:partyDisplayAvailable,orderPartySeats:orderPartySeats,partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
     if (typeof module !== 'undefined' && module.exports) { module.exports = root.AnatolianRules; require('./' + 'macro-economy.js'); require('./' + 'data/province-data.js'); require('./' + 'provinces.js'); require('./' + 'national-coalition.js'); require('./' + 'senate.js'); require('./' + 'peoples-sector.js'); require('./' + 'social-issues.js'); require('./' + 'municipalities.js'); require('./' + 'card-actions.js'); }
 }(typeof globalThis !== 'undefined' ? globalThis : window));
 
