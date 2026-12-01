@@ -23,7 +23,23 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  test('The five original eastern crime operations drive all four display levels',()=>{const e=fresh(),Q=e.state.qualities;Object.assign(Q,{eastern_crime:5,police_loyalty:.8,police_strength:500,police_militancy:1});assert(AnatolianSocialIssues.html(Q,'kurdish').includes('Rampant'));for(let i=0;i<5;i++){assert(e._runPredicate(game.scenes['police.easterncrime'].chooseIf,true));e.goToScene('police.easterncrime');assert.equal(Q.eastern_crime,4-i);}assert(AnatolianSocialIssues.html(Q,'kurdish').includes('Safety Enforced'));assert(!e._runPredicate(game.scenes['police.easterncrime'].chooseIf,true));});
  test('Four KMD prosecutions progressively reduce losses and close both activities',()=>{for(let level=0;level<=4;level++){const e=fresh(),Q=e.state.qualities;Q.kmd_prosecutions=level;const old=Q.rural_chp;e.goToScene('komunizmlemucadeledernegi.debuff');assert(Math.abs(old-Q.rural_chp-2*(1-level/4))<1e-9);assert.equal(e._runPredicate(game.scenes['judiciary.KMD'].chooseIf,true),level<4);assert.equal(e._runPredicate(game.scenes.komunizmlemucadeledernegi.viewIf,true),level<4);}});
  test('Discard and navigation alone do not make a card playable',()=>{const e=fresh(),C=AnatolianCardActions;e.game.scenes.only_decline={id:'only_decline',isCard:true,options:[{id:'@only_decline.root',title:'Take no action for now.'}]};e.game.scenes['only_decline.root']={id:'only_decline.root',onArrival:[function(){}]};assert(!C.available(e,'only_decline'));});
- test('Compositions are grouped and abbreviated without changing party seat totals',()=>{const Q=fresh().state.qualities;Q.IND_seats=10;Q.senate_state.provinces.ankara={IND:7};const html=senate.assemblyHtml(Q),sen=senate.html(Q);assert(html.includes('National Assembly compositions (seats):'));assert(html.indexOf('CHP')<html.indexOf('AP'));assert(html.includes('Ind</b>: 10'));assert(!sen.includes('Independents'));assert(rules.demographicPollHtml(Q).includes('Rural:<br>'));assert(AnatolianSocialIssues.html(Q,'kurdish').includes('Eastern Development'));});
+ test('Compositions are grouped and abbreviated without changing party seat totals',()=>{const Q=fresh().state.qualities;Q.IND_seats=10;Q.senate_state.provinces.ankara={IND:7};const html=senate.assemblyHtml(Q),sen=senate.html(Q);assert(html.includes('National Assembly compositions (seats):'));assert(html.indexOf('CHP')<html.indexOf('AP'));assert(html.includes('Ind</b>: 10'));assert(!sen.includes('Independents'));assert(AnatolianSocialIssues.html(Q,'kurdish').includes('Eastern Development'));});
+
+ test('Demographic polls keep every party paired with its percentage in seven labeled groups',()=>{
+  const Q=fresh().state.qualities,html=rules.demographicPollHtml(Q);
+  assert.deepEqual([...html.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>m[1]),['Rural','Workers','Petty bourgeoisie','State employees','Capitalists','Alevis','Kurdish population']);
+  const groups=html.split('<section class="demographic-poll-group">').slice(1);
+  for(const group of groups){
+   const cells=[...group.matchAll(/<div class="demographic-poll-item(?: demographic-poll-item-wide)?">/g)];
+   const values=[...group.matchAll(/<span class="demographic-poll-value">(\d+\.\d+%)<\/span>/g)];
+   assert(cells.length>=7);assert.equal(cells.length,values.length);
+  }
+  assert(groups[0].includes('<span class="demographic-poll-party">CHP</span><span class="demographic-poll-value">'+Number(Q.rural_chp_display).toFixed(3)+'%</span>'));
+  Q.socialist_left_formed=1;
+  const bloc=rules.demographicPollHtml(Q);
+  assert.equal((bloc.match(/demographic-poll-item-wide/g)||[]).length,7);
+  assert(bloc.includes('mytooltiptext'));assert(bloc.includes('Socialist Left'));
+ });
  output('PASS: '+count+' desk and menu scenarios.');
 });
 
