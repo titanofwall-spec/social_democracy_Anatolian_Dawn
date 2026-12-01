@@ -1949,3 +1949,5 @@ body.game-asset-screen #mid_panel>header.ad-command-header #header-links.ad-comm
 .tbmm-seat-row dd { font-weight: 600; }
 .tbmm-seat-zero { opacity: .6; }
 #qualities .tbmm-majority { padding-top: .6em; }
+
+#qualities .tbmm-graph { display: block; width: 100%; max-width: 320px; height: auto; margin: .7em auto 1em; overflow: visible; color: var(--text-color); }

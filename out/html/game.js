@@ -993,6 +993,7 @@ function getPartyIdeology(party, Q) {
       var html = dendryUI.contentToHTML.convert(displayContent);
       if (window._sidebarHTML !== html) {
           $('#qualities').html(html);
+          if (window.AnatolianSenate) AnatolianSenate.renderSidebar(document.getElementById('qualities'), dendryUI.dendryEngine.state.qualities);
           window._sidebarHTML = html;
       }
   };
