@@ -43,3 +43,16 @@ for(const rel of ['out/html/index.html','scripts/build.js'])assert(!text(rel).in
 const scripts=JSON.parse(text('package.json')).scripts;
 assert(!('test:map-editor' in scripts)&&!('test:map-images' in scripts));
 console.log('PASS: 3 independently installed textures, per-mode settings, Silifke display, 24 priority names, player controls, no admin editor.');
+
+// Cached country definitions must never outlive the matching globe renderer.
+const digest=rel=>require('node:crypto').createHash('sha256').update(file('out/html/'+rel)).digest('hex').slice(0,12);
+const html=text('out/html/index.html');
+for(const match of html.matchAll(/src="(cold-war-[a-z-]+\.js)\?v=([^"]+)"/g)){
+ assert.equal(match[2],digest(match[1]),'Stale globe script: '+match[1]);
+}
+for(const name of ['cold-war-map.js','cold-war-modes.js']){
+ const refs=[...text('out/html/'+name).matchAll(/(img\/cold-war-[a-z-]+\.png)\?v=([a-z0-9]+)/g)];
+ assert(refs.length,'Missing globe texture versions in '+name);
+ for(const match of refs)assert.equal(match[2],digest(match[1]),'Stale globe texture: '+match[1]);
+}
+console.log('PASS: globe country registry, lighting and texture URLs match their build contents.');

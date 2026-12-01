@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const manifest = require('./feature-files.json');
 
 function readGameSources(root) {
@@ -27,6 +28,16 @@ function copyBrowserFiles(root) {
         const target = path.join(root, 'out', 'html', destination);
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.copyFileSync(path.join(root, source), target);
+    }
+    // Keep the globe geometry, hit registry, textures and lighting in the same build.
+    for(const name of ['cold-war-map.js','cold-war-modes.js']){
+      const asset=path.join(root,'out/html',name);
+      const source=fs.readFileSync(asset,'utf8').replace(/img\/cold-war-[a-z-]+\.png(?:\?v=[a-z0-9-]+)?/g,url=>{
+        const image=url.split('?')[0];
+        const version=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'out/html',image))).digest('hex').slice(0,12);
+        return image+'?v='+version;
+      });
+      fs.writeFileSync(asset,source);
     }
 }
 
