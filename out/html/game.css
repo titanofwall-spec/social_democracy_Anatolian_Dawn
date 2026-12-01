@@ -1950,4 +1950,4 @@ body.game-asset-screen #mid_panel>header.ad-command-header #header-links.ad-comm
 .tbmm-seat-zero { opacity: .6; }
 #qualities .tbmm-majority { padding-top: .6em; }
 
-#qualities .tbmm-graph { display: block; width: 100%; max-width: 320px; height: auto; margin: .7em auto 1em; overflow: visible; color: var(--text-color); }
+#qualities .tbmm-graph { display: block; width: calc(100% + 1em); max-width: none; height: auto; margin: .7em -.5em 1em; color: var(--text-color); }
