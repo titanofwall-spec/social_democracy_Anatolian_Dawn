@@ -358,12 +358,15 @@
     /** @param {GameState} Q */
     function extraPartyData(Q){return kurdishParties.filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key);}).map(function(p){return {id:p.key,legend:p.name,name:p.name,seats:number(Q[p.key+'_seats']),color:p.color};});}
     /** @param {GameState} Q */
-    function demographicPollHtml(Q){return Q.classes.map(function(/** @type {string} */c){
+    function demographicPollHtml(Q){
+        var pair=function(/** @type {string} */label,/** @type {string} */value,wide=false){return '<div class="demographic-poll-item'+(wide?' demographic-poll-item-wide':'')+'"><span class="demographic-poll-party">'+label+'</span><span class="demographic-poll-value">'+value+'</span></div>';};
+        var formatted=function(/** @type {string} */html,wide=false){var split=html.lastIndexOf(': ');return pair(html.slice(0,split),html.slice(split+2),wide);};
+        return Q.classes.map(function(/** @type {string} */c){
         /** @type {Record<string,string>} */var labels={rural:'Rural',workers:'Workers',petty_bourgeoisie:'Petty bourgeoisie',state_employees:'State employees',capitalists:'Capitalists',alevis:'Alevis',kurds:'Kurdish population'};
         var q=Object.assign({},Q);q.demographic_context=c;Q.parties.forEach(function(/** @type {string} */p){q[p+'_poll_votes']=number(Q[c+'_'+p+'_display']);});
         var members=otherPollParties.filter(function(p){return partyAvailable(Q,p)&&(c==='kurds'?p!=='IND':p!=='KI');});otherPollParties.forEach(function(p){if(members.indexOf(p)<0)q[p+'_poll_votes']=0;});
-        var main=Q.parties.filter(function(/** @type {string} */p){return partyAvailable(Q,p)&&otherPollParties.indexOf(p)<0&&p!=='TIP'&&socialistMembers.indexOf(p)<0;}).map(function(/** @type {string} */p){return (p==='chp'?'CHP':p==='CGP'?Q.CGP_name:p==='MSP'?Q.MSP_name:p)+': '+number(q[p+'_poll_votes']).toFixed(3)+'%';});
-        var social=socialistPollHtml(q),other=othersPollHtml(q);return '<p>'+labels[c]+':<br>'+main.join(', ')+', '+social+', '+other+'</p>';
+        var main=Q.parties.filter(function(/** @type {string} */p){return partyAvailable(Q,p)&&otherPollParties.indexOf(p)<0&&p!=='TIP'&&socialistMembers.indexOf(p)<0;}).map(function(/** @type {string} */p){return pair(p==='chp'?'CHP':p==='CGP'?Q.CGP_name:p==='MSP'?Q.MSP_name:p,number(q[p+'_poll_votes']).toFixed(3)+'%');});
+        return '<section class="demographic-poll-group"><h3>'+labels[c]+'</h3><div class="demographic-poll-grid">'+main.join('')+formatted(socialistPollHtml(q),!!Q.socialist_left_formed)+formatted(othersPollHtml(q))+'</div></section>';
     }).join('');}
 
     /** Pure projection: retain the existing TIP ban and partial DISK endorsement transfer.
