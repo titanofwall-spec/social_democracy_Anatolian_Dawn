@@ -236,18 +236,18 @@ if (window && d3) {
 
 
 
-{!<tr><td><div class="box" style='background-color:#8B0000'> </div> !} TİP: {!</td><td>!} [+ TIP_r_disp +]% {!</td><td>!} [+ str_change_TIP +] {!</td><td>!} [+ TIP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-TIP-color)'> </div> !} TİP: {!</td><td>!} [+ TIP_r_disp +]% {!</td><td>!} [+ str_change_TIP +] {!</td><td>!} [+ TIP_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#5b7387'> </div> !} [+ CGP_name +]: {!</td><td>!} [+ CGP_r_disp +]% {!</td><td>!} [+ str_change_CGP +] {!</td><td>!} [+ CGP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-CGP-color)'> </div> !} [+ CGP_name +]: {!</td><td>!} [+ CGP_r_disp +]% {!</td><td>!} [+ str_change_CGP +] {!</td><td>!} [+ CGP_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#750a6f'> </div> !} AP: {!</td><td>!} [+ AP_r_disp +]% {!</td><td>!} [+ str_change_AP +] {!</td><td>!} [+ AP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-AP-color)'> </div> !} AP: {!</td><td>!} [+ AP_r_disp +]% {!</td><td>!} [+ str_change_AP +] {!</td><td>!} [+ AP_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#4a4d04'> </div> !} DP: {!</td><td>!} [+ DP_r_disp +]% {!</td><td>!} [+ str_change_DP +] {!</td><td>!} [+ DP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-DP-color)'> </div> !} DP: {!</td><td>!} [+ DP_r_disp +]% {!</td><td>!} [+ str_change_DP +] {!</td><td>!} [+ DP_seats +] {!</td></tr>!}
 
 
-{!<tr><td><div class="box" style='background-color:#054521'> </div> !} [+ MSP_name +]: {!</td><td>!} [+ MSP_r_disp +]% {!</td><td>!} [+ str_change_MSP +] {!</td><td>!} [+ MSP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-MSP-color)'> </div> !} [+ MSP_name +]: {!</td><td>!} [+ MSP_r_disp +]% {!</td><td>!} [+ str_change_MSP +] {!</td><td>!} [+ MSP_seats +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#954B00'> </div> !} MHP: {!</td><td>!} [+ MHP_r_disp +]% {!</td><td>!} [+ str_change_MHP +] {!</td><td>!} [+ MHP_seats +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-MHP-color)'> </div> !} MHP: {!</td><td>!} [+ MHP_r_disp +]% {!</td><td>!} [+ str_change_MHP +] {!</td><td>!} [+ MHP_seats +] {!</td></tr>!}
 [? if socialist_left_formed: {!<tr><td>!} TKP {!</td><td>!} [+ TKP_r_disp +]% {!</td><td>!} [+ str_change_TKP +] {!</td><td>!} [+ TKP_seats +] {!</td></tr>!} ?]
 [? if socialist_left_formed: {!<tr><td>!} TSİP {!</td><td>!} [+ TSIP_r_disp +]% {!</td><td>!} [+ str_change_TSIP +] {!</td><td>!} [+ TSIP_seats +] {!</td></tr>!} ?]
 [? if socialist_left_formed: {!<tr><td>!} TEP {!</td><td>!} [+ TEP_r_disp +]% {!</td><td>!} [+ str_change_TEP +] {!</td><td>!} [+ TEP_seats +] {!</td></tr>!} ?]

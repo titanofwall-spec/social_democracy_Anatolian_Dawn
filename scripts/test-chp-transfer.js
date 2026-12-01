@@ -18,7 +18,7 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  const N=global.AnatolianNationalCoalition;
  const tick=(Q,months)=>{const t=Q.year*24+(Q.month-1)*2+(Q.week===2?1:0)+months*2;Q.year=Math.floor(t/24);Q.month=Math.floor(t%24/2)+1;Q.week=t%2+1;N.update(Q);};
  test('High-support trajectories improve AP against the original proportional partition',()=>{
- const vm=require('vm'),sandbox={AnatolianRules:rules,AnatolianProvinceData:provinces.data,module:{exports:{}}};
+ const vm=require('vm'),sandbox={AnatolianColorPalette:global.AnatolianColorPalette,AnatolianRules:rules,AnatolianProvinceData:provinces.data,module:{exports:{}}};
  const source=fs.readFileSync(path.join(root,'out/html/provinces.js'),'utf8').replace("if(party==='chp')transferCHPGain(before,v,Q);",'');
  vm.runInNewContext(source,sandbox);const baseline=sandbox.module.exports;
  for(const delta of [.10,.20,.30]){const Q=fresh().state.qualities,original=JSON.parse(JSON.stringify(Q));for(const c of Q.classes){provinces.shiftClass(Q,c,'chp',delta);baseline.shiftClass(original,c,'chp',delta);}

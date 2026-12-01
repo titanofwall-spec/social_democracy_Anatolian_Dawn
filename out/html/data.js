@@ -274,7 +274,7 @@ colourList.push({word:"PDK-T",style:"color:#c2d93f;font-weight:bold;"});
 
 // Expose the existing entity/party label registry to the map-design palette.
 globalThis.AnatolianGameColourEntries = colourList;
-globalThis.AnatolianColorPalette.registerTerms(colourList);
+(globalThis.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null)).registerTerms(colourList);
 
 
 // Rubicon figures reuse the portraits and biographical context already shown

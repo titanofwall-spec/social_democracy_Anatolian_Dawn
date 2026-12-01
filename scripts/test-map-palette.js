@@ -5,6 +5,14 @@ const P=require('../out/html/provinces.js');
 const Palette=require('../out/html/color-palette.js');
 const C=globalThis.AnatolianColorPalette;
 assert(C,'Global palette must be installed.');
+assert.equal(C.defaults.parties.chp,'#b6031d');
+assert.equal(C.defaults.parties.DP,'#2a54ab');
+assert.equal(C.defaults.parties.TIP,'#982d3e');
+assert.strictEqual(P.colors,C.current.parties);
+for(const [word,key] of Object.entries(C.alias)){
+ const term=globalThis.AnatolianGameColourEntries.find(x=>x.word===word);
+ if(term)assert(term.style.includes(C.current.parties[key]),word+' must use the shared palette');
+}
 const D=require('../out/html/map-design.js');
 const base=P.colors.chp, tip=globalThis.AnatolianGameColourEntries.find(x=>x.word==='CHP');
 const original=tip.style;

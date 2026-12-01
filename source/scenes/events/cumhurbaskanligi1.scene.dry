@@ -53,14 +53,14 @@ data = [
       "legend": "Ariburun",
       "name": "Ariburun",
       "seats": 17,
-      "color": "#750a6f",
+      "color": "var(--party-AP-color)",
   },
   {
       "id": "Bozbeyli",
       "legend": "Bozbeyli",
       "name": "Bozbeyli",
       "seats": 51,
-      "color": "#4a4d04",
+      "color": "var(--party-DP-color)",
   },
   {
       "id": "Abstain",
@@ -113,14 +113,14 @@ data = [
       "legend": "Ariburun",
       "name": "Ariburun",
       "seats": 137,
-      "color": "#750a6f",
+      "color": "var(--party-AP-color)",
   },
   {
       "id": "Bozbeyli",
       "legend": "Bozbeyli",
       "name": "Bozbeyli",
       "seats": 51,
-      "color": "#4a4d04",
+      "color": "var(--party-DP-color)",
   },
   {
       "id": "Abstain",
