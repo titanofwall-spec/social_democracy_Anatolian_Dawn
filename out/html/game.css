@@ -1101,12 +1101,12 @@ body #leader-tooltip-layer{z-index:2147483600!important}
 .coalition-emblem{position:absolute;left:50%;top:15px;width:520px;transform:translateX(-50%);text-align:center}
 .coalition-emblem img{width:100%;height:345px;object-fit:contain}
 .coalition-emblem p{font-weight:bold;margin:12px 0}
-.coalition-demographic{position:absolute;width:240px;height:216px;box-sizing:border-box;font-size:1rem;padding:12px 14px;margin:0;background:var(--content-bg-color);transform:translateX(-50%)}
-.coalition-demographic h2{margin:0 0 8px;min-height:2.8em;display:flex;align-items:center;justify-content:center}
-.coalition-demographic dl{margin:0}.coalition-demographic dl div{display:flex;justify-content:space-between;gap:8px}.coalition-demographic dd{margin:0;font-variant-numeric:tabular-nums}.coalition-demographic p{font-size:.85em;margin:8px 0 0}
+.coalition-demographic{position:absolute;width:240px;height:216px;box-sizing:border-box;font-size:1rem;padding:14px;margin:0;background:var(--content-bg-color);transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--text-color) 30%,transparent);border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.coalition-demographic h2.game-section-title{margin:0 0 10px;padding:0 0 8px;min-height:2.4em;display:flex;align-items:center;justify-content:center;font-size:1em;line-height:1.2;font-weight:600;letter-spacing:.065em;color:#E3000F;text-shadow:none;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--text-color) 16%,transparent)}
+.coalition-demographic dl{margin:0;display:grid;gap:5px;line-height:1.35}.coalition-demographic dl div{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;gap:10px}.coalition-demographic dl dt{color:var(--text-color);font-size:.88em;font-weight:400}.coalition-demographic dd{margin:0;text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.coalition-demographic p{font-size:.85em;margin:8px 0 0}
 .coalition-demographic{display:flex;flex-direction:column}
 .coalition-demographic dl{flex:none}
-.coalition-demographic-logo{display:block;flex:1 1 72px;min-height:0;max-height:72px;width:min(140px,100%);height:72px;margin:8px auto 0;background-color:#E3000F;-webkit-mask:var(--demographic-logo) center/contain no-repeat;mask:var(--demographic-logo) center/contain no-repeat}
+.coalition-demographic-logo{display:block;flex:1 1 72px;min-height:0;max-height:72px;width:min(112px,90%);height:72px;margin:10px auto 0;background-color:#E3000F;-webkit-mask:var(--demographic-logo) center/contain no-repeat;mask:var(--demographic-logo) center/contain no-repeat}
 .coalition-position-0{left:11%;top:0}.coalition-position-1{left:89%;top:0}
 .coalition-position-2{left:11%;top:240px}.coalition-position-3{left:89%;top:240px}
 .coalition-position-4{left:27%;top:480px}.coalition-position-5{left:50%;top:480px}.coalition-position-6{left:73%;top:480px}
@@ -1118,7 +1118,7 @@ body #leader-tooltip-layer{z-index:2147483600!important}
 
 /* Coalition labels retain the game's typography without prose indentation. */
 .coalition-summary p,.coalition-summary p b,.coalition-emblem p,.coalition-demographic p{ text-indent:0; }
-.coalition-summary p b,.coalition-demographic dt,.coalition-demographic h2{color:#E3000F;font-weight:bold}
+.coalition-summary p b{color:#E3000F;font-weight:bold}
 .coalition-heading{position:relative;display:block;text-align:center;padding-left:90px;padding-right:90px}
 .coalition-heading h1{width:100%;margin:.5em 0;text-align:center}
 .coalition-close{position:absolute;right:20px;top:50%;transform:translateY(-50%)}
