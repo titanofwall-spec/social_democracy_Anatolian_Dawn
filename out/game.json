@@ -16255,8 +16255,14 @@
             ]
           },
           {
-            "type": "heading",
-            "content": "Union Relations"
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "<details class=\"status-disclosure\"><summary><h1>Union Relations</h1></summary>"
+              },
+              ""
+            ]
           },
           {
             "type": "paragraph",
@@ -16297,6 +16303,16 @@
                 "type": "conditional",
                 "content": "Total TÜRK-İŞ Dominance ",
                 "predicate": 34
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "</details>"
               },
               ""
             ]
@@ -37235,8 +37251,14 @@
             ]
           },
           {
-            "type": "heading",
-            "content": "Party Quarters"
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "<details class=\"status-disclosure\"><summary><h1>Party Quarters</h1></summary>"
+              },
+              ""
+            ]
           },
           {
             "type": "paragraph",
@@ -37933,8 +37955,24 @@
             ]
           },
           {
-            "type": "heading",
-            "content": "Internal Factions of the CHP"
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "</details>"
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "<details class=\"status-disclosure\"><summary><h1>Internal Factions of the CHP</h1></summary>"
+              },
+              ""
+            ]
           },
           {
             "type": "paragraph",
@@ -38094,6 +38132,16 @@
                   " "
                 ],
                 "predicate": 86
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "</details>"
               },
               ""
             ]
@@ -44329,8 +44377,14 @@
             ]
           },
           {
-            "type": "heading",
-            "content": "Government"
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "<details class=\"status-disclosure\"><summary><h1>Government</h1></summary>"
+              },
+              ""
+            ]
           },
           {
             "type": "paragraph",
@@ -44698,6 +44752,16 @@
               {
                 "type": "insert",
                 "insert": 74
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "</details>"
               },
               ""
             ]

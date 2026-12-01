@@ -24,18 +24,18 @@ function html(Q){
     '<h3 class="game-subsection-title">'+escape(title)+'</h3>'+fields.map(k=>'<p>'+escape(k)+': '+escape(l[k])+'</p>').join('');
   const pending=cap(Q.land_distribution_pending_stage,6),now=n(Q.year)*24+(n(Q.month)-1)*2+(n(Q.week)===2?1:0);
   const remaining=pending?Math.max(0,Math.ceil((n(Q.land_distribution_due_tick)-now)/2)):0;
-  return '<h1>Köykent Mission</h1>'+section('Policy and Planning',['Köykent Programme','Rural Concentration'])+
+  return '<details class="status-disclosure"><summary><h1>Köykent Mission</h1></summary>'+section('Policy and Planning',['Köykent Programme','Rural Concentration'])+
     section('Infrastructure and Investment',['Nationwide Expansion','Köykent Funding'])+
     section('Economic and Social Development',['Local Industries','Educational Opportunities'])+
     '<p>Implementation Progress: '+progress+' / 7</p>'+
     '<p><small>Implementation milestones are distinct from the long-term socioeconomic maturation of Köykent settlements.</small></p>'+
-    '<h1>Agricultural Economy</h1>'+section('Distribution of Land',['Distribution of Land'])+
+    '</details><details class="status-disclosure"><summary><h1>Agricultural Economy</h1></summary>'+section('Distribution of Land',['Distribution of Land'])+
     '<p>Completed distributions: '+land+' / 6</p>'+
     (pending?'<p>Distribution '+pending+' in progress; approximately '+remaining+' month(s) remaining until benefits and next stage.</p>':'')+
     '<h3 class="game-subsection-title">Co-operativization of the Economy</h3>'+
     '<p>Formation: '+escape(l['Cooperative Formation'])+'</p>'+
     '<p>Umbrella Organizations: '+escape(l['Cooperative Umbrella Organizations'])+'</p>'+
-    '<p>Credit: '+escape(l['Cooperative Credit'])+'</p>';
+    '<p>Credit: '+escape(l['Cooperative Credit'])+'</p></details>';
 }
 const api={levels,html};root.AnatolianMission=api;
 if(typeof module!=='undefined')module.exports=api;

@@ -135,7 +135,7 @@ Internal dissent: [+ dissent_percent : dissent +]
 
 Status of the Turkish Democracy: [+ democracystatus : democracystatus +]
 
-= Government
+{!<details class="status-disclosure"><summary><h1>Government</h1></summary>!}
 
 [+ {! return AnatolianNationalCoalition.governmentActivityHtml(Q); !} +]
 
@@ -154,6 +154,8 @@ Next general election: [+ next_election_month : month +] [+ next_election_year +
 [? if next_local_election_year : Next municipal election: [+ next_local_election_month : month +] [+ next_local_election_year +] ?]
 
 Next Senate election: [+ {! return AnatolianSenate.nextElectionHtml(Q); !} +]
+
+{!</details>!}
 
 @politics
 
@@ -205,13 +207,15 @@ TBP: Alevi Democracy (Mustafa Timisi)
 
 {!</details>!}
 
-= Union Relations
+{!<details class="status-disclosure"><summary><h1>Union Relations</h1></summary>!}
 
 DİSK: [+ disk_relation : relationships +]
 
 DİSK - TÜRK-İŞ Conflict: [? if disk_turkis_conflict < 0.20: Total DİSK Dominance ?][? if disk_turkis_conflict >= 0.20 and disk_turkis_conflict < 0.40: DİSK leaning ?][? if disk_turkis_conflict >= 0.40 and disk_turkis_conflict < 0.60: Balanced ?][? if disk_turkis_conflict >= 0.60 and disk_turkis_conflict < 0.80: TÜRK-İŞ leaning ?][? if disk_turkis_conflict >= 0.80: Total TÜRK-İŞ Dominance ?]
 
 
+
+{!</details>!}
 
 @paramilitaries
 on-arrival: {!
@@ -779,7 +783,7 @@ if (Q.CHP_party_leader == "Ecevit" || Q.CHP_party_leader == "ecevit") Q.leader_p
 [? if not right_kemalist_split : {!<span style="color: var(--party-CGP-color);">&#9632;</span> Right-Wing Kemalists: !}[+ rk_congress_seats +]{! (<em>!}[+ rk_strength_label +]{!</em>)!} ?]
 {!</div>!}
 
-= Party Quarters
+{!<details class="status-disclosure"><summary><h1>Party Quarters</h1></summary>!}
 
 {!<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.7em;">
 <div style="border: 1px solid #ccc; padding: 4px; border-radius: 3px;">
@@ -832,7 +836,9 @@ if (Q.CHP_party_leader == "Ecevit" || Q.CHP_party_leader == "ecevit") Q.leader_p
 {!</div>
 </div>!}
 
-= Internal Factions of the CHP
+{!</details>!}
+
+{!<details class="status-disclosure"><summary><h1>Internal Factions of the CHP</h1></summary>!}
 
 {!<span class="wide_tooltip-wrap" tabindex="0" style="color: #701616;">Kemalist Marxists<span class="wide_tooltip-tip">Marxists within the party desire a realignment of the party alongside Socialist elements. Even though many intellectuals such as Tevfik Rüştü Aras and Doğan Avcıoğlu subscribe to this faction, there is no central organization nor a figure that leads the Marxist camp, largely due to ideological differences. However, the general secretary, Kamil Kırıkoğlu, is the most prominent member in the party.</span></span>!} strength: [+ km_strength_label +], dissent: [+ kemalist_marxists_dissent : dissent +]
 
@@ -849,6 +855,8 @@ if (Q.CHP_party_leader == "Ecevit" || Q.CHP_party_leader == "ecevit") Q.leader_p
 
 
 
+
+{!</details>!}
 
 @cyprus
 view-if: cyprus_mode != 0
