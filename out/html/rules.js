@@ -4,6 +4,16 @@
     'use strict';
     const partyPalette=root.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null);
     const partyColors=partyPalette.current.parties;
+    const partyDisplayOrder=Object.freeze(['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','MP','CGP','AP','DP','IND','MSP','MHP']);
+    /** Presentation order only: never reorder simulation or election inputs.
+     * @param {string} a @param {string} b */
+    function compareParties(a,b){
+        var ai=partyDisplayOrder.indexOf(partyPalette.alias[a]||a),bi=partyDisplayOrder.indexOf(partyPalette.alias[b]||b);
+        return (ai<0?partyDisplayOrder.length:ai)-(bi<0?partyDisplayOrder.length:bi);
+    }
+    /** @param {string[]} parties */
+    function orderedParties(parties){return parties.slice().sort(compareParties);}
+
     /** @typedef {Record<string, any>} GameState */
     /** @typedef {{year?:number,oil_inflation_effect?:number,tiger_1978_effect_applied?:boolean,tiger_1979_effect_applied?:boolean,tiger_1980_effect_applied?:boolean,inflation_modifier?:number,inflation?:number,growth_modifier?:number,economic_growth?:number,unemployment_modifier?:number,unemployed?:number,industry_modifier?:number,industrial_production_index?:number,agriculture_modifier?:number,agricultural_production_index?:number,forex_pressure?:number,agricultural_consumption?:number,agricultural_product_prices?:number}} EconomyState */
     /** @param {unknown} value @param {number} [fallback] */
@@ -289,7 +299,7 @@
         if(Q.kurdish_issue_version===1&&demographic==='kurds'){
             if(total===0)shares.MP=100;
             var model=kurdishModel(Q);parties.forEach(function(p){shares[p]*=1-model.consciousness;});
-            var political=consciousShares(Q);Object.keys(political).forEach(function(p){shares[p]=number(shares[p])+model.nonRadical*political[p];});if(partyAvailable(Q,'KI'))shares.KI=number(shares.KI)+model.radical*100;else{participation=1-model.radical;if(participation>0)parties.forEach(function(p){shares[p]/=participation;});}
+            var political=consciousShares(Q);orderedParties(Object.keys(political)).forEach(function(p){shares[p]=number(shares[p])+model.nonRadical*political[p];});if(partyAvailable(Q,'KI'))shares.KI=number(shares.KI)+model.radical*100;else{participation=1-model.radical;if(participation>0)parties.forEach(function(p){shares[p]/=participation;});}
         }
         return {raw:raw,shares:shares,participation:participation};
     }
@@ -300,7 +310,7 @@
         var html='<p>'+tip('Political Consciousness','The percentage of the Kurdish population politically aware of and actively concerned with its collective political, social and economic interests, through ethnic identity, class consciousness or broader ideological commitments.')+': '+pct(m.consciousness)+'</p>';
         html+='<p>'+tip('Radicalism','The percentage of politically conscious Kurds seeking changes to Turkey’s unitary structure, primarily an autonomous republic within Turkey. '+(partyAvailable(Q,'KI')?'This pool votes for Kurdish Independents.':'This pool currently has no electoral organization.'))+': '+pct(m.radicalism)+' of politically conscious Kurds.</p>';
         html+='<p>'+tip('Paramilitary Inclination','The general inclination of radical Kurdish politics toward paramilitary means.')+': '+pct(m.paramilitarism)+' of radical Kurds.</p>';
-        html+='<h3>Non-radical political preferences</h3>';var political=consciousShares(Q);Object.keys(political).forEach(function(p){html+='<div>'+(p==='chp'?'CHP':p==='TIP'?'TİP':p==='TSIP'?'TSİP':p)+': '+political[p]+'%</div>';});
+        html+='<h3>Non-radical political preferences</h3>';var political=consciousShares(Q);orderedParties(Object.keys(political)).forEach(function(p){html+='<div>'+(p==='chp'?'CHP':p==='TIP'?'TİP':p==='TSIP'?'TSİP':p)+': '+political[p]+'%</div>';});
         return html+(typeof AnatolianKurdishOrganizations!=='undefined'?AnatolianKurdishOrganizations.organizationHtml(Q):'');
     }
 
@@ -310,7 +320,7 @@
     }
     /** @param {GameState} Q */
     function socialistPollHtml(Q){
-        var keys=['TIP','TKP','TSIP','TEP','SDP'],total=keys.reduce(function(n,p){return n+number(Q[p+'_poll_votes']);},0);
+        var keys=orderedParties(['TIP','TKP','TSIP','TEP','SDP']),total=keys.reduce(function(n,p){return n+number(Q[p+'_poll_votes']);},0);
         /** @type {Record<string,string>} */ var colors=partyColors;
         var rows=keys.map(function(p){var name=p==='TIP'?'TİP':p==='TSIP'?'TSİP':p;return '<span style="display:block;text-align:left;white-space:nowrap"><b style="color:'+colors[p]+'">'+name+'</b>: '+number(Q[p+'_poll_votes']).toFixed(3)+'%</span>';}).join('');
         return Q.socialist_left_formed?'<span class="mytooltip party-tooltip" style="color:'+partyColors.TIP+';font-weight:bold">Socialist Left<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+rows+'</span></span>: '+total.toFixed(3)+'%':'<b style="color:'+partyColors.TIP+'">TİP</b>: '+number(Q.TIP_poll_votes).toFixed(3)+'%';
@@ -320,7 +330,7 @@
     function othersPollHtml(Q,excluded){
         /** @type {Record<string,string>} */ var colors=partyColors;
         /** @type {Record<string,string>} */ var labels={MP:'MP',TBP:'TBP',IND:'Independents',KI:'Kurdish Independents',TIP:'TİP',TKP:'TKP',TSIP:'TSİP',TEP:'TEP',SDP:'SDP'};
-        var members=otherPollParties.filter(function(p){return !excluded||excluded.indexOf(p)<0;});
+        var members=orderedParties(otherPollParties).filter(function(p){return !excluded||excluded.indexOf(p)<0;});
         var total=members.reduce(function(n,p){return n+number(Q[p+'_poll_votes']);},0);
         var row=function(/** @type {string} */p,/** @type {boolean} */indent){return '<span style="display:block;text-align:left;white-space:nowrap;'+(indent?'padding-left:12px;':'')+'"><b style="color:'+colors[p]+'">'+labels[p]+'</b>: '+number(Q[p+'_poll_votes']).toFixed(3)+'%</span>';};
         var content=members.filter(function(p){return partyAvailable(Q,p)&&(!Q.demographic_context||(Q.demographic_context==='kurds'?p!=='IND':p!=='KI'));}).map(function(p){return row(p,false);}).join('');
@@ -329,7 +339,7 @@
     /** Flag presentation for the sidebar; vote calculations and other reports stay shared.
      * @param {GameState} Q */
     function projectedPollsHtml(Q){
-        var order=['chp','AP','CGP','DP','TIP','TBP','MHP','MSP'];
+        var order=orderedParties(['chp','AP','CGP','DP','TIP','TBP','MHP','MSP']);
         /** @type {Record<string,string>} */
         var names={chp:'CHP',AP:'AP',CGP:Q.CGP_name==='CGP'?'CGP':'MGP',DP:'DP',TIP:'TİP',TBP:'TBP',MHP:'MHP',MSP:Q.MSP_name==='MSP'?'MSP':'MNP'};
         /** @type {Record<string,string>} */
@@ -352,13 +362,13 @@
         /** @type {Record<string,string>} */ var colors=partyColors;
         var keys=Q.parties.filter(function(/** @type {string} */p){return p!=='other'&&partyAvailable(Q,p)&&(mode!=='polls'||(otherPollParties.indexOf(p)<0&&(!Q.socialist_left_formed||socialistMembers.indexOf(p)<0)));});
         var value=function(/** @type {string} */p){return p==='TIP'&&mode==='polls'&&Q.socialist_left_formed?['TIP','TKP','TSIP','TEP','SDP'].reduce(function(n,k){return n+number(Q[k+suffix]);},0):number(Q[p+suffix]);};
-        keys.sort(function(/** @type {string} */a,/** @type {string} */b){return value(b)-value(a);});
+        keys.sort(compareParties);
         return keys.map(function(/** @type {string} */p){return '<div>'+(p==='TIP'&&mode==='polls'?socialistPollHtml(Q):'<b style="color:'+(colors[p]||((kurdishParties.find(function(k){return k.key===p;})||{}).color)||partyColors.other)+'">'+(names[p]||p)+'</b>: '+value(p).toFixed(3)+'%')+'</div>';}).join('')+(mode==='polls'?'<div>'+othersPollHtml(Q)+'</div>':'');
     }
     /** @param {GameState} Q @param {string} mode */
-    function extraPartyRows(Q,mode){return kurdishParties.filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key)&&(mode!=='polls'||!Q.socialist_left_formed||p.key==='KI');}).map(function(p){var key=p.key,value=number(Q[key+(mode==='seats'?'_seats':mode==='results'?'_r':'_poll_votes')]);return '<div>'+p.name+': '+(mode==='seats'?value:value.toFixed(3)+'%')+'</div>';}).join('');}
+    function extraPartyRows(Q,mode){return kurdishParties.slice().sort(function(a,b){return compareParties(a.key,b.key);}).filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key)&&(mode!=='polls'||!Q.socialist_left_formed||p.key==='KI');}).map(function(p){var key=p.key,value=number(Q[key+(mode==='seats'?'_seats':mode==='results'?'_r':'_poll_votes')]);return '<div>'+p.name+': '+(mode==='seats'?value:value.toFixed(3)+'%')+'</div>';}).join('');}
     /** @param {GameState} Q */
-    function extraPartyData(Q){return kurdishParties.filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key);}).map(function(p){return {id:p.key,legend:p.name,name:p.name,seats:number(Q[p.key+'_seats']),color:p.color};});}
+    function extraPartyData(Q){return kurdishParties.slice().sort(function(a,b){return compareParties(a.key,b.key);}).filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key);}).map(function(p){return {id:p.key,legend:p.name,name:p.name,seats:number(Q[p.key+'_seats']),color:p.color};});}
     /** @param {GameState} Q */
     function demographicPollHtml(Q){
         var pair=function(/** @type {string} */label,/** @type {string} */value,wide=false){return '<div class="demographic-poll-item'+(wide?' demographic-poll-item-wide':'')+'"><span class="demographic-poll-party">'+label+'</span><span class="demographic-poll-value">'+value+'</span></div>';};
@@ -367,8 +377,8 @@
         /** @type {Record<string,string>} */var labels={rural:'Rural',workers:'Workers',petty_bourgeoisie:'Petty bourgeoisie',state_employees:'State employees',capitalists:'Capitalists',alevis:'Alevis',kurds:'Kurdish population'};
         var q=Object.assign({},Q);q.demographic_context=c;Q.parties.forEach(function(/** @type {string} */p){q[p+'_poll_votes']=number(Q[c+'_'+p+'_display']);});
         var members=otherPollParties.filter(function(p){return partyAvailable(Q,p)&&(c==='kurds'?p!=='IND':p!=='KI');});otherPollParties.forEach(function(p){if(members.indexOf(p)<0)q[p+'_poll_votes']=0;});
-        var main=Q.parties.filter(function(/** @type {string} */p){return partyAvailable(Q,p)&&otherPollParties.indexOf(p)<0&&p!=='TIP'&&socialistMembers.indexOf(p)<0;}).map(function(/** @type {string} */p){return pair(p==='chp'?'CHP':p==='CGP'?Q.CGP_name:p==='MSP'?Q.MSP_name:p,number(q[p+'_poll_votes']).toFixed(3)+'%');});
-        return '<section class="demographic-poll-group"><h3>'+labels[c]+'</h3><div class="demographic-poll-grid">'+main.join('')+formatted(socialistPollHtml(q),!!Q.socialist_left_formed)+formatted(othersPollHtml(q))+'</div></section>';
+        var main=orderedParties(Q.parties).filter(function(/** @type {string} */p){return partyAvailable(Q,p)&&otherPollParties.indexOf(p)<0&&socialistMembers.indexOf(p)<0;}).map(function(/** @type {string} */p){if(p==='TIP')return formatted(socialistPollHtml(q),!!Q.socialist_left_formed);return pair(p==='chp'?'CHP':p==='CGP'?Q.CGP_name:p==='MSP'?Q.MSP_name:p,number(q[p+'_poll_votes']).toFixed(3)+'%');});
+        return '<section class="demographic-poll-group"><h3>'+labels[c]+'</h3><div class="demographic-poll-grid">'+main.join('')+formatted(othersPollHtml(q))+'</div></section>';
     }).join('');}
 
     /** Pure projection: retain the existing TIP ban and partial DISK endorsement transfer.
@@ -478,7 +488,7 @@
     }
     root.AnatolianRules = {number: number, clamp: clamp, migrateStateAliases: migrateStateAliases, agriculturalPriceStatus: agriculturalPriceStatus, interiorPolicyStatuses: interiorPolicyStatuses, refreshEconomy: refreshEconomy, factionModel: factionModel,
         refreshFactions: refreshFactions, adjustFactionStrength: adjustFactionStrength, resetCabinet: resetCabinet,
-        mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
+        partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
     if (typeof module !== 'undefined' && module.exports) { module.exports = root.AnatolianRules; require('./' + 'macro-economy.js'); require('./' + 'data/province-data.js'); require('./' + 'provinces.js'); require('./' + 'national-coalition.js'); require('./' + 'senate.js'); require('./' + 'peoples-sector.js'); require('./' + 'social-issues.js'); require('./' + 'municipalities.js'); require('./' + 'card-actions.js'); }
 }(typeof globalThis !== 'undefined' ? globalThis : window));
 

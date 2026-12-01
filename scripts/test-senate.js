@@ -26,5 +26,18 @@ lib.convertJSONToGame(fs.readFileSync(path.join(root,'out/game.json'),'utf8'),(e
  test('Every real presidential result captures the selected president',()=>{for(const [section,name]of [['fahrikoruturk','Fahri Korutürk'],['farukgurler','Faruk Gürler'],['sunay','Cevdet Sunay']]){const e=fresh(),Q=e.state.qualities;e.goToScene('cumhurbaskanligi1.'+section);assert.equal(Q.senate_state.president1973,name);}});
  test('Old saves replace only provisional starting cohorts and preserve completed renewals',()=>{const Q=fresh().state.qualities;Object.assign(Q,{year:1973,month:10,week:2});senate.elect(Q);const s=Q.senate_state,history=JSON.stringify(Q.province_election_history),elected=Object.fromEntries(senate.data.provinces.filter(p=>p.group==='C').map(p=>[p.id,JSON.stringify(s.provinces[p.id])]));s.version=1;s.deathEvents=['İsmet İnönü'];s.president1973='Fahri Korutürk';for(const p of senate.data.provinces.filter(p=>p.group!=='C'))s.provinces[p.id]={AP:p.seats};senate.ensure(Q);assert.equal(s.version,2);for(const p of senate.data.provinces)assert.deepEqual(s.provinces[p.id],p.group==='C'?JSON.parse(elected[p.id]):p.initial);assert.equal(JSON.stringify(Q.province_election_history),history);assert.deepEqual(s.deathEvents,['İsmet İnönü']);assert.equal(s.president1973,'Fahri Korutürk');const frozen=JSON.stringify(Q);senate.ensure(Q);assert.equal(JSON.stringify(Q),frozen);});
  test('Senate dates wait for their specified half-month period',()=>{for(const event of senate.schedule){const Q=fresh().state.qualities;Object.assign(Q,{year:event.year,month:event.month,week:1});assert.equal(!!senate.due(Q),event.week===1);Q.week=2;assert.equal(senate.due(Q).group,event.group);}});
+ test('Party displays follow the requested left-to-right order without changing seat inputs',()=>{
+  const expected=['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','MP','CGP','AP','DP','IND','MSP','MHP'];
+  assert.deepEqual(rules.partyDisplayOrder,expected);
+  const reversed=expected.slice().reverse(),original=reversed.slice();
+  assert.deepEqual(rules.orderedParties(reversed),expected);assert.deepEqual(reversed,original);
+  assert.equal(rules.compareParties('CHP','chp'),0);assert.equal(rules.compareParties('MGP','CGP'),0);assert.equal(rules.compareParties('MNP','MSP'),0);assert.equal(rules.compareParties('TSİP','TSIP'),0);
+  assert.deepEqual(rules.orderedParties(['Candidate B','Candidate A']),['Candidate B','Candidate A']);
+  const Q=fresh().state.qualities,before=JSON.stringify(Q),seats=Object.fromEntries(reversed.map(k=>[k,1]));
+  const snap={year:1973,month:1,week:1,senateComposition:seats,senatePermanent:{mbk:0,former:[]},senateAppointed:0},saved=JSON.stringify(snap);
+  const html=senate.chamberHtml(Q,snap);
+  assert.deepEqual([...html.matchAll(/data-senate-group="elected" data-party="([^"]+)"/g)].map(m=>m[1]),expected);
+  assert.equal(JSON.stringify(Q),before);assert.equal(JSON.stringify(snap),saved);
+ });
  output('PASS: '+count+' Senate scenarios.');
 });

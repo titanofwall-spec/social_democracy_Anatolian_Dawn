@@ -16,8 +16,9 @@ function addMonths(date, months) {
 d3.linegraph = function(noTicks, noDots, parties, partyColors, partyNames, dataMax, dataMin, additionalMonths) {
     /* params */
     if (!parties) {
-        parties = ['chp', 'TIP', 'CGP', 'AP', 'DP', 'MSP', 'MHP', 'TKP', 'TSIP', 'TEP', 'SDP', 'IND','KI', 'TBP','MP'];
+        parties = globalThis.AnatolianRules.partyDisplayOrder.slice();
     }
+    parties = globalThis.AnatolianRules.orderedParties(parties);
     if (!partyColors) {
         partyColors = globalThis.AnatolianColorPalette.current.parties;
     }
@@ -201,7 +202,7 @@ d3.linegraph = function(noTicks, noDots, parties, partyColors, partyNames, dataM
 
     linegraph.parties = function(value) {
         if (!arguments.length) return parties;
-        parties = value;
+        parties = globalThis.AnatolianRules.orderedParties(value);
         return linegraph;
     };
 
