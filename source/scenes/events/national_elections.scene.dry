@@ -232,7 +232,7 @@ if (window && d3) {
 
 {!<table>!}
 {!<tr><td>Party</td><td>Vote share</td><td>% Change</td><td>Seats</td></tr>!}
-{!<tr><td><div class="box" style='background-color:#E3000F; outline: 2px; outline-style: solid;'> </div> !} **CHP:** {!</td><td>!} **[+ chp_r_disp +]%** {!</td><td>!} **[+ str_change_chp +]** {!</td><td>!} **[+ chp_seats +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:var(--party-chp-color); outline: 2px; outline-style: solid;'> </div> !} **CHP:** {!</td><td>!} **[+ chp_r_disp +]%** {!</td><td>!} **[+ str_change_chp +]** {!</td><td>!} **[+ chp_seats +]** {!</td></tr>!}
 
 
 

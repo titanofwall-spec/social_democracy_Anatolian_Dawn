@@ -98,7 +98,7 @@ function marginColor(color,votes){
     if(mode==='circular'){
      const segs=segments(p.entries,p.total);
      for(const e of segs){
-      const color=P.colors[e.key]||P.colors.other||'#808080';
+      const color=P.colors[e.key]||P.colors.other||P.colors.other;
       if(e.count===p.total)g.append(atlasNode('circle',{r:RING_OUTER,fill:color}));
       else g.append(atlasNode('path',{d:wedge((e.start-90)*Math.PI/180,(e.end-90)*Math.PI/180),fill:color}));
      }
@@ -113,7 +113,7 @@ function marginColor(color,votes){
      for(const e of ordered)for(let i=0;i<e.count;i++){
       const row=Math.floor(n/p.cols),col=n%p.cols;
       const x=(col-(p.cols-1)/2)*BALL_STEP,y=(row-(p.rows-1)/2)*BALL_STEP;
-      g.append(atlasNode('circle',{cx:x,cy:y,r:BALL_RADIUS,fill:P.colors[e.key]||P.colors.other||'#808080',stroke:'#202020','stroke-width':1.2}));n++;
+      g.append(atlasNode('circle',{cx:x,cy:y,r:BALL_RADIUS,fill:P.colors[e.key]||P.colors.other||P.colors.other,stroke:'#202020','stroke-width':1.2}));n++;
      }
     }
     layer.append(g);
@@ -324,20 +324,20 @@ function close(){closeDetail();if(overlay){root.AnatolianScreens.close(overlay);
 let mapMarkup;
 function turkeyMapSvg(){if(mapMarkup)return mapMarkup;return mapMarkup=P.data.svg.replace('role="img"','role="group"').replace('<svg ','<svg style="isolation:isolate" ');}
 function parliament(){return '<svg class="province-parliament" viewBox="0 0 500 250" role="img" aria-label="TBMM seat distribution"></svg>';}
-function drawParliament(seats){if(!root.d3?.parliament)return;const graph=root.d3.parliament().width(500).height(500).innerRadiusCoef(.4);graph.enter.fromCenter(false).smallToBig(false);graph.update.animate(false);const data=Object.keys(seats).map(k=>({id:k,name:P.label(owner,k),legend:P.label(owner,k),seats:seats[k],color:P.colors[k]||'#808080'}));root.d3.select(overlay.querySelector('.province-parliament')).datum(data).call(graph);}
+function drawParliament(seats){if(!root.d3?.parliament)return;const graph=root.d3.parliament().width(500).height(500).innerRadiusCoef(.4);graph.enter.fromCenter(false).smallToBig(false);graph.update.animate(false);const data=Object.keys(seats).map(k=>({id:k,name:P.label(owner,k),legend:P.label(owner,k),seats:seats[k],color:P.colors[k]||P.colors.other}));root.d3.select(overlay.querySelector('.province-parliament')).datum(data).call(graph);}
 
 function stamp(s){return (s.kind==='senate'?'Senate election, Group '+s.group:s.kind==='local'?'Local election':'General election')+' · '+s.month+'/'+s.year;}
 function flags(s){return s.socialistLeftFormed??(s.kind==='poll'?!!owner.socialist_left_formed:false);}
 function partyFlag(key,name){const files={chp:'img/party-chp.png',AP:'img/party-ap.png',TIP:"img/party-tip.png",CGP:name==='MGP'?'img/party-mgp.png':'img/party-cgp.png',DP:'img/party-dp.png',MSP:name==='MNP'?'img/mnp.png':'img/party-msp.png',MHP:'img/MHP.png',TKP:'img/party-tkp.png',TSIP:'img/party-tsip.png',TEP:'img/party-tep.png',SDP:'img/party-sdp.png',TBP:'img/party-tbp.png',MP:'img/party-mp.png'};return files[key]||'img/independent-placeholder.svg';}
 function styledParty(s,k,votes){const formed=flags(s),name=k==='other'?'Others':formed&&k==='TIP'?'Socialist Left':(s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k);let html;
  if(k==='TIP'&&formed){const temp=document.createElement('div'),q={...owner,socialist_left_formed:1};for(const p of ['TIP','TKP','TSIP','TEP','SDP'])q[p+'_poll_votes']=100*(s.votes[p]||0)/(s.totalVotes||1);temp.innerHTML=AnatolianRules.socialistPollHtml(q);html=temp.firstElementChild.outerHTML;}
- else html=root.formatPartyLabel?root.formatPartyLabel(esc(name)):'<span style="color:'+(P.colors[k]||'#808080')+'">'+esc(name)+'</span>';
+ else html=root.formatPartyLabel?root.formatPartyLabel(esc(name)):'<span style="color:'+(P.colors[k]||P.colors.other)+'">'+esc(name)+'</span>';
  return '<img class="province-party-flag" src="'+partyFlag(k,(s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k))+'" alt=""><span class="province-party-name">'+html+'</span>';
 }
 function partyRows(s,p){
  const rawVotes=p?p.votes:s.votes,rawSeats=p?p.seats:s.seats,national=!p,formed=flags(s),votes=P.reportingVotes(rawVotes,national,formed),seats=P.reportingVotes(rawSeats,national,formed),total=Object.values(votes).reduce((a,b)=>a+b,0)||1;
- const breakdown=()=>{const keys=national?AnatolianRules.otherPollParties:P.provinceOtherParties;return keys.filter(k=>((rawVotes[k]||0)>0||(rawSeats[k]||0)>0)).map(k=>'<span style="display:block;white-space:nowrap"><b style="color:'+(P.colors[k]||'#808080')+'">'+esc((s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k))+'</b>: '+num(rawVotes[k])+' ('+pct(rawVotes[k]/total)+')</span>').join('');};
- return Object.keys(votes).filter(k=>votes[k]>0||seats[k]>0).sort((a,b)=>a==='other'?1:b==='other'?-1:votes[b]-votes[a]).map(k=>{let amount=seats[k]||0;if(s.kind==='local'){if(p)amount=k==='other'?(P.provinceOtherParties.includes(p.winner)?1:0):(p.winner===k?1:0);else amount=P.reportingVotes(s.municipalities,true,formed)[k]||0;}const name=k==='other'?'<img class="province-party-flag" src="img/independent-placeholder.svg" alt=""><span class="province-party-name province-vote-fixed" style="color:#808080;font-weight:bold" tabindex="0">'+(p?'Other':'Others')+'<span class="province-group-tip">'+breakdown()+'</span></span>':styledParty(s,k,votes);return '<tr><th scope="row">'+name+'</th><td>'+num(votes[k])+'</td><td>'+pct(votes[k]/total)+'</td><td>'+num(amount)+'</td></tr>';}).join('');
+ const breakdown=()=>{const keys=national?AnatolianRules.otherPollParties:P.provinceOtherParties;return keys.filter(k=>((rawVotes[k]||0)>0||(rawSeats[k]||0)>0)).map(k=>'<span style="display:block;white-space:nowrap"><b style="color:'+(P.colors[k]||P.colors.other)+'">'+esc((s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k))+'</b>: '+num(rawVotes[k])+' ('+pct(rawVotes[k]/total)+')</span>').join('');};
+ return Object.keys(votes).filter(k=>votes[k]>0||seats[k]>0).sort((a,b)=>a==='other'?1:b==='other'?-1:votes[b]-votes[a]).map(k=>{let amount=seats[k]||0;if(s.kind==='local'){if(p)amount=k==='other'?(P.provinceOtherParties.includes(p.winner)?1:0):(p.winner===k?1:0);else amount=P.reportingVotes(s.municipalities,true,formed)[k]||0;}const name=k==='other'?'<img class="province-party-flag" src="img/independent-placeholder.svg" alt=""><span class="province-party-name province-vote-fixed" style="color:'+P.colors.other+';font-weight:bold" tabindex="0">'+(p?'Other':'Others')+'<span class="province-group-tip">'+breakdown()+'</span></span>':styledParty(s,k,votes);return '<tr><th scope="row">'+name+'</th><td>'+num(votes[k])+'</td><td>'+pct(votes[k]/total)+'</td><td>'+num(amount)+'</td></tr>';}).join('');
 }
  function attachProvinceOtherTooltip(backdrop){
   const panel=backdrop.querySelector('.province-detail');
@@ -396,7 +396,7 @@ function render(s){
 
 function paintMap(host,s,Q,onSelect){
  const provinceById=new Map(s.provinces.map(p=>[p.id,p]));
- for(const path of host.querySelectorAll('[data-province]')){const p=provinceById.get(path.dataset.province);if(!p){path.style.fill='#808080';path.removeAttribute('tabindex');path.style.cursor='default';const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent='Not voting in this Senate renewal';path.append(title);continue;}const formed=s.socialistLeftFormed??(s.kind==='poll'?!!Q.socialist_left_formed:false),votes=P.reportingVotes(p.votes,false,formed),winner=s.kind==='local'?(P.provinceOtherParties.includes(p.winner)?'other':p.winner):Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];path.dataset.atlasParty=winner;path.atlasColor=P.colors[winner]||'#808080';path.atlasVotes=p.votes;path.style.fill=path.atlasColor;const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=p.name+': '+(formed&&winner==='TIP'?'Socialist Left':P.label(Q,winner))+' '+pct(votes[winner]/p.totalVotes);path.append(title);path.onclick=()=>{selectProvince(host,p.id);onSelect(p.id);};path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProvince(host,p.id);onSelect(p.id);}};}
+ for(const path of host.querySelectorAll('[data-province]')){const p=provinceById.get(path.dataset.province);if(!p){path.style.fill='#808080';path.removeAttribute('tabindex');path.style.cursor='default';const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent='Not voting in this Senate renewal';path.append(title);continue;}const formed=s.socialistLeftFormed??(s.kind==='poll'?!!Q.socialist_left_formed:false),votes=P.reportingVotes(p.votes,false,formed),winner=s.kind==='local'?(P.provinceOtherParties.includes(p.winner)?'other':p.winner):Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];path.dataset.atlasParty=winner;path.atlasColor=P.colors[winner]||P.colors.other;path.atlasVotes=p.votes;path.style.fill=path.atlasColor;const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=p.name+': '+(formed&&winner==='TIP'?'Socialist Left':P.label(Q,winner))+' '+pct(votes[winner]/p.totalVotes);path.append(title);path.onclick=()=>{selectProvince(host,p.id);onSelect(p.id);};path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProvince(host,p.id);onSelect(p.id);}};}
  for(const canvas of host.querySelectorAll('.province-map-canvas'))setupAtlas(canvas,true,s);
  if(selectedProvince)selectProvince(host,selectedProvince);
 }

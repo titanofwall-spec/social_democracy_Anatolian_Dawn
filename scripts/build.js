@@ -24,14 +24,15 @@ compiler.compileGame(files,(err,game)=>{
   let versioned=html;
   // The former Options-only physical overlay is retired. The authored map toggle lives by Victory margins.
   versioned=versioned.replace(/\s*<tr>\s*<td>Physical map overlay:<\/td>[\s\S]*?<\/tr>\s*<tr><td><hr><\/td><\/tr>/g,'');
-  // Core party and entity palette must load after provinces/data and before the map reader.
+  // Party defaults load before all consumers; data.js registers label styles.
   // Map design installed project is loaded BEFORE the portable reader.
   if(!versioned.includes('src="data/map-design-default.js'))versioned=versioned.replace(/(<script src="map-design\.js[^>]*><\/script>)/,'<script src="data/map-design-default.js"></script>\n    $1');
   // The installed map reader is permanent; no authoring editor is shipped.
   if(!versioned.includes('src="map-design.js'))versioned=versioned.replace(/(<script src="province-map\.js[^>]*><\/script>)/,'<script src="map-design.js"></script>\n    $1');
   if(!versioned.includes('src="data/map-design-default.js'))versioned=versioned.replace(/(<script src="map-design\.js[^>]*><\/script>)/,'<script src="data/map-design-default.js"></script>\n    $1');
   if(!versioned.includes('href="map-design.css'))versioned=versioned.replace(/(<link rel="stylesheet" href="province-map\.css[^>]*>)/,'$1\n    <link rel="stylesheet" href="map-design.css">');
-  if(!versioned.includes('src="color-palette.js'))versioned=versioned.replace(/(<script src="map-design\.js[^>]*><\/script>)/,'<script src="color-palette.js"></script>\n    $1');
+  versioned=versioned.replace(/\s*<script[^>]*src="color-palette\.js[^"]*"[^>]*><\/script>/g,'');
+  versioned=versioned.replace(/(<script src="data\.js[^>]*><\/script>)/,'<script src="color-palette.js" defer></script>\n    $1');
   // Preserve the macro model include when Dendry regenerates index.html.
   if(!versioned.includes('src="macro-economy.js')) {
     versioned=versioned.replace(/(<script src="rules\.js(?:\?[^"]*)?"(?:\s+defer)?\s*><\/script>)/,

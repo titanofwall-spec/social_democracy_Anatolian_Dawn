@@ -5,11 +5,11 @@ tags: party_affairs
 view-if: party_organizations_timer <= 0
 on-arrival: month_actions += 1; party_organizations_timer = 2;
 card-image: img/turkiyeziraatbankasi.png
-#subtitle: Outside of electoral politics, the <span style="color: #E3000F;">**CHP**</span> runs a social world onto itself.
+#subtitle: Outside of electoral politics, the <span style="color: var(--party-chp-color);">**CHP**</span> runs a social world onto itself.
 
 = Party Organizations
 
-In addition to functioning as a political party, the <span style="color: #E3000F;">**CHP**</span> constitutes a distinct social sphere, encompassing numerous affiliated organizations that address the social needs of its members throughout their lives.
+In addition to functioning as a political party, the <span style="color: var(--party-chp-color);">**CHP**</span> constitutes a distinct social sphere, encompassing numerous affiliated organizations that address the social needs of its members throughout their lives.
 
 - @newspapers: Fund more newspapers and journalists.
 - @workers: Fund the worker bureaus.

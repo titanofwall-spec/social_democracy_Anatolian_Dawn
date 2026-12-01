@@ -135,7 +135,7 @@ Q.democracystatus = 30
 Q.paramilitary_pressure_timer = 0;
 Q.ohp_strength=100;Q.ohp_investigations=0;Q.ohp_funding_due=0;Q.ohp_funding_event_seen=0;Q.tit_investigated=0;
 
-// crisis_urgency indicates how seriously the <span style="color: #E3000F;">**CHP**</span> is taking the economic crisis - scale from 0 to 10.
+// crisis_urgency indicates how seriously the <span style="color: var(--party-chp-color);">**CHP**</span> is taking the economic crisis - scale from 0 to 10.
 Q.crisis_urgency = 0;
 Q.far_right_urgency = 0;
 // radicalization indicates how radical the CHP's rhetoric is - scale from 0 to 10.
@@ -190,7 +190,7 @@ Q.DP_party_leader = "Bozbeyli";
 Q.CGP_party_leader = "Feyzioğlu";
 // alternative MSP leader: Erbakan
 Q.MSP_party_leader = "Banned";
-// alternative <span style="color: #E3000F;">**CHP**</span> leader: Ecevit
+// alternative <span style="color: var(--party-chp-color);">**CHP**</span> leader: Ecevit
 Q.CHP_party_leader = "İnönü";
 Q.party_leader_id = "inonu";
 Q.party_secretary = "Kırıkoğlu";
@@ -626,19 +626,19 @@ Q.generalstaff = "Memduh Tağmaç";
 
 Q.in_right_coalition = 0;
 Q.in_democratic_coalition = 0;
-// Grand coalition = <span style="color: #E3000F;">**CHP**</span> + Z + CGP + DP
-// also includes the "new grand coalition" of <span style="color: #E3000F;">**CHP**</span> + Z + CGP + DP + Others
+// Grand coalition = <span style="color: var(--party-chp-color);">**CHP**</span> + Z + CGP + DP
+// also includes the "new grand coalition" of <span style="color: var(--party-chp-color);">**CHP**</span> + Z + CGP + DP + Others
 Q.in_grand_coalition = 0;
-// Popular front = <span style="color: #E3000F;">**CHP**</span> + TIP + Z + CGP
+// Popular front = <span style="color: var(--party-chp-color);">**CHP**</span> + TIP + Z + CGP
 Q.in_popular_front = 0;
-// left coalition = <span style="color: #E3000F;">**CHP**</span> + TIP + left-splinters
+// left coalition = <span style="color: var(--party-chp-color);">**CHP**</span> + TIP + left-splinters
 Q.in_left_front = 0;
-// unholy coalition = <span style="color: #E3000F;">**CHP**</span> + MSP
+// unholy coalition = <span style="color: var(--party-chp-color);">**CHP**</span> + MSP
 Q.in_msp_coalition = 0;
 Q.in_emergency_government = 0;
 Q.in_CHP_majority = 0;
 Q.grand_coalition_failed = 0;
-// if the <span style="color: #E3000F;">**CHP**</span> is ruling as part of a minority government
+// if the <span style="color: var(--party-chp-color);">**CHP**</span> is ruling as part of a minority government
 Q.in_minority_government = 0;
 // national unity governmet
 
@@ -646,7 +646,7 @@ Q.in_minority_government = 0;
 Q.coalition_dissent = 0;
 // dissent from the TIP, in a popular front or left front government
 
-// does the <span style="color: #E3000F;">**CHP**</span> tolerate the government even if it is not a participant?
+// does the <span style="color: var(--party-chp-color);">**CHP**</span> tolerate the government even if it is not a participant?
 
 // is the current government a presidential minority government?
 Q.minority_government = 0;
@@ -753,9 +753,9 @@ Q.tariffs = 5;
 Q.electoral_threshold = 0;
 
 // our conduct in the government, and the conduct of our coalition opponents.
-// did the <span style="color: #E3000F;">**CHP**</span> vote against the previous government in a vote of no confidence?
+// did the <span style="color: var(--party-chp-color);">**CHP**</span> vote against the previous government in a vote of no confidence?
 Q.CHP_no_confidence = 0;
-// was the last <span style="color: #E3000F;">**CHP**</span> government taken down in a vote of no confidence by right-wing coalition partners?
+// was the last <span style="color: var(--party-chp-color);">**CHP**</span> government taken down in a vote of no confidence by right-wing coalition partners?
 Q.no_confidence_against_chp = 0;
 
 // Advisors/Leaders

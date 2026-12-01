@@ -81,45 +81,45 @@ tooltipList.push({"searchString": "Grey Wolves", "explanationText": "Grey Wolves
 tooltipList.push({"searchString": "Raiders", "explanationText": "Raiders are a far-right paramilitary organization."});
 tooltipList.push({"searchString": "DEV-YOL", "explanationText": "DEV-YOL (Revolutionary Path) is a left-wing militant organization."});
 tooltipList.push({"searchString": "Police Forces", "explanationText": "Police forces maintain order and state security."});
-const colourList = [{word: "MGP", style: "color: #5b7387; font-weight: bold;"}, {word: "MNP", style: "color: #054521; font-weight: bold;"}, {
+const colourList = [{word: "MGP", style: "font-weight: bold;"}, {word: "MNP", style: "font-weight: bold;"}, {
         word: "CHP",
-        style: "color: #E3000F; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "AP",
-        style: "color: #750a6f; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "CGP",
-        style: "color: #5b7387; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "TIP",
-        style: "color: #8B0000; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "TİP",
-        style: "color: #8B0000; font-weight: bold;"
+        style: "font-weight: bold;"
 },                    
 {
         word: "Socialist Left",
-        style: "color: #8B0000; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "TKP",
-        style: "color: #820b09; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "TSİP",
-        style: "color: #abab1a; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "TEP",
-        style: "color: #ad673b; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "SDP",
-        style: "color: #a83a32; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "Raiders",
@@ -139,27 +139,27 @@ const colourList = [{word: "MGP", style: "color: #5b7387; font-weight: bold;"}, 
 },                  
 {
         word: "DP",
-        style: "color: #4a4d04; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "MSP",
-        style: "color: #045421; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "MNP",
-        style: "color: #045421; font-weight: bold;"
+        style: "font-weight: bold;"
 },                    
 {
         word: "MHP",
-        style: "color: #954B00; font-weight: bold;"
+        style: "font-weight: bold;"
 },       
 {
         word: "CKMP",
-        style: "color: #b55d04; font-weight: bold;"
+        style: "font-weight: bold;"
 },                    
 {
         word: "SBP",
-        style: "color: #9E5747; font-weight: bold;"
+        style: "font-weight: bold;"
 },
 {
         word: "DEV-YOL",
@@ -222,14 +222,14 @@ tooltipList.push({searchString:"KD/UKO/PKK",explanationText:"<img src=\"img/kurd
 colourList.push({word:"KD/UKO/PKK",style:"color: #c2d93f; font-weight: bold;"});
 tooltipList.push({searchString:"Tekoşin",explanationText:"<img src=\"img/kurdish/tekosin.png\" alt=\"Tekoşin\">"});
 colourList.push({word:"Tekoşin",style:"color: #c2d93f; font-weight: bold;"});
-colourList.push({word:"Kurdish Independents",style:"color: #c2d93f; font-weight: bold;"});
+colourList.push({word:"Kurdish Independents",style:"font-weight: bold;"});
 
-colourList.push({word:'Independents',style:'color:#808080;'});
+colourList.push({word:'Independents',style:''});
 
 tooltipList.push({searchString:'TBP',explanationText:'<img src="img/party-tbp.png">Türkiye Birlik Partisi (Turkey Unity Party).'});
 tooltipList.push({searchString:'MP',explanationText:'<img src="img/party-mp.png">Millet Partisi (National Party).'});
-colourList.push({word:'TBP',style:'color:#c51b32;'});
-colourList.push({word:'MP',style:'color:#242018;'});
+colourList.push({word:'TBP',style:''});
+colourList.push({word:'MP',style:''});
 
 // One source of truth for the weight of every party label.
 const boldPartyNames=new Set(['CHP','AP','CGP','MGP','DP','MSP','MNP','MHP','TIP','TİP','TKP','TSİP','TSIP','TEP','SDP','TBP','MP','Independents','Kurdish Independents','Socialist Left','Others']);
@@ -274,6 +274,7 @@ colourList.push({word:"PDK-T",style:"color:#c2d93f;font-weight:bold;"});
 
 // Expose the existing entity/party label registry to the map-design palette.
 globalThis.AnatolianGameColourEntries = colourList;
+globalThis.AnatolianColorPalette.registerTerms(colourList);
 
 
 // Rubicon figures reuse the portraits and biographical context already shown

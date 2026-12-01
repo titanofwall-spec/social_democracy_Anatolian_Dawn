@@ -2,6 +2,8 @@
 // @ts-check
 (function (/** @type {any} */ root) {
     'use strict';
+    const partyPalette=root.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null);
+    const partyColors=partyPalette.current.parties;
     /** @typedef {Record<string, any>} GameState */
     /** @typedef {{year?:number,oil_inflation_effect?:number,tiger_1978_effect_applied?:boolean,tiger_1979_effect_applied?:boolean,tiger_1980_effect_applied?:boolean,inflation_modifier?:number,inflation?:number,growth_modifier?:number,economic_growth?:number,unemployment_modifier?:number,unemployed?:number,industry_modifier?:number,industrial_production_index?:number,agriculture_modifier?:number,agricultural_production_index?:number,forex_pressure?:number,agricultural_consumption?:number,agricultural_product_prices?:number}} EconomyState */
     /** @param {unknown} value @param {number} [fallback] */
@@ -170,7 +172,7 @@
         Q.minority_government = 0;
     }
 
-    var kurdishParties=[{key:'TBP',name:'TBP',color:'#c51b32'},{key:'MP',name:'MP',color:'#242018'},{key:'IND',name:'Independents',color:'#808080'},{key:'TKP',name:'TKP',color:'#820b09'},{key:'TSIP',name:'TSİP',color:'#abab1a'},{key:'TEP',name:'TEP',color:'#ad673b'},{key:'SDP',name:'SDP',color:'#a83a32'},{key:'KI',name:'Kurdish Independents',color:'#c2d93f'}];
+    var kurdishParties=[{key:'TBP',name:'TBP',get color(){return partyColors['TBP'];}},{key:'MP',name:'MP',get color(){return partyColors['MP'];}},{key:'IND',name:'Independents',get color(){return partyColors['IND'];}},{key:'TKP',name:'TKP',get color(){return partyColors['TKP'];}},{key:'TSIP',name:'TSİP',get color(){return partyColors['TSIP'];}},{key:'TEP',name:'TEP',get color(){return partyColors['TEP'];}},{key:'SDP',name:'SDP',get color(){return partyColors['SDP'];}},{key:'KI',name:'Kurdish Independents',get color(){return partyColors['KI'];}}];
     /** @type {{id:string,name:string}[]} */
     var kurdishGroups=[];
     /** @type {Record<string,number>} */ var consciousPartyShares={chp:31,TIP:20,TKP:33,TSIP:6,TEP:5,SDP:5};
@@ -309,20 +311,20 @@
     /** @param {GameState} Q */
     function socialistPollHtml(Q){
         var keys=['TIP','TKP','TSIP','TEP','SDP'],total=keys.reduce(function(n,p){return n+number(Q[p+'_poll_votes']);},0);
-        /** @type {Record<string,string>} */ var colors={TIP:'#8B0000',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32'};
+        /** @type {Record<string,string>} */ var colors=partyColors;
         var rows=keys.map(function(p){var name=p==='TIP'?'TİP':p==='TSIP'?'TSİP':p;return '<span style="display:block;text-align:left;white-space:nowrap"><b style="color:'+colors[p]+'">'+name+'</b>: '+number(Q[p+'_poll_votes']).toFixed(3)+'%</span>';}).join('');
-        return Q.socialist_left_formed?'<span class="mytooltip party-tooltip" style="color:#8B0000;font-weight:bold">Socialist Left<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+rows+'</span></span>: '+total.toFixed(3)+'%':'<b style="color:#8B0000">TİP</b>: '+number(Q.TIP_poll_votes).toFixed(3)+'%';
+        return Q.socialist_left_formed?'<span class="mytooltip party-tooltip" style="color:'+partyColors.TIP+';font-weight:bold">Socialist Left<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+rows+'</span></span>: '+total.toFixed(3)+'%':'<b style="color:'+partyColors.TIP+'">TİP</b>: '+number(Q.TIP_poll_votes).toFixed(3)+'%';
     }
     var otherPollParties=['MP','TBP','IND','KI'];
     /** @param {GameState} Q @param {string[]} [excluded] */
     function othersPollHtml(Q,excluded){
-        /** @type {Record<string,string>} */ var colors={MP:'#242018',TBP:'#c51b32',IND:'#808080',KI:'#c2d93f',TIP:'#8B0000',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32'};
+        /** @type {Record<string,string>} */ var colors=partyColors;
         /** @type {Record<string,string>} */ var labels={MP:'MP',TBP:'TBP',IND:'Independents',KI:'Kurdish Independents',TIP:'TİP',TKP:'TKP',TSIP:'TSİP',TEP:'TEP',SDP:'SDP'};
         var members=otherPollParties.filter(function(p){return !excluded||excluded.indexOf(p)<0;});
         var total=members.reduce(function(n,p){return n+number(Q[p+'_poll_votes']);},0);
         var row=function(/** @type {string} */p,/** @type {boolean} */indent){return '<span style="display:block;text-align:left;white-space:nowrap;'+(indent?'padding-left:12px;':'')+'"><b style="color:'+colors[p]+'">'+labels[p]+'</b>: '+number(Q[p+'_poll_votes']).toFixed(3)+'%</span>';};
         var content=members.filter(function(p){return partyAvailable(Q,p)&&(!Q.demographic_context||(Q.demographic_context==='kurds'?p!=='IND':p!=='KI'));}).map(function(p){return row(p,false);}).join('');
-        return '<span class="mytooltip party-tooltip" style="color:#808080;font-weight:bold">Others<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+content+'</span></span>: '+total.toFixed(3)+'%';
+        return '<span class="mytooltip party-tooltip" style="color:'+partyColors.other+';font-weight:bold">Others<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+content+'</span></span>: '+total.toFixed(3)+'%';
     }
     /** Flag presentation for the sidebar; vote calculations and other reports stay shared.
      * @param {GameState} Q */
@@ -347,11 +349,11 @@
     function partyVoteRows(Q,mode){
         var suffix=mode==='polls'?'_poll_votes':'_r';
         /** @type {Record<string,string>} */ var names={chp:'CHP',AP:'AP',TIP:'TİP',TSIP:'TSİP',KI:'Kurdish Independents',IND:'Independents',CGP:Q.CGP_name||'MGP',MSP:Q.MSP_name||'MNP',TBP:'TBP',MP:'MP'};
-        /** @type {Record<string,string>} */ var colors={chp:'#E3000F',AP:'#750a6f',TIP:'#8B0000',CGP:'#5b7387',MSP:'#054521',MHP:'#954B00',DP:'#4a4d04',IND:'#808080',KI:'#c2d93f'};
+        /** @type {Record<string,string>} */ var colors=partyColors;
         var keys=Q.parties.filter(function(/** @type {string} */p){return p!=='other'&&partyAvailable(Q,p)&&(mode!=='polls'||(otherPollParties.indexOf(p)<0&&(!Q.socialist_left_formed||socialistMembers.indexOf(p)<0)));});
         var value=function(/** @type {string} */p){return p==='TIP'&&mode==='polls'&&Q.socialist_left_formed?['TIP','TKP','TSIP','TEP','SDP'].reduce(function(n,k){return n+number(Q[k+suffix]);},0):number(Q[p+suffix]);};
         keys.sort(function(/** @type {string} */a,/** @type {string} */b){return value(b)-value(a);});
-        return keys.map(function(/** @type {string} */p){return '<div>'+(p==='TIP'&&mode==='polls'?socialistPollHtml(Q):'<b style="color:'+(colors[p]||((kurdishParties.find(function(k){return k.key===p;})||{}).color)||'#808080')+'">'+(names[p]||p)+'</b>: '+value(p).toFixed(3)+'%')+'</div>';}).join('')+(mode==='polls'?'<div>'+othersPollHtml(Q)+'</div>':'');
+        return keys.map(function(/** @type {string} */p){return '<div>'+(p==='TIP'&&mode==='polls'?socialistPollHtml(Q):'<b style="color:'+(colors[p]||((kurdishParties.find(function(k){return k.key===p;})||{}).color)||partyColors.other)+'">'+(names[p]||p)+'</b>: '+value(p).toFixed(3)+'%')+'</div>';}).join('')+(mode==='polls'?'<div>'+othersPollHtml(Q)+'</div>':'');
     }
     /** @param {GameState} Q @param {string} mode */
     function extraPartyRows(Q,mode){return kurdishParties.filter(function(p){return Q.parties.indexOf(p.key)>=0&&partyAvailable(Q,p.key)&&(mode!=='polls'||!Q.socialist_left_formed||p.key==='KI');}).map(function(p){var key=p.key,value=number(Q[key+(mode==='seats'?'_seats':mode==='results'?'_r':'_poll_votes')]);return '<div>'+p.name+': '+(mode==='seats'?value:value.toFixed(3)+'%')+'</div>';}).join('');}

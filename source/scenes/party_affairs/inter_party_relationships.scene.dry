@@ -10,13 +10,13 @@ max-visits: 24
 
 = Inter-Party Relationships
 
-The <span style="color: #E3000F;">**CHP**</span> is currently unable to govern independently due to the lack of an electoral majority, necessitating support from other parties. Although somewhat isolated from other political parties, inter-party dialogue remains essential for maintaining a democratic framework. The <span style="color: #E3000F;">**CHP**</span> may seek to establish additional connections with these parties or consider pursuing an independent stance.
+The <span style="color: var(--party-chp-color);">**CHP**</span> is currently unable to govern independently due to the lack of an electoral majority, necessitating support from other parties. Although somewhat isolated from other political parties, inter-party dialogue remains essential for maintaining a democratic framework. The <span style="color: var(--party-chp-color);">**CHP**</span> may seek to establish additional connections with these parties or consider pursuing an independent stance.
 
 - @liberals: Strengthen our bonds with our splinter party CGP
 - @center: Strengthen our bonds with the AP
 - @TIP: Work towards improving relations with the Socialist movement
 - @MSP: Perhaps we can try contacting MSP?
-- @chp_alone: The <span style="color: #E3000F;">**CHP**</span> can stand alone for now.
+- @chp_alone: The <span style="color: var(--party-chp-color);">**CHP**</span> can stand alone for now.
 - @easy_discard
 
 @TIP

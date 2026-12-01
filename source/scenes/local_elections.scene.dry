@@ -68,7 +68,7 @@ on-display: {! if(typeof renderElectionResultMap==='function')renderElectionResu
 
 {!<div class="election-results-map" data-election-kind="local" aria-label="Local election provincial results"></div>!}
 
-The municipal elections are complete. Control of the provinces now stands at [+ municipalities_controlled +]/[+ total_municipalities +] for <span style="color: #E3000F;">**CHP**</span>.
+The municipal elections are complete. Control of the provinces now stands at [+ municipalities_controlled +]/[+ total_municipalities +] for <span style="color: var(--party-chp-color);">**CHP**</span>.
 
 [? if {! return !(typeof AnatolianProvinces!=='undefined'&&AnatolianProvinces.active(Q))&&Q.local_seats_unallocated>0; !} : [+ local_seats_unallocated +] seat(s) remain unallocated due to the electoral threshold. ?]
 

@@ -128,8 +128,8 @@ Q.tw_strength_label = Q.third_worldists_enabled ? _strengthLabel(_twAvg, _twAvg,
 
 Resources available: [+ resources +]
 
-<span style="color: #E3000F;">**CHP**</span> position: [? if CHP_in_government : in government - ?][? if CHP_in_government == 0 and CHP_caretaker == 0 : opposition ?][? if CHP_caretaker : caretaker government ?]
-[? if in_democratic_coalition and CHP_in_government: Kemalist Coalition ?][? if in_grand_coalition and CHP_in_government: Grand Coalition ?][? if in_msp_coalition and CHP_in_government: Forced Marriage ?][? if in_CHP_majority and CHP_in_government: <span style="color: #E3000F;">**CHP**</span> majority ?][? if in_minority_government and CHP_in_government: minority government ?][? if in_emergency_government and CHP_in_government: emergency government ?]
+<span style="color: var(--party-chp-color);">**CHP**</span> position: [? if CHP_in_government : in government - ?][? if CHP_in_government == 0 and CHP_caretaker == 0 : opposition ?][? if CHP_caretaker : caretaker government ?]
+[? if in_democratic_coalition and CHP_in_government: Kemalist Coalition ?][? if in_grand_coalition and CHP_in_government: Grand Coalition ?][? if in_msp_coalition and CHP_in_government: Forced Marriage ?][? if in_CHP_majority and CHP_in_government: <span style="color: var(--party-chp-color);">**CHP**</span> majority ?][? if in_minority_government and CHP_in_government: minority government ?][? if in_emergency_government and CHP_in_government: emergency government ?]
 
 Internal dissent: [+ dissent_percent : dissent +]
 
@@ -159,39 +159,41 @@ Next Senate election: [+ {! return AnatolianSenate.nextElectionHtml(Q); !} +]
 
 = Inter-party Relations
 
-<span class="tooltip-text" title="Turkish Worker's Party" style="color: #8B0000;">**TİP**</span>: [+ TIP_relation : party_relationships +]
+<span class="tooltip-text" title="Turkish Worker's Party" style="color: var(--party-TIP-color);">**TİP**</span>: [+ TIP_relation : party_relationships +]
 
 <span class="tooltip-text" title="[+ CGP_full_name +]" style="color: #5b7387;">**[? if not CGP_name: CGP?][? if CGP_name != 0 : [+ CGP_name +]?]**{!</span></span>!}: [+ CGP_relation : party_relationships +]
 
-<span class="tooltip-text" title="Justice Party" style="color: #750a6f;">**AP**</span>: [+AP_relation : party_relationships +]
+<span class="tooltip-text" title="Justice Party" style="color: var(--party-AP-color);">**AP**</span>: [+AP_relation : party_relationships +]
 
-<span class="tooltip-text" title="Democratic Party" style="color: #4a4d04;">**DP**</span>: [+ DP_relation : party_relationships +]
+<span class="tooltip-text" title="Democratic Party" style="color: var(--party-DP-color);">**DP**</span>: [+ DP_relation : party_relationships +]
 
 <span class="tooltip-text" title="[+ MSP_full_name +]" style="color: #054521;">**[+ MSP_name +]**</span>: [+ MSP_relation : party_relationships +]
 
-<span class="tooltip-text" title="Nationalist Movement Party" style="color: #954B00;">**MHP**</span>: [+ MHP_relation : party_relationships +]
+<span class="tooltip-text" title="Nationalist Movement Party" style="color: var(--party-MHP-color);">**MHP**</span>: [+ MHP_relation : party_relationships +]
 
-= Party Leaderships
+{!<details class="status-disclosure"><summary><h1>Party Leaderships</h1></summary>!}
 
 TBP: Alevi Democracy (Mustafa Timisi)
 
 [? if {! return AnatolianRules.partyAvailable(Q,'MP'); !}: MP: National Conservatism (Cemal Tural) ?]
 
-<span style="color: #8B0000;">**TİP**</span>: [? if TIP_party_leader == "Unorganized" : Unorganized (Factional Committees) ?][? if TIP_party_leader == "Behice Boran" : Marxism-Leninism (Behice Boran) ?][? if TIP_party_leader == "Mehmet Ali Aybar" : Democratic Socialism (Aybar) ?]
+<span style="color: var(--party-TIP-color);">**TİP**</span>: [? if TIP_party_leader == "Unorganized" : Unorganized (Factional Committees) ?][? if TIP_party_leader == "Behice Boran" : Marxism-Leninism (Behice Boran) ?][? if TIP_party_leader == "Mehmet Ali Aybar" : Democratic Socialism (Aybar) ?]
 
-<span style="color: #E3000F;">**CHP**</span>: [? if CHP_party_leader == "İnönü" : Kemalism (İnönü) ?][? if CHP_party_leader == "Ecevit" : Left Kemalism (Ecevit) ?]
+<span style="color: var(--party-chp-color);">**CHP**</span>: [? if CHP_party_leader == "İnönü" : Kemalism (İnönü) ?][? if CHP_party_leader == "Ecevit" : Left Kemalism (Ecevit) ?]
 
 <span style="color: #5b7387;">**[+ CGP_name +]**</span>: [? if CGP_party_leader == "Feyzioğlu" : Right Kemalism (Feyzioğlu) ?]
 
-<span style="color: #750a6f;">**AP**</span>:  [? if AP_party_leader == "Demirel" : Conservative Liberalism (Demirel) ?]
+<span style="color: var(--party-AP-color);">**AP**</span>:  [? if AP_party_leader == "Demirel" : Conservative Liberalism (Demirel) ?]
 
-<span style="color: #4a4d04;">**DP**</span>:  [? if DP_party_leader == "Bozbeyli" : Conservative Populism (Bozbeyli) ?]
+<span style="color: var(--party-DP-color);">**DP**</span>:  [? if DP_party_leader == "Bozbeyli" : Conservative Populism (Bozbeyli) ?]
 
 <span style="color: #054521;">**[+ MSP_name +]**</span>:  [? if not MSP_formed : Unorganized (Banned) ?][? if MSP_formed and MSP_party_leader == "Süleyman Arif" : Islamic Conservatism (Süleyman Arif) ?][? if MSP_formed and MSP_party_leader == "Erbakan" : National Vision (Erbakan) ?]
 
-<span style="color: #954B00;">**MHP**</span>:  [? if MHP_party_leader == "Alparslan Türkeş" : Turkic-Islamic Synthesis (Türkeş) ?]
+<span style="color: var(--party-MHP-color);">**MHP**</span>:  [? if MHP_party_leader == "Alparslan Türkeş" : Turkic-Islamic Synthesis (Türkeş) ?]
 
-= TBMM
+{!</details>!}
+
+{!<details class="status-disclosure"><summary><h1>TBMM</h1></summary>!}
 
 {!<h3>Republican Senate</h3>!}
 
@@ -200,6 +202,8 @@ TBP: Alevi Democracy (Mustafa Timisi)
 {!<h3>National Assembly</h3>!}
 
 [+ {! return AnatolianSenate.assemblyHtml(Q); !} +]
+
+{!</details>!}
 
 = Union Relations
 
@@ -315,7 +319,7 @@ Q.army_naval_desc = getStrengthDescription(Q.army_naval_strength);
 Q.army_aerial_desc = getStrengthDescription(Q.army_aerial_strength);
 !}
 
-= Paramilitaries
+{!<details class="status-disclosure"><summary><h1>Paramilitaries</h1></summary>!}
 
 **Far Left**
 
@@ -400,6 +404,8 @@ TİT Militarization: [+ tit_militancy : militancy +]
 
 [? if year >= 1972 and not streetfighting_joever: Currently, [? if state_force_percent > 80: street fighting is scarce?][? if state_force_percent >= 70 and state_force_percent <= 80: street fighting is under control?][? if state_force_percent >= 60 and state_force_percent < 70: street fighting is increasing?][? if state_force_percent >= 50 and state_force_percent < 60: street fighting is slipping out of the state's control?][? if state_force_percent >= 30 and state_force_percent < 50: street fighting have split neighborhoods into two?][? if state_force_percent >= 20 and state_force_percent < 30: street fighting have reached critical levels?][? if state_force_percent < 20: <span style="color: #8B0000;">street fighting is Anarchic</span>?][? if far_left_force_percent > state_force_percent and far_left_force_percent > far_right_force_percent: and the streets are under Far Left control?][? if far_right_force_percent > state_force_percent and far_right_force_percent > far_left_force_percent: and the streets are under Far Right control?].?]
 
+{!</details>!}
+
 = Army
 
 Land Strength: [+ army_land_desc +]
@@ -425,9 +431,11 @@ Current voter preferences:
 
 {!<button class="province-map-open-button" onclick="openProvinceElectionMap()">See in-map results</button>!}
 
-**Detailed results for each demographic**
+{!<details class="status-disclosure"><summary><strong>Detailed results for each demographic</strong></summary>!}
 
 [+ {! return AnatolianRules.demographicPollHtml(Q); !} +]
+
+{!</details>!}
 
 Support for the Republic: [+ pro_republic_disp +]%
 
@@ -755,7 +763,7 @@ if (Q.CHP_party_leader == "Ecevit" || Q.CHP_party_leader == "ecevit") Q.leader_p
 </div>!} ?]
 
 [? if not congress_upcoming : {!<div style="text-align: center; margin-bottom: 10px;">
-<img src="!}[+ leader_portrait +]{!" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid #E3000F; object-fit: cover;">
+<img src="!}[+ leader_portrait +]{!" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--party-chp-color); object-fit: cover;">
 <div style="font-weight: bold; font-size: 0.9em; margin-top: 4px;">Party Leader: !}[+ CHP_party_leader +]{!</div>
 </div>!} ?]
 
@@ -907,9 +915,11 @@ Diplomatic Leverage: [+ leverage_points +]
 
 [+ {! return AnatolianSocialIssues.html(Q,"religion"); !} +]
 
-= The Kurdish Issue
+{!<details class="status-disclosure"><summary><h1>The Kurdish Issue</h1></summary>!}
 
 [+ {! return AnatolianRules.kurdishIssueHtml(Q); !} +]
+
+{!</details>!}
 
 = Kurdish Rights
 

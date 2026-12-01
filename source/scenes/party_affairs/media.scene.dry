@@ -11,7 +11,7 @@ card-image: img/cumhuriyet4.jpg
 
 [? if I_in_government: The media is heavily restricted under the military-appointed governments. ?]
 
-[? if I_in_government == 0: The <span style="color: #E3000F;">**CHP**</span> maintains affiliations with numerous progressive newspaper outlets. We may leverage these connections to advance our strategic objectives. ?]
+[? if I_in_government == 0: The <span style="color: var(--party-chp-color);">**CHP**</span> maintains affiliations with numerous progressive newspaper outlets. We may leverage these connections to advance our strategic objectives. ?]
 
 - @critique
 - @silence

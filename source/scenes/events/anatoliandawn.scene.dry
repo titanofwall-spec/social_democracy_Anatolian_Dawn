@@ -19,13 +19,13 @@ contentDiv.appendChild(cardEl);
 
 = A New Turkey
 
-The Republican People's Party (<span style="color: #E3000F;">**CHP**</span>) stands at a historic crossroads. Since the establishment of the republic in 1923, the <span style="color: #E3000F;">**CHP**</span> has represented progressive and republican values within the nation. However, following the transition to a multi-party democracy at the end of the 1940s, the party has struggled to uphold the values of Kemalism and progress in the face of rising anti-revolutionary forces. Many observers attribute this challenge to the party's perceived elitist stance, which sought to transform society through a static interpretation of Westernization and civilization.
+The Republican People's Party (<span style="color: var(--party-chp-color);">**CHP**</span>) stands at a historic crossroads. Since the establishment of the republic in 1923, the <span style="color: var(--party-chp-color);">**CHP**</span> has represented progressive and republican values within the nation. However, following the transition to a multi-party democracy at the end of the 1940s, the party has struggled to uphold the values of Kemalism and progress in the face of rising anti-revolutionary forces. Many observers attribute this challenge to the party's perceived elitist stance, which sought to transform society through a static interpretation of Westernization and civilization.
 
 Reformists within the party have resolved to end this perceived elitist attitude and to restore Atatürk's party to its former role as a champion of progress and civility. Their aim is to ensure that the public understands Atatürk and Kemalism through the values they represent, rather than solely through the persona of Mustafa Kemal Atatürk.
 
 Among the reformists, a new and dynamic figure has emerged: Bülent Ecevit. As a young poet and former Minister of Labour, Ecevit is mobilizing support for change within the party, challenging the incumbent leader İsmet İnönü, who has led the party since Atatürk's death in 1938.
 
-In response to İnönü's indifference and apparent approval of the 1971 military intervention, Ecevit resigned from his position as party secretary. He is now organizing a grassroots movement opposing İnönü, with the objective of reestablishing the <span style="color: #E3000F;">**CHP**</span> as a beacon of progress and as a party that genuinely represents the people.
+In response to İnönü's indifference and apparent approval of the 1971 military intervention, Ecevit resigned from his position as party secretary. He is now organizing a grassroots movement opposing İnönü, with the objective of reestablishing the <span style="color: var(--party-chp-color);">**CHP**</span> as a beacon of progress and as a party that genuinely represents the people.
 
 Tensions between the two factions may soon escalate, potentially shaping the trajectory of the republic in the coming decade. The outcome will be determined by the contest between advocates of peace and proponents of military intervention.
 

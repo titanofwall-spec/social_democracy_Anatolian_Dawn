@@ -4,23 +4,21 @@
  */
 (function(root){
 'use strict';
-const P=root.AnatolianProvinces;
-if(!P||!P.colors)return;
-const terms=root.AnatolianGameColourEntries||[];
-const keys=Object.keys(P.colors);
+const partyDefaults={other:'#808080',chp:'#b6031d',AP:'#862381',CGP:'#5b7387',DP:'#2a54ab',MSP:'#054521',MHP:'#954B00',TIP:'#982d3e',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32',TBP:'#c51b32',MP:'#242018',IND:'#808080',KI:'#c2d93f',SBP:'#9E5747',sapd:'#C40000'};
+const terms=[];
+const keys=Object.keys(partyDefaults).filter(k=>!['SBP','sapd'].includes(k));
 const alias={
  'CHP':'chp','AP':'AP','MGP':'CGP','CGP':'CGP','DP':'DP',
  'MNP':'MSP','MSP':'MSP','MHP':'MHP','CKMP':'MHP',
  'TIP':'TIP','TİP':'TIP','Socialist Left':'TIP',
  'TKP':'TKP','TSIP':'TSIP','TSİP':'TSIP','TEP':'TEP','SDP':'SDP',
  'TBP':'TBP','MP':'MP','IND':'IND','Independents':'IND',
- 'KI':'KI','Kurdish Independents':'KI','Others':'other','Other':'other'
+ 'SBP':'SBP','KI':'KI','Kurdish Independents':'KI','Others':'other','Other':'other'
 };
 const colorPattern=/(^|;)\s*color\s*:\s*(#[0-9a-f]{3,8})\s*(?=;|$)/i;
 const valid=/^#[0-9a-f]{6}$/i;
 const read=style=>{const m=colorPattern.exec(style);if(!m)return null;const c=m[2];if(c.length===4)return '#'+[...c.slice(1)].map(x=>x+x).join('');return valid.test(c)?c:null;};
-const defaults={parties:Object.fromEntries(keys.map(k=>[k,P.colors[k]])),entities:{}};
-for(const t of terms)if(!alias[t.word]){const c=read(t.style);if(c)defaults.entities[t.word]=c;}
+const defaults={parties:{...partyDefaults},entities:{}};
 // Seat colors that were previously literal constants in senate.js.
 defaults.entities['MBK']='#5b7387';
 defaults.entities['Former Presidents']='#ff0000';
@@ -45,6 +43,7 @@ function marginColor(color,votes){
 }
 function refresh(host=root.document){
  if(!host)return;
+ const P={colors:current.parties};
  for(const path of host.querySelectorAll('.province-map-canvas [data-province][data-atlas-party]')){
   const party=path.dataset.atlasParty,color=P.colors[party];if(!color)continue;
   path.atlasColor=color;
@@ -69,7 +68,7 @@ function apply(input){
  if(signature===activeSignature)return false;
  activeSignature=signature;
  for(const section of ['parties','entities'])for(const [key,c] of Object.entries(defaults[section]))current[section][key]=normalized[section][key]||c;
- Object.assign(P.colors,current.parties);
+ if(root.document)for(const [key,c] of Object.entries(current.parties))root.document.documentElement.style.setProperty("--party-"+key+"-color",c);
  for(const term of terms){
   const party=alias[term.word],value=party?current.parties[party]:current.entities[term.word];
   if(!value)continue;
@@ -80,11 +79,20 @@ function apply(input){
  if(root.document)root.document.dispatchEvent(new CustomEvent('anatolian-palette-updated'));
  return true;
 }
+function registerTerms(entries){
+ for(const term of entries){
+  terms.push(term);baseStyles.set(term,term.style);
+  if(!alias[term.word]){const c=read(term.style);if(c){defaults.entities[term.word]=c;current.entities[term.word]=c;}}
+ }
+ activeSignature=null;apply(null);
+}
 function lists(){return {
  parties:keys.map(key=>({key,name:key==='chp'?'CHP':key==='other'?'Others':key,color:defaults.parties[key]})),
  entities:Object.keys(defaults.entities).map(key=>({key,name:key,color:defaults.entities[key]}))
 };}
-root.AnatolianColorPalette={defaults,lists,normalize,apply,refresh,current,alias};
+root.AnatolianColorPalette={defaults,lists,normalize,apply,refresh,current,alias,registerTerms};
+apply(null);
+if(typeof module!=="undefined"&&module.exports)module.exports=root.AnatolianColorPalette;
 })(globalThis);
 
 /* Anatolian Dawn: Options, victory margins and provincial tooltip fixes (v7). */

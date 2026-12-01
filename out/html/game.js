@@ -871,7 +871,7 @@ function getPartyIdeology(party, Q) {
             var rows = socialistLeftParties.map(function(party) {
                 var colourEntry = colourList.find(function(c) { return c.word === party.word; });
                 var colourMatch = colourEntry ? colourEntry.style.match(/color:\s*([^;]+)/) : null;
-                var colour = colourMatch ? colourMatch[1] : '#8B0000';
+                var colour = colourMatch ? colourMatch[1] : window.AnatolianColorPalette.current.parties.TIP;
                 var vote = Q[party.voteQuality] !== undefined ? Number(Q[party.voteQuality]).toFixed(1) : '0.0';
                 return '<div style="text-align: left;"><span style="display: inline-block; width: 10px; height: 10px; background-color: ' +
                     colour + '; margin-right: 4px;"></span><b>' + party.word + '</b>: ' + vote + '%</div>';
