@@ -233,12 +233,12 @@
     overlay().classList.toggle('is-loading',!mapReady);
     overlay().hidden=false;document.body.classList.add('cold-war-map-open');
     fitGlobe();
-    document.getElementById('cold-war-map-close').focus();
+    document.getElementById('cold-war-map-close').focus({preventScroll:true});
     setup();
   };
   window.hideColdWarMap=function(){
     clear();window.ColdWarDecorations.reset();overlay().hidden=true;document.body.classList.remove('cold-war-map-open');
-    const button=document.getElementById('cold-war-map-button');if(button)button.focus();
+    const button=document.getElementById('cold-war-map-button');if(button)button.focus({preventScroll:true});
   };
   document.addEventListener('DOMContentLoaded',()=>{
     tooltip().addEventListener('pointerenter',()=>{if(active)window.ColdWarDecorations.hide();});

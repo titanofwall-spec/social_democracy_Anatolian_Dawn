@@ -40,9 +40,8 @@ window.AnatolianScreens = (function() {
       sizeToMenu();
       document.getElementById('mid_panel').appendChild(element);
       document.body.classList.add('game-asset-screen');
-      window.scrollTo(0, 0);
     },
-    focus: function() { active?.back.focus(); },
+    focus: function() { active?.back.focus({preventScroll:true}); },
     close: function(element) {
       if (!active || active.element !== element) return;
       var view = active; active = null;
@@ -57,6 +56,11 @@ window.AnatolianScreens = (function() {
     }
   };
 })();
+
+// Empty-hash menu links are actions, not navigation to the document top.
+document.addEventListener('click', function(event) {
+  if (event.target?.closest?.('a[href="#"]')) event.preventDefault();
+});
 
 (function() {
   var game;
@@ -78,6 +82,20 @@ window.AnatolianScreens = (function() {
     AnatolianCardActions.install(ui.dendryEngine);
     AnatolianNationalCoalition.install(ui.dendryEngine);
     AnatolianCoalitions.install(ui.dendryEngine);
+
+    // Preserve the reader's position instead of Dendry's marker/top scrolling.
+    var beginOutput = ui.beginOutput.bind(ui), outputPositions = [];
+    ui.beginOutput = function() {
+      outputPositions.push({x:window.scrollX,y:window.scrollY});
+      $('html, body').stop(true);
+      return beginOutput.apply(ui, arguments);
+    };
+    ui.endOutput = function() {
+      var position = outputPositions.pop();
+      $('html, body').stop(true);
+      if (position) window.scrollTo(position.x, position.y);
+    };
+
 
     // Preserve hands while the Cyprus calendar owns play; do not draw/play
     // domestic cards or show leadership actions until normal play resumes.
