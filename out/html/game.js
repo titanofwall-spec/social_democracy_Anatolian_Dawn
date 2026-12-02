@@ -1001,8 +1001,35 @@ function getPartyIdeology(party, Q) {
       const entry = getPartyLabelIndex().tooltips.get(name);
       return entry ? getDynamicTooltipContent(name, entry) : name;
   };
-  // TODO: have some code for tabbed sidebar browsing.
+  // Sidebar sections remember player choices across tab changes and redraws.
+  var sidebarDisclosures = new Map(), sidebarGameState;
+  function syncSidebarGame() {
+      var state = dendryUI.dendryEngine.state;
+      if (sidebarGameState === state) return;
+      sidebarGameState = state;
+      sidebarDisclosures.clear();
+      window._sidebarHTML = window._partySidebarHTML = null;
+      ['qualities', 'party_qualities'].forEach(function(id) {
+          delete document.getElementById(id).dataset.sidebarTab;
+      });
+  }
+  function renderSidebar(id, tab, html) {
+      var panel = document.getElementById(id), previousTab = panel.dataset.sidebarTab;
+      function key(tab, section) {
+          return id + ':' + tab + ':' + section.querySelector('summary').textContent.trim();
+      }
+      if (previousTab) panel.querySelectorAll('details.status-disclosure').forEach(function(section) {
+          sidebarDisclosures.set(key(previousTab, section), section.open);
+      });
+      panel.innerHTML = html;
+      panel.dataset.sidebarTab = tab;
+      panel.querySelectorAll('details.status-disclosure').forEach(function(section) {
+          var saved = sidebarDisclosures.get(key(tab, section));
+          section.open = saved === undefined ? true : saved;
+      });
+  }
   window.updateSidebar = function() {
+      syncSidebarGame();
       var scene = dendryUI.game.scenes[window.statusTab];
       var baseStatus = dendryUI.game.scenes.status;
       dendryUI.dendryEngine._runActions(baseStatus.onArrival);
@@ -1010,18 +1037,19 @@ function getPartyIdeology(party, Q) {
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       var html = dendryUI.contentToHTML.convert(displayContent);
       if (window._sidebarHTML !== html) {
-          $('#qualities').html(html);
+          renderSidebar('qualities', window.statusTab, html);
           if (window.AnatolianSenate) AnatolianSenate.renderSidebar(document.getElementById('qualities'), dendryUI.dendryEngine.state.qualities);
           window._sidebarHTML = html;
       }
   };
 
   window.updatePartySidebar = function() {
+      syncSidebarGame();
       var newTab = window.statusTabRight || 'status.the_party';
       var scene = dendryUI.game.scenes[newTab];
       if (!scene) return;
       if (!dendryUI.dendryEngine._runPredicate(scene.viewIf, true)) {
-          $('#party_qualities').html('<p>This tab is not currently available.</p>');
+          renderSidebar('party_qualities', newTab, '<p>This tab is not currently available.</p>');
           window._partySidebarHTML = null;
           return;
       }
@@ -1029,7 +1057,7 @@ function getPartyIdeology(party, Q) {
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       var html = dendryUI.contentToHTML.convert(displayContent);
       if (window._partySidebarHTML !== html) {
-          $('#party_qualities').html(html);
+          renderSidebar('party_qualities', newTab, html);
           window._partySidebarHTML = html;
       }
       // Render d3 parliament diagram after DOM update, only when the party tab is active

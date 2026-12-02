@@ -16022,7 +16022,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Party Leaderships</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Party Leaderships</h1></summary>"
               },
               ""
             ]
@@ -16207,7 +16207,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>TBMM</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>TBMM</h1></summary>"
               },
               ""
             ]
@@ -16267,7 +16267,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Union Relations</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Union Relations</h1></summary>"
               },
               ""
             ]
@@ -22894,7 +22894,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Paramilitaries</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Paramilitaries</h1></summary>"
               },
               ""
             ]
@@ -27593,7 +27593,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><strong>Detailed results for each demographic</strong></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><strong>Detailed results for each demographic</strong></summary>"
               },
               ""
             ]
@@ -37263,7 +37263,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Party Quarters</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Party Quarters</h1></summary>"
               },
               ""
             ]
@@ -37977,7 +37977,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Internal Factions of the CHP</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Internal Factions of the CHP</h1></summary>"
               },
               ""
             ]
@@ -41226,7 +41226,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>The Kurdish Issue</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>The Kurdish Issue</h1></summary>"
               },
               ""
             ]
@@ -44389,7 +44389,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<details class=\"status-disclosure\"><summary><h1>Government</h1></summary>"
+                "content": "<details class=\"status-disclosure\" open><summary><h1>Government</h1></summary>"
               },
               ""
             ]
