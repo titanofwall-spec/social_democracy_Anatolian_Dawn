@@ -69,7 +69,37 @@ function loadRasterMap(){
   const scale=1675/w,active=regions.filter(r=>r.area);
   for(const r of active){r.path=regionPath(labels,w,h,r,scale);r.center=r.center.map(v=>(v+.5)*scale);if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}}
   const missing=P.data.provinces.filter(p=>!rasterCenters.has(p.id));if(missing.length)throw Error('Missing province colors: '+missing.map(p=>p.name).join(', '));
-  rasterGeometry={width:1675,height:h*scale,regions:active,sourceWidth:w,sourceHeight:h};mapMarkup=null;return rasterGeometry;
+  // Trace the union of Turkey's provinces, so shared provincial edges never get a national stroke.
+  const turkey=new Uint8Array(labels.length),provinceCount=P.data.provinces.length;
+  for(let p=0;p<labels.length;p++)turkey[p]=labels[p]>0&&labels[p]<=provinceCount?1:0;
+  // Close narrow water channels before tracing. Rivers must
+  // not turn into international borders; broad sea areas keep their coastline.
+  const horizontal=new Uint8Array(turkey.length),sealed=new Uint8Array(turkey.length),radius=3;
+  function waterChannelPass(source,target,across,expand){
+   const lines=across?h:w,length=across?w:h,step=across?1:w;
+   for(let line=0;line<lines;line++){
+    const start=across?line*w:line;let count=0;
+    for(let k=0;k<=radius&&k<length;k++)count+=source[start+k*step];
+    for(let k=0;k<length;k++){
+     const size=Math.min(length-1,k+radius)-Math.max(0,k-radius)+1;
+     target[start+k*step]=expand?(count>0?1:0):(count===size?1:0);
+     if(k-radius>=0)count-=source[start+(k-radius)*step];
+     if(k+radius+1<length)count+=source[start+(k+radius+1)*step];
+    }
+   }
+  }
+  waterChannelPass(turkey,horizontal,true,true);waterChannelPass(horizontal,sealed,false,true);
+  waterChannelPass(sealed,horizontal,true,false);waterChannelPass(horizontal,sealed,false,false);
+  for(let p=0;p<turkey.length;p++)if(sealed[p]&&!labels[p])turkey[p]=1;
+  head=0;tail=0;
+  function outside(p){if(turkey[p]===0){turkey[p]=2;queue[tail++]=p;}}
+  for(let x=0;x<w;x++){outside(x);outside((h-1)*w+x);}
+  for(let y=0;y<h;y++){outside(y*w);outside(y*w+w-1);}
+  while(head<tail){const p=queue[head++],x=p%w;for(const n of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w])if(n>=0&&n<turkey.length)outside(n);}
+  // Interior lakes retain their normal map borders, rather than the national outline.
+  for(let p=0;p<turkey.length;p++)turkey[p]=turkey[p]===2?0:1;
+  const turkeyOutline=regionPath(turkey,w,h,{index:1,left:0,right:w-1,top:0,bottom:h-1},scale);
+  rasterGeometry={width:1675,height:h*scale,regions:active,turkeyOutline,sourceWidth:w,sourceHeight:h};mapMarkup=null;return rasterGeometry;
  }).catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
 }
 root.AnatolianProvinceRaster={load:loadRasterMap,assets:rasterAssets,colorIds:provinceColorIds};
@@ -195,13 +225,17 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
  const uid='atlas-'+(++atlasSerial),paths=[...svg.querySelectorAll('[data-province]')];
  // Additional sea space leaves room for geographic labels without changing any path.
  const raster=svg.dataset.raster==='true',home=raster?{x:0,y:0,w:rasterGeometry.width,h:rasterGeometry.height}:{x:-85,y:-75,w:1845,h:865};
+ if(raster)canvas.style.setProperty('--map-border','#000');
   svg.setAttribute('viewBox',`${home.x} ${home.y} ${home.w} ${home.h}`);
  const defs=atlasNode('defs');defs.innerHTML=`<filter id="${uid}-shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#283c41" flood-opacity=".22"/></filter><linearGradient id="${uid}-ink" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".055"/><stop offset="1" stop-color="#30291d" stop-opacity=".035"/></linearGradient>`;svg.prepend(defs);
  const viewport=atlasNode('g',{class:'atlas-geography'});while(defs.nextSibling)viewport.append(defs.nextSibling);svg.append(viewport);
  const silhouette=atlasNode('g',{class:'atlas-silhouette',filter:`url(#${uid}-shadow)`,'aria-hidden':'true'}),shade=atlasNode('g',{class:'atlas-ink','aria-hidden':'true'});
  for(const path of raster?[]:paths){for(const [group,attrs] of [[silhouette,{fill:'#526366',stroke:'#526366','stroke-width':'3'}],[shade,{fill:`url(#${uid}-ink)`}]]){const copy=atlasNode('path',{d:path.getAttribute('d'),...attrs});group.append(copy);}}
  if(!raster){viewport.prepend(silhouette);viewport.append(shade);}
- if(raster)viewport.append(atlasNode('image',{class:'atlas-raster-physical',href:rasterAssets.physical,x:0,y:0,width:home.w,height:home.h,'pointer-events':'none'}));
+ if(raster){
+  viewport.append(atlasNode('image',{class:'atlas-raster-physical',href:rasterAssets.physical,x:0,y:0,width:home.w,height:home.h,'pointer-events':'none'}));
+  viewport.append(atlasNode('path',{class:'atlas-turkey-outline',d:rasterGeometry.turkeyOutline,'aria-hidden':'true','pointer-events':'none'}));
+ }
  const physHover=atlasNode('g',{class:'atlas-physical-hover','aria-hidden':'true','pointer-events':'none'});viewport.append(physHover);
   viewport.append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
   let hoverId=null;

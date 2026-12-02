@@ -12,6 +12,17 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
  assert.deepEqual(await page.locator('.province-map-settings [data-atlas-mode]').evaluateAll(a=>a.map(n=>n.dataset.atlasMode)),['vanilla','physical']);
  const initial=await page.evaluate(async()=>{
   const g=await AnatolianProvinceRaster.load(),svg=document.querySelector('#province-election-overlay svg[data-raster]');
+  const outline=svg.querySelector('.atlas-turkey-outline');
+  assertOutline();
+  function assertOutline(){
+   if(!outline||svg.querySelectorAll('.atlas-turkey-outline').length!==1)throw Error('Missing national outline');
+   if(getComputedStyle(outline).stroke!=='rgb(0, 0, 0)'||getComputedStyle(outline).pointerEvents!=='none')throw Error('Incorrect outline styling');
+   if(outline.isPointInStroke(new DOMPoint(1000*1675/3115,450*1675/3115)))throw Error('A river is incorrectly included in the national outline');
+   const provinceStyle=getComputedStyle(svg.querySelector('[data-province]'));if(provinceStyle.stroke!=='rgb(0, 0, 0)'||parseFloat(provinceStyle.strokeWidth)!==.8)throw Error('Province boundaries must be black at their original width');
+   const ankara=g.regions.find(r=>r.id==='ankara'),eskisehir=g.regions.find(r=>r.id==='eskisehir'),points=new Set(ankara.path.split(/[MLZ]/).filter(Boolean));
+   const shared=eskisehir.path.split(/[MLZ]/).filter(p=>points.has(p));
+   if(!shared.length||shared.every(p=>outline.isPointInStroke(new DOMPoint(...p.split(' ').map(Number)))))throw Error('National outline incorrectly follows internal provincial borders');
+  }
   for(const r of g.regions){const el=[...svg.querySelectorAll('[data-province],[data-country]')].find(p=>(p.dataset.province||p.dataset.country)===r.id);if(!el||!el.isPointInFill(new DOMPoint(...r.center)))throw Error('Incorrect region center: '+r.id);}
   return {state:JSON.stringify(dendryUI.dendryEngine.state.qualities),colors:[...svg.querySelectorAll('[data-province]')].map(p=>p.style.fill),paths:[...svg.querySelectorAll('[data-province]')].map(p=>p.getAttribute('d')),provinceIds:g.regions.filter(r=>!r.country).map(r=>r.id),countries:g.regions.filter(r=>r.country).map(r=>r.id),view:svg.getAttribute('viewBox')};
  });

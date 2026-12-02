@@ -162,3 +162,5 @@
 .province-country-tooltip strong{display:block;margin-bottom:5px}
 
 .province-map-canvas svg[data-raster] .atlas-sea{fill:#a9c2d0;stroke:#061b2a;stroke-width:1.5;paint-order:stroke fill}
+
+.province-map-canvas .atlas-turkey-outline{fill:none;stroke:#000;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
