@@ -6,47 +6,57 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
  browser=await chromium.launch({headless:true,...(process.env.ATLAS_CHROME?{executablePath:process.env.ATLAS_CHROME}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
  await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');await page.waitForFunction(()=>window.dendryUI);
- await page.evaluate(()=>{const e=dendryUI.dendryEngine;dendryUI.animate=false;dendryUI.fade_time=0;jQuery.fx.off=true;e.beginGame([1,2,3,4,5]);e.goToScene('root.start');e.goToScene('root.start_main');openProvinceElectionMap();});
- const map=page.locator('#province-election-overlay .province-map-canvas'),svg=map.locator('svg');await page.waitForTimeout(150);
- assert.equal(await map.locator('[data-province]').evaluateAll(a=>new Set(a.map(p=>p.dataset.province)).size),67);
- const initial=await page.evaluate(()=>{const paths=[...document.querySelectorAll('#province-election-overlay [data-province]')];return {state:JSON.stringify(dendryUI.dendryEngine.state.qualities),colors:paths.map(p=>p.style.fill),paths:paths.map(p=>p.getAttribute('d')),view:document.querySelector('#province-election-overlay .province-map-canvas svg').getAttribute('viewBox')};});
- for(const id of ['istanbul','kocaeli','ankara','izmir']){const region=map.locator(`[data-province="${id}"]`).first(),hit=await region.evaluate(p=>{const b=p.getBBox();for(let y=b.y;y<b.y+b.height;y+=2)for(let x=b.x;x<b.x+b.width;x+=2){const pt=new DOMPoint(x,y);if(p.isPointInFill(pt)){const screen=pt.matrixTransform(p.getScreenCTM());return {x:screen.x,y:screen.y};}}});assert(hit,id+' has an interactive fill');await page.mouse.move(hit.x,hit.y);await page.waitForTimeout(120);assert(await region.evaluate(p=>p.matches(':hover')),id+' pointer hover');assert(await region.evaluate(p=>parseFloat(getComputedStyle(p).strokeWidth)>=1.7),id+' hover border');assert(await region.locator('title').textContent());}
- await page.evaluate(()=>setPhysicalMapOverlay(true,false));assert.equal(await map.locator('.turkey-physical-overlay').evaluate(p=>getComputedStyle(p).display),'inline');await page.evaluate(()=>setPhysicalMapOverlay(false,false));
- // Every province must open its original results panel using the keyboard.
- for(const id of await map.locator('[data-province]').evaluateAll(a=>[...new Set(a.map(p=>p.dataset.province))])){const p=map.locator(`[data-province="${id}"]`).first();await p.focus();await p.press('Enter');assert.equal(await page.locator('.province-detail').count(),1,id);await page.keyboard.press('Escape');assert(await p.evaluate(p=>p.classList.contains('atlas-selected')),id);}
- const margin=page.locator('#province-election-overlay [data-atlas="margin"]');await margin.check();assert.notDeepEqual(await map.locator('[data-province]').evaluateAll(a=>a.map(p=>p.style.fill)),initial.colors);
- // Raw first/second ballot margin: ties are light, 30 pp is full original ink.
- const testPath=map.locator('[data-province="ankara"]').first();await testPath.evaluate(p=>p.atlasVotes={a:50,b:50});await margin.uncheck();await margin.check();const tied=await testPath.evaluate(p=>p.style.fill);await testPath.evaluate(p=>p.atlasVotes={a:65,b:35});await margin.uncheck();await margin.check();assert.equal(await testPath.evaluate(p=>p.style.fill),await testPath.evaluate(p=>{const el=document.createElement('span');el.style.color=p.atlasColor;return el.style.color;}));assert.notEqual(tied,await testPath.evaluate(p=>p.style.fill));await margin.uncheck();
- assert.deepEqual(await map.locator('[data-province]').evaluateAll(a=>a.map(p=>p.style.fill)),initial.colors);
- assert.equal(await page.evaluate(()=>JSON.stringify(dendryUI.dendryEngine.state.qualities)),initial.state);
- await page.locator('#province-election-overlay [data-atlas="labels"]').check();await page.waitForTimeout(100);
- async function labels(){return page.locator('#province-election-overlay .atlas-labels text').evaluateAll(a=>a.filter(p=>getComputedStyle(p).display!=='none').map(p=>{const b=p.getBoundingClientRect();return {name:p.textContent,x:b.x,y:b.y,r:b.right,b:b.bottom};}));}
- let visible=await labels();for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){const a=visible[i],b=visible[j];assert(!(a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y),'Labels overlap: '+a.name+' / '+b.name);}
- await page.locator('#province-election-overlay [data-atlas="labels"]').uncheck();visible=await labels();for(const name of ['İstanbul','Ankara','İzmir','Bursa','Adana','Diyarbakır'])assert(visible.some(p=>p.name===name),'Missing major city '+name);
- const box=await svg.boundingBox(),cursor={x:box.x+box.width*.37,y:box.y+box.height*.45};await page.mouse.move(cursor.x,cursor.y);
- const world=()=>svg.evaluate((s,c)=>{const p=new DOMPoint(c.x,c.y).matrixTransform(s.getScreenCTM().inverse());return {x:p.x,y:p.y};},cursor);
- const before=await world();await page.mouse.wheel(0,-250);await page.waitForTimeout(250);const after=await world();assert(Math.abs(after.x-before.x)<1&&Math.abs(after.y-before.y)<1,'Zoom must anchor cursor');
- const zoomed=await svg.getAttribute('viewBox');assert.notEqual(zoomed,initial.view);
- await page.mouse.down();await page.mouse.move(cursor.x+100,cursor.y+30,{steps:8});await page.mouse.up();await page.waitForTimeout(100);assert.notEqual(await svg.getAttribute('viewBox'),zoomed);assert.equal(await page.locator('.province-detail').count(),0,'Dragging must not select');
- await page.locator('#province-election-overlay [data-atlas="reset"]').click();await page.waitForTimeout(250);assert.equal(await svg.getAttribute('viewBox'),initial.view);
- // Genuine pointer click after a pan still opens details and retains gold selection.
- const hit=await testPath.evaluate(p=>{const center=AnatolianProvinces.data.provinces.find(p=>p.id==='ankara').center;const hit=new DOMPoint(...center).matrixTransform(p.getScreenCTM());return {x:hit.x,y:hit.y};});await page.mouse.click(hit.x,hit.y);assert.equal(await page.locator('.province-detail').count(),1);
- await page.keyboard.press('Escape');
- // Real archived general/local elections keep their snapshots immutable under presentation changes.
- await page.evaluate(()=>{const Q=dendryUI.dendryEngine.state.qualities;Q.year=1973;Q.month=10;AnatolianProvinces.applyElection(Q,'general');AnatolianProvinces.applyElection(Q,'local');AnatolianSenate.elect(Q,AnatolianSenate.schedule[0]);});
- await page.keyboard.press('Escape');await page.evaluate(()=>openProvinceElectionMap());
- for(const kind of ['General','Local']){const tab=page.locator('.province-election-tab:not(:disabled)').filter({hasText:kind}).first();await tab.click();const saved=await page.evaluate(()=>JSON.stringify(dendryUI.dendryEngine.state.qualities.province_election_history));await margin.check();await margin.uncheck();assert.equal(await page.evaluate(()=>JSON.stringify(dendryUI.dendryEngine.state.qualities.province_election_history)),saved);assert.equal(await map.locator('[data-province][tabindex="0"]').evaluateAll(a=>new Set(a.map(p=>p.dataset.province)).size),67);}
- await page.evaluate(()=>{const host=document.createElement('div');host.className='election-results-map';host.dataset.electionKind='local';document.body.append(host);renderElectionResultMap('local');});assert.equal(await page.locator('.election-results-map .atlas-controls').count(),1);
- assert.equal(await page.locator('.election-results-map [data-atlas="margin"]').count(),1);
- await page.locator('.province-election-tab:not(:disabled)').filter({hasText:'Senate'}).first().click();const voters=await page.evaluate(()=>dendryUI.dendryEngine.state.qualities.province_election_history.find(s=>s.kind==='senate').provinces.length);assert.equal(await map.locator('[data-province][tabindex="0"]').evaluateAll(a=>new Set(a.map(p=>p.dataset.province)).size),voters);await margin.check();await margin.uncheck();
- await page.evaluate(()=>{const host=document.createElement('div');host.className='municipal-control-map';document.body.append(host);renderMunicipalControlMap();});assert.equal(await page.locator('.municipal-control-map [data-atlas="reset"]').count(),1);assert.equal(await page.locator('.municipal-control-map [data-atlas="margin"]').count(),0);
- await page.locator('.province-current').click();assert.equal(await page.evaluate(()=>{const original=new DOMParser().parseFromString(AnatolianProvinces.data.svg,'image/svg+xml');const now=document.querySelector('#province-election-overlay .province-map-canvas');return JSON.stringify([...original.querySelectorAll('[data-province]')].map(p=>p.getAttribute('d')))===JSON.stringify([...now.querySelectorAll('[data-province]')].map(p=>p.getAttribute('d')));}),true);
- await page.waitForTimeout(200);visible=await labels();for(const name of ['Black Sea','Aegean Sea','Mediterranean Sea'])assert(visible.some(p=>p.name===name),'Missing sea '+name);
- if(process.env.ATLAS_SCREENSHOT)await page.screenshot({path:process.env.ATLAS_SCREENSHOT.replace('.png','-desktop.png'),fullPage:false});
- const seaPoint=await svg.evaluate(s=>{const p=new DOMPoint(210,160).matrixTransform(s.getScreenCTM());return {x:p.x,y:p.y};});await page.mouse.move(seaPoint.x,seaPoint.y);for(let i=0;i<10;i++){await page.mouse.wheel(0,-100);await page.waitForTimeout(30);}await page.waitForTimeout(300);visible=await labels();assert(visible.some(p=>p.name==='Sea of Marmara'),'Marmara should become readable at close zoom');
- const limit=(await svg.getAttribute('viewBox')).split(' ').map(Number);assert(limit[2]>=1845/6-.01,'Maximum zoom');assert(limit[0]>=-85&&limit[1]>=-75,'Pan bounds');await page.locator('#province-election-overlay [data-atlas="reset"]').click();await page.waitForTimeout(300);
- await page.setViewportSize({width:600,height:900});await page.waitForTimeout(200);assert(await svg.isVisible());
+ await page.evaluate(()=>{HTMLMediaElement.prototype.play=()=>Promise.resolve();const e=dendryUI.dendryEngine;dendryUI.animate=false;dendryUI.fade_time=0;jQuery.fx.off=true;e.beginGame([1,2,3,4,5]);e.goToScene('root.start');e.goToScene('root.start_main');openProvinceElectionMap();});
+ const map=page.locator('#province-election-overlay .province-map-canvas'),svg=map.locator('svg[data-raster]');
+ await page.waitForFunction(()=>document.querySelectorAll('#province-election-overlay svg[data-raster] [data-province]').length===67,{},{timeout:60000});
+ assert.deepEqual(await page.locator('.province-map-settings [data-atlas-mode]').evaluateAll(a=>a.map(n=>n.dataset.atlasMode)),['vanilla','physical']);
+ const initial=await page.evaluate(async()=>{
+  const g=await AnatolianProvinceRaster.load(),svg=document.querySelector('#province-election-overlay svg[data-raster]');
+  for(const r of g.regions){const el=[...svg.querySelectorAll('[data-province],[data-country]')].find(p=>(p.dataset.province||p.dataset.country)===r.id);if(!el||!el.isPointInFill(new DOMPoint(...r.center)))throw Error('Incorrect region center: '+r.id);}
+  return {state:JSON.stringify(dendryUI.dendryEngine.state.qualities),colors:[...svg.querySelectorAll('[data-province]')].map(p=>p.style.fill),paths:[...svg.querySelectorAll('[data-province]')].map(p=>p.getAttribute('d')),provinceIds:g.regions.filter(r=>!r.country).map(r=>r.id),countries:g.regions.filter(r=>r.country).map(r=>r.id),view:svg.getAttribute('viewBox')};
+ });
+ assert.equal(new Set(initial.provinceIds).size,67);
+ assert.deepEqual(initial.countries.slice().sort(),['Bulgaria','Cyprus','Greece','Iran','Iraq','Lebanon','Soviet Union','Syria','United Kingdom'].sort());
+ assert(!await map.locator('image').evaluateAll(a=>a.some(i=>i.getAttribute('href').includes('poll-map-ids'))),'ID colors must remain offscreen');
+ // Every original province panel keeps its votes and demographic model.
+ for(const id of initial.provinceIds){
+  const region=map.locator(`[data-province="${id}"]`);await region.focus();await region.press('Enter');
+  assert.equal(await page.locator('.province-detail').count(),1,id);assert(await page.locator('.province-detail').textContent().then(t=>t.includes('Population and demographics')&&t.includes('Voting preferences by demographic')),id);
+  await page.keyboard.press('Escape');assert(await region.evaluate(p=>p.classList.contains('atlas-selected')),id);
+ }
+ // Both disputed pairs in the first ID map must now be independently recognized.
+ for(const id of ['eskisehir','erzincan'])assert(await map.locator(`[data-province="${id}"] title`).textContent());
+ for(const name of initial.countries){
+  const region=map.locator(`[data-country="${name}"]`);await region.focus();
+  const tip=page.locator('.province-country-tooltip');await tip.waitFor({state:'visible'});
+  assert.equal(await tip.locator('strong').textContent(),name);
+  const expected=await page.evaluate(name=>{const el=document.createElement('div');ColdWarGovernments.render(name,el);return el.textContent;},name);
+  assert.equal(await tip.textContent(),expected,name+' shares the Cold War government tooltip');await region.evaluate(el=>el.blur());
+ }
+ const physical=page.locator('[data-atlas-mode="physical"]'),vanilla=page.locator('[data-atlas-mode="vanilla"]'),margin=page.locator('[data-atlas="margin"]'),labels=page.locator('[data-atlas="labels"]');
+ assert.equal(await map.locator('.atlas-raster-physical').evaluate(p=>getComputedStyle(p).display),'none');
+ await physical.click();assert.equal(await map.locator('.atlas-raster-physical').evaluate(p=>getComputedStyle(p).display),'inline');
  assert.deepEqual(await map.locator('[data-province]').evaluateAll(a=>a.map(p=>p.getAttribute('d'))),initial.paths);
- if(process.env.ATLAS_SCREENSHOT)await page.screenshot({path:process.env.ATLAS_SCREENSHOT,fullPage:false});assert.deepEqual(errors,[]);
- console.log('PASS atlas browser: 67 selections, unchanged geometry/state/colors, margin endpoints, city labels/collisions, cursor zoom, pan/reset, historical modes, inline rendering and responsive layout.');
- }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
+ await margin.click();assert.notDeepEqual(await map.locator('[data-province]').evaluateAll(a=>a.map(p=>p.style.fill)),initial.colors);
+ await vanilla.click();assert.equal(await map.locator('.atlas-raster-physical').evaluate(p=>getComputedStyle(p).display),'none');
+ await margin.click();assert.deepEqual(await map.locator('[data-province]').evaluateAll(a=>a.map(p=>p.style.fill)),initial.colors);
+ await labels.click();await page.waitForTimeout(100);
+ assert.equal(await map.locator('.atlas-city').evaluateAll(a=>a.filter(p=>getComputedStyle(p).display!=='none').length),67);
+ await labels.click();
+ for(const mode of ['circular','ball']){await page.locator(`[data-atlas-seat="${mode}"]`).click();const counts=await map.locator('[data-seat-province]').evaluateAll(a=>a.map(p=>Number(p.dataset.seatTotal)));assert.equal(counts.reduce((a,b)=>a+b,0),450);assert.equal(counts.length,67);}
+ await page.locator('[data-atlas-seat="none"]').click();assert.equal(await map.locator('[data-seat-province]').count(),0);
+ assert.equal(await page.evaluate(()=>JSON.stringify(dendryUI.dendryEngine.state.qualities)),initial.state,'Map presentation must not modify campaign state');
+ // Historical maps must use the election date for surrounding governments.
+ await page.evaluate(()=>{const q=dendryUI.dendryEngine.state.qualities,s=JSON.parse(JSON.stringify(AnatolianProvinces.compute(q,true)));s.kind='general';s.year=1973;s.month=10;s.week=2;q.province_election_history.push(s);});
+ await page.keyboard.press('Escape');await page.evaluate(()=>openProvinceElectionMap());
+ await page.locator('.province-election-tab').filter({hasText:'1973 General'}).click();
+ await map.locator('[data-country="Iran"]').focus();
+ assert.equal(await page.locator('.province-country-tooltip').textContent(),await page.evaluate(()=>{const el=document.createElement('div');ColdWarGovernments.render('Iran',el,'1973-10-16');return el.textContent;}));
+ await map.locator('[data-country="Iran"]').evaluate(el=>el.blur());
+ for(const width of [1440,768,390]){
+  await page.setViewportSize({width,height:1050});await page.waitForTimeout(100);
+  const bounds=await svg.boundingBox();assert(bounds.width>0);assert(bounds.x>=0&&bounds.x+bounds.width<=width+1,'Map fits viewport '+width);
+  assert.equal(await svg.getAttribute('viewBox'),initial.view,'Map geometry is fixed across viewport sizes');
+ }
+ assert.deepEqual(errors,[]);console.log('PASS: aligned PNG atlas, all 67 province panels, nine Cold War country tooltips, history dates, margins, labels, seat modes, responsive fit and immutable campaign state.');
+}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

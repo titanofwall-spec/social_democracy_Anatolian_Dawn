@@ -116,8 +116,7 @@
       ? 'Liberal Party (Social Liberalism)' : period?.government;
     return {head_of_state:text(period?.head_of_state),head_of_government:text(period?.head_of_government),parties:describeGovernment(government)};
   }
-  function render(name,tip){
-    const today = date();
+  function render(name,tip,today=date()){
     const historicalKey = name + ':' + today;
     const isTurkey = normal(name) === 'turkey';
     if (!isTurkey && tip.dataset.governmentKey === historicalKey) return;

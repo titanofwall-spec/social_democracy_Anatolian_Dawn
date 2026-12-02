@@ -122,7 +122,7 @@
 .atlas-customization-group+.atlas-customization-group{margin-top:7px}
 .atlas-customization-label{font-size:11px;line-height:1.3;font-weight:bold;letter-spacing:.035em;text-transform:uppercase;color:var(--text-color);opacity:.76;margin-bottom:4px}
 .atlas-customization-options{display:grid;gap:4px;min-width:0}
-.atlas-customization-appearance{grid-template-columns:repeat(4,minmax(0,1fr))}
+.atlas-customization-appearance{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-customization-details{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-customization-seats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .province-map-window .atlas-customization-options button{min-width:0;min-height:30px;padding:5px 6px;border:1px solid var(--border-color);border-radius:0;background:var(--content-bg-color);color:var(--text-color);font:inherit;font-size:13px;line-height:1.15;text-align:center;cursor:pointer;white-space:normal;overflow-wrap:break-word}
@@ -150,3 +150,15 @@
 /* The provincial breakdown is portalled outside the scroll-clipped dialog. */
 .province-detail .province-vote-fixed>.province-group-tip{display:none!important}
 .province-group-tip.province-group-tip-portal{position:fixed!important;left:0;top:0;right:auto!important;bottom:auto!important;z-index:2147483650!important;display:none;pointer-events:none;max-width:min(290px,calc(100vw - 24px));max-height:min(300px,calc(100vh - 24px));overflow:hidden;box-sizing:border-box}
+
+/* PNG atlas layers share one coordinate system; the color-ID image is never displayed. */
+.province-map-canvas .atlas-raster-physical{display:none;opacity:.65;mix-blend-mode:multiply;pointer-events:none}
+.province-map-canvas.atlas-mode-physical .atlas-raster-physical{display:inline}
+.province-map-canvas :where(svg[data-raster]) [data-province],.province-map-canvas .atlas-country{stroke:#555b59;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.province-map-canvas .atlas-country{cursor:help}
+.province-map-canvas .atlas-country:hover,.province-map-canvas .atlas-country:focus{stroke:#c18a28;stroke-width:1.4;outline:none}
+.province-country-tooltip{position:fixed!important;z-index:2147483550!important;pointer-events:none;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:12px;line-height:1.35;background:var(--tooltip-bg-color);color:var(--text-color);border:1px solid var(--tooltip-border-color);box-shadow:3px 3px 8px #0005;font:inherit}
+.province-country-tooltip[hidden]{display:none!important}
+.province-country-tooltip strong{display:block;margin-bottom:5px}
+
+.province-map-canvas svg[data-raster] .atlas-sea{fill:#a9c2d0;stroke:#061b2a;stroke-width:1.5;paint-order:stroke fill}
