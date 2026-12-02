@@ -27,7 +27,8 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
  // Both disputed pairs in the first ID map must now be independently recognized.
  for(const id of ['eskisehir','erzincan'])assert(await map.locator(`[data-province="${id}"] title`).textContent());
  for(const name of initial.countries){
-  const region=map.locator(`[data-country="${name}"]`);await region.focus();
+  const region=map.locator(`[data-country="${name}"]`);
+  assert.equal(await region.getAttribute('fill'),await page.evaluate(name=>ColdWarGovernmentData.countries.find(c=>c.name===name).display_color,name),name+' shares its Cold War display color');await region.focus();
   const tip=page.locator('.province-country-tooltip');await tip.waitFor({state:'visible'});
   assert.equal(await tip.locator('strong').textContent(),name);
   const expected=await page.evaluate(name=>{const el=document.createElement('div');ColdWarGovernments.render(name,el);return el.textContent;},name);

@@ -392,9 +392,10 @@ function turkeyMapSvg(raster=true){
  if(!rasterGeometry)return '<svg role="group" aria-label="Loading province map"></svg>';
  if(mapMarkup)return mapMarkup;
  const {width,height,regions}=rasterGeometry;
+ const countryColors=new Map((root.ColdWarGovernmentData?.countries||[]).map(c=>[c.name,c.display_color]));
  mapMarkup='<svg xmlns="'+atlasNS+'" data-raster="true" style="isolation:isolate" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="Turkey provinces and neighboring countries">'+
  '<image href="'+rasterAssets.sea+'" width="'+width+'" height="'+height+'" pointer-events="none"/><image href="'+rasterAssets.base+'" width="'+width+'" height="'+height+'" pointer-events="none"/>'+
- regions.map(r=>'<path '+(r.country?'data-country="'+esc(r.name)+'" class="atlas-country" fill="#c9cbc4"':'data-province="'+r.id+'"')+' d="'+r.path+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"/>').join('')+'</svg>';
+ regions.map(r=>'<path '+(r.country?'data-country="'+esc(r.name)+'" class="atlas-country" fill="'+esc(countryColors.get(r.name)||P.colors.other)+'"':'data-province="'+r.id+'"')+' d="'+r.path+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"/>').join('')+'</svg>';
  return mapMarkup;
 }
 function parliament(){return '<svg class="province-parliament" viewBox="0 0 500 250" role="img" aria-label="TBMM seat distribution"></svg>';}
