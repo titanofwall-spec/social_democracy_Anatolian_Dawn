@@ -152,9 +152,9 @@
 .province-group-tip.province-group-tip-portal{position:fixed!important;left:0;top:0;right:auto!important;bottom:auto!important;z-index:2147483650!important;display:none;pointer-events:none;max-width:min(290px,calc(100vw - 24px));max-height:min(300px,calc(100vh - 24px));overflow:hidden;box-sizing:border-box}
 
 /* PNG atlas layers share one coordinate system; the color-ID image is never displayed. */
-.province-map-canvas .atlas-raster-physical{display:none;opacity:.65;mix-blend-mode:multiply;pointer-events:none}
+.province-map-canvas .atlas-raster-physical{display:none;opacity:.65;filter:contrast(200%);mix-blend-mode:multiply;pointer-events:none}
 .province-map-canvas.atlas-mode-physical .atlas-raster-physical{display:inline}
-.province-map-canvas :where(svg[data-raster]) [data-province],.province-map-canvas .atlas-country{stroke:#555b59;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.province-map-canvas :where(svg[data-raster]) [data-province],.province-map-canvas .atlas-country{stroke:#000;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .province-map-canvas .atlas-country{cursor:help}
 .province-map-canvas .atlas-country:hover,.province-map-canvas .atlas-country:focus{stroke:#c18a28;stroke-width:1.4;outline:none}
 .province-country-tooltip{position:fixed!important;z-index:2147483550!important;pointer-events:none;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:12px;line-height:1.35;background:var(--tooltip-bg-color);color:var(--text-color);border:1px solid var(--tooltip-border-color);box-shadow:3px 3px 8px #0005;font:inherit}
@@ -164,3 +164,9 @@
 .province-map-canvas svg[data-raster] .atlas-sea{fill:#a9c2d0;stroke:#061b2a;stroke-width:1.5;paint-order:stroke fill}
 
 .province-map-canvas .atlas-turkey-outline{fill:none;stroke:#000;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* Interaction strokes use the external edge, not river cutouts in the fill mask. */
+.province-map-canvas svg[data-raster] [data-province]:is(:hover,:focus,.atlas-selected){stroke:var(--map-border,#000);stroke-width:var(--map-border-width,.8)}
+.province-map-canvas svg[data-raster] .atlas-country:is(:hover,:focus){stroke:#000;stroke-width:.6}
+.province-map-canvas .atlas-region-hover{pointer-events:none}
+.province-map-canvas .atlas-region-hover path{fill:none;stroke:#e8cc84;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}

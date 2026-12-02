@@ -23,7 +23,7 @@ function countryTooltipAt(name,event,path){
  countryTooltip.style.left=Math.max(8,Math.min(x+16,innerWidth-countryTooltip.offsetWidth-8))+'px';
  countryTooltip.style.top=Math.max(8,Math.min(y+16,innerHeight-countryTooltip.offsetHeight-8))+'px';
 }
-function regionPath(labels,w,h,region,scale){
+function regionPath(labels,w,h,region,scale,offsetX=0,offsetY=0){
  const stride=w+1,edges=new Map();
  function edge(a,b){const values=edges.get(a);if(values)values.push(b);else edges.set(a,[b]);}
  for(let y=region.top;y<=region.bottom;y++)for(let x=region.left;x<=region.right;x++){
@@ -37,12 +37,43 @@ function regionPath(labels,w,h,region,scale){
  while(edges.size){
   const start=edges.keys().next().value;let at=start,previousDirection=null;const points=[];
   do{const list=edges.get(at);if(!list)break;const next=list.pop();if(!list.length)edges.delete(at);const direction=next-at;
-   if(direction!==previousDirection){points.push([(at%stride)*scale,Math.floor(at/stride)*scale]);previousDirection=direction;}
+   if(direction!==previousDirection){points.push([(at%stride+offsetX)*scale,(Math.floor(at/stride)+offsetY)*scale]);previousDirection=direction;}
    at=next;
   }while(at!==start);
   if(points.length>=3)paths.push('M'+points.map(p=>p.map(v=>+v.toFixed(2)).join(' ')).join('L')+'Z');
  }
  return paths.join('');
+}
+function outerRegionPath(labels,w,h,region,scale,belongs){
+ const left=Math.max(0,region.left-4),top=Math.max(0,region.top-4),right=Math.min(w-1,region.right+4),bottom=Math.min(h-1,region.bottom+4);
+ const mw=right-left+1,mh=bottom-top+1,source=new Uint16Array(mw*mh),mask=new Uint8Array(source.length);
+ for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const i=y*mw+x;source[i]=labels[(top+y)*w+left+x];mask[i]=belongs(source[i])?1:0;}
+ // Bridge narrow river channels for outlines only; never change visible fills or hit regions.
+ const horizontal=new Uint8Array(mask.length),sealed=new Uint8Array(mask.length),radius=3;
+ function pass(input,output,across,expand){
+  const lines=across?mh:mw,length=across?mw:mh,step=across?1:mw;
+  for(let line=0;line<lines;line++){
+   const start=across?line*mw:line;let count=0;
+   for(let k=0;k<=radius&&k<length;k++)count+=input[start+k*step];
+   for(let k=0;k<length;k++){
+    const size=Math.min(length-1,k+radius)-Math.max(0,k-radius)+1;
+    output[start+k*step]=expand?(count>0?1:0):(count===size?1:0);
+    if(k-radius>=0)count-=input[start+(k-radius)*step];
+    if(k+radius+1<length)count+=input[start+(k+radius+1)*step];
+   }
+  }
+ }
+ pass(mask,horizontal,true,true);pass(horizontal,sealed,false,true);pass(sealed,horizontal,true,false);pass(horizontal,sealed,false,false);
+ for(let i=0;i<mask.length;i++)if(sealed[i]&&!source[i])mask[i]=1;
+ const queue=new Uint32Array(mask.length);let head=0,tail=0;
+ function outside(i){if(mask[i]===0){mask[i]=2;queue[tail++]=i;}}
+ for(let x=0;x<mw;x++){outside(x);outside((mh-1)*mw+x);}
+ for(let y=0;y<mh;y++){outside(y*mw);outside(y*mw+mw-1);}
+ // Other countries/provinces remain genuine borders, including enclaves.
+ for(let i=0;i<source.length;i++)if(source[i]&&!belongs(source[i]))outside(i);
+ while(head<tail){const i=queue[head++],x=i%mw;for(const n of [x?i-1:-1,x<mw-1?i+1:-1,i-mw,i+mw])if(n>=0&&n<mask.length)outside(n);}
+ for(let i=0;i<mask.length;i++)mask[i]=mask[i]===2?0:1;
+ return regionPath(mask,mw,mh,{index:1,left:0,right:mw-1,top:0,bottom:mh-1},scale,left,top);
 }
 function loadRasterMap(){
  if(rasterLoading)return rasterLoading;
@@ -67,38 +98,10 @@ function loadRasterMap(){
   for(const r of regions)if(r.area){r.mx=r.sx/r.area;r.my=r.sy/r.area;r.distance=Infinity;}
   for(let p=0;p<labels.length;p++){const r=regions[labels[p]-1];if(!r)continue;const x=p%w,y=Math.floor(p/w),d=(x-r.mx)**2+(y-r.my)**2;if(d<r.distance){r.distance=d;r.center=[x,y];}}
   const scale=1675/w,active=regions.filter(r=>r.area);
-  for(const r of active){r.path=regionPath(labels,w,h,r,scale);r.center=r.center.map(v=>(v+.5)*scale);if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}}
+  for(const r of active){r.path=regionPath(labels,w,h,r,scale);r.outline=outerRegionPath(labels,w,h,r,scale,v=>v===r.index);r.center=r.center.map(v=>(v+.5)*scale);if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}}
   const missing=P.data.provinces.filter(p=>!rasterCenters.has(p.id));if(missing.length)throw Error('Missing province colors: '+missing.map(p=>p.name).join(', '));
-  // Trace the union of Turkey's provinces, so shared provincial edges never get a national stroke.
-  const turkey=new Uint8Array(labels.length),provinceCount=P.data.provinces.length;
-  for(let p=0;p<labels.length;p++)turkey[p]=labels[p]>0&&labels[p]<=provinceCount?1:0;
-  // Close narrow water channels before tracing. Rivers must
-  // not turn into international borders; broad sea areas keep their coastline.
-  const horizontal=new Uint8Array(turkey.length),sealed=new Uint8Array(turkey.length),radius=3;
-  function waterChannelPass(source,target,across,expand){
-   const lines=across?h:w,length=across?w:h,step=across?1:w;
-   for(let line=0;line<lines;line++){
-    const start=across?line*w:line;let count=0;
-    for(let k=0;k<=radius&&k<length;k++)count+=source[start+k*step];
-    for(let k=0;k<length;k++){
-     const size=Math.min(length-1,k+radius)-Math.max(0,k-radius)+1;
-     target[start+k*step]=expand?(count>0?1:0):(count===size?1:0);
-     if(k-radius>=0)count-=source[start+(k-radius)*step];
-     if(k+radius+1<length)count+=source[start+(k+radius+1)*step];
-    }
-   }
-  }
-  waterChannelPass(turkey,horizontal,true,true);waterChannelPass(horizontal,sealed,false,true);
-  waterChannelPass(sealed,horizontal,true,false);waterChannelPass(horizontal,sealed,false,false);
-  for(let p=0;p<turkey.length;p++)if(sealed[p]&&!labels[p])turkey[p]=1;
-  head=0;tail=0;
-  function outside(p){if(turkey[p]===0){turkey[p]=2;queue[tail++]=p;}}
-  for(let x=0;x<w;x++){outside(x);outside((h-1)*w+x);}
-  for(let y=0;y<h;y++){outside(y*w);outside(y*w+w-1);}
-  while(head<tail){const p=queue[head++],x=p%w;for(const n of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w])if(n>=0&&n<turkey.length)outside(n);}
-  // Interior lakes retain their normal map borders, rather than the national outline.
-  for(let p=0;p<turkey.length;p++)turkey[p]=turkey[p]===2?0:1;
-  const turkeyOutline=regionPath(turkey,w,h,{index:1,left:0,right:w-1,top:0,bottom:h-1},scale);
+  const provinceCount=P.data.provinces.length;
+  const turkeyOutline=outerRegionPath(labels,w,h,{left:0,right:w-1,top:0,bottom:h-1},scale,v=>v>0&&v<=provinceCount);
   rasterGeometry={width:1675,height:h*scale,regions:active,turkeyOutline,sourceWidth:w,sourceHeight:h};mapMarkup=null;return rasterGeometry;
  }).catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
 }
@@ -236,12 +239,26 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   viewport.append(atlasNode('image',{class:'atlas-raster-physical',href:rasterAssets.physical,x:0,y:0,width:home.w,height:home.h,'pointer-events':'none'}));
   viewport.append(atlasNode('path',{class:'atlas-turkey-outline',d:rasterGeometry.turkeyOutline,'aria-hidden':'true','pointer-events':'none'}));
  }
+ if(raster){
+  const hoverLayer=atlasNode('g',{class:'atlas-region-hover','aria-hidden':'true','pointer-events':'none'});viewport.append(hoverLayer);
+  const regions=new Map(rasterGeometry.regions.map(r=>[r.id,r]));
+  for(const path of svg.querySelectorAll('[data-province],[data-country]'))path.atlasOutline=regions.get(path.dataset.province||path.dataset.country)?.outline;
+  function highlight(path){
+   hoverLayer.replaceChildren();if(!path||!path.atlasOutline)return;
+   hoverLayer.append(atlasNode('path',{d:path.atlasOutline,[path.dataset.country?'data-hover-country':'data-hover-province']:path.dataset.country||path.dataset.province}));
+  }
+  svg.addEventListener('pointerover',event=>highlight(event.target.closest?.('[data-province],[data-country]')));
+  svg.addEventListener('pointerleave',()=>highlight(svg.contains(document.activeElement)?document.activeElement:null));
+  svg.addEventListener('focusin',event=>highlight(event.target.closest?.('[data-province],[data-country]')));
+  svg.addEventListener('focusout',()=>highlight(null));
+ }else{
  const physHover=atlasNode('g',{class:'atlas-physical-hover','aria-hidden':'true','pointer-events':'none'});viewport.append(physHover);
-  viewport.append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
   let hoverId=null;
   function clearPhysicalHover(){hoverId=null;physHover.replaceChildren();}
   svg.addEventListener('pointerover',e=>{if(!(canvas.classList.contains('atlas-mode-physical')||canvas.classList.contains('atlas-mode-combined')))return;const p=e.target.closest?.('[data-province]');const id=p?.dataset.province||null;if(id===hoverId)return;clearPhysicalHover();if(p){hoverId=id;for(const q of paths)if(q.dataset.province===id)physHover.append(atlasNode('path',{d:q.getAttribute('d'),fill:'none'}));}});
   svg.addEventListener('pointerleave',clearPhysicalHover);
+ }
+ viewport.append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
  const labels=atlasNode('g',{class:'atlas-labels','aria-hidden':'true'});viewport.append(labels);
  const candidates=[];
  const major=["edirne","istanbul","canakkale","bursa","kocaeli","izmir","mugla","antalya","icel","adana","hatay","afyon","konya","ankara","zonguldak","sinop","trabzon","sivas","malatya","tunceli","diyarbakir","erzurum","kars","van"];
@@ -415,7 +432,7 @@ root.AnatolianSyncAtlasModes=function(){
  root.AnatolianSyncSeatModes=function(){
   for(const canvas of document.querySelectorAll('.province-map-canvas'))canvas.atlasSeatSync?.();
  };
- function selectProvince(host,id){selectedProvince=id;for(const layer of host.querySelectorAll('.atlas-selection'))layer.replaceChildren();for(const p of host.querySelectorAll('[data-province]')){const selected=p.dataset.province===id;p.classList.toggle('atlas-selected',selected);p.setAttribute('aria-pressed',String(selected));if(selected){const layer=p.closest('svg').querySelector('.atlas-selection');if(layer)for(const cls of ['atlas-selection-halo','atlas-selection-gold'])layer.append(atlasNode('path',{d:p.getAttribute('d'),class:cls}));}}}
+ function selectProvince(host,id){selectedProvince=id;for(const layer of host.querySelectorAll('.atlas-selection'))layer.replaceChildren();for(const p of host.querySelectorAll('[data-province]')){const selected=p.dataset.province===id;p.classList.toggle('atlas-selected',selected);p.setAttribute('aria-pressed',String(selected));if(selected){const layer=p.closest('svg').querySelector('.atlas-selection');if(layer)for(const cls of ['atlas-selection-halo','atlas-selection-gold'])layer.append(atlasNode('path',{d:p.atlasOutline||p.getAttribute('d'),class:cls}));}}}
 
 function closeDetail(){if(detail){detail.atlasTooltipCleanup?.();detail.remove();detail=null;if(overlay)overlay.querySelector('.province-current')?.focus();}}
 function close(){hideCountryTooltip();closeDetail();if(overlay){root.AnatolianScreens.close(overlay);overlay.remove();overlay=null;document.body.classList.remove('province-map-open');priorFocus?.focus();}}
