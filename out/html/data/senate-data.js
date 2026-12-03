@@ -343,12 +343,12 @@ root.AnatolianSenateData={
       "group": "B",
       "seats": 7,
       "initial": {
-        "AP": 3,
+        "AP": 5,
         "chp": 1,
         "CGP": 1,
         "DP": 0,
         "MHP": 0,
-        "IND": 2
+        "IND": 0
       }
     },
     {
@@ -943,5 +943,5 @@ root.AnatolianSenateData={
   "startingAllocationSource": "Umut_senato_liste_cCc (2).xlsx / İl-Parti Dağılımı",
   "startingAllocationVersion": 2
 };
-if(typeof module!=="undefined")module.exports=root.AnatolianSenateData;
-})(globalThis);
+if(typeof module!=="undefined"&&module.exports)module.exports=root.AnatolianSenateData;
+})(typeof globalThis!=="undefined"?globalThis:this);

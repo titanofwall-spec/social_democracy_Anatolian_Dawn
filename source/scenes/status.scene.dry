@@ -38,13 +38,13 @@ if (Q.forex_pressure <= 20) {
 
 if (typeof Q.chp_seats === 'undefined') {
     Q.chp_seats = 143;
-    Q.AP_seats = 224;
-    Q.TIP_seats = 2;
-    Q.CGP_seats = 26;
-    Q.DP_seats = 36;
+    Q.AP_seats = 227;
+    Q.TIP_seats = 0;
+    Q.CGP_seats = 14;
+    Q.DP_seats = 41;
     Q.MSP_seats = 0;
     Q.MHP_seats = 1;
-    Q.IND_seats = 10;Q.TBP_seats = 5;Q.MP_seats = 3;
+    Q.IND_seats = 17;Q.TBP_seats = 3;Q.MP_seats = 4;
 }
 
 if (typeof Q.majority_threshold === 'undefined') {

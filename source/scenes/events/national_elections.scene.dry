@@ -238,6 +238,7 @@ if (window && d3) {
 
 {!<tr><td><div class="box" style='background-color:var(--party-TIP-color)'> </div> !} TİP: {!</td><td>!} [+ TIP_r_disp +]% {!</td><td>!} [+ str_change_TIP +] {!</td><td>!} [+ TIP_seats +] {!</td></tr>!}
 
+[? if {! return AnatolianRules.partyAvailable(Q,'MP'); !}: {!<tr><td>!} MP {!</td><td>!} [+ MP_r_disp +]% {!</td><td>!} [+ str_change_MP +] {!</td><td>!} [+ MP_seats +] {!</td></tr>!} ?]
 {!<tr><td><div class="box" style='background-color:var(--party-CGP-color)'> </div> !} [+ CGP_name +]: {!</td><td>!} [+ CGP_r_disp +]% {!</td><td>!} [+ str_change_CGP +] {!</td><td>!} [+ CGP_seats +] {!</td></tr>!}
 
 {!<tr><td><div class="box" style='background-color:var(--party-AP-color)'> </div> !} AP: {!</td><td>!} [+ AP_r_disp +]% {!</td><td>!} [+ str_change_AP +] {!</td><td>!} [+ AP_seats +] {!</td></tr>!}
@@ -256,7 +257,6 @@ if (window && d3) {
 
 [? if kurdish_independents_unlocked: {!<tr><td>!} Kurdish Independents {!</td><td>!} [+ KI_r_disp +]% {!</td><td>!} [+ str_change_KI +] {!</td><td>!} [+ KI_seats +] {!</td></tr>!} ?]
 {!<tr><td>!} TBP {!</td><td>!} [+ TBP_r_disp +]% {!</td><td>!} [+ str_change_TBP +] {!</td><td>!} [+ TBP_seats +] {!</td></tr>!}
-[? if {! return AnatolianRules.partyAvailable(Q,'MP'); !}: {!<tr><td>!} MP {!</td><td>!} [+ MP_r_disp +]% {!</td><td>!} [+ str_change_MP +] {!</td><td>!} [+ MP_seats +] {!</td></tr>!} ?]
 {!</table>!}
 
 **Total seats: [+ total_seats +]**

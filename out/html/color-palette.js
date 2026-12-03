@@ -4,7 +4,7 @@
  */
 (function(root){
 'use strict';
-const partyDefaults={other:'#808080',chp:'#b6031d',AP:'#862381',CGP:'#5b7387',DP:'#4267B4',MSP:'#054521',MHP:'#954B00',TIP:'#982d3e',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32',TBP:'#c51b32',MP:'#242018',IND:'#808080',KI:'#c2d93f',SBP:'#9E5747',sapd:'#C40000'};
+const partyDefaults={other:'#808080',chp:'#b6031d',AP:'#862381',CGP:'#5b7387',DP:'#4267B4',MSP:'#054521',MHP:'#954B00',TIP:'#982d3e',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32',TBP:'#fd4348',MP:'#f0e4c1',IND:'#808080',KI:'#c2d93f',SBP:'#9E5747',sapd:'#C40000'};
 const terms=[];
 const keys=Object.keys(partyDefaults).filter(k=>!['SBP','sapd'].includes(k));
 const alias={
@@ -20,9 +20,9 @@ const valid=/^#[0-9a-f]{6}$/i;
 const read=style=>{const m=colorPattern.exec(style);if(!m)return null;const c=m[2];if(c.length===4)return '#'+[...c.slice(1)].map(x=>x+x).join('');return valid.test(c)?c:null;};
 const defaults={parties:{...partyDefaults},entities:{}};
 // Seat colors that were previously literal constants in senate.js.
-defaults.entities['MBK']='#5b7387';
+defaults.entities['MBK']='#a78c85';
 defaults.entities['Former Presidents']='#ff0000';
-defaults.entities['Appointed Senators']='#00bcd4';
+defaults.entities['Appointed Senators']='#ddb907';
 const baseStyles=new Map(terms.map(t=>[t,t.style]));
 let activeSignature=null;
 const current={parties:{...defaults.parties},entities:{...defaults.entities}};
