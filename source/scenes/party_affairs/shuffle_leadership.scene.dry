@@ -41,7 +41,7 @@ on-arrival: inonu_advisor = 0; orthodox_kemalists_dissent += 10; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
 
-İnönü has been removed as a member. The Reformist Kemalist faction deeply disapproves.
+İnönü has been removed as a member. The [? if chp_1974_congress_held : Conciliationist ?][? if not chp_1974_congress_held : Centrist Kemalist ?] faction deeply disapproves.
 
 @remove_satir
 title: Remove Satır
@@ -50,7 +50,7 @@ on-arrival: satir_advisor = 0; orthodox_kemalists_dissent += 10; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
 
-Satır has been removed as a member. The Reformist Kemalist faction disapproves.
+Satır has been removed as a member. The [? if chp_1974_congress_held : Conciliationist ?][? if not chp_1974_congress_held : Centrist Kemalist ?] faction disapproves.
 
 @remove_eyuboglu
 title: Remove Eyüboğlu
@@ -59,7 +59,7 @@ on-arrival: eyuboglu_advisor = 0; orthodox_kemalists_dissent += 5; n_advisors -=
 tags: remove_advisor
 go-to: rm_main
 
-Eyüboğlu has been removed as a member. The Reformist Kemalist faction disapproves.
+Eyüboğlu has been removed as a member. The [? if chp_1974_congress_held : Conciliationist ?][? if not chp_1974_congress_held : Centrist Kemalist ?] faction disapproves.
 
 
 # left kemalists
@@ -72,7 +72,7 @@ tags: remove_advisor
 on-arrival: ecevit_advisor = 0; left_kemalists_dissent += 10; n_advisors -= 1
 go-to: rm_main
 
-Ecevit has been removed as a member. The Left-Wing Kemalist faction deeply disapproves.
+Ecevit has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction deeply disapproves.
 
 @remove_baykal
 title: Remove Baykal
@@ -81,7 +81,7 @@ tags: remove_advisor
 on-arrival: baykal_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Baykal has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Baykal has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 @remove_aksoy
 title: Remove Aksoy
@@ -90,7 +90,7 @@ tags: remove_advisor
 on-arrival: aksoy_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Aksoy has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Aksoy has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 @remove_ustundag
 title: Remove Üstündağ
@@ -99,7 +99,7 @@ tags: remove_advisor
 on-arrival: ustundag_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Üstündağ has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Üstündağ has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 @remove_rahsan
 title: Remove Rahşan
@@ -117,7 +117,7 @@ tags: remove_advisor
 on-arrival: topuz_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Ali Topuz has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Ali Topuz has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 @remove_gunes
 title: Remove Güneş
@@ -126,7 +126,7 @@ tags: remove_advisor
 on-arrival: gunes_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Turan Güneş has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Turan Güneş has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 @remove_sav
 title: Remove Sav
@@ -135,10 +135,10 @@ tags: remove_advisor
 on-arrival: sav_advisor = 0; left_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Önder Sav has been removed as a member. The Left-Wing Kemalist faction disapproves.
+Önder Sav has been removed as a member. The [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] faction disapproves.
 
 
-# kemalist marxists
+# Republican Socialists
 
 @remove_avcioglu
 title: Remove Avcıoğlu
@@ -147,7 +147,7 @@ tags: remove_advisor
 on-arrival: avcioglu_advisor = 0; kemalist_marxists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Avcıoğlu has been removed as a member. The Kemalist Marxist faction disapproves.
+Avcıoğlu has been removed as a member. The [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialist ?] faction disapproves.
 
 @remove_selcuk
 title: Remove Selçuk
@@ -156,7 +156,7 @@ tags: remove_advisor
 on-arrival: selcuk_advisor = 0; kemalist_marxists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Selçuk has been removed as a member. The Kemalist Marxist faction disapproves.
+Selçuk has been removed as a member. The [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialist ?] faction disapproves.
 
 @remove_belli
 title: Remove Belli
@@ -165,7 +165,7 @@ tags: remove_advisor
 on-arrival: belli_advisor = 0; kemalist_marxists_dissent += 2; n_advisors -= 1
 go-to: rm_main
 
-Belli has been removed from our list of contacts. The Kemalist Marxist faction slightly disapproves.
+Belli has been removed from our list of contacts. The [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialist ?] faction slightly disapproves.
 
 @remove_kirikoglu
 title: Remove Kırıkoğlu
@@ -174,7 +174,7 @@ tags: remove_advisor
 on-arrival: kirikoglu_advisor = 0; kemalist_marxists_dissent += 3; n_advisors -= 1
 go-to: rm_main
 
-Kamil Kırıkoğlu has been removed as a member. The Kemalist Marxist faction disapproves.
+Kamil Kırıkoğlu has been removed as a member. The [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialist ?] faction disapproves.
 
 
 # right kemalists
@@ -186,7 +186,7 @@ tags: remove_advisor
 on-arrival: gogus_advisor = 0; right_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Ali İhsan Göğüs has been removed as a member. The Right-Wing Kemalist faction disapproves.
+Ali İhsan Göğüs has been removed as a member. The Right-wing Kemalist faction disapproves.
 
 @remove_paksut
 title: Remove Paksüt
@@ -195,7 +195,7 @@ tags: remove_advisor
 on-arrival: paksut_advisor = 0; right_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Emin Paksüt has been removed as a member. The Right-Wing Kemalist faction disapproves.
+Emin Paksüt has been removed as a member. The Right-wing Kemalist faction disapproves.
 
 @remove_celikbas
 title: Remove Çelikbaş
@@ -204,7 +204,7 @@ tags: remove_advisor
 on-arrival: celikbas_advisor = 0; right_kemalists_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-Fethi Çelikbaş has been removed as a member. The Right-Wing Kemalist faction disapproves.
+Fethi Çelikbaş has been removed as a member. The Right-wing Kemalist faction disapproves.
 
 
 ## nonfactional
@@ -260,10 +260,10 @@ tags: kemalist_marxist_advisor, left_kemalist_advisor, orthodox_kemalist_advisor
 frequency: 1
 
 
-- @kemalist_marxist: Add Kemalist Marxists
-- @left_kemalist: Add Left-Wing Kemalist
-- @orthodox_kemalist: Add Reformist Kemalists
-- @right_kemalist: Add Right-Wing Kemalists
+- @kemalist_marxist: Add [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialists ?]
+- @left_kemalist: Add [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?]
+- @orthodox_kemalist: Add [? if chp_1974_congress_held : Conciliationists ?][? if not chp_1974_congress_held : Centrist Kemalists ?]
+- @right_kemalist: Add Right-wing Kemalists
 - @nonfactional: Add non-factional members
 - @rm_main: Remove members instead.
 - @remove_none: Stop changing members.
@@ -298,7 +298,7 @@ view-if: n_advisors < 3
 - #nonfactional_advisor
 - @navigation_return_nonfactional: Return
 
-# kemalist marxist
+# Republican Socialist
 
 @add_kirikoglu
 title: Kamil Kırıkoğlu
@@ -503,7 +503,7 @@ Ali İhsan Göğüs is now a member.
 
 @add_paksut
 title: Emin Paksüt
-subtitle: Emin Paksüt is a Right-Wing Kemalist intellectual and former minister of public works.
+subtitle: Emin Paksüt is a Right-wing Kemalist intellectual and former minister of public works.
 is-card: true
 card-image: img/portraits/Eminpaksut.jpeg
 view-if: CHP_party_leader == "İnönü" and paksut_advisor = 0 and n_advisors < 3 and party_leader_id != "paksut" and party_secretary_id != "paksut"
@@ -515,7 +515,7 @@ Emin Paksüt is now a member.
 
 @add_celikbas
 title: Fethi Çelikbaş
-subtitle: Fethi Çelikbaş is a pragmatist Right-Wing Kemalist politician and former minister of industry and economy.
+subtitle: Fethi Çelikbaş is a pragmatist Right-wing Kemalist politician and former minister of industry and economy.
 is-card: true
 card-image: img/portraits/FethiCelikbas.jpeg
 view-if: CHP_party_leader == "İnönü" and celikbas_advisor = 0 and n_advisors < 3 and party_leader_id != "celikbas" and party_secretary_id != "celikbas"

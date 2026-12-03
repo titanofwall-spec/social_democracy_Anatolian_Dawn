@@ -59,7 +59,7 @@ choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} left_kemalists_dissent += 5; kemalist_marxists_dissent += 10; capitalists_chp += 4.5; resources -= 1
 
-We reaffirm our commitment to corporatism and the market economy, for what it's worth. The Marxist and Left-Wing Kemalist factions strongly disapprove of this action.
+We reaffirm our commitment to corporatism and the market economy, for what it's worth. The Marxist and [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] factions strongly disapprove of this action.
 
 @root
 

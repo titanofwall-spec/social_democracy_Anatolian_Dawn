@@ -14,7 +14,7 @@ The party is being torn apart by internal dissent. Upset at the leadership and g
 [? if right_kemalists_dissent > 30 : The right kemalists are upset at our direction. ?]
 [? if left_kemalists_dissent > 30 : The left kemalists are displeased with the direction of our leadership. ?]
 [? if orthodox_kemalists_dissent > 30 : The orthodox kemalists disagree with our shift to left-wing rhetoric and opposition to top-down change. ?]
-[? if kemalist_marxists_dissent > 30: Kemalist marxists are losing faith in our leadership ?]
+[? if kemalist_marxists_dissent > 30: [? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialists ?] are losing faith in our leadership ?]
 
 Something must be done to reinforce party unity.
 

@@ -1,4 +1,4 @@
-title: Right-Wing Kemalist delegates join CGP.
+title: Right-wing Kemalist delegates join CGP.
 view-if: year = 1972 and month = 9 and week = 2 and right_kemalist_split = 1
 max-visits: 1
 on-arrival: CGP_formed = 1; {! AnatolianRules.refreshPartyNames(Q,this.state.visits); !}
@@ -6,9 +6,9 @@ tags: event
 new-page: true
 face-image: img/Cgpde.jpg
 
-= Right-Wing Kemalist delegates join CGP
+= Right-wing Kemalist delegates join CGP
 
-Two months ago, as a reaction to Ecevit's victory in the party congress, Right-Wing Kemalists had handed their resignations to the new leadership and become independents to pursue a separate political agenda.
+Two months ago, as a reaction to Ecevit's victory in the party congress, Right-wing Kemalists had handed their resignations to the new leadership and become independents to pursue a separate political agenda.
 
 Today however their undetermined position in the parliament seems to have come to an end. After an hours-long meeting between the leaders of the splitters such as Kemal Satır and the chairman of CGP, Turhan Feyzioğlu, an agreement has been reached to merge the temporary party (CP, Republican Party) formed by the independent delegates and Feyzioğlu's party (MGP, National Trust Party) into CGP, or the Republican Trust Party.
 

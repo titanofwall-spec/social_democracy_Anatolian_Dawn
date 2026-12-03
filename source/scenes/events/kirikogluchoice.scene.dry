@@ -57,4 +57,4 @@ The National Chief rises from his seat, his left hand turned to a fist as he poi
 @kirikoglubye
 on-arrival: kemalist_marxists_support = 1
 
-Now we as the Left-Wing Kemalist can expect the Marxists in the party to lend us their support in the congress. **Time will tell whether this alliance will be one of convenience or unity**.
+Now we as the [? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalist ?] can expect the Marxists in the party to lend us their support in the congress. **Time will tell whether this alliance will be one of convenience or unity**.

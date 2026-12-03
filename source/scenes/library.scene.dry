@@ -527,7 +527,7 @@ go-to: menu
 
 Current relations: [+ AP_relation : party_relationships +]
 
-**[+ CGP_name +]** - [+ CGP_full_name +] - a splinter party of CHP, led by Turhan Feyzioğlu. After the pivot of the party to the left of center, many of the right-wing Kemalists have resigned from <span style="color: var(--party-chp-color);">**CHP**</span> and formed their own party.
+**[+ CGP_name +]** - [+ CGP_full_name +] - a splinter party of CHP, led by Turhan Feyzioğlu. After the pivot of the party to the left of center, many of the Right-wing Kemalists have resigned from <span style="color: var(--party-chp-color);">**CHP**</span> and formed their own party.
 
 Current relations: [+ CGP_relation : party_relationships +]
 
@@ -602,9 +602,9 @@ Police Loyalty: [+ police_loyalty : loyalty +]
 
 Overall dissent: [+ dissent_percent : dissent +]
 
-**Marxist-Kemalists**
+**[? if chp_1974_congress_held : Left Flank ?][? if not chp_1974_congress_held : Republican Socialists ?]**
 
-Marxist Kemalists are a marginalized group with their idea of synthesis between Marxism and Kemalism being seen as treacherous by many. They view the Kemalist revolution as a step towards Socialism and in the case of MDD(National Democratic Revolution)'ers, want to complete it with another revolution that would come from the ranks of the military. Many of the Marxist Kemalists are imprisoned right now due to their support of the 9 March coup attempt which was conducted by the Socialist members of the Turkish army.
+[? if chp_1974_congress_held : Having played an instrumental role in the victory of the Left of Center movement, the Left Flank has since emerged as an opposition to the party’s central administration. Encompassing Marxists, Socialists, and other class-oriented leftists, they seek to give CHP a more explicitly Socialist character, transforming it into the political organization of the working classes. They advocate for greater intra-party democracy and oppose what they perceive as the moderation of the party’s ideological and programmatic commitments. ?][? if not chp_1974_congress_held : The Republican Socialists encompasses Marxists, Socialists, and other leftists within CHP who seek to give the party a distinctly class-based character. While recognizing the progressive achievements of the Kemalist Revolution, they believe that the party's ideology must develop beyond its traditional foundations. Having supported the rise of the Left of Center movement, they seek to transform CHP into the political representative of the working classes. The faction's most prominent figure is the Marxist General Secretary, Kamil Kırıkoğlu. ?]
 
 Strength: [+ km_strength_label +]
 
@@ -612,31 +612,31 @@ Dissent: [+ kemalist_marxists_dissent : dissent +]
 
 [? if third_worldists_enabled : **Third Worldists**?]
 
-[? if third_worldists_enabled : The Third Worldists are Democratic Socialists who desire swaying the Democratic Left movement towards the firmly Socialist camp. In terms of party strategy, they favor closer ties with the Socialist movements and favor detachment from the right-wing parties. Internationally they favor closer ties with the non-aligned movement and favor greater political independence from the so-called &quot;shackles of the US&quot;.?]
+[? if third_worldists_enabled : Organized around Yılmaz Alpaslan and his Democratic Left Cadre, the Third Worldists seek to renew the party’s leadership and bring its organizational practices into conformity with its democratic left principles. Critical of the growing influence of business circles within the party and what they perceive as a drift to the Right, they advocate for the formation of a new central administration capable of carrying out CHP’s program of social and economic transformation.?]
 
 [? if third_worldists_enabled : Strength: [+ tw_strength_label +]?]
 
 [? if third_worldists_enabled : Dissent: [+ third_worldists_dissent : dissent +]?]
 
-**Left-Wing Kemalist**
+**[? if chp_1974_congress_held : Left of Center ?][? if not chp_1974_congress_held : Left-wing Kemalists ?]**
 
-The Left-Wing Kemalist faction is a group of reformers who want to sway <span style="color: var(--party-chp-color);">**CHP**</span> from its authoritarian stance of "For the people, in spite of the people". Led by Bülent Ecevit, they have been gaining power within the party since 1965 and now seem to be overshadowing the old guard in strength and rhetoric. The Left-Wing Kemalist faction wants to complete the Kemalist revolution through the spread of progressive values and the improvement of the lives of the labourers, so that Turkey can become the modern republic, at peace with the values of civilization as Atatürk once envisioned.
+[? if chp_1974_congress_held : The Left of Center encompasses the various groups that have coalesced around the party’s central administration following the victory of the Left of Center movement. Broadly aligned with Bülent Ecevit’s understanding of the Democratic Left, they seek to consolidate the party’s ideological transformation and realize its program of economic democracy and social reform. Though united in their support for the present administration, the faction encompasses several distinct political and organizational circles. ?][? if not chp_1974_congress_held : The Left-wing Kemalists, organized around the Left of Center movement led by poet Bülent Ecevit, regard the transformation of Turkey's economic and social order as the continuation of the Kemalist Revolution. Seeking to carry the revolution forward through the initiative and participation of the people themselves rather than through reforms from above, they advocate for the democratization of economic power and the elimination of exploitation within a democratic framework. ?]
 
 Strength: [+ lk_strength_label +]
 
 Dissent: [+ left_kemalists_dissent : dissent +]
 
-**Reformist Kemalists**
+**[? if chp_1974_congress_held : Conciliationists ?][? if not chp_1974_congress_held : Centrist Kemalists ?]**
 
-The Reformist Kemalists' perception of Atatürk and Kemalism is much more solid and impervious. Continuing the one-party era ideology of "for the people, in spite of the people" Reformist Kemalists keep advocating for a top-down modernization and reject any notion of class differences or conflict.
+[? if chp_1974_congress_held : Emerging in the aftermath of the 1972 Congress, the Conciliationists encompass a diverse group of Republicans who, despite their disagreements with the new leadership, chose to remain within CHP rather than contribute to its fragmentation. Placing particular emphasis on party unity and internal democracy, they seek to reconcile the various political tendencies within the party through cooperation and compromise. ?][? if not chp_1974_congress_held : The Centrist Kemalists represent the Republican reformist tradition of CHP, shaped over decades by the leadership of İsmet İnönü. Though supportive of social justice, economic planning, and the party's historic position on the Left of Center; they reject the necessity of redefining its ideological identity along class lines. They regard CHP as a national party whose historic duty is to guide the social and economic modernization of the Turkish nation. ?]
 
 Strength: [+ ok_strength_label +]
 
 Dissent: [+ orthodox_kemalists_dissent : dissent +]
 
-**Right-Wing Kemalists**
+**Right-wing Kemalists**
 
-The Right-Wing Kemalists have an especially nationalistic perception of Atatürk, and perhaps share more in ideology with the counter-revolutionaries than they do with the other Kemalists. They have increasingly been sidelined by the Left-Wing Kemalist during the last decade and even though they have split into a party of their own, CGP, sympathizers of Right Kemalism are still in <span style="color: var(--party-chp-color);">**CHP**</span> and search for any opportunity to prevent the rise of Ecevit.
+Drawing in part from the nationalist reformist currents that emerged within CHP following its defeat in 1950, the Right-wing Kemalists regard Kemalism as a national doctrine distinct from both Liberalism and Socialism. Emphasizing national unity, social solidarity, and the preservation of the Republican reforms; they oppose the introduction of class-based politics into the party. Though many departed alongside Turhan Feyzioğlu in 1967, remnants of this tendency remain within CHP.
 
 Strength: [+ rk_strength_label +]
 

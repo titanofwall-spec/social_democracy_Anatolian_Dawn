@@ -79,7 +79,8 @@ Q.factions = ['kemalist_marxists', 'left_kemalists', 'orthodox_kemalists', 'righ
 
 // Third Worldists: a minor faction, disabled by default. Toggle Q.third_worldists_enabled
 // to 1 to make it appear in the party UI (Congress Seat Distribution, Party Quarters,
-// Internal Factions list), where it is positioned to the right of the Kemalist Marxists.
+// Internal Factions list), where it is positioned to the right of the Republican Socialists.
+Q.chp_1974_congress_held = 0;
 Q.third_worldists_enabled = 0;
 Q.third_worldists_color = '#b31f3b';
 Q.third_worldists_dissent = 20;
@@ -899,14 +900,14 @@ Q.satir_advisor = 1; // Kemal Satır (Member, counted in n_advisors)
 
 // Nonfactional advisors
 
-// Turkish Right-Wing Kemalist advisors
+// Turkish Right-wing Kemalist advisors
 Q.gogus_advisor = 0; // Ali İhsan Göğüs (existing)
 Q.paksut_advisor = 0; // Emin Paksüt
 Q.celikbas_advisor = 0; // Fethi Çelikbaş
 
 // Turkish advisors - other factions
-Q.avcioglu_advisor = 0; // Doğan Avcıoğlu (Kemalist Marxist)
-Q.eyuboglu_advisor = 0; // Sabahattin Eyüboğlu (Reformist Kemalist)
+Q.avcioglu_advisor = 0; // Doğan Avcıoğlu (Republican Socialist)
+Q.eyuboglu_advisor = 0; // Sabahattin Eyüboğlu (Centrist Kemalist)
 
 // Function to calculate municipality control level dynamically
 function getMunicipalityControlLevel() {
