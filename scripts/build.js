@@ -22,6 +22,8 @@ compiler.compileGame(files,(err,game)=>{
   // Install new sidebar and demographic scripts after Dendry's make-html refresh.
   // This survives subsequent `npm run build` executions.
   let versioned=html;
+  if(!versioned.includes('src="demographic-tooltips.js'))versioned=versioned.replace(/(<script src="game\.js[^>]*><\/script>)/,'<script src="demographic-tooltips.js"></script>\n    $1');
+  if(!versioned.includes('href="demographic-tooltips.css'))versioned=versioned.replace(/(<link\b[^>]*href="game\.css[^>]*>)/,'$1\n    <link rel="stylesheet" href="demographic-tooltips.css">');
   if(!versioned.includes('src="raster-geometry.js'))versioned=versioned.replace(/(<script src="province-map\.js[^>]*><\/script>)/,'<script src="raster-geometry.js"></script>\n    $1');
   // The former Options-only physical overlay is retired. The authored map toggle lives by Victory margins.
   versioned=versioned.replace(/\s*<tr>\s*<td>Physical map overlay:<\/td>[\s\S]*?<\/tr>\s*<tr><td><hr><\/td><\/tr>/g,'');
@@ -50,13 +52,13 @@ compiler.compileGame(files,(err,game)=>{
     versioned=versioned.replace(/(<button[^>]*id="social_issues_tab"[^>]*>Social Issues<\/button>)/,
       '$1\n                     <button class="tab_button" id="mission_tab" onclick="window.changeTab(\'status.mission\', \'mission_tab\');">Land Reform</button>');
   }
-  for(const name of ['header-layout.js','cyprusgame/js/presentation.js','sandbox-menu.js','save-storage.js','endgame.js','game.js','rules.js','economy-equations.js','economy-baseline.js','ministry-passives.js','macro-economy.js','kurdish-event-media.js','kurdish-organizations.js','peoples-sector.js','social-issues.js','municipalities.js','national-coalition.js','card-actions.js','coalitions.js','data/coalition-actions.js','data/coalition-texts.js','cyprusgame/js/atilla-i.js','cyprusgame/js/campaign.js','cyprusgame/js/roadmap.js','data.js','d3-parliament.js','d3-linegraph.js','data/province-data.js','provinces.js','dynamic-demographics.js','mission.js','data/senate-data.js','senate.js','color-palette.js','map-design.js','raster-geometry.js','province-map.js','data/map-design-default.js','cold-war-registry.js','cold-war-globe-mask.js','cold-war-modes.js','cold-war-decorations.js','cold-war-renderer.js','cold-war-presentation.js','cold-war-government-data.js','cold-war-map.js','cold-war-governments.js']){
+  for(const name of ['header-layout.js','demographic-tooltips.js','cyprusgame/js/presentation.js','sandbox-menu.js','save-storage.js','endgame.js','game.js','rules.js','economy-equations.js','economy-baseline.js','ministry-passives.js','macro-economy.js','kurdish-event-media.js','kurdish-organizations.js','peoples-sector.js','social-issues.js','municipalities.js','national-coalition.js','card-actions.js','coalitions.js','data/coalition-actions.js','data/coalition-texts.js','cyprusgame/js/atilla-i.js','cyprusgame/js/campaign.js','cyprusgame/js/roadmap.js','data.js','d3-parliament.js','d3-linegraph.js','data/province-data.js','provinces.js','dynamic-demographics.js','mission.js','data/senate-data.js','senate.js','color-palette.js','map-design.js','raster-geometry.js','province-map.js','data/map-design-default.js','cold-war-registry.js','cold-war-globe-mask.js','cold-war-modes.js','cold-war-decorations.js','cold-war-renderer.js','cold-war-presentation.js','cold-war-government-data.js','cold-war-map.js','cold-war-governments.js']){
     const asset=path.join(root,'out/html',name);if(!fs.existsSync(asset))continue;
     const version=crypto.createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0,12);
     const escaped=name.replace(/\./g,'\\.');
     versioned=versioned.replace(new RegExp('src="'+escaped+'(?:\\?[^"]*)?"','g'),'src="'+name+'?v='+version+'"');
   }
-  for(const name of ['province-map.css','map-design.css','endgame.css','game.css']){const version=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'out/html',name))).digest('hex').slice(0,12);versioned=versioned.replace(new RegExp('href="'+name.replace(/\./g,'\\.')+'(?:\\?[^"]*)?"','g'),'href="'+name+'?v='+version+'"');}
+  for(const name of ['province-map.css','map-design.css','endgame.css','game.css','demographic-tooltips.css']){const version=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'out/html',name))).digest('hex').slice(0,12);versioned=versioned.replace(new RegExp('href="'+name.replace(/\./g,'\\.')+'(?:\\?[^"]*)?"','g'),'href="'+name+'?v='+version+'"');}
   // Preserve execution order while allowing the document to parse in parallel.
   versioned=versioned.replace(/<script src="[^"]+">/g, tag=>tag.slice(0,-1)+' defer>');
   fs.writeFileSync(indexPath,versioned);

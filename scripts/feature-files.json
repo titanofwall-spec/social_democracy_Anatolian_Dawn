@@ -178,6 +178,15 @@
     "economy/equations.js": "economy-equations.js",
     "economy/baseline.js": "economy-baseline.js",
     "economy/ministry-passives.js": "ministry-passives.js",
-    "economy/runtime.js": "macro-economy.js"
+    "economy/runtime.js": "macro-economy.js",
+    "features/demographics/demographic-tooltips.js": "demographic-tooltips.js",
+    "features/demographics/demographic-tooltips.css": "demographic-tooltips.css",
+    "features/demographics/images/kurds.jpg": "img/demographics/kurds.jpg",
+    "features/demographics/images/alevis.jpg": "img/demographics/alevis.jpg",
+    "features/demographics/images/state-employees.jpg": "img/demographics/state-employees.jpg",
+    "features/demographics/images/capitalists.jpg": "img/demographics/capitalists.jpg",
+    "features/demographics/images/petty-bourgeois.jpg": "img/demographics/petty-bourgeois.jpg",
+    "features/demographics/images/workers.jpg": "img/demographics/workers.jpg",
+    "features/demographics/images/rural.jpg": "img/demographics/rural.jpg"
   }
 }
