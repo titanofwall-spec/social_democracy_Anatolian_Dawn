@@ -3,7 +3,7 @@
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>Math.round(Number(v)||0).toLocaleString('en-US'),pct=v=>(100*(Number(v)||0)).toFixed(2)+'%';
 const names={rural:'Rural',workers:'Workers',capitalists:'Capitalists',petty_bourgeoisie:'Petty bourgeoisie',state_employees:'State employees',alevis:'Alevis',kurds:'Kurdish population'};
-let overlay=null,detail=null,priorFocus=null,current=null,owner=null;
+let overlay=null,detail=null,priorFocus=null,current=null,owner=null,cachedMap=null;
 // Cartographic presentation only: no campaign qualities or election data are written.
 const atlasNS='http://www.w3.org/2000/svg';
 
@@ -23,87 +23,24 @@ function countryTooltipAt(name,event,path){
  countryTooltip.style.left=Math.max(8,Math.min(x+16,innerWidth-countryTooltip.offsetWidth-8))+'px';
  countryTooltip.style.top=Math.max(8,Math.min(y+16,innerHeight-countryTooltip.offsetHeight-8))+'px';
 }
-function regionPath(labels,w,h,region,scale,offsetX=0,offsetY=0){
- const stride=w+1,edges=new Map();
- function edge(a,b){const values=edges.get(a);if(values)values.push(b);else edges.set(a,[b]);}
- for(let y=region.top;y<=region.bottom;y++)for(let x=region.left;x<=region.right;x++){
-  const p=y*w+x;if(labels[p]!==region.index)continue;const a=y*stride+x,b=a+1,c=b+stride,d=a+stride;
-  if(y===0||labels[p-w]!==region.index)edge(a,b);
-  if(x===w-1||labels[p+1]!==region.index)edge(b,c);
-  if(y===h-1||labels[p+w]!==region.index)edge(c,d);
-  if(x===0||labels[p-1]!==region.index)edge(d,a);
- }
- const paths=[];
- while(edges.size){
-  const start=edges.keys().next().value;let at=start,previousDirection=null;const points=[];
-  do{const list=edges.get(at);if(!list)break;const next=list.pop();if(!list.length)edges.delete(at);const direction=next-at;
-   if(direction!==previousDirection){points.push([(at%stride+offsetX)*scale,(Math.floor(at/stride)+offsetY)*scale]);previousDirection=direction;}
-   at=next;
-  }while(at!==start);
-  if(points.length>=3)paths.push('M'+points.map(p=>p.map(v=>+v.toFixed(2)).join(' ')).join('L')+'Z');
- }
- return paths.join('');
+function installRasterGeometry(geometry){
+ if(!geometry||geometry.sourceWidth!==3115||geometry.sourceHeight!==1611||geometry.regions.filter(r=>!r.country).length!==P.data.provinces.length)throw Error('Invalid precomputed election map');
+ rasterGeometry=geometry;
+ for(const r of geometry.regions)if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}
+ mapMarkup=null;mapTemplate=null;return geometry;
 }
-function outerRegionPath(labels,w,h,region,scale,belongs){
- const left=Math.max(0,region.left-4),top=Math.max(0,region.top-4),right=Math.min(w-1,region.right+4),bottom=Math.min(h-1,region.bottom+4);
- const mw=right-left+1,mh=bottom-top+1,source=new Uint16Array(mw*mh),mask=new Uint8Array(source.length);
- for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const i=y*mw+x;source[i]=labels[(top+y)*w+left+x];mask[i]=belongs(source[i])?1:0;}
- // Bridge narrow river channels for outlines only; never change visible fills or hit regions.
- const horizontal=new Uint8Array(mask.length),sealed=new Uint8Array(mask.length),radius=3;
- function pass(input,output,across,expand){
-  const lines=across?mh:mw,length=across?mw:mh,step=across?1:mw;
-  for(let line=0;line<lines;line++){
-   const start=across?line*mw:line;let count=0;
-   for(let k=0;k<=radius&&k<length;k++)count+=input[start+k*step];
-   for(let k=0;k<length;k++){
-    const size=Math.min(length-1,k+radius)-Math.max(0,k-radius)+1;
-    output[start+k*step]=expand?(count>0?1:0):(count===size?1:0);
-    if(k-radius>=0)count-=input[start+(k-radius)*step];
-    if(k+radius+1<length)count+=input[start+(k+radius+1)*step];
-   }
-  }
- }
- pass(mask,horizontal,true,true);pass(horizontal,sealed,false,true);pass(sealed,horizontal,true,false);pass(horizontal,sealed,false,false);
- for(let i=0;i<mask.length;i++)if(sealed[i]&&!source[i])mask[i]=1;
- const queue=new Uint32Array(mask.length);let head=0,tail=0;
- function outside(i){if(mask[i]===0){mask[i]=2;queue[tail++]=i;}}
- for(let x=0;x<mw;x++){outside(x);outside((mh-1)*mw+x);}
- for(let y=0;y<mh;y++){outside(y*mw);outside(y*mw+mw-1);}
- // Other countries/provinces remain genuine borders, including enclaves.
- for(let i=0;i<source.length;i++)if(source[i]&&!belongs(source[i]))outside(i);
- while(head<tail){const i=queue[head++],x=i%mw;for(const n of [x?i-1:-1,x<mw-1?i+1:-1,i-mw,i+mw])if(n>=0&&n<mask.length)outside(n);}
- for(let i=0;i<mask.length;i++)mask[i]=mask[i]===2?0:1;
- return regionPath(mask,mw,mh,{index:1,left:0,right:mw-1,top:0,bottom:mh-1},scale,left,top);
+async function computeRasterFallback(){
+ const [base,ids]=await Promise.all([loadMapImage(rasterAssets.base),loadMapImage(rasterAssets.ids)]);
+ const w=ids.naturalWidth,h=ids.naturalHeight,off=document.createElement('canvas');off.width=w;off.height=h;
+ const ctx=off.getContext('2d',{willReadFrequently:true});ctx.drawImage(base,0,0);const land=ctx.getImageData(0,0,w,h).data;
+ ctx.clearRect(0,0,w,h);ctx.drawImage(ids,0,0);const rgba=ctx.getImageData(0,0,w,h).data;
+ return root.AnatolianRasterGeometry.compute({land,rgba,width:w,height:h,provinces:P.data.provinces,countries:root.ColdWarCountries,colorIds:provinceColorIds});
 }
 function loadRasterMap(){
  if(rasterLoading)return rasterLoading;
- rasterLoading=Promise.all([loadMapImage(rasterAssets.base),loadMapImage(rasterAssets.ids),loadMapImage(rasterAssets.physical),loadMapImage(rasterAssets.sea)]).then(images=>{
-  const [base,ids]=images,w=ids.naturalWidth,h=ids.naturalHeight;
-  if(images.some(i=>i.naturalWidth!==w||i.naturalHeight!==h))throw Error('Election map layers must have identical dimensions.');
-  const off=document.createElement('canvas');off.width=w;off.height=h;const ctx=off.getContext('2d',{willReadFrequently:true});ctx.drawImage(base,0,0);const land=ctx.getImageData(0,0,w,h).data;ctx.clearRect(0,0,w,h);ctx.drawImage(ids,0,0);const rgba=ctx.getImageData(0,0,w,h).data;
-  const regions=[],lookup=new Map();
-  function add(id,name,hex,country=false){const region={id,name,country,index:regions.length+1,left:w,top:h,right:0,bottom:0,area:0,sx:0,sy:0};regions.push(region);lookup.set(parseInt(hex.replace('#',''),16),region.index);return region;}
-  for(const p of P.data.provinces)add(p.id,p.name,provinceColorIds[p.id]);
-  for(const c of root.ColdWarCountries)if(!regions.some(r=>r.country&&r.id===c.name))add(c.name,c.name,c.hex,true);
-  const labels=new Uint16Array(w*h);
-  for(let p=0;p<labels.length;p++){
-   const i=p*4;if(land[i+3]<128)continue;const color=(rgba[i]<<16)|(rgba[i+1]<<8)|rgba[i+2];
-   labels[p]=lookup.get(color)||0;
-  }
-  // Black river lines and antialiased edge pixels belong to adjacent land, not the sea.
-  const queue=new Uint32Array(w*h);let head=0,tail=0;
-  for(let p=0;p<labels.length;p++)if(!labels[p]&&land[p*4+3]>=128){const x=p%w,near=(x&&labels[p-1])||(x<w-1&&labels[p+1])||labels[p-w]||labels[p+w];if(near){labels[p]=near;queue[tail++]=p;}}
-  while(head<tail){const p=queue[head++],x=p%w;for(const n of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w])if(n>=0&&n<labels.length&&!labels[n]&&land[n*4+3]>=128){labels[n]=labels[p];queue[tail++]=n;}}
-  for(let p=0;p<labels.length;p++){const r=regions[labels[p]-1];if(!r)continue;const x=p%w,y=Math.floor(p/w);r.left=Math.min(r.left,x);r.right=Math.max(r.right,x);r.top=Math.min(r.top,y);r.bottom=Math.max(r.bottom,y);r.area++;r.sx+=x;r.sy+=y;}
-  for(const r of regions)if(r.area){r.mx=r.sx/r.area;r.my=r.sy/r.area;r.distance=Infinity;}
-  for(let p=0;p<labels.length;p++){const r=regions[labels[p]-1];if(!r)continue;const x=p%w,y=Math.floor(p/w),d=(x-r.mx)**2+(y-r.my)**2;if(d<r.distance){r.distance=d;r.center=[x,y];}}
-  const scale=1675/w,active=regions.filter(r=>r.area);
-  for(const r of active){r.path=regionPath(labels,w,h,r,scale);r.outline=outerRegionPath(labels,w,h,r,scale,v=>v===r.index);r.center=r.center.map(v=>(v+.5)*scale);if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}}
-  const missing=P.data.provinces.filter(p=>!rasterCenters.has(p.id));if(missing.length)throw Error('Missing province colors: '+missing.map(p=>p.name).join(', '));
-  const provinceCount=P.data.provinces.length;
-  const turkeyOutline=outerRegionPath(labels,w,h,{left:0,right:w-1,top:0,bottom:h-1},scale,v=>v>0&&v<=provinceCount);
-  rasterGeometry={width:1675,height:h*scale,regions:active,turkeyOutline,sourceWidth:w,sourceHeight:h};mapMarkup=null;return rasterGeometry;
- }).catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
+ rasterLoading=fetch('data/election-map-geometry.json?v=1').then(response=>{if(!response.ok)throw Error('Election geometry unavailable');return response.json();})
+ .then(installRasterGeometry).catch(()=>computeRasterFallback().then(installRasterGeometry))
+ .catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
 }
 root.AnatolianProvinceRaster={load:loadRasterMap,assets:rasterAssets,colorIds:provinceColorIds};
 
@@ -374,7 +311,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
    // The viewBox is fixed. The browser scales the entire map to its full-width container.
   // Keep only responsive label collision recalculation; no wheel zoom or drag/pan.
   const resize=new ResizeObserver(()=>{if(!svg.isConnected){resize.disconnect();return;}root.requestAnimationFrame(layout);});
-  resize.observe(canvas);root.requestAnimationFrame(layout);
+  canvas.atlasObserve=()=>resize.observe(canvas);canvas.atlasObserve();root.requestAnimationFrame(layout);
  if(!raster)root.AnatolianMapDesign?.attach(svg,canvas);
   // Keep markers above the map textures and below the province labels.
   if(allowMargin){
@@ -435,9 +372,18 @@ root.AnatolianSyncAtlasModes=function(){
  function selectProvince(host,id){selectedProvince=id;for(const layer of host.querySelectorAll('.atlas-selection'))layer.replaceChildren();for(const p of host.querySelectorAll('[data-province]')){const selected=p.dataset.province===id;p.classList.toggle('atlas-selected',selected);p.setAttribute('aria-pressed',String(selected));if(selected){const layer=p.closest('svg').querySelector('.atlas-selection');if(layer)for(const cls of ['atlas-selection-halo','atlas-selection-gold'])layer.append(atlasNode('path',{d:p.atlasOutline||p.getAttribute('d'),class:cls}));}}}
 
 function closeDetail(){if(detail){detail.atlasTooltipCleanup?.();detail.remove();detail=null;if(overlay)overlay.querySelector('.province-current')?.focus({preventScroll:true});}}
-function close(){hideCountryTooltip();closeDetail();if(overlay){root.AnatolianScreens.close(overlay);overlay.remove();overlay=null;document.body.classList.remove('province-map-open');priorFocus?.focus({preventScroll:true});}}
+function mapStateKey(){
+ // Include all gameplay state to avoid stale polling, archives or restored saves.
+ return JSON.stringify([owner,root.AnatolianColorPalette?.current,innerWidth,innerHeight,getComputedStyle(document.body).font,document.body.classList.contains('dark-mode'),atlasMapMode,atlasShowAllNames,atlasVictoryMargins,atlasSeatMode,selectedProvince]);
+}
+function close(){hideCountryTooltip();closeDetail();if(overlay){
+ const view=overlay;root.AnatolianScreens.close(view);view.remove();overlay=null;document.body.classList.remove('province-map-open');
+ cachedMap=current?.kind==='poll'&&view.querySelector('svg[data-raster="true"]')?{view,owner,key:mapStateKey()}:null;
+ priorFocus?.focus({preventScroll:true});
+}}
+
 // Original province coordinates remain authoritative for every map mode.
-let mapMarkup;
+let mapMarkup,mapTemplate;
 function turkeyMapSvg(raster=true){
  if(!raster)return P.data.svg.replace('role="img"','role="group"');
  if(!rasterGeometry)return '<svg role="group" aria-label="Loading province map"></svg>';
@@ -448,6 +394,10 @@ function turkeyMapSvg(raster=true){
  '<image href="'+rasterAssets.sea+'" width="'+width+'" height="'+height+'" pointer-events="none"/><image href="'+rasterAssets.base+'" width="'+width+'" height="'+height+'" pointer-events="none"/>'+
  regions.map(r=>'<path '+(r.country?'data-country="'+esc(r.name)+'" class="atlas-country" fill="'+esc(countryColors.get(r.name)||P.colors.other)+'"':'data-province="'+r.id+'"')+' d="'+r.path+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"/>').join('')+'</svg>';
  return mapMarkup;
+}
+function mountRasterMap(canvas){
+ if(!mapTemplate){const holder=document.createElement('div');holder.innerHTML=turkeyMapSvg();mapTemplate=holder.firstElementChild;}
+ canvas.replaceChildren(mapTemplate.cloneNode(true));
 }
 function parliament(){return '<svg class="province-parliament" viewBox="0 0 500 250" role="img" aria-label="TBMM seat distribution"></svg>';}
 function drawParliament(seats){if(!root.d3?.parliament)return;const graph=root.d3.parliament().width(500).height(500).innerRadiusCoef(.4);graph.enter.fromCenter(false).smallToBig(false);graph.update.animate(false);const data=root.AnatolianRules.orderedParties(Object.keys(seats)).map(k=>({id:k,name:P.label(owner,k),legend:P.label(owner,k),seats:seats[k],color:P.colors[k]||P.colors.other}));root.d3.select(overlay.querySelector('.province-parliament')).datum(root.AnatolianRules.orderPartySeats(data,owner)).call(graph);}
@@ -515,7 +465,7 @@ function render(s){
  hideCountryTooltip();current=s;
  const body=overlay.querySelector('.province-map-body'),ledger=overlay.querySelector('.province-map-ledger');
  ledger.innerHTML='<h3>'+(s.kind==='local'?'Local election results':'National results')+'</h3><table><thead><tr><th>Party</th><th>Votes</th><th>Share</th><th>'+(s.kind==='local'?'Municipalities':'Seats')+'</th></tr></thead><tbody>'+partyRows(s)+'</tbody></table><p class="province-map-note">'+(s.legacyReconstruction?'Imported from an older save. National vote shares are preserved. Provincial figures and absolute vote counts are reconstructed estimates.'+(s.legacyNationalSeatsPreserved?' The saved national seat totals are preserved.':' National seat totals are estimated.')+'':'')+'</p>';
- body.innerHTML='<div class="province-map-heading"><h2>'+esc(s.kind==='poll'?'Current polling projection':stamp(s))+'</h2><span>'+num(s.totalPopulation)+' residents · '+num(s.totalVotes)+' valid votes</span></div><div class="province-map-canvas">'+turkeyMapSvg()+'</div><div class="province-map-parliament"><h3>'+(s.kind==='senate'?'Republican Senate':'TBMM')+' · '+(s.kind==='poll'?'Projected distribution':s.kind==='local'?'Parliament at this election':'Election result')+'</h3>'+parliament(s.senateComposition||s.parliamentSeats||s.seats)+'<p>'+(s.kind==='senate'?'150 elected senators · 15 appointed members · Permanent members shown separately · 50 elected seats renewed':'450 MPs · Majority: 226')+'</p></div>';
+ body.innerHTML='<div class="province-map-heading"><h2>'+esc(s.kind==='poll'?'Current polling projection':stamp(s))+'</h2><span>'+num(s.totalPopulation)+' residents · '+num(s.totalVotes)+' valid votes</span></div><div class="province-map-canvas">'+''+'</div><div class="province-map-parliament"><h3>'+(s.kind==='senate'?'Republican Senate':'TBMM')+' · '+(s.kind==='poll'?'Projected distribution':s.kind==='local'?'Parliament at this election':'Election result')+'</h3>'+parliament(s.senateComposition||s.parliamentSeats||s.seats)+'<p>'+(s.kind==='senate'?'150 elected senators · 15 appointed members · Permanent members shown separately · 50 elected seats renewed':'450 MPs · Majority: 226')+'</p></div>';
  if(s.kind==='local')body.querySelector('.province-map-parliament').remove();else if(s.kind==='senate')root.AnatolianSenate.renderChamber(overlay.querySelector('.province-parliament'),owner,s);else drawParliament(s.parliamentSeats||s.seats);
  paintMap(body,s,owner,id=>showProvince(id));
 }
@@ -523,8 +473,9 @@ function render(s){
 function paintMap(host,s,Q,onSelect){
  if(!rasterGeometry){
   const canvas=host.querySelector('.province-map-canvas');canvas.innerHTML='<p role="status">Loading map…</p>';
-  loadRasterMap().then(()=>{if(!canvas.isConnected)return;canvas.innerHTML=turkeyMapSvg();paintMap(host,s,Q,onSelect);}).catch(error=>{if(canvas.isConnected)canvas.textContent=error.message;});return;
+  loadRasterMap().then(()=>{if(!canvas.isConnected)return;mountRasterMap(canvas);paintMap(host,s,Q,onSelect);}).catch(error=>{if(canvas.isConnected)canvas.textContent=error.message;});return;
  }
+ for(const canvas of host.querySelectorAll('.province-map-canvas'))if(!canvas.querySelector('svg[data-raster="true"]'))mountRasterMap(canvas);
  for(const path of host.querySelectorAll('[data-country]')){
   path.onpointerenter=path.onpointermove=e=>countryTooltipAt(path.dataset.country,e,path);
   path.onpointerleave=path.onblur=hideCountryTooltip;path.onfocus=e=>countryTooltipAt(path.dataset.country,e,path);
@@ -540,7 +491,7 @@ function openSnapshot(s,id){open();if(!overlay)return;render(s);overlay.querySel
 function renderElectionResultMap(kind){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities,hosts=document.querySelectorAll('.election-results-map[data-election-kind="'+kind+'"]'),host=hosts[hosts.length-1];if(!Q||!host)return;
  const snapshot=Q.province_election_history?.filter(s=>s.kind===kind&&s.year===Q.year&&s.month===Q.month).slice(-1)[0]||Q.province_election_history?.filter(s=>s.kind===kind).slice(-1)[0];if(!snapshot)return;
- host.innerHTML='<div class="province-map-canvas">'+turkeyMapSvg()+'</div>';paintMap(host,snapshot,Q,id=>openSnapshot(snapshot,id));
+ host.innerHTML='<div class="province-map-canvas">'+''+'</div>';paintMap(host,snapshot,Q,id=>openSnapshot(snapshot,id));
  const parliaments=document.querySelectorAll(kind==='senate'?'.senate-election-parliament':'.local-election-parliament'),svg=kind==='local'||kind==='senate'?parliaments[parliaments.length-1]:null;if(svg&&kind==='senate')root.AnatolianSenate.renderChamber(svg,Q,snapshot);
 }
 root.renderElectionResultMap=renderElectionResultMap;
@@ -555,7 +506,11 @@ root.renderMunicipalControlMap=function(){
 };
 
 function generalElectionYears(Q){const early=Q.next_election_year===1975||Q.province_election_history.some(s=>s.kind==='general'&&s.year===1975);return early?[1973,1975,1979]:[1973,1977,1981];}
-function open(){if(overlay){overlay.querySelector('button').focus({preventScroll:true});return;}owner=root.dendryUI?.dendryEngine?.state?.qualities;if(!owner)return;P.ensure(owner);root.AnatolianSenate?.ensure(owner);if(!P.active(owner))return;priorFocus=document.activeElement;overlay=document.createElement('div');overlay.className='province-map-backdrop';overlay.id='province-election-overlay';
+function open(){if(overlay){overlay.querySelector('button').focus({preventScroll:true});return;}owner=root.dendryUI?.dendryEngine?.state?.qualities;if(!owner)return;P.ensure(owner);root.AnatolianSenate?.ensure(owner);if(!P.active(owner))return;priorFocus=document.activeElement;
+ if(cachedMap&&cachedMap.owner===owner&&cachedMap.key===mapStateKey()){
+  overlay=cachedMap.view;cachedMap=null;root.AnatolianScreens.open(overlay,close);document.body.classList.add('province-map-open');for(const canvas of overlay.querySelectorAll('.province-map-canvas'))canvas.atlasObserve?.();root.AnatolianScreens.focus();return;
+ }
+ cachedMap=null;overlay=document.createElement('div');overlay.className='province-map-backdrop';overlay.id='province-election-overlay';
  const slots=generalElectionYears(owner).map(year=>({year,kind:'general'})).concat([1973,1977,1981].map(year=>({year,kind:'local'}))).concat((root.AnatolianSenate?.schedule||[]).map(e=>({...e,kind:'senate'})));
  for(const snapshot of owner.province_election_history){if(!slots.some(v=>v.kind===snapshot.kind&&v.year===snapshot.year))slots.push({year:snapshot.year,kind:snapshot.kind});}
   // Display order: 1973 Senate / General / Local; 1975 Senate; 1977 General / Local;

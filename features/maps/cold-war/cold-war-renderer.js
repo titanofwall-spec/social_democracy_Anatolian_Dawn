@@ -53,7 +53,7 @@
 ];
   const mapContrast='contrast(135%)'; // 35% boost to the completed map, before lighting and grid.
   const makeCanvas=(w,h)=>{const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas;};
-  function create({width:w,height:h,source,texture,political,heightmap,insideGlobe}) {
+  function create({width:w,height:h,source,texture,political,heightmap,insideGlobe,geometry}) {
     const mask=makeCanvas(w,h),maskCtx=mask.getContext('2d'),maskPixels=maskCtx.createImageData(w,h);
     const borders=makeCanvas(w,h),borderCtx=borders.getContext('2d'),borderPixels=borderCtx.createImageData(w,h);
     // Correct the authored political layer where the detailed atlas changes ownership.
@@ -65,7 +65,13 @@
     ]);
     const politicalPixels=new Map();
     const sea=makeCanvas(w,h),seaCtx=sea.getContext('2d'),seaPixels=seaCtx.createImageData(w,h);
-    for(let p=0;p<w*h;p++) {
+    const fillRuns=(pixels,runs,value)=>{const words=new Uint32Array(pixels.data.buffer);for(let i=0;i<runs.length;i+=2)words.fill(value,runs[i],runs[i]+runs[i+1]);};
+    if(geometry){
+      new Uint32Array(maskPixels.data.buffer).fill(0x00ffffff);
+      fillRuns(maskPixels,geometry.mask,0xffffffff);
+      fillRuns(borderPixels,geometry.black,0xff000000);
+      fillRuns(seaPixels,geometry.sea,0xff000000);
+    }else for(let p=0;p<w*h;p++) {
       const i=p*4,inside=insideGlobe(p%w,Math.floor(p/w));
       maskPixels.data[i]=maskPixels.data[i+1]=maskPixels.data[i+2]=255;
       maskPixels.data[i+3]=inside?255:0;
@@ -89,6 +95,12 @@
       const ctx=correctedPolitical.getContext('2d');
       ctx.drawImage(political,0,0,w,h);
       const frame=ctx.getImageData(0,0,w,h);
+      if(geometry){
+        for(const [rgb,runs]of Object.entries(geometry.political)){
+          const color=Number(rgb),word=(0xff000000|((color&255)<<16)|(color&0xff00)|(color>>16))>>>0;
+          fillRuns(frame,runs,word);
+        }
+      }
       for(const [rgb,offsets] of politicalPixels){
         for(const i of offsets){
           frame.data[i]=rgb>>16;frame.data[i+1]=(rgb>>8)&255;
@@ -98,17 +110,21 @@
       ctx.putImageData(frame,0,0);
       return correctedPolitical;
     }
-    const cache=new Map();let cachedDate;
+    const cache=new Map(),surfaces=new Map();let lastTarget,lastKey;
     function build(mode,when){
     const politicalSource=mode==='political'?politicalLayer():window.ColdWarModes.overlay(source,mode,when,insideGlobe);
     const composite=makeCanvas(w,h),ctx=composite.getContext('2d');
     for(const layer of layers) {
-      const surface=makeCanvas(w,h),cx=surface.getContext('2d');
+      let surface=surfaces.get(layer.kind);
+      if(!surface||layer.kind==='political'){
+      surface=makeCanvas(w,h);const cx=surface.getContext('2d');
       cx.filter='saturate('+layer.saturation+'%) contrast('+layer.contrast+'%)';
       if(layer.kind==='fill'||layer.kind==='sea'){
         cx.fillStyle=layer.color;cx.fillRect(0,0,w,h);
       }else cx.drawImage({texture,political:politicalSource,borders,heightmap}[layer.kind],0,0,w,h);
       cx.filter='none';cx.globalCompositeOperation='destination-in';cx.drawImage(layer.kind==='sea'?sea:mask,0,0);
+      if(layer.kind!=='political')surfaces.set(layer.kind,surface);
+      }
       ctx.globalAlpha=layer.opacity/100;ctx.globalCompositeOperation=layer.blend;
       if(ctx.globalCompositeOperation!==layer.blend)throw Error('Unsupported map blend mode: '+layer.blend);
       ctx.drawImage(surface,0,0);
@@ -116,9 +132,11 @@
     return composite;
     }
     return {render(target,mode='political',when=window.ColdWarModes.date()){
-      if(cachedDate!==when.key){cache.clear();cachedDate=when.key;}
-      if(!cache.has(mode))cache.set(mode,build(mode,when));
-      const composite=cache.get(mode);target.save();target.setTransform(1,0,0,1,0,0);target.globalAlpha=1;target.filter='none';target.globalCompositeOperation='source-over';target.clearRect(0,0,w,h);target.filter=mapContrast;target.drawImage(composite,0,0);target.restore();}};
+      // Rebuild only when visible country colors change, rather than every half-month.
+      const key=mode==='political'?'political':mode+':'+window.ColdWarCountries.map(c=>window.ColdWarModes.color(c.name,mode,when)).join(',');
+      if(lastTarget===target&&lastKey===key)return false;
+      if(cache.get(mode)?.key!==key)cache.set(mode,{key,composite:build(mode,when)});
+      const composite=cache.get(mode).composite;target.save();target.setTransform(1,0,0,1,0,0);target.globalAlpha=1;target.filter='none';target.globalCompositeOperation='source-over';target.clearRect(0,0,w,h);target.filter=mapContrast;target.drawImage(composite,0,0);target.restore();lastTarget=target;lastKey=key;return true;}};
   }
   window.ColdWarRenderer={create};
 }());

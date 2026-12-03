@@ -29,10 +29,11 @@ function copyBrowserFiles(root) {
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.copyFileSync(path.join(root, source), target);
     }
+    require('./map-precompute.js').build(root);
     // Keep map geometry, ID registries and artwork in the same build.
     for(const name of ['cold-war-map.js','cold-war-modes.js','province-map.js']){
       const asset=path.join(root,'out/html',name);
-      const source=fs.readFileSync(asset,'utf8').replace(/img\/(?:cold-war-|poll-map-)[a-z-]+\.png(?:\?v=[a-z0-9-]+)?/g,url=>{
+      const source=fs.readFileSync(asset,'utf8').replace(/(?:img\/(?:cold-war-|poll-map-)[a-z-]+\.png|data\/(?:election-map-geometry|globe-geometry(?:-post-cyprus)?)\.json)(?:\?v=[a-z0-9-]+)?/g,url=>{
         const image=url.split('?')[0];
         const version=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'out/html',image))).digest('hex').slice(0,12);
         return image+'?v='+version;

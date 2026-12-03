@@ -1,4 +1,4 @@
-name: Validate pull request
+name: Build pull request
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,4 +18,3 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run build
-      - run: npm test

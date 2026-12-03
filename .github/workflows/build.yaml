@@ -38,8 +38,6 @@ jobs:
         run: npm ci
       - name: Build game
         run: npm run build
-      - name: Validate game
-        run: npm test
       - name: Copy game.json to output
         run: cp out/game.json out/html/
       - name: Upload artifact

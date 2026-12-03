@@ -22,7 +22,7 @@
     return x>=row[0]*scale && x<(row[1]+1)*scale;
   }
   function renderDisplay() {
-    mapRenderer.render(ctx,selectedMode,window.ColdWarModes.date());
+    if(mapRenderer.render(ctx,selectedMode,window.ColdWarModes.date())===false)return;
     window.ColdWarPresentation.apply(ctx,width,height,original);
   }
   const fills = [], borders = [], names = [''];
@@ -149,7 +149,7 @@
     });
     canvas.addEventListener('pointerdown',move);
   }
-  function setGeometry(img, terrainImage, politicalOverlay, heightImage) {
+  function setGeometry(img, terrainImage, politicalOverlay, heightImage,geometry) {
     width=canvas.width=img.naturalWidth;height=canvas.height=img.naturalHeight;
     hoverCanvas=document.getElementById('cold-war-hover');hoverCanvas.width=width;hoverCanvas.height=height;hoverCtx=hoverCanvas.getContext('2d');
     // Read country IDs offscreen; never paint the raw ID map to the visible globe.
@@ -157,8 +157,15 @@
     const sourceCtx=sourceCanvas.getContext('2d',{willReadFrequently:true});
     sourceCtx.drawImage(img,0,0);original=sourceCtx.getImageData(0,0,width,height);
     pixels=new Uint16Array(width*height);
-    fills.forEach(list=>{list.length=0;});
-    borders.forEach(list=>{list.length=0;});
+    if(geometry&&geometry.width===width&&geometry.height===height&&JSON.stringify(geometry.names)===JSON.stringify(names)){
+      const spanList=runs=>({forEach(fn){for(let i=0;i<runs.length;i+=2)for(let p=runs[i],end=p+runs[i+1];p<end;p++)fn(p);}});
+      for(let id=1;id<names.length;id++){
+        const runs=geometry.fills[id];fills[id]=spanList(runs);borders[id]=spanList(geometry.borders[id]);
+        for(let i=0;i<runs.length;i+=2)pixels.fill(id,runs[i],runs[i]+runs[i+1]);
+      }
+    }else{
+    geometry=null;
+    for(let id=1;id<names.length;id++){fills[id]=[];borders[id]=[];}
     const a=original.data;
     for(let p=0;p<pixels.length;p++) {
       const i=p*4;if(a[i+3]!==255 || !insideGlobe(p%width,Math.floor(p/width)))continue;
@@ -175,8 +182,9 @@
         if(id&&!seen.includes(id)){borders[id].push(p);seen.push(id);}
       }
     }
+    }
     mapRenderer=window.ColdWarRenderer.create({
-      width,height,source:original,texture:terrainImage,political:politicalOverlay,heightmap:heightImage,insideGlobe
+      width,height,source:original,texture:terrainImage,political:politicalOverlay,heightmap:heightImage,insideGlobe,geometry
     });
     renderDisplay();
     fitGlobe();
@@ -204,9 +212,11 @@
         loadImage('img/cold-war-world-heightmap.png?v=1')
       ]).catch(error=>{layersReady=null;throw error;});
     }
-    ready=Promise.all([loadImage(source),layersReady]).then(([img,layers])=>{
+    const geometryUrl=source.includes('post-cyprus')?'data/globe-geometry-post-cyprus.json?v=1':'data/globe-geometry.json?v=1';
+    const geometryReady=fetch(geometryUrl).then(r=>{if(!r.ok)throw Error('Globe geometry unavailable');return r.json();}).catch(()=>null);
+    ready=Promise.all([loadImage(source),layersReady,geometryReady]).then(([img,layers,geometry])=>{
       if (request!==loadRequest) return;
-      setGeometry(img,...layers);
+      setGeometry(img,...layers,geometry);
       mapReady=true;
       message.hidden=true;
     }).catch(error=>{

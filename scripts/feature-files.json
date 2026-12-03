@@ -171,6 +171,7 @@
     "actions/agenda/peoples-sector/peoples-sector.js": "peoples-sector.js",
     "features/maps/electoral/province-map.css": "province-map.css",
     "features/maps/electoral/province-map.js": "province-map.js",
+    "features/maps/electoral/raster-geometry.js": "raster-geometry.js",
     "features/rubicon/rubicon-music.js": "rubicon-music.js",
     "actions/agenda/womens-rights/social-issues.js": "social-issues.js",
     "actions/card-actions.js": "card-actions.js",
