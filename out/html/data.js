@@ -227,7 +227,7 @@ colourList.push({word:"Kurdish Independents",style:"font-weight: bold;"});
 colourList.push({word:'Independents',style:''});
 
 tooltipList.push({searchString:'TBP',explanationText:'<img src="img/party-tbp.png">Türkiye Birlik Partisi (Turkey Unity Party).'});
-tooltipList.push({searchString:'MP',explanationText:'<img src="img/party-mp.png">Millet Partisi (National Party).'});
+tooltipList.push({searchString:'MP',explanationText:'<img src="img/party-mp.webp">Millet Partisi (National Party).'});
 colourList.push({word:'TBP',style:''});
 colourList.push({word:'MP',style:''});
 

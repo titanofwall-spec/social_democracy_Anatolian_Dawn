@@ -346,7 +346,7 @@
     const partyFlagFiles = Object.freeze({
         CHP: 'party-chp.png', AP: 'party-ap.png', CGP: 'party-cgp.png', MGP: 'party-mgp.png',
         DP: 'party-dp.webp', MSP: 'party-msp.webp', MNP: 'mnp.png', MHP: 'MHP.png',
-        TBP: 'party-tbp.png', MP: 'party-mp.png', TIP: 'party-tip.webp', TKP: 'party-tkp.png',
+        TBP: 'party-tbp.png', MP: 'party-mp.webp', TIP: 'party-tip.webp', TKP: 'party-tkp.png',
         TSIP: 'party-tsip.png', TEP: 'party-tep.png', SDP: 'party-sdp.png'
     });
     // The artwork replaced files in place. A versioned URL invalidates cached copies.
