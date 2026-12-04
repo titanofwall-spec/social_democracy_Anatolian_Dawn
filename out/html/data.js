@@ -8,11 +8,11 @@ const tooltipList = [{searchString: "MGP", explanationText: "<img src=img/party-
 },
 {
     searchString: "TIP",
-    explanationText: "<img src=img/party-tip.png> Workers' Party of Turkey"
+    explanationText: "<img src=img/party-tip.webp> Workers' Party of Turkey"
 },
 {
     searchString: "TİP",
-    explanationText: "<img src=img/party-tip.png> Workers' Party of Turkey"
+    explanationText: "<img src=img/party-tip.webp> Workers' Party of Turkey"
 },                    
 {
     searchString: "TKP",
@@ -32,7 +32,7 @@ const tooltipList = [{searchString: "MGP", explanationText: "<img src=img/party-
 },
 {
     searchString: "DP",
-    explanationText: "<img src=img/party-dp.png> Democratic Party"
+    explanationText: "<img src=img/party-dp.webp> Democratic Party"
 },
 {
     searchString: "THKO",
@@ -56,7 +56,7 @@ const tooltipList = [{searchString: "MGP", explanationText: "<img src=img/party-
 },
 {
     searchString: "MSP",
-    explanationText: "<img src=img/party-msp.png> National Salvation Party"
+    explanationText: "<img src=img/party-msp.webp> National Salvation Party"
 },
 {
     searchString: "MNP",
