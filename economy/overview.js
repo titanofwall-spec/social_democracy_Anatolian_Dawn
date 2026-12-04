@@ -8,9 +8,7 @@ const metrics=[
  {key:'realGdpPerCapita',name:'GDP per capita',unit:' TL'}
 ];
 const publicFinanceMetrics=[
- {key:'fiscalRevenue',name:'Government revenue',unit:' billion TL/month',decimals:3},
- {key:'fiscalExpenditure',name:'Government expenditure',unit:' billion TL/month',decimals:3},
- {key:'fiscalBalance',name:'Budget surplus / deficit',unit:' billion TL/month',decimals:3},
+ {key:'fiscalBalance',name:'Budget balance',unit:' billion TL/month',decimals:3,zeroLine:true},
  {key:'publicDeficitRatio',name:'Budget deficit / GDP',unit:'%',scale:100},
  {key:'centralBankFinancing',name:'Central-bank financing',unit:' billion TL/month',decimals:3}
 ];
@@ -47,17 +45,18 @@ function records(Q){
 function chart(rows,metric,year){
  const key=metric.key,label=metric.name,decimals=decimalsOf(metric);
  const points=rows.filter(r=>Number.isFinite(r[key]));if(!points.length)return '<p class="economic-empty">No recorded figures for this year.</p>';
- const values=points.map(r=>valueOf(metric,r));let lo=Math.min(...values),hi=Math.max(...values),pad=Math.max((hi-lo)*.15,Math.abs(hi)*.03,.1);lo-=pad;hi+=pad;
+ const values=points.map(r=>valueOf(metric,r));let lo=Math.min(...values,...(metric.zeroLine?[0]:[])),hi=Math.max(...values,...(metric.zeroLine?[0]:[])),pad=Math.max((hi-lo)*.15,Math.abs(hi)*.03,.1);lo-=pad;hi+=pad;
  const x=m=>56+(m%12)*440/11,y=v=>164-(v-lo)/(hi-lo)*132;
  let grid='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3,yy=y(v);grid+='<line x1="56" x2="496" y1="'+yy+'" y2="'+yy+'" class="economic-gridline"/><text x="48" y="'+(yy+4)+'" text-anchor="end">'+format(v,decimals)+'</text>';}
+ if(metric.zeroLine)grid+='<line x1="56" x2="496" y1="'+y(0)+'" y2="'+y(0)+'" class="economic-zero-line"/>';
  for(let i=0;i<12;i++)grid+='<text x="'+x(i)+'" y="187" text-anchor="middle">'+months[i]+'</text>';
  let lines='',segment=[];for(const p of points){if(segment.length&&p.month!==segment.at(-1).month+1){lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';segment=[];}segment.push(p);}if(segment.length)lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';
- const dots=points.map(p=>'<circle cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+year+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
+ const dots=points.map(p=>'<circle '+(metric.zeroLine?'data-balance="'+(p[key]<0?'deficit':p[key]>0?'surplus':'balanced')+'" ':'')+'cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+year+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
  return '<svg viewBox="0 0 520 202" role="img" aria-label="'+label+' by month in '+year+'"><title>'+label+' · '+year+'</title>'+grid+'<g class="economic-series">'+lines+dots+'</g></svg>';
 }
 function card(metric,rows,year){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
- return '<article class="economic-indicator"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.decimals===3?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
+ return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.decimals===3?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
 }
 function financeTables(rows){
  const row=rows.at(-1);
