@@ -15,15 +15,16 @@
  padding:6px 12px;border-bottom:1px solid var(--border-color);background:var(--tab-bg-color);font-weight:bold;
 }
 #demographic-tooltip-layer .demographic-tooltip-body{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:start;padding:12px;
+ display:flow-root;padding:12px;
 }
 #demographic-tooltip-layer img{
- display:block;width:100%;height:auto;max-width:none;max-height:160px;aspect-ratio:auto 4 / 3;object-fit:contain;margin:0;float:none;border:0;
+ float:inline-start;width:auto;height:auto;max-width:32%;max-height:160px;
+ margin:0;margin-inline-end:12px;margin-block-end:6px;border:0;
 }
 #demographic-tooltip-layer p{margin:0;padding:0;font:inherit;text-align:left;text-indent:0;color:inherit;overflow-wrap:anywhere}
 @media(max-width:480px){
- #demographic-tooltip-layer .demographic-tooltip-body{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
- #demographic-tooltip-layer img{height:clamp(56px,16dvh,100px);object-position:left center}
+ #demographic-tooltip-layer .demographic-tooltip-body{padding:10px}
+ #demographic-tooltip-layer img{max-height:clamp(56px,16dvh,100px);margin-inline-end:8px}
 }
 @media(max-height:420px){
  #demographic-tooltip-layer img{max-height:64px}
