@@ -8,11 +8,11 @@ const tooltipList = [{searchString: "MGP", explanationText: "<img src=img/party-
 },
 {
     searchString: "TIP",
-    explanationText: "<img src=img/party-tip.webp> Workers' Party of Turkey"
+    explanationText: "<img src=img/party-tip-early.svg> Workers' Party of Turkey"
 },
 {
     searchString: "TİP",
-    explanationText: "<img src=img/party-tip.webp> Workers' Party of Turkey"
+    explanationText: "<img src=img/party-tip-early.svg> Workers' Party of Turkey"
 },                    
 {
     searchString: "TKP",
