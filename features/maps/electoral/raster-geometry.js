@@ -52,6 +52,18 @@ function outerRegionPath(labels,w,h,region,scale,belongs){
  return regionPath(mask,mw,mh,{index:1,left:0,right:mw-1,top:0,bottom:mh-1},scale,left,top);
 }
 
+// Mark water connected to the map edge so coastal inlets and straits stay open.
+function exteriorWater(labels,w,h,queue,adjacent){
+ const sea=new Uint8Array(labels.length);let head=0,tail=0;
+ function visit(p){if(!labels[p]&&!sea[p]){sea[p]=1;queue[tail++]=p;}}
+ for(let x=0;x<w;x++){visit(x);visit((h-1)*w+x);}
+ for(let y=1;y<h-1;y++){visit(y*w);visit(y*w+w-1);}
+ while(head<tail){
+  for(const p of adjacent(queue[head++]))if(p>=0&&p<labels.length)visit(p);
+ }
+ return sea;
+}
+
 // Close narrow water channels without flood-filling large lakes or the sea.
 // This runs during the build; the browser only switches precomputed SVG paths.
 function riverGeometry(labels,w,h,provinceCount,regions,scale){
@@ -79,8 +91,17 @@ function riverGeometry(labels,w,h,provinceCount,regions,scale){
   for(const n of adjacent(p))if(n>=0&&n<labels.length&&mask[n]){filled[p]=labels[n];queue[tail++]=p;break;}
  }
  while(head<tail){const p=queue[head++];for(const n of adjacent(p))if(n>=0&&n<labels.length&&!filled[n]&&b[n]){filled[n]=filled[p];queue[tail++]=n;}}
+ // The closing operation also bridges the Dardanelles, Bosphorus and narrow
+ // Aegean inlets. Keep their original sea pixels in the fills and hit regions.
+ const coastalIds=new Set(['canakkale','istanbul','izmir']);
+ const coastalIndices=new Set(regions.filter(r=>!r.country&&coastalIds.has(r.id)).map(r=>r.index));
+ const sea=coastalIndices.size?exteriorWater(labels,w,h,queue,adjacent):null;
  const changed=new Set();
- for(let p=0;p<labels.length;p++)if(!labels[p]&&filled[p]&&filled[p]<=provinceCount){water[p]=filled[p];changed.add(filled[p]);}
+ for(let p=0;p<labels.length;p++)if(!labels[p]&&filled[p]&&filled[p]<=provinceCount){
+  const province=filled[p];
+  if(sea?.[p]&&coastalIndices.has(province)){filled[p]=0;continue;}
+  water[p]=province;changed.add(province);
+ }
  for(const r of regions)if(!r.country&&changed.has(r.index)){
   const box={index:r.index,left:Math.max(0,r.left-radius),right:Math.min(w-1,r.right+radius),top:Math.max(0,r.top-radius),bottom:Math.min(h-1,r.bottom+radius)};
   r.riverPath=regionPath(water,w,h,box,scale);

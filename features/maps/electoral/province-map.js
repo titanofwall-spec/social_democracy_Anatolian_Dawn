@@ -205,12 +205,17 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   svg.addEventListener('pointerleave',clearPhysicalHover);
  }
  viewport.append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
- const labels=atlasNode('g',{class:'atlas-labels','aria-hidden':'true'});viewport.append(labels);
+ // Keep annotations above the geography and outside the Turkey Only clip.
+ const annotations=atlasNode('g',{class:'atlas-annotations','pointer-events':'none'});svg.append(annotations);
+ const labels=atlasNode('g',{class:'atlas-labels','aria-hidden':'true'});annotations.append(labels);
  const candidates=[];
  const major=["edirne","istanbul","canakkale","bursa","kocaeli","izmir","mugla","antalya","icel","adana","hatay","afyon","konya","ankara","zonguldak","sinop","trabzon","sivas","malatya","tunceli","diyarbakir","erzurum","kars","van"];
  for(const p of [...P.data.provinces].sort((a,b)=>(major.includes(b.id)?1:0)-(major.includes(a.id)?1:0))){const text=atlasNode('text',{class:'atlas-city',x:(raster&&rasterCenters.get(p.id)||p.center)[0],y:(raster&&rasterCenters.get(p.id)||p.center)[1],'text-anchor':'middle'});text.textContent=p.id==='istanbul'?'İstanbul':p.id==='izmir'?'İzmir':p.name;labels.append(text);candidates.push({text,major:major.includes(p.id),x:(raster&&rasterCenters.get(p.id)||p.center)[0],y:(raster&&rasterCenters.get(p.id)||p.center)[1]});}
- // Sea positions use the original map coordinates; each candidate is checked against land.
- for(const [name,sx,sy,size] of (raster?[['Black Sea',1050,65,13],['Aegean Sea',60,580,10],['Mediterranean Sea',560,760,13],['Sea of Marmara',270,180,9]]:[['Black Sea',860,-30,13],['Aegean Sea',-35,375,10],['Mediterranean Sea',640,755,13],['Sea of Marmara',210,160,9]])){const text=atlasNode('text',{class:'atlas-sea',x:sx,y:sy,'text-anchor':'middle','font-size':size});if(name==='Aegean Sea')text.setAttribute('transform',`rotate(-90 ${sx} ${sy})`);text.textContent=name;labels.append(text);candidates.push({text,sea:true,x:sx,y:sy,size});}
+ // Check the Marmara label against land before placing it.
+ const [seaX,seaY]=raster?[270,180]:[210,160];
+ const marmara=atlasNode('text',{class:'atlas-sea',x:seaX,y:seaY,'text-anchor':'middle','font-size':9});
+ marmara.textContent='Sea of Marmara';labels.append(marmara);
+ candidates.push({text:marmara,sea:true,x:seaX,y:seaY,size:9});
    const controls=document.createElement('div');controls.className='atlas-controls';
    const settingsSlot=canvas.closest('.province-map-window')?.querySelector('.province-map-settings')||canvas.parentElement.querySelector(':scope > .province-map-settings');
    const electionPanel=raster;
@@ -356,7 +361,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   // Keep markers above the map textures and below the province labels.
   if(allowMargin){
    const seatLayer=atlasNode('g',{class:'atlas-seat-markers','aria-hidden':'true','pointer-events':'none'});
-   viewport.insertBefore(seatLayer,labels);
+   annotations.insertBefore(seatLayer,labels);
    const seatAvailable=seatVisuals.available(snapshot);
     const seatInputs=[...controls.querySelectorAll('[data-atlas-seat]')];
     canvas.atlasSeatSync=()=>{
