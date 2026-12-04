@@ -45,8 +45,6 @@ Houses illegally constructed by rural-to-urban migrants unable to afford formal 
 
 [+ {! return AnatolianMunicipalities.geceHtml(Q); !} +]
 
-- @migration: Place Restrictions and Difficulties on Rural-to-Urban Migration
-- @infrastructure: Start Laying Out Infrastructure in Gecekondu Districts
 - @connect: Connect Gecekondu Districts into Proper Urban Areas
 - @regularization: Balance Legalization and Demolition of Gecekondu Property
 - @planning: Begin Large-Scale Urban Planning
@@ -97,30 +95,23 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalit
 
 As the Republic has, for better or worse, shifted heavily toward road and automobile transport, many urban areas now urgently require modern paved roads. Invest in paving and improving municipal road networks.
 
+# Redirect saves opened in the former standalone programmes.
 @migration
-subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"migration");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-choose-if: {! return !AnatolianMunicipalities.reason(Q,"migration") !}
-unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"migration"); !} +]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"migration"); !}
-
-Slow continuing migration and the growth of new informal settlements while improving conditions for their existing inhabitants.
+view-if: 0
+go-to: gecekondu
 
 @infrastructure
-subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"infrastructure");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-choose-if: {! return !AnatolianMunicipalities.reason(Q,"infrastructure") !}
-unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"infrastructure"); !} +]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"infrastructure"); !}
-
-Extend water, sewage, electricity and roads into informal districts.
+view-if: 0
+go-to: gecekondu
 
 @connect
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"connect");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: {! return Q.CHP_in_government && AnatolianMunicipalities.count(Q,"infrastructure") >= 2; !}
+view-if: CHP_in_government == 1
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"connect") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"connect"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"connect"); !}
 
-Connect the completed infrastructure networks to the surrounding city, integrating these neighborhoods into its services.
+Extend water, sewage, electricity and roads into informal districts over three rounds. The third round connects these networks to the surrounding city and completes urban integration.
 
 @regularization
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"regularization");return c?c+" resource"+(c===1?"":"s"):""; !} +]

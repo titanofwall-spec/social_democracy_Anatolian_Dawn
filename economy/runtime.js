@@ -16,7 +16,7 @@
   function sectors(Q) {
     return {
       cooperativization: 1 + Math.min(3, Math.max(0, number(Q.cooperative_done))),
-      cooperativeBank: Q.cooperative_bank_founded ? 2 + Math.min(2, Math.floor(Math.max(0, number(Q.ps_bank_funding)) / 2)) : 1,
+      cooperativeBank: Q.cooperative_bank_founded ? (number(Q.ps_bank_funding) >= 1 ? 4 : 2) : 1,
       peoplesSectorIntegration: Q.peoples_sector_integrated ? 1 : 0,
       cooperativeUnions: Q.cooperative_umbrella_established ? 1 : 0,
       highTechPolicy: Q.electronicc ? 1 : 0,

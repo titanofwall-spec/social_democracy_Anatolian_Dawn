@@ -20,7 +20,7 @@ const sections = [
   flag('Employer Lockout Ban','lokavtt'),flag('Union Recognition','ps_bargaining')
  ]},
  {id:'interior',title:'Interior Affairs',items:[
-  custom('Eastern Organized Crime',5,Q=>5-number(Q.eastern_crime===undefined?5:Q.eastern_crime)),
+  custom('Eastern Organized Crime',4,Q=>4-Math.min(4,number(Q.eastern_crime===undefined?4:Q.eastern_crime))),
   step('Special Warfare Department Investigations','ohp_investigations',4),
   flag('Grey Wolves Ban','grey_wolves_banned'),flag('Raiders Ban','raiders_banned')
  ]},
@@ -61,7 +61,7 @@ const sections = [
   flag('Sectarian Affairs Office','sectarian_affairs_office_founded'),
   flag('Publication Compliance','religious_publications_compliant'),
   flag('Women Admitted to Religious Positions','religious_women_admitted'),
-  step('Recruitment of Women','religious_women_recruitment',6)
+  step('Recruitment of Women','religious_women_recruitment',4)
  ]},
  {id:'kurdish',title:'Kurdish Issue',items:[
   ...[
@@ -70,17 +70,17 @@ const sections = [
    ['Publication Rights','publishing'],
    ['Public Meetings','meetings']
   ].map(([label,key])=>custom(label,1,Q=>Q.social_issues_state?.done?.[key]?1:0)),
-  custom('Protection from State Violence',6,Q=>Q.social_issues_state?.counts?.oversight),
-  custom('Eastern Agricultural Assistance',6,Q=>Q.social_issues_state?.counts?.agricultural_efforts)
+  custom('Protection from State Violence',4,Q=>Q.social_issues_state?.counts?.oversight),
+  custom('Eastern Agricultural Assistance',4,Q=>Q.social_issues_state?.counts?.agricultural_efforts)
  ]},
  {id:'people-sector',title:'Economic Democracy and People’s Sector',items:[
   flag('Found İYAK','iyak_established'),flag('Reform İYAK','ps_iyak_reformed'),
   flag('Reform MEYAK','ps_meyak_reformed'),flag('Establish Cooperative Umbrella','cooperative_umbrella_established'),
   step('Expand Cooperative Umbrella','ps_umbrella_expansions',4),
   flag('Integrate People’s Sector','peoples_sector_integrated'),
-  step('Fund People’s Sector','ps_sector_funding',4),
+  step('Fund People’s Sector','ps_sector_funding',1),
   flag('Establish Cooperative Bank','cooperative_bank_founded'),
-  step('Fund Cooperative Bank','ps_bank_funding',4),
+  step('Fund Cooperative Bank','ps_bank_funding',1),
   flag('Nationalize Mines','ps_mines_nationalized'),
   flag('Nationalize Petroleum','ps_petrol_nationalized'),
   flag('Establish HAYAT','ps_hayat_founded')
@@ -96,19 +96,12 @@ const sections = [
    ['Public Libraries','libraries',2],
    ['Halk Ekmek Bakeries','halkekmek',2],
    ['Urban Roads','roads',3],
-   ['Migration Restrictions','migration',1],
-   ['Gecekondu Infrastructure','infrastructure',2],
-   ['Gecekondu Integration','connect',1],
+   ['Gecekondu Integration','connect',3],
    ['Land Regularization','regularization',4],
    ['Large-Scale Urban Planning','planning',1],
-   ['Gecekondu Transit and Services','transport',3],
-   ['Gecekondu Industry','industry',3]
-  ].map(([label,key,max])=>custom(label,max,Q=>{
-    const s=Q.municipal_development;
-    if(!s)return 0;
-    const v=number(s.counts?.[key]);
-    return s.version===2 || !['waterlines','publictransport','libraries','halkekmek','roads'].includes(key) ? v : Math.ceil(v/2);
-  }))
+   ['Gecekondu Transit and Services','transport',1],
+   ['Gecekondu Industry','industry',2]
+  ].map(([label,key,max])=>custom(label,max,Q=>root.AnatolianMunicipalities.count(Q,key)))
  ]},
  {id:'cyprus',title:'Cyprus and Foreign Intervention',items:[
   flag('Atilla I','cyprus_atilla1_complete'),

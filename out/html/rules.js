@@ -274,7 +274,7 @@
     function ensureKurdishIssue(Q){
         if(typeof Q.disk_endorsement==='string')Q.disk_endorsement=Q.disk_endorsement==='true';
         if(!Array.isArray(Q.parties)||!Array.isArray(Q.classes))return;
-        if(typeof Q.eastern_crime!=='number')Q.eastern_crime=5;
+        if(typeof Q.eastern_crime!=='number')Q.eastern_crime=4;
         if(Q.kurdish_issue_version!==1){Q.kurdish_issue_version=1;Q.kurdish_issue_consciousness=.07;Q.kurdish_issue_radicalism=.02;Q.kurdish_issue_paramilitarism=0;Q.kurdish_population_weight=5;}
         Q.kurdish_issue_consciousness=clamp(number(Q.kurdish_issue_consciousness,.07),0,1);Q.kurdish_issue_radicalism=clamp(number(Q.kurdish_issue_radicalism,.02),0,1);Q.kurdish_issue_paramilitarism=clamp(number(Q.kurdish_issue_paramilitarism),0,1);
         Q.kurdish_population_weight=clamp(number(Q.kurdish_population_weight,5),0,100);Q.kurds=Q.kurdish_population_weight;

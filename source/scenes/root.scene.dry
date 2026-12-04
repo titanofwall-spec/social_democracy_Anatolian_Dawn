@@ -152,7 +152,7 @@ Q.public_works_adopted = 0;
 // people's party support
 Q.peoples_party_support = 0;
 Q.kmd_prosecutions = 0;
-Q.eastern_crime = 5;
+Q.eastern_crime = 4;
 // support for nationalizations
 Q.nationalization_support = 0;
 Q.nationalization_adopted = 0;
