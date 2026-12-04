@@ -21,6 +21,8 @@ The Interior Ministry controls internal security throughout the Turkish Republic
 - @root: Take no action for now.
 - @easy_discard
 - @cancel_advisor_action
+- @separatist_activity: Investigate separatist activities.
+- @local_administration: Municipal and provincial administration reform.
 
 @loyalty
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! Q.police_loyalty=Math.min(1,AnatolianRules.number(Q.police_loyalty)+0.2); !}
@@ -274,5 +276,27 @@ unavailable-subtitle: There are no active members left to prosecute.
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianRules.securityAction(Q,'tkpml',false); !}
 
 Further persecutions of TKP/ML remove up to twenty thousand members from the active pool. Weapons seizures reduce militarization by 0.03. Surviving networks may still recruit again.
+
+- @root: Continue.
+
+@separatist_activity
+title: Investigate separatist activities
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.separatist_activity"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"police.separatist_activity","CHP"); !}
+
+= Investigate separatist activities
+
+- @root: Continue.
+
+@local_administration
+title: Municipal and provincial administration reform
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.local_administration"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"police.local_administration","CHP"); !}
+
+= Municipal and provincial administration reform
 
 - @root: Continue.

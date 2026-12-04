@@ -1,4 +1,4 @@
-/* Economy initial values and calibration from SONNN.xlsx, sheet
+/* Economy initial values and calibration from SONNN_Son.xlsx, sheet
  * Tüm Başlangıç Değerleri. Active ST values override archived inputs.
  * December 1971 is month -1; January 1972 is month 0 (document t=1).
  */
@@ -39,6 +39,24 @@
     G: { final: [0, 0], intermediate: [0.012638575728626656, 0.003159643932156663] },
     EX: { final: [0, 0], intermediate: [0.056873590778819955, 0.014218397694704982] }
   });
+  // SONNN_Son rows 749–788: nominal billion TL, monthly budget flows.
+  const fiscalSources = freeze({directTax1971:12.09, indirectTax1971:19.33,
+    importTax1971:6.942, customs1971:1.989, resources1971:40.816,
+    financingBonds1971:1.185, expenditure1971:47.345});
+  const fiscalNominalGdp = 1.50098220161 * initial.cpi * initial.realGdp;
+  const fiscalDefaults = freeze({
+    nominalGdp0:fiscalNominalGdp,
+    directTaxRate:fiscalSources.directTax1971/fiscalNominalGdp,
+    indirectTaxRate:(fiscalSources.indirectTax1971-fiscalSources.importTax1971)/fiscalNominalGdp,
+    importTaxRate:fiscalSources.importTax1971/(12*initial.exchangeRate*initial.desiredImportsUsd/1000),
+    taxCollection:1, taxProgressivity:0,
+    otherRevenueRate:(fiscalSources.resources1971-fiscalSources.financingBonds1971-fiscalSources.directTax1971-fiscalSources.indirectTax1971)/fiscalNominalGdp,
+    customsShare:fiscalSources.customs1971/fiscalSources.importTax1971,
+    directTaxLag:3, indirectTaxLag:1, directTaxElasticity:0.7277832,
+    indirectTaxElasticity:0.502738147434147, monetizedShare:0.75,
+    initialExpenditure:fiscalSources.expenditure1971/12,
+    initialRevenue:(fiscalSources.resources1971-fiscalSources.financingBonds1971)/12
+  });
   const defaults = freeze({
     initialFx: 0, referenceUnemployment: 8, marginalPropensityToConsume: 0.74,
     initialInvestmentEfficiency: 1, initialCreditAdequacy: 0,
@@ -74,13 +92,18 @@
     annualRealGdp1971: 135.578, annualCpi1971: 0.9167904117626081,
     sectorShares: { agri: 0.2732718323375538, industry: 0.23651828003590997, construction: 0.06031173575209733, services_tax: 0.4298981518744389 },
     sectorGrowth: { agri: 3.920808970715517, industry: 10.123133812464836, construction: 6.34954122790421, services_tax: 6.451799097265809 },
-    importCoefficients, initial
+    importCoefficients, initial, fiscal:fiscalDefaults
   });
   function settingsFor(parameters = {}) {
     const p = { ...defaults, ...parameters };
-    for (const key of ['maturities', 'debtRates', 'essentialDependence', 'flexibleDependence', 'allocationWeights', 'sectorShares', 'sectorGrowth']) p[key] = { ...defaults[key], ...parameters[key] };
+    for (const key of ['fiscal', 'maturities', 'debtRates', 'essentialDependence', 'flexibleDependence', 'allocationWeights', 'sectorShares', 'sectorGrowth']) p[key] = { ...defaults[key], ...parameters[key] };
     p.initial = { ...initial, ...parameters.initial, debt: { ...initial.debt, ...parameters.initial?.debt } };
     p.initial.debt = Object.fromEntries([...debtKinds, 'A'].map(kind => [kind, p.initial.debt[kind]]));
+    for (const key of ['nominalGdp0','initialExpenditure']) positive('fiscal.'+key,p.fiscal[key]);
+    for (const key of ['directTaxRate','indirectTaxRate','importTaxRate','taxCollection','otherRevenueRate','directTaxElasticity','indirectTaxElasticity']) number('fiscal.'+key,p.fiscal[key],0);
+    number('fiscal.monetizedShare',p.fiscal.monetizedShare,0,1);
+    number('fiscal.taxProgressivity',p.fiscal.taxProgressivity,-1,1);
+    for (const key of ['directTaxLag','indirectTaxLag']) if(!Number.isInteger(p.fiscal[key])||p.fiscal[key]<1||p.fiscal[key]>24)throw new RangeError('Invalid fiscal lag: '+key);
     positive('epsilon', p.epsilon);
     if (p.epsilon >= 1) throw new RangeError('epsilon must be below 1.');
     number('investmentRate', p.investmentRate, 0, 100);
@@ -149,6 +172,12 @@
         moneyDemandLog: -0.09353 * Math.log1p(expectedInflation / 100), shortage: 0,
         agriculturalProduction: 1, industrialProduction: 1,
         nominalAgriculturalPrice: b.nominalAgriculturalPrice * cpi / b.cpi, realAgriculturalPrice: b.nominalAgriculturalPrice,
+        fiscalBaseExpenditure:p.fiscal.initialExpenditure,
+        fiscalExpenditure:p.fiscal.initialExpenditure, fiscalRevenue:p.fiscal.initialRevenue,
+        fiscalBalance:p.fiscal.initialRevenue-p.fiscal.initialExpenditure,
+        directTaxRate:p.fiscal.directTaxRate, indirectTaxRate:p.fiscal.indirectTaxRate,
+        importTaxRate:p.fiscal.importTaxRate, taxCollection:p.fiscal.taxCollection,
+        taxProgressivity:p.fiscal.taxProgressivity,
         nominalGdp: p.nominalScale * cpi * realGdp });
     }
     return history;
@@ -287,7 +316,7 @@
       F:reference.rateIMF*reference.rateScale,A:reference.rateArrear*reference.rateScale};
     return {parameters,inputs:{otherExternalFlow:reference.other_external,remittanceFlow:monthlyRemittances[month]}};
   }
-  const baseline = Object.freeze({ initial, defaults, importCoefficients, settings,
+  const baseline = Object.freeze({ initial, defaults, fiscalSources, importCoefficients, settings,
     pregameHistory, settingsFor, createInitialHistory, externalInputsFor,
     initialLendingRate: initial.lendingRate });
   if (typeof module !== 'undefined' && module.exports) module.exports = baseline;

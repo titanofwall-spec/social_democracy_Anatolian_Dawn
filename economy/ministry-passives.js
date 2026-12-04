@@ -1,4 +1,4 @@
-/* Bakanlik_Basbakanlik_Pasif_Etkileri_Soksuz.xlsx, Pasif Etkiler.
+/* Bakanlik_Basbakanlik_Pasif_Etkileri_Son.xlsx, Pasif Etkiler.
  * Coefficient records are [value, delay in months, ramp in months]. */
 (function(root){
   'use strict';
@@ -532,12 +532,13 @@
       const name=String(Q[office+'_minister']||'').trim();
       if(!owner||owner==='CHP')continue;
       let source=['parties',definition.label,owner],id=owner+':'+name;
-      if(owner==='I'){
+      const named=Object.values(definition).find(label=>label===name&&own(profiles.ministers,label))||
+        (name==="Erim's "+officeTitles[office]+' Minister'?definition.erim:null)||
+        (name==="Melen's "+officeTitles[office]+' Minister'?definition.melen:null);
+      // A named profile replaces the portfolio's party profile (Mali Entegrasyon 1).
+      if(named||owner==='I'){
         // The historical cabinet scenes use vacant names for technocrat portfolios.
         if((!name||name==='Vacant')&&!technical)continue;
-        const named=Object.values(definition).find(label=>label===name&&own(profiles.ministers,label))||
-          (name==="Erim's "+officeTitles[office]+' Minister'?definition.erim:null)||
-          (name==="Melen's "+officeTitles[office]+' Minister'?definition.melen:null);
         const special=named||(pm==='Nihat Erim'?definition.erim:pm==='Ferit Melen'?definition.melen:null)||definition.technocrat;
         source=['ministers',special];id='I:'+special+':'+name;
       }
@@ -598,6 +599,9 @@
       const field=inputFields[key];
       result[field]=(result[field]??0)+value;
     }
+    // Mali Entegrasyon: retain net ramped passives separately from active inputs.
+    result.passiveFiscalContribution=(inputs.passiveFiscalContribution??0)+(passive.f??0);
+    result.passiveGovernmentBonus=(inputs.passiveGovernmentBonus??0)+(passive.gG??0);
     if(result.savingsRate!==undefined)result.savingsRate=Math.max(0,Math.min(100,result.savingsRate));
     return result;
   }

@@ -148,6 +148,10 @@
         initialRealCreditToPotential: model.initialRealCreditToPotential,
         inputs: passives.apply({
           ...sectors(Q),
+          directTaxRate:Q.macro_tax_direct, indirectTaxRate:Q.macro_tax_indirect,
+          importTaxRate:Q.macro_tax_import, taxCollection:Q.macro_tax_collection,
+          taxProgressivity:Q.macro_tax_progressivity,
+          revenueAction:number(Q.macro_revenue_action), expenditureAction:number(Q.macro_expenditure_action),
           // Old FX modifiers are percentage-point interventions in the nominal
           // exchange rate. Crisis severity itself is calculated from accounts.
           exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
@@ -186,6 +190,8 @@
         Q.growth_modifier = sanctions + decay(number(Q.growth_modifier) - sanctions, 0.95, 0.8);
         Q.unemployment_modifier = decay(employmentModifier, 0.7, 0.9);
       }
+      delete Q.macro_revenue_action;
+      delete Q.macro_expenditure_action;
       delete Q.macro_m2_level;
       delete Q.macro_requested_loan;
       delete Q.macro_export_capacity_action;

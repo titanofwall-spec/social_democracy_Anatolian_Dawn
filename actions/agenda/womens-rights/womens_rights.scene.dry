@@ -24,6 +24,9 @@ The achievements in terms of women's rights are one of our proudest memories of 
 - @return: Do not enact any policies for now.
 - @easy_discard
 - @cancel_advisor_action
+- @family_planning: Expand family planning.
+- @employment_campaign: Campaign for women's employment.
+- @civil_code: Reform the Civil Code.
 
 @legalize
 view-if: legalizee == 0
@@ -84,3 +87,36 @@ unavailable-subtitle:  [? if budget < 1 : Requires 1 budget.?] [? if guvenlikk !
 on-arrival: women_reform += 0.2; budget -= 1; workers_chp += 3; state_employees_chp += 2; petty_bourgeoisie_chp += 1; guvenlikk += 1
 
 We move to include housewives, maids and servants in the social security services; giving women working in households greater independence from their husbands and employers.
+
+@family_planning
+title: Expand family planning
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.family_planning"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.family_planning","CHP"); !}
+
+= Expand family planning
+
+- @root: Continue.
+
+@employment_campaign
+title: Campaign for women's employment
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.employment_campaign"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.employment_campaign","CHP"); !}
+
+= Campaign for women's employment
+
+- @root: Continue.
+
+@civil_code
+title: Reform the Civil Code
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.civil_code"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.civil_code","CHP"); !}
+
+= Reform the Civil Code
+
+- @root: Continue.

@@ -23,6 +23,10 @@ card-image: img/peoples-sector.png
 - @nationalize_petrol: Nationalize Petroleum
 - @back_to_main: Back to main menu.
 - @decline: We will not take an action at the moment.
+- @union_investment: Support productive investment by trade unions.
+- @cooperative_management: Include cooperatives in the management of relevant public enterprises.
+- @consumer_cooperatives: Expand consumer cooperatives.
+- @priority_credit: Provide priority investment credit to the People's Sector.
 
 @found_hayat
 title: Found HAYAT
@@ -215,6 +219,7 @@ go-to: root
 @decline
 on-arrival: {! AnatolianCardActions.commit(Q); !}
 go-to: root
+
 @navigation_return_peoples_sector
 title: Return
 go-to: navigation_menu
@@ -242,3 +247,51 @@ new-page: true
 - @nationalize_petrol: Nationalize Petroleum
 - @back_to_main: Back to main menu.
 - @decline: We will not take an action at the moment.
+- @union_investment: Support productive investment by trade unions.
+- @cooperative_management: Include cooperatives in the management of relevant public enterprises.
+- @consumer_cooperatives: Expand consumer cooperatives.
+- @priority_credit: Provide priority investment credit to the People's Sector.
+
+@union_investment
+title: Support productive investment by trade unions
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.union_investment"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.union_investment","CHP"); !}
+
+= Support productive investment by trade unions
+
+- @root: Continue.
+
+@cooperative_management
+title: Include cooperatives in the management of relevant public enterprises
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.cooperative_management"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.cooperative_management","CHP"); !}
+
+= Include cooperatives in the management of relevant public enterprises
+
+- @root: Continue.
+
+@consumer_cooperatives
+title: Expand consumer cooperatives
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.consumer_cooperatives"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.consumer_cooperatives","CHP"); !}
+
+= Expand consumer cooperatives
+
+- @root: Continue.
+
+@priority_credit
+title: Provide priority investment credit to the People's Sector
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.priority_credit"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.priority_credit","CHP"); !}
+
+= Provide priority investment credit to the People's Sector
+
+- @root: Continue.

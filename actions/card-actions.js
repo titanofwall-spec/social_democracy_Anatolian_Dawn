@@ -15,16 +15,581 @@ function backAdvisor(e){const Q=e.state.qualities,p=Q.advisor_pending;if(!p)retu
 function startAdvisorCooldown(Q,months=3){Q.advisor_action_timer=(Q.rubicon_mode && Q.CHP_party_leader !== "Ecevit")?1:months;Q.month_actions=Math.max(1,Q.month_actions||0);}
 function commitAdvisor(Q){if(!Q.advisor_pending)return;startAdvisorCooldown(Q);delete Q.advisor_pending;}
 // Shared definitions for player ministry actions only.
-const governmentPolicies=[{"id":"industrial_policy.industry1","flag":"industryy","label":"Basic industrialization push","effects":{"budget":-3,"industry_modifier":10,"growth_modifier":1.5,"unemployment_modifier":-0.5,"inflation_modifier":-1.5,"industryy":1,"economicaction":1,"forex_pressure":-4,"forex_pressure_drift":-1.2},"support":{"capitalists":5,"petty_bourgeoisie":2},"sets":{}},{"id":"industrial_policy.elektronik","flag":"electronicc","label":"Electronics industry investment","effects":{"budget":-2,"growth_modifier":1.5,"inflation_modifier":-1,"forex_pressure":-3,"forex_pressure_drift":-0.8,"unemployment_modifier":-0.5,"electronicc":1,"industry_modifier":5},"support":{},"sets":{}},{"id":"industrial_policy.demiryolu","flag":"demiryoluu","label":"Railway investment","effects":{"budget":-1,"growth_modifier":1,"inflation_modifier":-2,"demiryoluu":1,"industry_modifier":5,"forex_pressure":-2,"forex_pressure_drift":-0.4},"support":{},"sets":{}},{"id":"agricultural_policy.hashas","flag":"hashas_done","label":"Legalized poppy cultivation","effects":{"budget":1,"west_relation":-5},"support":{"rural":3},"sets":{"hashas_done":1}},{"id":"education_science.curriculum","flag":"curriculumm","label":"Curriculum reform","effects":{"unemployment_modifier":-0.3,"growth_modifier":0.3,"democracystatus":3,"curriculumm":1,"budget":-2},"support":{"rural":1,"petty_bourgeoisie":3,"workers":3,"alevis":3,"kurds":3},"sets":{}},{"id":"education_science.halkegitim","flag":"halkegitimm","label":"Adult education centres","effects":{"halkegitimm":1,"growth_modifier":0.2,"budget":-1},"support":{"rural":1,"petty_bourgeoisie":2,"workers":4,"alevis":3,"kurds":3},"sets":{}},{"id":"economic_policy.publicworks","flag":null,"label":"Public works programme","effects":{"budget":-1,"inflation_modifier":2,"growth_modifier":1.5,"unemployment_modifier":-1,"forex_pressure":2,"economicaction":1},"support":{},"sets":{}},{"id":"economic_policy.export","flag":null,"label":"Export subsidies","effects":{"forex_pressure":-6,"budget":-2,"inflation_modifier":0.5,"growth_modifier":1.5,"economicaction":1,"forex_pressure_drift":-0.5},"support":{"capitalists":2},"sets":{}}];
+// effects:null marks policies awaiting the action-effects workbook. Fill effects,
+// support and sets here; their existing scene predicates unlock them automatically.
+const governmentPolicies=[
+  {
+    "id": "industrial_policy.elektronik",
+    "flag": "electronicc",
+    "label": "Electronics industry investment",
+    "effects": {
+      "budget": -2,
+      "growth_modifier": 1.5,
+      "inflation_modifier": -1,
+      "forex_pressure": -3,
+      "forex_pressure_drift": -0.8,
+      "unemployment_modifier": -0.5,
+      "electronicc": 1,
+      "industry_modifier": 5
+    },
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "industrial_policy.demiryolu",
+    "flag": "demiryoluu",
+    "label": "Railway investment",
+    "effects": {
+      "budget": -1,
+      "growth_modifier": 1,
+      "inflation_modifier": -2,
+      "demiryoluu": 1,
+      "industry_modifier": 5,
+      "forex_pressure": -2,
+      "forex_pressure_drift": -0.4
+    },
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.hashas",
+    "flag": "hashas_done",
+    "label": "Legalized poppy cultivation",
+    "effects": {
+      "budget": 1,
+      "west_relation": -5
+    },
+    "support": {
+      "rural": 3
+    },
+    "sets": {
+      "hashas_done": 1
+    }
+  },
+  {
+    "id": "education_science.curriculum",
+    "flag": "curriculumm",
+    "label": "Curriculum reform",
+    "effects": {
+      "unemployment_modifier": -0.3,
+      "growth_modifier": 0.3,
+      "democracystatus": 3,
+      "curriculumm": 1,
+      "budget": -2
+    },
+    "support": {
+      "rural": 1,
+      "petty_bourgeoisie": 3,
+      "workers": 3,
+      "alevis": 3,
+      "kurds": 3
+    },
+    "sets": {}
+  },
+  {
+    "id": "education_science.halkegitim",
+    "flag": "halkegitimm",
+    "label": "Adult education centres",
+    "effects": {
+      "halkegitimm": 1,
+      "growth_modifier": 0.2,
+      "budget": -1
+    },
+    "support": {
+      "rural": 1,
+      "petty_bourgeoisie": 2,
+      "workers": 4,
+      "alevis": 3,
+      "kurds": 3
+    },
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.raise_floor",
+    "label": "Raise agricultural support prices",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.lower_floor",
+    "label": "Lower agricultural support prices",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.input_subsidies",
+    "label": "Subsidize fertilizer, seed and diesel",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.irrigation",
+    "label": "Expand agricultural irrigation investment",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.mechanization",
+    "label": "Support agricultural mechanization",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "agricultural_policy.extension",
+    "label": "Expand agricultural education and extension services",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_consumer_protection",
+    "label": "Selective import protection for consumer goods",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_fx_priority",
+    "label": "Prioritize foreign exchange for capital goods and essential inputs",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_procurement",
+    "label": "Long-term public procurement guarantees for domestic intermediate goods",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_target_sectors",
+    "label": "Import-substitution target sectors and industrial licences",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_productivity",
+    "label": "Audit costs and productivity in protected industry",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_vertical_integration",
+    "label": "Vertically integrate intermediate-goods industries",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.isi_machinery",
+    "label": "Develop domestic machinery and machine-tool production",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_sector_incentives",
+    "label": "Sector incentives based on foreign exchange, employment and value added",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_export_credit",
+    "label": "Export investment credit with employment guarantees",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_peoples_sector",
+    "label": "Foreign-trade investment partnerships for the People's Sector",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_investment_agreements",
+    "label": "Technology, capital and market investment agreements",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_transition",
+    "label": "Gradual protection adjustment and workforce transition support",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_selective_substitution",
+    "label": "Selective import substitution in export-ready sectors",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.dli_distribution",
+    "label": "Income and ownership distribution in industrial transformation",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_incentives",
+    "label": "Industrial-export incentive programme",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_input_exemption",
+    "label": "Import exemptions for inputs used in export production",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_performance_credit",
+    "label": "Credit and subsidies tied to export performance",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_exchange_rate",
+    "label": "Maintain a competitive real exchange rate",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_markets",
+    "label": "Mobilize sectors and orders in export markets",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_factories",
+    "label": "New industrial plants serving foreign markets",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.eoi_investment_priority",
+    "label": "Give exports priority in investment incentives",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.targeted_price_controls",
+    "label": "Targeted price and cost inspections",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.anti_hoarding",
+    "label": "Combat hoarding and monopolistic intermediaries",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.public_import_distribution",
+    "label": "Import and distribute essential consumer goods through public bodies and cooperatives",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.essential_import_permits",
+    "label": "Priority import permits for essential production inputs",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.exporter_support",
+    "label": "Basic incentives for exporting producers",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.export_tax_rebates",
+    "label": "Export tax rebates and easier letters of credit",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.interim_central_bank",
+    "label": "Request an interim central-bank interest and credit-volume review",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.emergency_finance",
+    "label": "Emergency external financing and short-term trade credit",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.emergency_import_limits",
+    "label": "Emergency limits on consumer imports",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.exchange_payment_package",
+    "label": "One-off exchange-rate adjustment and external payments package",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.imf_stabilization",
+    "label": "IMF stand-by and fiscal stabilization package",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "education_science.free_university",
+    "label": "Make higher education free",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "fiscal_policy.index_brackets",
+    "label": "Adjust tax brackets for inflation",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "fiscal_policy.top_bracket",
+    "label": "Introduce a new upper income-tax bracket",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "fiscal_policy.domestic_tax_shift",
+    "label": "Shift from customs duties to domestic taxes",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "fiscal_policy.raise_direct",
+    "label": "Increase direct taxes",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "fiscal_policy.lower_direct",
+    "label": "Reduce direct taxes",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "industrial_policy.modernize_kit",
+    "label": "Modernize state-owned enterprises",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "industrial_policy.industrial_zones",
+    "label": "Establish organized industrial zones",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "industrial_policy.small_industry_sites",
+    "label": "Establish small industrial estates",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "judiciary.election_reform",
+    "label": "Electoral reform",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "judiciary.repeal_articles",
+    "label": "Repeal Penal Code Articles 141, 142 and 163",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.lockout_conditions",
+    "label": "Tighten the conditions for lockouts",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.general_strike",
+    "label": "Introduce the right to a general strike",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.civil_service_unions",
+    "label": "Legalize civil-service unions again",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.civil_service_bargaining",
+    "label": "Give civil servants collective bargaining and strike rights",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.bag_kur",
+    "label": "Expand Bağ-Kur coverage",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.unemployment_insurance",
+    "label": "Establish unemployment insurance",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.agricultural_labor_law",
+    "label": "Introduce an Agricultural Labour Act",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.employment_service",
+    "label": "Expand the employment-placement service",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "labor_affairs.hiring_subsidy",
+    "label": "Subsidize new employment",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "military_policy.increase_budget",
+    "label": "Increase the army budget",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "police.separatist_activity",
+    "label": "Investigate separatist activities",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "police.local_administration",
+    "label": "Municipal and provincial administration reform",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "womens_rights.family_planning",
+    "label": "Expand family planning",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "womens_rights.employment_campaign",
+    "label": "Campaign for women's employment",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "womens_rights.civil_code",
+    "label": "Reform the Civil Code",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_democracy.union_investment",
+    "label": "Support productive investment by trade unions",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_democracy.cooperative_management",
+    "label": "Include cooperatives in the management of relevant public enterprises",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_democracy.consumer_cooperatives",
+    "label": "Expand consumer cooperatives",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_democracy.priority_credit",
+    "label": "Provide priority investment credit to the People's Sector",
+    "effects": null,
+    "support": {},
+    "sets": {}
+  }
+];
+function governmentPolicyReady(id){return governmentPolicies.some(p=>p.id===id&&p.effects!==null);}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
  if(party!=='CHP')return false;
- const p=governmentPolicies.find(p=>p.id===id);if(!p)return false;
- if(id==='economic_policy.export'&&root.AnatolianMacro)root.AnatolianMacro.promoteExports(Q);
+ const p=governmentPolicies.find(p=>p.id===id);if(!p||p.effects===null)return false;
  for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount;
  for(const [key,value]of Object.entries(p.sets))Q[key]=value;
  for(const [c,amount]of Object.entries(p.support))Q[c+'_chp']=root.AnatolianRules.number(Q[c+'_chp'])+amount;
  root.AnatolianRules.refreshEconomy(Q);return true;
 }
-const api={governmentPolicies,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
+const api={governmentPolicies,governmentPolicyReady,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

@@ -1,4 +1,4 @@
-/* SONNN.md equations 1–133. Calibration: SONNN.xlsx, Tüm Başlangıç Değerleri.
+/* SONNN.md equations 1–137. Calibration: SONNN_Son.xlsx, Tüm Başlangıç Değerleri.
  * Active ST values override archived scenarios. No historical shocks are imposed.
  * API month 0 = January 1972; document t = month + 1. History ends at month-1.
  * Real flows: annualized billion 1971 TL. Money: billion nominal TL.
@@ -51,6 +51,36 @@
     const moneySupply = Math.max(0.01, previousMoneySupply * grow(privateMoneyGrowth, 1) + 1.17860 * centralBankFinancing + fxLiquidity);
     positive('moneySupply', moneySupply);
     return { moneySupply, privateMoneyGrowth, moneySupplyGrowthRate: privateMoneyGrowth };
+  }
+  // 134–137 and revised 5. No domestic debt stock or automatic surplus contraction.
+  function calculatePublicFinance({previous:prev,directTaxBase,indirectTaxBase,governmentBase,inputs={},parameters={}}) {
+    const p=settingsFor(parameters),f=p.fiscal;
+    const directTaxRate=inputs.directTaxRate??prev.directTaxRate??f.directTaxRate;
+    const indirectTaxRate=inputs.indirectTaxRate??prev.indirectTaxRate??f.indirectTaxRate;
+    const importTaxRate=inputs.importTaxRate??prev.importTaxRate??f.importTaxRate;
+    const taxCollection=inputs.taxCollection??prev.taxCollection??f.taxCollection;
+    const taxProgressivity=inputs.taxProgressivity??prev.taxProgressivity??f.taxProgressivity;
+    for(const [key,value]of Object.entries({directTaxRate,indirectTaxRate,importTaxRate,taxCollection}))number(key,value,0);
+    number('taxProgressivity',taxProgressivity,-1,1);
+    const directTax=taxCollection*directTaxRate*f.nominalGdp0/12*Math.pow(directTaxBase/f.nominalGdp0,f.directTaxElasticity);
+    const indirectTax=indirectTaxRate*f.nominalGdp0/12*Math.pow(indirectTaxBase/f.nominalGdp0,f.indirectTaxElasticity);
+    const importTax=importTaxRate*prev.exchangeRate*prev.importsUsd/1000;
+    const fiscalTaxRevenue=directTax+indirectTax+importTax;
+    const fiscalRevenue=fiscalTaxRevenue+f.otherRevenueRate*prev.nominalGdp/12+(inputs.revenueAction??0);
+    const fiscalBaseExpenditure=(prev.fiscalBaseExpenditure??f.initialExpenditure)*grow(Math.max(-99,prev.inflation),1);
+    const oilBurden=12*prev.exchangeRate*prev.oilPaid*Math.max(0,1-prev.oilNormal/prev.oilPrice)/(1000*prev.nominalGdp);
+    const passiveFiscalExpenditure=0.005*(inputs.passiveFiscalContribution??0)*prev.nominalGdp/12;
+    const passiveGovernmentExpenditure=p.nominalScale*prev.cpi*governmentBase*(inputs.passiveGovernmentBonus??0)/1200;
+    const expenditureAction=(inputs.expenditureAction??0)+passiveFiscalExpenditure+passiveGovernmentExpenditure;
+    const crisisExpenditure=(0.05103*prev.fxStress+0.39230*oilBurden)*prev.nominalGdp/12;
+    const fiscalExpenditure=Math.max(0,fiscalBaseExpenditure+crisisExpenditure+expenditureAction);
+    const fiscalBalance=fiscalRevenue-fiscalExpenditure,deficit=Math.max(0,-fiscalBalance);
+    const centralBankFinancing=f.monetizedShare*deficit;
+    return {directTaxRate,indirectTaxRate,importTaxRate,taxCollection,taxProgressivity,
+      directTax,indirectTax,importTax,fiscalTaxRevenue,fiscalRevenue,fiscalBaseExpenditure,
+      passiveFiscalExpenditure,passiveGovernmentExpenditure,expenditureAction,crisisExpenditure,
+      fiscalExpenditure,fiscalBalance,deficit,centralBankFinancing,otherFinancing:deficit-centralBankFinancing,
+      publicDeficitRatio:12*deficit/prev.nominalGdp,oilBurden};
   }
   // 51–60. Real quantities and USD bills are separate. Oil is within IZ.
   function importDemand(desired, realExchangeRate, t, inputs, p) {
@@ -217,12 +247,13 @@
     const realLendingRate = 100 * ((1 + lendingRate / 100) / (1 + expectedInflation / 100) - 1);
     const circulationPressure = Math.min(18, Math.max(0, -realLendingRate));
     // 5–10. Public finance and last month's external liquidity.
-    const governmentRatio = prev.governmentBase > 0 ? prev.desiredGovernment / prev.governmentBase : 1;
-    const governmentDeficit = prev.government / prev.realGdp * Math.max(0, governmentRatio - 1) / Math.max(1, governmentRatio);
-    const oilBurden = 12 * prev.exchangeRate * prev.oilPaid * Math.max(0, 1 - prev.oilNormal / prev.oilPrice) / (1000 * prev.nominalGdp);
-    const publicDeficitRatio = clip(0.01 + 0.05103 * prev.fxStress + 0.03085 * Math.max(0, 1 - prev.realGdp / prev.potentialGdp) +
-      0.39230 * oilBurden + 0.005 * f + governmentDeficit, 0, 0.14);
-    const deficit = publicDeficitRatio * prev.nominalGdp / 12, centralBankFinancing = 0.75 * deficit;
+    const governmentBase = b.government * grow(p.governmentGrowth, t);
+    // Before t=0, the workbook uses its t=0 base rather than synthetic tax history.
+    const taxBase=delay=>t-delay<=0?p.fiscal.nominalGdp0:lag(delay).nominalGdp;
+    const publicFinance=calculatePublicFinance({previous:prev,
+      directTaxBase:taxBase(p.fiscal.directTaxLag),indirectTaxBase:taxBase(p.fiscal.indirectTaxLag),
+      governmentBase,inputs,parameters:p});
+    const {publicDeficitRatio,deficit,centralBankFinancing,oilBurden}=publicFinance;
     const fxLiquidity = month === 0 ? 0 : p.fxLiquidity * prev.exchangeRate * (prev.reserves - lag(2).reserves) / 1000;
     const monetary = calculateMoneySupply({ previousMoneySupply: prev.moneySupply, previousPrivateMoneyGrowth: prev.privateMoneyGrowth,
       previousGdpGrowth12: prev.realGdpGrowth12, expectedInflation, realLendingRate, centralBankFinancing, fxLiquidity,
@@ -241,7 +272,6 @@
     const potentialGdp = prev.potentialGdp * grow(capacityGrowth, 1);
     const creditCeiling = potentialGdp * Math.exp(-p.creditCapacityCoefficient * Math.max(0, -prev.creditAdequacy) / 100);
     const desiredInvestment = savingsRate / 100 * prev.realGdp * clip(Math.exp(0.21509 * Math.min(0, prev.creditAdequacy / 100) - 0.00566 * (realLendingRate + 5)), 0.50, 1.25);
-    const governmentBase = b.government * grow(p.governmentGrowth, t);
     const desiredGovernment = governmentBase * (1 + ((inputs.governmentBonus ?? 0) * Math.min(1, t / 24) + (inputs.governmentTargetBonus ?? 0)) / 100) + (inputs.governmentAction ?? 0);
     number('desiredGovernment', desiredGovernment, 0);
     const consumptionShare = prev.consumption / Math.max(epsY, prev.absorption);
@@ -356,7 +386,7 @@
     const result = { month, t, modelVersion: 5, ...policies, savingsRate, fiscalContribution: f, averageSavings: average('savingsRate', 12, 23), averageUnemployment,
       investmentEfficiency, effectiveInvestment, laborFactor, capacityGrowth, potentialGdp, creditDemand, creditCeiling, outputCeiling: creditCeiling,
       centralBankRate, lendingSpread, lendingRate, expectedInflation, realLendingRate, circulationPressure, publicDeficitRatio, deficit,
-      centralBankFinancing, oilBurden, governmentDeficit, fxLiquidity, moneySupply,
+      ...publicFinance, fxLiquidity, moneySupply,
       privateMoneyGrowth: monetary.privateMoneyGrowth, moneySupplyGrowthRate: monetary.privateMoneyGrowth, moneyGrowth,
       nominalCredit, realCredit, creditAdequacy, initialRealCreditToPotential: initialCreditRatio,
       desiredConsumption, desiredInvestment, desiredGovernment, governmentBase, desiredAbsorption, consumptionShare, targetConsumptionGrowth,
@@ -397,7 +427,7 @@
       nominalCredit: december.nominalCredit, reserves: december.reserves, totalDebt: december.totalDebt };
   }
   const economy = Object.freeze({ defaults, initial, importCoefficients, createInitialHistory, calculateCentralBankRate,
-    calculateLendingRate, calculateMoneySupply, allocateImports, calculateExternalDebt, calculateMonth, calculateCalendarYear });
+    calculateLendingRate, calculateMoneySupply, calculatePublicFinance, allocateImports, calculateExternalDebt, calculateMonth, calculateCalendarYear });
   if (typeof module !== 'undefined' && module.exports) module.exports = economy;
   else root.AnatolianEconomy = economy;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

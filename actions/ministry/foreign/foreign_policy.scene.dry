@@ -28,10 +28,6 @@ Turkey is a crucial member of the Western Alliance and of NATO. Our Western alli
 
 - @improve_us: Improve relations with the United States.
 - @improve_west: Improve relations with Western Europe.
-- @cyprus_negotiations: Cyprus Negotiations.
-- @implement_cyprus: Implement the negotiated Cyprus plan.
-- @negotiategunes: Negotiate the Güneş Plan for the creation of a confederation in Cyprus with the US.
-- @negotiatedenktas: Negotiate the Denktaş Plan for the creation of a confederation in Cyprus with the US.
 - @aet: Apply to join the European Economic Community, EEC!
 - @americanbase: As a reaction to the arms embargo, close the American bases on our soil!
 - @fp_menu: Return to the foreign policy menu.
@@ -45,23 +41,6 @@ We improve our relations with the United States.
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} west_relation += 8.75
 
 We improve our relations with Western Europe.
-
-@negotiategunes
-subtitle: The Güneş Plan is a plan for the reunification of Cyprus under a confederation created by our exterior minister Turan Güneş. The plan suggests splitting the island into many decentralized zones across the island along ethnic lines. We have to negotiate a deal before the US Congress approves an arms embargo against us at the end of the year!
-view-if: cyprus_campaign_version != 2 and cyprus_problem == 3 and year < 1975
-choose-if: {! return (Q.foreign_minister_party === "CHP" || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"foreign_policy.negotiategunes"))); !}
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} gunesplan += 1
-
-We negotiate the plan with our American counterparts who act as mediators between us and the Greeks. We have to sustain our efforts for a breakthrough in the negotiations.
-
-@negotiatedenktas
-subtitle: Even though we have lost our chance with the Güneş Plan, it may still be possible to find a peaceful end to the Cyprus Problem. The Denktaş Plan is a plan for the reunification of Cyprus under a confederation created by the Turkish Cypriot leader Rauf Denktaş. The plan unlike the Güneş Plan entails a division of the island into two halves roughly along the invasion lines.
-view-if: cyprus_campaign_version != 2 and cyprus_problem == 3 and year >= 1975
-choose-if: {! return (Q.foreign_minister_party === "CHP" || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"foreign_policy.negotiatedenktas"))) && Q.us_relation > 40; !}
-unavailable-subtitle: Our relations with the US are not good enough to negotiate the Denktaş Plan!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} denktasplan += 1
-
-Despite the strained relations we make attempts at negotiating an end to the Cyprus problem.
 
 @aet
 subtitle: Even though we will probably not see the end of our application process in the 1970s, the application may greatly benefit our nation in the decades to come.
@@ -141,11 +120,10 @@ Turkey largely depends on foreign energy to power its growing industry and citie
 The Middle East is currently roughly divided into two blocs, the Conservative Monarchies and the Socialist Pan-Arabists. However, thankfully, we do not have to pick a side and we should work towards fostering ties with both factions. The Gulf Monarchies have stronger relations with the US while conversely the Pan-Arabists are closer to the USSR, a factor we should keep in mind when improving relations. Due to the Iranian Monarchy's hostile attitude towards us, improving relations with them is not an option.
 
 - @arabrelation: Improve relations with the Arabian States.
-- @trade: Foster trade with the Arabian States.
-- @panarab1: Increase economic ties with the Pan-Arabists.
-- @panarab2: Increase economic ties with the Pan-Arabists.
-- @monarchy1: Increase economic ties with the Gulf Monarchies.
-- @monarchy2: Increase economic ties with the Gulf Monarchies.
+- @panarab1: Obtain oil credits from the Pan-Arab states.
+- @panarab2: Mediate sanctions-bypassing trade for Pan-Arab states.
+- @monarchy1: Obtain oil credits from the Gulf monarchies.
+- @monarchy2: Negotiate labour-migration agreements with Gulf states.
 - @fko: Form official relations with the Palestine Liberation Organization, PLO.
 - @fp_menu: Return to the foreign policy menu.
 
@@ -154,46 +132,38 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} middle_east_relation +=
 
 We improve relations with the Gulf Monarchies and the Pan Arabists.
 
-@trade
-subtitle: Exporting agricultural products can act as a new stream of revenue.
-choose-if: middle_east_relation >= 50
-unavailable-subtitle: We have to improve our relations with the Arabian states first!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} tradee += 1; growth_modifier += 0.3; inflation_modifier -= 0.5; agricultural_consumption += 4; forex_pressure -= 2; rural_chp += 1; {! AnatolianRules.refreshEconomy(Q); !}
-
-We increase our trade with our Arabian neighbors. By exporting agricultural products we are able to both decrease foreign exchange pressure and increase the revenues of our farmers.
-
 @panarab1
 subtitle: As a first step we can acquire loans for purchasing oil.
-choose-if: middle_east_relation >= 55 and tradee > 0
+choose-if: middle_east_relation >= 55
 view-if: panarabb == 0
-unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?] [? if tradee == 0 : We have to improve bilateral trade first! ?]
+unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} panarabb += 1; budget += 2; inflation_modifier -= 1; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
 @panarab2
 subtitle: We can help the Pan-Arabists bypass Western sanctions by acting as a trade hub in-between.
-choose-if: middle_east_relation >= 55 and tradee > 0
+choose-if: middle_east_relation >= 55
 view-if: panarabb == 1
-unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?] [? if tradee == 0 : We have to improve bilateral trade first! ?]
+unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} inflation_modifier -= 0.5; growth_modifier += 0.4; us_relation -= 5; {! AnatolianRules.refreshEconomy(Q); !}
 
 Acting as trade mediators boosts our growth and decreases inflation. However, our assisting of the sanction bypassing does not go unnoticed by the US.
 
 @monarchy1
 subtitle: As a first step we can acquire loans for purchasing oil.
-choose-if: middle_east_relation >= 55 and tradee > 0
+choose-if: middle_east_relation >= 55
 view-if: monarchyy == 0
-unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?] [? if tradee == 0 : We have to improve bilateral trade first! ?]
+unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} monarchyy += 1; budget += 1; inflation_modifier -= 0.5; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
 @monarchy2
 subtitle: We can send workers to bring in foreign currency.
-choose-if: middle_east_relation >= 55 and tradee > 0
+choose-if: middle_east_relation >= 55
 view-if: monarchyy == 1
-unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?] [? if tradee == 0 : We have to improve bilateral trade first! ?]
+unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.4; inflation_modifier -= 0.5; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Through a series of agreements on temporary working permits, many of our unemployed citizens go to work in the Gulf Monarchies.
@@ -205,35 +175,3 @@ unavailable-subtitle: We have already formed official relations with the PLA!
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} fkoo += 1; us_relation -= 10; west_relation -= 5; middle_east_relation += 10; rural_chp += 2; state_employees_chp += 2; workers_chp += 2; petty_bourgeoisie_chp += 2; alevis_chp += 2; MSP_relation += 5; coalition_dissent -= 1 if MSP_in_government == 1
 
 Even though we are not a player in the Israel-Palestine conflict, recognizing the PLA as a legitimate actor can grant us popularity, stronger relations with the Middle East and possible easing down of the tensions with the internal Islamists. [? if MSP_in_government == 1 : Erbakan supports this action as well which decreased coalition dissent. ?] Besides the pragmatic reasons, many on the left of our party are sympathetic to the Palestinian cause.
-
-
-
-@cyprus_negotiations
-view-if: cyprus_campaign_version == 2 and cyprus_problem == 3 and cyprus_atilla2_complete == 1
-choose-if: {! return AnatolianRules.cyprusRoadmap.laterUnavailable(Q)===''; !}
-subtitle: Güneş: Friendly US and Western Europe relations, four rounds. Denktaş: Very Friendly relations with both, six rounds.
-unavailable-subtitle: CHP must hold the Foreign Ministry, and both foreign relationships must meet the selected plan's threshold.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianRules.cyprusRoadmap.laterNegotiate(Q); !}
-new-page: true
-
-= Cyprus Negotiations
-
-[+ cyprus_roadmap_report +]
-
-- @implement_cyprus: Implement the agreed federal plan.
-- @root: Continue.
-
-@implement_cyprus
-view-if: cyprus_campaign_version == 2 and cyprus_problem == 3 and (cyprus_later_negotiations >= 4)
-choose-if: {! return AnatolianRules.cyprusRoadmap.laterCanImplement(Q); !}
-unavailable-subtitle: The selected plan needs four (Güneş) or six (Denktaş) completed rounds and the required US and Western Europe relations.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianRules.cyprusRoadmap.implementLater(Q); !}
-new-page: true
-
-= A federal settlement for Cyprus
-
-[? if cyprus_campaign_resolved == 1 : <img class="cyprus-ending-map" src="[+ {! return AnatolianRules.cyprusRoadmap.endingMap(Q); !} +]" alt="Map of the final Cyprus settlement" style="display:block;width:100%;height:auto;margin:1em auto;background:#000;"> ?]
-
-[+ cyprus_roadmap_report +]
-
-- @root: Continue.

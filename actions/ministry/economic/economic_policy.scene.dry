@@ -1,4 +1,4 @@
-title: Economic Policy
+title: Trade Policy
 new-page: true
 is-card: true
 tags: govt_affairs, cabinet
@@ -8,122 +8,430 @@ card-image: img/portraits/Muezzinoglu.jpg
 go-to: economy_menu
 #subtitle: Policies to address the economic crisis.
 
-= Economic Policy
+= Trade Policy
 
-The Turkish economy is in a dire and unstable situation. As a developing and industrializing nation, Turkey depends on import substitution to fuel its expanding industry, in the meantime creating the necessity for a constant supply of foreign cash flowing in to cover the expenses of industrialization.
-
-While this protectionism keeps the economy afloat, it has created a lazy industry incapable of competing with other international competitors without state subsidies and high inflation as a result of the constant pressure on the Turkish Lira by the foreign currencies.
-
-In its current state the Turkish economy is very volatile and dependent on the international economy. Drastic changes are needed before another wave strikes and crushes the ship that is the Turkish economy.
+Trade policy covers import substitution, industrial transformation and export development.
 
 @economy_menu
 
-- @short: Short-Term Interventions
-- @mid: Medium-Term Interventions
-- @long: Long Term Interventions
-- @root: Do not implement any economic policies.
+- @isi: Import substitution (ISI).
+- @dli: Democratic industrial transformation (DLI).
+- @eoi: Export-oriented industrialization (EOI).
+- @common: Common trade and credit policies.
+- @crisis: External-payments crisis measures.
+- @root: Do not implement trade policies.
 - @easy_discard
 - @cancel_advisor_action
 
-@short
-subtitle: Short term solutions meant to lessen the current impact of the crisis.
+@speculative
+subtitle: Speculative loans are used by companies to buy each other's stocks which creates the façade of growth without any improvement in production.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} industry_modifier += 5; growth_modifier += 0.5;  west_relation -= 5; us_relation -= 5; capitalists_chp -= 10; unemployment_modifier -= 0.5; speculativee += 1; {! AnatolianRules.refreshEconomy(Q); !}
+choose-if: {! return (Q.speculativee || 0) === 0 && (typeof AnatolianCoalitions === "undefined" || !AnatolianCoalitions.reason(Q,"economic_policy.speculative")); !}
+unavailable-subtitle: [? if speculativee == 1 : We have already implemented restrictions on speculative loans! ?] [+ {! return typeof AnatolianCoalitions === "undefined" ? "" : AnatolianCoalitions.reason(Q,"economic_policy.speculative"); !} +]
 
-- @pricecontrols: Implement price controls to control the inflation.
-- @debt: Reach out to the global market for debt.
-- @publicworks: Initiate public works programs.
-- @economy_menu: Return to economic planning.
+Our regulation of speculative loans has forced companies to divert funds towards expansion instead of stock trading, pushing real growth up and unemployment down. However, the international bankers are irritated by us disciplining our financial market which worsens our relation with Western governments.
 
-@pricecontrols
-subtitle: Inflation ↓
-choose-if: imf_agreement == 0
-unavailable-subtitle: We have agreed with the IMF to not pursue state interventions!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} inflation_modifier -= 6; black_market_risk += 1; capitalists_chp -= 3; economicaction += 1; {! AnatolianRules.refreshEconomy(Q); !}
+@isi
 
-Price floors and ceilings are implemented to control the rampant inflation. While the working families and the like are happy we are intervening on their behalf, the bourgeoisie express their discomfort due to 'needless government interventions'
+- @isi_consumer_protection: Selective import protection for consumer goods.
+- @isi_fx_priority: Prioritize foreign exchange for capital goods and essential inputs.
+- @isi_procurement: Long-term public procurement guarantees for domestic intermediate goods.
+- @isi_target_sectors: Import-substitution target sectors and industrial licences.
+- @isi_productivity: Audit costs and productivity in protected industry.
+- @isi_vertical_integration: Vertically integrate intermediate-goods industries.
+- @isi_machinery: Develop domestic machinery and machine-tool production.
+- @economy_menu: Return to trade policy.
 
-@debt
-choose-if: west_relation >= 40 and us_relation >= 40
-subtitle: Budget ↑ Exchange Pressure(short term) ↓ Exchange Pressure(long-term) ↑↑ Growth ↑
-unavailable-subtitle: The general air of coldness between the western governments and us prevent us from taking debt from the international organizations!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.requestLoan(Q,0.2); !} growth_modifier += 0.5; budget += 1; economicaction += 1; {! AnatolianRules.refreshEconomy(Q); !}
-max-visits: 4
+@dli
 
-We once again reach out to the global market for hot cash to fuel our economy. While our economic pain is temporarily alleviated, this only prolongs the fundamental issue of our economy rather than resolving it.
+- @dli_sector_incentives: Sector incentives based on foreign exchange, employment and value added.
+- @dli_export_credit: Export investment credit with employment guarantees.
+- @dli_peoples_sector: Foreign-trade investment partnerships for the People's Sector.
+- @dli_investment_agreements: Technology, capital and market investment agreements.
+- @dli_transition: Gradual protection adjustment and workforce transition support.
+- @dli_selective_substitution: Selective import substitution in export-ready sectors.
+- @dli_distribution: Income and ownership distribution in industrial transformation.
+- @economy_menu: Return to trade policy.
 
-@publicworks
-choose-if: budget >= 1 and imf_agreement == 0
-unavailable-subtitle: [? if budget == 0 : Requires 1 budget. ?] [? if imf_agreement = 1 : We have agreed with the IMF to not pursue state interventions! ?]
-subtitle: -1 budget, populist expansion. Budget ↓ Inflation ↑ Unemployment ↓ Exchange Pressure ↑ Growth ↑↑
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.publicworks","CHP"); !}
+@eoi
 
-We intervene in the economy to foster growth by creating public works programs.
+- @eoi_incentives: Industrial-export incentive programme.
+- @eoi_input_exemption: Import exemptions for inputs used in export production.
+- @eoi_performance_credit: Credit and subsidies tied to export performance.
+- @eoi_exchange_rate: Maintain a competitive real exchange rate.
+- @eoi_markets: Mobilize sectors and orders in export markets.
+- @eoi_factories: New industrial plants serving foreign markets.
+- @eoi_investment_priority: Give exports priority in investment incentives.
+- @economy_menu: Return to trade policy.
 
-@mid
-subtitle: Middle term solutions aimed at easing the fundamental issues of the economy
+@common
 
-- @importban: Implement restrictions on the import of commercial goods to decrease the flow of foreign currency outwards.
-- @export: Incentivize Turkish companies through subsidies to sell their goods abroad and bring in fresh cash.
-- @stateplanning: Reform the inefficient state corporations.
-- @economy_menu: Return to economic planning.
+- @targeted_price_controls: Targeted price and cost inspections.
+- @anti_hoarding: Combat hoarding and monopolistic intermediaries.
+- @public_import_distribution: Import and distribute essential consumer goods through public bodies and cooperatives.
+- @essential_import_permits: Priority import permits for essential production inputs.
+- @exporter_support: Basic incentives for exporting producers.
+- @export_tax_rebates: Export tax rebates and easier letters of credit.
+- @interim_central_bank: Request an interim central-bank interest and credit-volume review.
+- @speculative: Restrict speculative loans.
+- @economy_menu: Return to trade policy.
 
-@importban
-choose-if: imf_agreement == 0
-unavailable-subtitle: We have agreed with the IMF to not pursue state interventions!
-subtitle: Slight popularity decrease; Western relations slightly decrease; Exchange Pressure ↓↓; Industrial Production Index ↑; Agricultural Production Index ↑
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} state_employees_chp -= 2; rural_chp -= 1; alevis_chp -= 2; kurds_chp -= 2; workers_chp -= 2; capitalists_chp += 2; west_relation -= 4; us_relation -= 4; forex_pressure -= 4; industry_modifier += 3; agriculture_modifier += 3; economicaction += 1; {! AnatolianRules.refreshEconomy(Q); !}
-max-visits: 3
+@crisis
 
-Even though in the short term our citizens will suffer under higher prices, creating a surplus of foreign exchange is necessary for any real recovery of the economy. Hopefully they will understand...
+- @emergency_finance: Emergency external financing and short-term trade credit.
+- @emergency_import_limits: Emergency limits on consumer imports.
+- @exchange_payment_package: One-off exchange-rate adjustment and external payments package.
+- @imf_stabilization: IMF stand-by and fiscal stabilization package.
+- @economy_menu: Return to trade policy.
 
-@export
-choose-if: budget >= 2
-subtitle: -2 Budget; Budget ↓↓; Inflation ↑; Exchange Pressure ↓↓; Growth ↑↑
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.export","CHP"); !}
+@isi_consumer_protection
+title: Selective import protection for consumer goods
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_consumer_protection"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_consumer_protection","CHP"); !}
 
-The Turkish capital has long lacked any sort of competitive capability against foreign companies. Through targeted subsidies for companies choosing to sell their goods abroad and bring in foreign currency, we can perhaps increase their competitiveness on the world stage and build an industry capable of surviving harsh crises. Though the subsidies are a burden on the budget, without making the Turkish industry competitive a permanent economic solution cannot be achieved.
+= Selective import protection for consumer goods
 
-@stateplanning
-subtitle: Union relations slight decrease; Exchange Pressure ↓; Industrial Production ↑; Unemployment ↑
-choose-if: imf_agreement == 0
-unavailable-subtitle: We have agreed with the IMF to not pursue state interventions!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 2; disk_relation -= 4; {! Q.onat_kit_restructuring = (Q.onat_kit_restructuring || 0) + 1; !} industry_modifier += 3; unemployment_modifier += 0.5; economicaction += 1; {! AnatolianRules.refreshEconomy(Q); !}
+- @root: Continue.
 
-Turkey has a mixed market with huge state presence. However, as these corporations tend to be heavily corrupt and malfunctioning, reforms getting rid of the inefficient employees and restructuring the outdated business models are necessary to uphold the economy as a whole.
+@isi_fx_priority
+title: Prioritize foreign exchange for capital goods and essential inputs
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_fx_priority"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_fx_priority","CHP"); !}
 
-@long
-choose-if: economicaction >= 3
-unavailable-subtitle: We have to take actions regarding the immediate problems of the economy before moving on to structural reforms!
-subtitle: Long term solutions targeted at **solving** the structural defects of the economy.
+= Prioritize foreign exchange for capital goods and essential inputs
 
-- @standby: Go on a standby with the IMF. Though we absolutely despise getting into dialogue with the international capitalists, the rampant inflation has left us no choice.
-- @tiger: Devalue the Turkish Lira to finally complete the transformation from an import substitute economy to an export economy. Our base and the unions are firmly against such a course of action.
-- @tiger2: Devalue the Turkish Lira to finally complete the transformation from an import substitute economy to an export economy. Our base and the unions are firmly against such a course of action.
-- @economy_menu: Return to economic planning.
+- @root: Continue.
 
-@standby
-choose-if: Tiger == 0 and imf_agreement == 0 and west_relation >= 30 and us_relation >= 30
-subtitle: Locks out incompatible interventionist policies. IMF credit and monetary stabilization immediately reduce exchange pressure by 25 and permanently lower its annual drift by 15; inflation falls but austerity restrains growth.
-unavailable-subtitle: [? if Tiger > 0 : This course of action cannot be taken at the same time as the transformation into an export economy. ?][? if west_relation < 30 or us_relation < 30 : Our relations with the west are too poor to the point the IMF refuses getting into talks with our government. ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 1; imf_agreement = 1; forex_pressure -= 25; forex_pressure_drift -= 15; inflation_modifier -= 6; growth_modifier -= 0.8; workers_chp -= 5; rural_chp -= 3; state_employees_chp -= 3; petty_bourgeoisie_chp -= 3; alevis_chp -= 3; disk_relation -= 10; {! Q.macro_m2_growth=Math.min(14,AnatolianRules.number(Q.macro_m2_growth,20)); AnatolianRules.refreshEconomy(Q); !}
+@isi_procurement
+title: Long-term public procurement guarantees for domestic intermediate goods
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_procurement"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_procurement","CHP"); !}
 
-We are forced to accept austerity measures and abandon state interventions to be bailed out by the IMF. Liberalizations are costly for us politically and betray each belief of ours. What days are we living in...
+= Long-term public procurement guarantees for domestic intermediate goods
 
-@tiger
-view-if: Tiger == 0
-choose-if: imf_agreement == 0
-unavailable-subtitle: This course of action cannot be taken at the same time as committing to the privatization demands of the IMF.
-subtitle: First export transition: +11 inflation pressure initially, -12 exchange pressure immediately, -7 annual exchange drift, industrial capacity and growth ↑.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.transitionExports(Q); !} Tiger += 1; forex_pressure -= 12; inflation_modifier += 11; disk_relation -= 15; forex_pressure_drift -= 7; growth_modifier += 2; industry_modifier += 4; state_employees_chp -= 3; rural_chp -= 3; kurds_chp -= 3; workers_chp -= 3; alevis_chp -= 3; petty_bourgeoisie_chp -= 3; {! AnatolianRules.refreshEconomy(Q); !}
+- @root: Continue.
 
-The situation is dire for the average Turk; we had promised them economic stability and now there is rampant inflation due to our own policies. However, the Turkish economy cannot survive in its current state and we need to keep our course in this radical transformation.
+@isi_target_sectors
+title: Import-substitution target sectors and industrial licences
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_target_sectors"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_target_sectors","CHP"); !}
 
-@tiger2
-view-if: Tiger == 1
-choose-if: imf_agreement == 0
-unavailable-subtitle: This course of action cannot be taken at the same time as committing to the privatization demands of the IMF.
-subtitle: Complete the export transition: +8 inflation pressure initially, -18 exchange pressure immediately, -9 annual exchange drift; lasting export capacity and growth ↑.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianMacro.transitionExports(Q); !} Tiger += 1; forex_pressure -= 18; inflation_modifier += 8; disk_relation -= 15; forex_pressure_drift -= 9; growth_modifier += 2; industry_modifier += 6; state_employees_chp -= 3; rural_chp -= 3; kurds_chp -= 3; workers_chp -= 3; alevis_chp -= 3; petty_bourgeoisie_chp -= 3; {! Q.macro_m2_growth=Math.min(18,AnatolianRules.number(Q.macro_m2_growth,20)); AnatolianRules.refreshEconomy(Q); !}
+= Import-substitution target sectors and industrial licences
 
-Finally, we are seeing the Turkish companies abandon their inactive stance and move to the global markets. Our citizens have suffered a great deal, but the light at the end of the tunnel is now beginning to shine through. Let's hope our citizens will forgive us for prescribing the painful medicine.
+- @root: Continue.
 
-With our fundamental reforms, the Turkish economy has begun moving out of its constant crisis state and now has developed resistance to global crises to some extent.
+@isi_productivity
+title: Audit costs and productivity in protected industry
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_productivity"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_productivity","CHP"); !}
+
+= Audit costs and productivity in protected industry
+
+- @root: Continue.
+
+@isi_vertical_integration
+title: Vertically integrate intermediate-goods industries
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_vertical_integration"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_vertical_integration","CHP"); !}
+
+= Vertically integrate intermediate-goods industries
+
+- @root: Continue.
+
+@isi_machinery
+title: Develop domestic machinery and machine-tool production
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_machinery"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_machinery","CHP"); !}
+
+= Develop domestic machinery and machine-tool production
+
+- @root: Continue.
+
+@dli_sector_incentives
+title: Sector incentives based on foreign exchange, employment and value added
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_sector_incentives"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_sector_incentives","CHP"); !}
+
+= Sector incentives based on foreign exchange, employment and value added
+
+- @root: Continue.
+
+@dli_export_credit
+title: Export investment credit with employment guarantees
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_export_credit"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_export_credit","CHP"); !}
+
+= Export investment credit with employment guarantees
+
+- @root: Continue.
+
+@dli_peoples_sector
+title: Foreign-trade investment partnerships for the People's Sector
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_peoples_sector"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_peoples_sector","CHP"); !}
+
+= Foreign-trade investment partnerships for the People's Sector
+
+- @root: Continue.
+
+@dli_investment_agreements
+title: Technology, capital and market investment agreements
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_investment_agreements"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_investment_agreements","CHP"); !}
+
+= Technology, capital and market investment agreements
+
+- @root: Continue.
+
+@dli_transition
+title: Gradual protection adjustment and workforce transition support
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_transition"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_transition","CHP"); !}
+
+= Gradual protection adjustment and workforce transition support
+
+- @root: Continue.
+
+@dli_selective_substitution
+title: Selective import substitution in export-ready sectors
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_selective_substitution"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_selective_substitution","CHP"); !}
+
+= Selective import substitution in export-ready sectors
+
+- @root: Continue.
+
+@dli_distribution
+title: Income and ownership distribution in industrial transformation
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_distribution"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_distribution","CHP"); !}
+
+= Income and ownership distribution in industrial transformation
+
+- @root: Continue.
+
+@eoi_incentives
+title: Industrial-export incentive programme
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_incentives"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_incentives","CHP"); !}
+
+= Industrial-export incentive programme
+
+- @root: Continue.
+
+@eoi_input_exemption
+title: Import exemptions for inputs used in export production
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_input_exemption"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_input_exemption","CHP"); !}
+
+= Import exemptions for inputs used in export production
+
+- @root: Continue.
+
+@eoi_performance_credit
+title: Credit and subsidies tied to export performance
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_performance_credit"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_performance_credit","CHP"); !}
+
+= Credit and subsidies tied to export performance
+
+- @root: Continue.
+
+@eoi_exchange_rate
+title: Maintain a competitive real exchange rate
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_exchange_rate"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_exchange_rate","CHP"); !}
+
+= Maintain a competitive real exchange rate
+
+- @root: Continue.
+
+@eoi_markets
+title: Mobilize sectors and orders in export markets
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_markets"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_markets","CHP"); !}
+
+= Mobilize sectors and orders in export markets
+
+- @root: Continue.
+
+@eoi_factories
+title: New industrial plants serving foreign markets
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_factories"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_factories","CHP"); !}
+
+= New industrial plants serving foreign markets
+
+- @root: Continue.
+
+@eoi_investment_priority
+title: Give exports priority in investment incentives
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_investment_priority"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_investment_priority","CHP"); !}
+
+= Give exports priority in investment incentives
+
+- @root: Continue.
+
+@targeted_price_controls
+title: Targeted price and cost inspections
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.targeted_price_controls"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.targeted_price_controls","CHP"); !}
+
+= Targeted price and cost inspections
+
+- @root: Continue.
+
+@anti_hoarding
+title: Combat hoarding and monopolistic intermediaries
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.anti_hoarding"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.anti_hoarding","CHP"); !}
+
+= Combat hoarding and monopolistic intermediaries
+
+- @root: Continue.
+
+@public_import_distribution
+title: Import and distribute essential consumer goods through public bodies and cooperatives
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.public_import_distribution"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.public_import_distribution","CHP"); !}
+
+= Import and distribute essential consumer goods through public bodies and cooperatives
+
+- @root: Continue.
+
+@essential_import_permits
+title: Priority import permits for essential production inputs
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.essential_import_permits"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.essential_import_permits","CHP"); !}
+
+= Priority import permits for essential production inputs
+
+- @root: Continue.
+
+@exporter_support
+title: Basic incentives for exporting producers
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exporter_support"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.exporter_support","CHP"); !}
+
+= Basic incentives for exporting producers
+
+- @root: Continue.
+
+@export_tax_rebates
+title: Export tax rebates and easier letters of credit
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.export_tax_rebates"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.export_tax_rebates","CHP"); !}
+
+= Export tax rebates and easier letters of credit
+
+- @root: Continue.
+
+@interim_central_bank
+title: Request an interim central-bank interest and credit-volume review
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.interim_central_bank"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.interim_central_bank","CHP"); !}
+
+= Request an interim central-bank interest and credit-volume review
+
+- @root: Continue.
+
+@emergency_finance
+title: Emergency external financing and short-term trade credit
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_finance"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.emergency_finance","CHP"); !}
+
+= Emergency external financing and short-term trade credit
+
+- @root: Continue.
+
+@emergency_import_limits
+title: Emergency limits on consumer imports
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_import_limits"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.emergency_import_limits","CHP"); !}
+
+= Emergency limits on consumer imports
+
+- @root: Continue.
+
+@exchange_payment_package
+title: One-off exchange-rate adjustment and external payments package
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exchange_payment_package"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.exchange_payment_package","CHP"); !}
+
+= One-off exchange-rate adjustment and external payments package
+
+- @root: Continue.
+
+@imf_stabilization
+title: IMF stand-by and fiscal stabilization package
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.imf_stabilization"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.imf_stabilization","CHP"); !}
+
+= IMF stand-by and fiscal stabilization package
+
+- @root: Continue.

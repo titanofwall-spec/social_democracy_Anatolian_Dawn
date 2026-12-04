@@ -29,6 +29,7 @@ As Ecevit says one of the most important features of Social Democracy is the sup
 - @teacher: Loosen restrictions on the teachers' freedom of expression in classrooms.
 - @koykent: Expand education opportunities in the Köykents.
 - @noonetime: Return to the ministry menu.
+- @free_university: Make higher education free.
 
 @curriculum
 subtitle: -2 budget. This will include changes in classroom sizes, the educational material used and objectives.
@@ -120,3 +121,14 @@ Many villages and underdeveloped regions still lack adequate schools. We shall a
 
 @norepeatable
 go-to: ed_menu
+
+@free_university
+title: Make higher education free
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("education_science.free_university"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.free_university","CHP"); !}
+
+= Make higher education free
+
+- @root: Continue.

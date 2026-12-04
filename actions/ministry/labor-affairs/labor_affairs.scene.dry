@@ -32,6 +32,15 @@ Our relations with the labour movement also depend on the actions we will take t
 - @healthinspections: Make health inspections in large factories mandatory.
 - @lokavt: Remove the right to lock out workers.
 - @labour_menu: Return to the Labour Menu.
+- @lockout_conditions: Tighten the conditions for lockouts.
+- @general_strike: Introduce the right to a general strike.
+- @civil_service_unions: Legalize civil-service unions again.
+- @civil_service_bargaining: Give civil servants collective bargaining and strike rights.
+- @bag_kur: Expand Bağ-Kur coverage.
+- @unemployment_insurance: Establish unemployment insurance.
+- @agricultural_labor_law: Introduce an Agricultural Labour Act.
+- @employment_service: Expand the employment-placement service.
+- @hiring_subsidy: Subsidize new employment.
 
 @national
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} nationall += 1; disk_relation += 5; unemployment_modifier += 0.2; growth_modifier -= 0.2; inflation_modifier += 0.5; workers_chp += 4; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-national",["workers"]); !}
@@ -113,3 +122,102 @@ unavailable-subtitle: Requires 1 budget.
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; police_loyalty -= 0.05; growth_modifier += 0.5; inflation_modifier += 0.5; unemployment_modifier -= 1.5; {! AnatolianRules.refreshEconomy(Q); !}
 
 We recruit many of our unemployed citizens in various state institutions. These efforts boost our growth and employment values, though police loyalty is impacted to some extent.
+
+@lockout_conditions
+title: Tighten the conditions for lockouts
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.lockout_conditions"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.lockout_conditions","CHP"); !}
+
+= Tighten the conditions for lockouts
+
+- @root: Continue.
+
+@general_strike
+title: Introduce the right to a general strike
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.general_strike"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.general_strike","CHP"); !}
+
+= Introduce the right to a general strike
+
+- @root: Continue.
+
+@civil_service_unions
+title: Legalize civil-service unions again
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.civil_service_unions"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.civil_service_unions","CHP"); !}
+
+= Legalize civil-service unions again
+
+- @root: Continue.
+
+@civil_service_bargaining
+title: Give civil servants collective bargaining and strike rights
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.civil_service_bargaining"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.civil_service_bargaining","CHP"); !}
+
+= Give civil servants collective bargaining and strike rights
+
+- @root: Continue.
+
+@bag_kur
+title: Expand Bağ-Kur coverage
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.bag_kur"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.bag_kur","CHP"); !}
+
+= Expand Bağ-Kur coverage
+
+- @root: Continue.
+
+@unemployment_insurance
+title: Establish unemployment insurance
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.unemployment_insurance"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.unemployment_insurance","CHP"); !}
+
+= Establish unemployment insurance
+
+- @root: Continue.
+
+@agricultural_labor_law
+title: Introduce an Agricultural Labour Act
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.agricultural_labor_law"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.agricultural_labor_law","CHP"); !}
+
+= Introduce an Agricultural Labour Act
+
+- @root: Continue.
+
+@employment_service
+title: Expand the employment-placement service
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.employment_service"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.employment_service","CHP"); !}
+
+= Expand the employment-placement service
+
+- @root: Continue.
+
+@hiring_subsidy
+title: Subsidize new employment
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.hiring_subsidy"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.hiring_subsidy","CHP"); !}
+
+= Subsidize new employment
+
+- @root: Continue.

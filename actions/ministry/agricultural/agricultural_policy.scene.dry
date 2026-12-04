@@ -63,6 +63,12 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} koykent_progress += 1; 
 - @east: Support agriculture in the East with special subsidies.
 - @hashas: Re-legalize Poppy cultivation.
 - @agriculture_menu: Go back to the agricultural menu.
+- @raise_floor: Raise agricultural support prices.
+- @lower_floor: Lower agricultural support prices.
+- @input_subsidies: Subsidize fertilizer, seed and diesel.
+- @irrigation: Expand agricultural irrigation investment.
+- @mechanization: Support agricultural mechanization.
+- @extension: Expand agricultural education and extension services.
 
 @landreform
 subtitle: -1 budget. Six stages; each provides benefits only when its implementation period ends (3, 4, 6, 8, 10 and 12 months respectively).
@@ -95,3 +101,69 @@ unavailable-subtitle: [? if hashas_done == 1 : We have already re-legalized popp
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.hashas","CHP"); !}
 
 We overturn the ban on poppy cultivation, allowing Turkish farmers to once again grow this traditional and profitable crop. Western governments express their displeasure, but our rural constituents welcome the decision.
+
+@raise_floor
+title: Raise agricultural support prices
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.raise_floor"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.raise_floor","CHP"); !}
+
+= Raise agricultural support prices
+
+- @root: Continue.
+
+@lower_floor
+title: Lower agricultural support prices
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.lower_floor"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.lower_floor","CHP"); !}
+
+= Lower agricultural support prices
+
+- @root: Continue.
+
+@input_subsidies
+title: Subsidize fertilizer, seed and diesel
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.input_subsidies"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.input_subsidies","CHP"); !}
+
+= Subsidize fertilizer, seed and diesel
+
+- @root: Continue.
+
+@irrigation
+title: Expand agricultural irrigation investment
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.irrigation"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.irrigation","CHP"); !}
+
+= Expand agricultural irrigation investment
+
+- @root: Continue.
+
+@mechanization
+title: Support agricultural mechanization
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.mechanization"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.mechanization","CHP"); !}
+
+= Support agricultural mechanization
+
+- @root: Continue.
+
+@extension
+title: Expand agricultural education and extension services
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.extension"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.extension","CHP"); !}
+
+= Expand agricultural education and extension services
+
+- @root: Continue.

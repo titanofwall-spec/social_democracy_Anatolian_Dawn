@@ -29,30 +29,14 @@ Lower-income tax rates: [+ lower_tax_rates : taxation +]
 
 @onetime
 
-- @vergidilimi: Reform the tax brackets for different income levels.
-- @speculative: Restrict speculative loans.
+- @index_brackets: Adjust tax brackets for inflation.
+- @top_bracket: Introduce a new upper income-tax bracket.
+- @domestic_tax_shift: Shift from customs duties to domestic taxes.
 - @fiscal_menu: Return to the fiscal menu.
-
-@vergidilimi
-subtitle: This will benefit groups with low income and hurt the higher income bracket.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} workers_chp += 4*(1 - dissent); rural_chp += 1*(1 - dissent); state_employees_chp += 2*(1 - dissent); AP_relation -= 5; DP_relation -= 5; vergidilimii += 1
-choose-if: vergidilimii == 0
-unavailable-subtitle: [? if vergidilimii == 1 : We have already reformed the tax brackets! ?]
-
-Due to the rampant inflation of the last few years, many lower income families have been pushed into the higher taxed income brackets without any actual improvement in their purchasing power. We adjust the tax brackets in line with inflation and make up for the lost tax revenue by creating a new tax bracket for the highest earning individuals.
-
-@speculative
-subtitle: Speculative loans are used by companies to buy each other's stocks which creates the façade of growth without any improvement in production.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} industry_modifier += 5; growth_modifier += 0.5;  west_relation -= 5; us_relation -= 5; capitalists_chp -= 10; unemployment_modifier -= 0.5; speculativee += 1; {! AnatolianRules.refreshEconomy(Q); !}
-choose-if: {! return (Q.speculativee || 0) === 0 && (typeof AnatolianCoalitions === "undefined" || !AnatolianCoalitions.reason(Q,"fiscal_policy.speculative")); !}
-unavailable-subtitle: [? if speculativee == 1 : We have already implemented restrictions on speculative loans! ?] [+ {! return typeof AnatolianCoalitions === "undefined" ? "" : AnatolianCoalitions.reason(Q,"fiscal_policy.speculative"); !} +]
-
-Our regulation of speculative loans has forced companies to divert funds towards expansion instead of stock trading, pushing real growth up and unemployment down. However, the international bankers are irritated by us disciplining our financial market which worsens our relation with Western governments.
 
 @yearly
 
-- @cutspending: Temporarily freeze the funds of government agencies.
-- @avans: Borrow loans from the treasury.
+- @cutspending: Temporarily freeze government-agency appropriations.
 - @fiscal_menu: Return to the fiscal menu.
 
 @cutspending
@@ -63,37 +47,17 @@ unavailable-subtitle: We have already frozen government funds this year!
 
 Freezing the funds hurts our governmental services.
 
-@avans
-subtitle: +1 budget.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} avans_timer += 12; budget += 1; inflation_modifier += 1.5; {! AnatolianRules.refreshEconomy(Q); !}
-choose-if: avans_timer == 0
-unavailable-subtitle: We have already borrowed treasure loans this year!
-
-Borrowing from the treasury increases inflation but perhaps it can be worth it depending on how we spend the extra budget...
-
 @repeatable
 
-- @istikraz: Borrow domestic loans.
-- @denetim: Increase inspections of tax payments.
-- @raise_rich: Increase taxes on the rich.
-- @raise_poor
-- @raise_overall: Increase overall taxes.
-- @cut_rich
-- @cut_poor
-- @cut_overall: Cut overall taxes.
-- @raise_progressive: Make the tax system more progressive by raising taxes on the rich and cutting them for the poor.
-- @regressive
-- @tariffs
-- @fiscal_menu: Return to the finance menu.
-- @easy_discard
-- @cancel_advisor_action
-
-
-@istikraz
-subtitle: +1 budget.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 1; kurds_chp -= 1; alevis_chp -= 1; rural_chp -= 1; workers_chp -= 1; state_employees_chp -= 1; petty_bourgeoisie_chp -= 1; inflation_modifier += 1.2; {! AnatolianRules.refreshEconomy(Q); !}
-
-Domestic loans boost our budget in the short term but increase discontentment and inflation.
+- @denetim: Increase tax inspections.
+- @raise_rich: Increase taxes on the wealthy.
+- @raise_direct: Increase direct taxes.
+- @raise_poor: Increase domestic indirect taxes.
+- @lower_direct: Reduce direct taxes.
+- @cut_poor: Reduce domestic indirect taxes.
+- @raise_progressive: Raise taxes on the rich and reduce them for the poor.
+- @tariffs: Customs policy.
+- @fiscal_menu: Return to the fiscal menu.
 
 @denetim
 subtitle: +1 budget
@@ -118,7 +82,7 @@ Raising taxes on the rich is popular among our base, but it alienates the bourge
 
 
 @raise_poor
-title: Raise consumption taxes, which disproportionately affect the poor.
+title: Increase domestic indirect taxes.
 subtitle: +1 budget
 unavailable-subtitle: Tax rates are already too high.
 choose-if: lower_tax_rates <= 5
@@ -127,49 +91,14 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 1; yearly_bud
 We have raised taxes for the poor and working class. This hurts our support among the workers.
 
 
-@cut_overall
-subtitle: -2 budget
-unavailable-subtitle: -2 budget - [? if upper_tax_rates < -5 or lower_tax_rates < -5 : Tax rates are already too low. ?]
-choose-if: budget >= 2 and upper_tax_rates >= -5 and lower_tax_rates >= -5
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 2; yearly_budget -= 2; upper_tax_rates -= 1; lower_tax_rates -= 1; state_employees_chp += 5*(1-dissent); petty_bourgeoisie_chp += 4*(1-dissent); workers_chp += 3*(1-dissent); rural_chp += 3*(1-dissent); state_employees_chp += 3*(1-dissent); petty_bourgeoisie_chp += 3*(1-dissent); DP_relation += 5*(1-dissent);AP_relation += 5*(1-dissent); unemployment_modifier -= 1.5 if unemployed >= 5; capital_strike_progress -= 1 if upper_tax_rates < 0; inflation_modifier += 1; growth_modifier += 0.6;; {! AnatolianRules.refreshEconomy(Q); !}
-
-Cutting taxes benefits most the rich and middle-class, who pay more taxes than the working class. Our coalition partners are happy at our orthodox economic course.
-
 @cut_poor
-title: Cut consumption taxes for the poor.
+title: Reduce domestic indirect taxes.
 subtitle: -1 budget
 unavailable-subtitle: -1 budget - [? if lower_tax_rates < -5: Tax rates are already too low. ?]
 choose-if: budget >= 1 and lower_tax_rates >= -5
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; yearly_budget -= 1; lower_tax_rates -= 1; workers_chp += 5*(1-dissent); rural_chp += 3*(1-dissent); state_employees_chp += 3*(1-dissent); petty_bourgeoisie_chp += 3*(1-dissent); unemployment_modifier -= 0.7 if unemployed >= 5; inflation_modifier += 0.6; growth_modifier += 0.4; finance_goal_completed += 1; left_kemalists_dissent -= 3; kemalist_marxists_dissent -= 3;; {! AnatolianRules.refreshEconomy(Q); !}
 
 Our tax cuts disproportionately benefit the poor and working class.
-
-
-@cut_rich
-title: Cut income taxes for the rich.
-subtitle: -1 budget
-unavailable-subtitle: -1 budget - [? if upper_tax_rates < -5: Tax rates are already too low. ?]
-choose-if: budget >= 1 and upper_tax_rates >= -5
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; yearly_budget -= 1; upper_tax_rates -= 1; capitalists_chp += 5*(1-dissent); DP_relation += 4*(1-dissent);AP_relation += 4*(1-dissent); unemployment_modifier += 0.7; capital_strike_progress -= 1 if upper_tax_rates < 0; inflation_modifier += 0.6; growth_modifier += 0.4; {! AnatolianRules.refreshEconomy(Q); !}
-
-We have reduced income and property taxes for the rich and middle class. The bourgeois parties approve of this orthodox economic course.
-
-
-@raise_overall
-subtitle: +2 budget
-unavailable-subtitle: Tax rates are already too high.
-choose-if: upper_tax_rates <= 5 and lower_tax_rates <= 5
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 2; yearly_budget += 2; state_employees_chp -= 4; petty_bourgeoisie_chp -= 4; workers_chp -= 4; rural_chp -= 3; state_employees_chp -= 3; petty_bourgeoisie_chp -= 3; capitalists_chp -= 3; unemployment_modifier += 2; lower_tax_rates += 1; upper_tax_rates += 1; capital_strike_progress += 1 if upper_tax_rates > 1; capital_strike_progress += 1 if upper_tax_rates > 2; workers_chp -= 5 if lower_tax_rates > 1; inflation_modifier -= 1.1; growth_modifier -= 0.6; state_employees_chp -= 2 if upper_tax_rates > 1; petty_bourgeoisie_chp -= 2 if upper_tax_rates > 1;; {! AnatolianRules.refreshEconomy(Q); !}
-
-Raising taxes hurts our support among all those who pay taxes. [? if in_grand_coalition or in_democratic_coalition : However, our coalition partners are more supportive of the idea of "shared sacrifice" than simply taxing the rich. ?] Increasing taxes also decreases economic demand, which may lead to more unemployment.
-
-@regressive
-title: Lower taxes on the rich, while increasing consumption taxes (which affect the working class more).
-subtitle: This does not change overall revenue. [? if upper_tax_rates < -5 : Rich tax rates are too low to cut anymore. ?] [? if lower_tax_rates > 5 : Lower-class tax rates are too high to increase. ?]
-choose-if: lower_tax_rates <= 5 and upper_tax_rates >= -5
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} workers_chp -= 6; rural_chp -= 3; state_employees_chp -= 3; petty_bourgeoisie_chp -= 3; capitalists_chp += 5*(1-dissent); DP_relation += 5;AP_relation += 4; coalition_dissent -= 1 if in_grand_coalition and coalition_dissent > 0; upper_tax_rates -= 1; lower_tax_rates += 1; workers_chp -= 5 if lower_tax_rates >= 2; capital_strike_progress -= 1 if upper_tax_rates < 0
-
-Our regressive taxation policy benefits the rich while hurting the poor and working-class. Our bourgeois coalition partners approve of this orthodox economic course.
 
 
 @tariffs
@@ -214,3 +143,58 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} tariffs -= 1; budget -=
 Lowering tariffs hurts our local industries which depend on state privileges.
 
 Farmers are hurt by this policy, as cheap imported grain leads to ruin for some small producers.
+
+@index_brackets
+title: Adjust tax brackets for inflation
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.index_brackets"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.index_brackets","CHP"); !}
+
+= Adjust tax brackets for inflation
+
+- @root: Continue.
+
+@top_bracket
+title: Introduce a new upper income-tax bracket
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.top_bracket"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.top_bracket","CHP"); !}
+
+= Introduce a new upper income-tax bracket
+
+- @root: Continue.
+
+@domestic_tax_shift
+title: Shift from customs duties to domestic taxes
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.domestic_tax_shift"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.domestic_tax_shift","CHP"); !}
+
+= Shift from customs duties to domestic taxes
+
+- @root: Continue.
+
+@raise_direct
+title: Increase direct taxes
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.raise_direct"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.raise_direct","CHP"); !}
+
+= Increase direct taxes
+
+- @root: Continue.
+
+@lower_direct
+title: Reduce direct taxes
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.lower_direct"); !}
+unavailable-subtitle: This policy is not available yet.
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.lower_direct","CHP"); !}
+
+= Reduce direct taxes
+
+- @root: Continue.
