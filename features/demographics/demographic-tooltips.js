@@ -58,6 +58,13 @@ function restoreDescription(){
 }
 function hide(){clearHide();restoreDescription();owner=null;if(panel)panel.hidden=true;}
 function hideSoon(){clearHide();hideTimer=setTimeout(hide,140);}
+// Preserve each tooltip's previous footprint while reallocating space to text.
+function sizePanel(){
+ const image=panel?.querySelector('img');if(!image?.naturalWidth)return;
+ panel.style.height='auto';panel.style.fontSize=matchMedia('(max-width:600px)').matches?'15px':'17px';image.style.height='auto';
+ const height=panel.offsetHeight,imageHeight=image.offsetHeight;
+ panel.style.height=height+'px';panel.style.fontSize='';image.style.height=(imageHeight*.75)+'px';
+}
 function position(){
  if(!owner?.isConnected){hide();return;}
  const anchor=owner.getBoundingClientRect(),box=panel.getBoundingClientRect(),margin=12;
@@ -81,11 +88,11 @@ function show(trigger){
   const image=document.createElement('img');image.alt=entry.title;image.decoding='async';
   const description=document.createElement('p');description.textContent=entry.description;
   panel.replaceChildren(image,description);
-  image.addEventListener('load',()=>{if(panel.contains(image)&&owner)position();});
+  image.addEventListener('load',()=>{if(panel.contains(image)&&owner){sizePanel();position();}});
   // Fetch each full-size supplied photograph only when its tooltip is opened.
   image.src=entry.image;
  }
- panel.hidden=false;position();
+ panel.hidden=false;sizePanel();position();
 }
 function start(){
  decorate(document.body);

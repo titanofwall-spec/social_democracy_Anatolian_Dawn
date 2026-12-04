@@ -8,13 +8,13 @@
  padding:0;overflow:auto;overscroll-behavior:contain;
  background:var(--content-bg-color);color:var(--text-color);border:1px solid var(--border-color);
  box-shadow:2px 5px 18px var(--tooltip-shadow-color);border-radius:0;
- font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.5;font-weight:normal;
+ font-family:Georgia,'Times New Roman',serif;font-size:21.25px;line-height:1.5;font-weight:normal;
  text-align:left;text-indent:0;white-space:normal;pointer-events:auto;
 }
 #demographic-tooltip-layer[hidden]{display:none!important}
-#demographic-tooltip-layer img{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0;float:none;border:0}
+#demographic-tooltip-layer img{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:cover;margin:0;float:none;border:0}
 #demographic-tooltip-layer p{margin:0;padding:16px 20px;font:inherit;line-height:inherit;text-align:left;text-indent:0;color:inherit}
 @media(max-width:600px){
- #demographic-tooltip-layer.demographic-tooltip-panel{font-size:15px;line-height:1.45}
+ #demographic-tooltip-layer.demographic-tooltip-panel{font-size:18.75px;line-height:1.45}
  #demographic-tooltip-layer p{padding:12px 15px}
 }
