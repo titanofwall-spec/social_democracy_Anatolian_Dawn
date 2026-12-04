@@ -8,6 +8,11 @@
  function active(Q){return Q.cyprus_campaign_version===2;}
  function number(v){return r.number(v);}
  function shift(Q,country,delta){var value=number(Q[country+'_attitude'])+delta;if(Math.abs(value-Math.round(value))<1e-7)value=Math.round(value);Q[country+'_attitude']=r.clamp(value,-2,country==='uk'?0:2);}
+ // Main Geneva I events reward diplomatic restraint. Four events from July 25
+ // add 1 UK tier and 2 US tiers; two half-tier outreach actions per country
+ // then reach Neutral UK / Friendly US even from Hostile. Existing event/result
+ // ledgers prevent repeat rewards. Narrative side events never call this helper.
+ function genevaAttitudeGain(Q){shift(Q,'uk',0.25);shift(Q,'us',0.5);}
  function stamp(Q){return Q.cyprus_month+'-'+Q.cyprus_day;}
  function initFields(Q){
   Object.assign(Q,{cyprus_roadmap_seen:[],cyprus_kocatepe_result:null,cyprus_geneva_advance_days:[],cyprus_ceasefire_days:[],cyprus_geneva_leverage:0,cyprus_diplomatic_turns:0,cyprus_selected_plan:'',cyprus_poppy_penalty:Q.hashas_done===1?1:0,cyprus_gunes_backing:0,cyprus_gunes_agreed:0,cyprus_northern_canton:0,cyprus_gunes_announced:0,cyprus_implementation_pending:0,cyprus_implementation_complete:0,cyprus_later_negotiations:0,cyprus_later_last_turn:'',cyprus_roadmap_event_title:'',cyprus_roadmap_event_text:'',cyprus_roadmap_report:'',cyprus_roadmap_outcome:''});
@@ -70,7 +75,7 @@
    Q.cyprus_atilla1_last_text=''+text+' All further offensive movement is now prohibited. The frontline is frozen, and the remaining July events concern ceasefire enforcement and protection of Turkish communities.';
    Q.cyprus_history_last_text=Q.cyprus_atilla1_last_text;
    // The halt choice itself implements today's ceasefire programme.
-   addCeasefireDays(Q,day,day);Q.cyprus_roadmap_seen.push('ceasefire-'+day);
+   addCeasefireDays(Q,day,day);Q.cyprus_roadmap_seen.push('ceasefire-'+day);if(day>=25)genevaAttitudeGain(Q);
   }else recordAdvance(Q,day);
   advance(Q);return true;
  }
@@ -209,12 +214,13 @@
    Q.cyprus_frontline_quality=Math.min(3,Math.max(1,number(Q.cyprus_frontline_quality))+1);Q.cyprus_atilla1_frontline=Q.cyprus_frontline_quality===3?'Superior Defensive Position':'Reinforced defensive corridor';
    Q.cyprus_atilla1_credibility='Restraint and UN protection strengthened diplomatic credibility; confrontation with UN forces avoided';
    Q.cyprus_roadmap_report=action==='monitor'?'UN monitoring and civilian protection are reinforced. Our soldiers improve their defenses without changing the frontline.':'Turkey presents its demand and evidence of ceasefire violations. The army reinforces the frozen line; no new advance is authorized.';
-   Q.cyprus_roadmap_seen.push(id);advance(Q,end-Q.cyprus_day+1);return true;
+   Q.cyprus_roadmap_seen.push(id);if(Q.cyprus_day>=25)genevaAttitudeGain(Q);advance(Q,end-Q.cyprus_day+1);return true;
   }
   if(id==='geneva2-12'){
    if(!['gunes','denktas'].includes(action))return false;Q.cyprus_selected_plan=action;Q.cyprus_roadmap_report='Turkey chooses the '+(action==='gunes'?'Güneş':'Denktaş')+' Plan. The delegation will seek a clear response before the conference deadline.';
   }else if(action!=='continue'&&!(id==='geneva1'&&action==='respond'))return false;
   Q.cyprus_roadmap_seen.push(id);
+  if(id==='geneva1'||id==='declaration')genevaAttitudeGain(Q);
   if(id==='geneva1'){if(action==='respond')genevaReward(Q,31-Q.cyprus_day);freeze(Q,Math.min(28,Q.cyprus_day));Q.cyprus_early_freeze=Q.cyprus_ceasefire_days.length?1:0;if(Q.cyprus_ceasefire_days.length)Q.cyprus_un_support=Math.min(2,number(Q.cyprus_un_support)+1);advance(Q,30-Q.cyprus_day);finishI(Q);return true;}
   if(id==='geneva2-opening'){Q.cyprus_campaign_phase='geneva2';advance(Q,10-Q.cyprus_day);return true;}
   if(id==='geneva2-13')Q.cyprus_gunes_backing=Q.cyprus_selected_plan==='gunes'&&gunesEligible(Q)?1:0;
