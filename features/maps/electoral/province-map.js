@@ -44,7 +44,7 @@ function loadRasterMap(){
 }
 root.AnatolianProvinceRaster={load:loadRasterMap,assets:rasterAssets,colorIds:provinceColorIds};
 
-let atlasSerial=0,selectedProvince=null,atlasMapMode='vanilla',atlasShowAllNames=false,atlasVictoryMargins=false,atlasSeatMode='none';
+let atlasSerial=0,selectedProvince=null,atlasMapMode='vanilla',atlasTurkeyOnly=false,atlasShowAllNames=false,atlasVictoryMargins=false,atlasSeatMode='none';
 /* Anatolian Dawn election dashboard: full-width fixed map, no zoom (v1). */
 function atlasNode(tag,attrs={}){const el=document.createElementNS(atlasNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
 function atlasButtonState(button,active){button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));}
@@ -169,6 +169,12 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   svg.setAttribute('viewBox',`${home.x} ${home.y} ${home.w} ${home.h}`);
  const defs=atlasNode('defs');defs.innerHTML=`<filter id="${uid}-shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#283c41" flood-opacity=".22"/></filter><linearGradient id="${uid}-ink" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".055"/><stop offset="1" stop-color="#30291d" stop-opacity=".035"/></linearGradient>`;svg.prepend(defs);
  const viewport=atlasNode('g',{class:'atlas-geography'});while(defs.nextSibling)viewport.append(defs.nextSibling);svg.append(viewport);
+ const turkeyClipId=uid+'-turkey-only';
+ if(raster){
+  const clip=atlasNode('clipPath',{id:turkeyClipId,clipPathUnits:'userSpaceOnUse'});
+  for(const path of paths)clip.append(atlasNode('path',{d:path.getAttribute('d'),fill:'#000',stroke:'none'}));
+  defs.append(clip);
+ }
  const silhouette=atlasNode('g',{class:'atlas-silhouette',filter:`url(#${uid}-shadow)`,'aria-hidden':'true'}),shade=atlasNode('g',{class:'atlas-ink','aria-hidden':'true'});
  for(const path of raster?[]:paths){for(const [group,attrs] of [[silhouette,{fill:'#526366',stroke:'#526366','stroke-width':'3'}],[shade,{fill:`url(#${uid}-ink)`}]]){const copy=atlasNode('path',{d:path.getAttribute('d'),...attrs});group.append(copy);}}
  if(!raster){viewport.prepend(silhouette);viewport.append(shade);}
@@ -209,7 +215,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
     controls.classList.add('atlas-customization');
     controls.innerHTML='<div class="atlas-customization-title">Map Customization</div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Appearance"><div class="atlas-customization-label">Map Appearance</div><div class="atlas-customization-options atlas-customization-appearance">'+
-     '<button type="button" data-atlas-mode="vanilla" aria-pressed="false">Vanilla</button><button type="button" data-atlas-mode="physical" aria-pressed="false">Physical</button></div></div>'+
+     '<button type="button" data-atlas-mode="vanilla" aria-pressed="false">Vanilla</button><button type="button" data-atlas-mode="physical" aria-pressed="false">Physical</button><button type="button" data-atlas="turkey-only" aria-pressed="false" title="Hide the sea and neighboring countries with either map appearance.">Turkey Only</button></div></div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Details"><div class="atlas-customization-label">Map Details</div><div class="atlas-customization-options atlas-customization-details">'+
      '<button type="button" data-atlas="labels" aria-pressed="false">All province names</button><button type="button" data-atlas="margin" aria-pressed="false">Victory margins</button></div></div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Seat Representation"><div class="atlas-customization-label">Seat Representation</div><div class="atlas-customization-options atlas-customization-seats">'+
@@ -228,6 +234,15 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
     atlasButtonState(controls.querySelector('[data-atlas="margin"]'),atlasVictoryMargins);
    };
    syncDetailButtons();
+ const turkeyOnly=controls.querySelector('[data-atlas="turkey-only"]');
+ canvas.atlasTurkeyOnlySync=()=>{
+  const enabled=!!turkeyOnly&&raster&&atlasTurkeyOnly;
+  canvas.classList.toggle('atlas-turkey-only',enabled);
+  if(enabled)viewport.setAttribute('clip-path','url(#'+turkeyClipId+')');else viewport.removeAttribute('clip-path');
+  if(turkeyOnly)atlasButtonState(turkeyOnly,enabled);
+  root.requestAnimationFrame(layout);
+ };
+ if(turkeyOnly)turkeyOnly.onclick=()=>{atlasTurkeyOnly=!atlasTurkeyOnly;hideCountryTooltip();root.AnatolianSyncAtlasModes?.();};
  function layout(){
   if(!svg.isConnected)return;
   const rect=svg.getBoundingClientRect();
@@ -236,7 +251,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   const occupied=[...svg.querySelectorAll('.atlas-seat-markers .atlas-seat-marker')]
     .map(marker=>marker.getBoundingClientRect()).filter(box=>box.width&&box.height);
   const visible=candidates.filter(c=>{
-   const show=c.sea||c.major||atlasShowAllNames;
+   const show=!(c.sea&&turkeyOnly&&atlasTurkeyOnly)&&(c.sea||c.major||atlasShowAllNames);
    c.text.style.display=show?'':'none';
    if(show){
     const size=c.sea?c.size:atlasShowAllNames?9.25:10.5;
@@ -360,6 +375,7 @@ root.AnatolianSyncAtlasModes=function(){
    input.title=input.disabled?'This map texture is not installed.':'';
   }
   for(const mode of ['physical'])c.classList.toggle('atlas-mode-'+mode,atlasMapMode===mode);
+   c.atlasTurkeyOnlySync?.();
    c.atlasMarginSync?.();
  }
 };
@@ -374,7 +390,7 @@ root.AnatolianSyncAtlasModes=function(){
 function closeDetail(){if(detail){detail.atlasTooltipCleanup?.();detail.remove();detail=null;if(overlay)overlay.querySelector('.province-current')?.focus({preventScroll:true});}}
 function mapStateKey(){
  // Include all gameplay state to avoid stale polling, archives or restored saves.
- return JSON.stringify([owner,root.AnatolianColorPalette?.current,innerWidth,innerHeight,getComputedStyle(document.body).font,document.body.classList.contains('dark-mode'),atlasMapMode,atlasShowAllNames,atlasVictoryMargins,atlasSeatMode,selectedProvince]);
+ return JSON.stringify([owner,root.AnatolianColorPalette?.current,innerWidth,innerHeight,getComputedStyle(document.body).font,document.body.classList.contains('dark-mode'),atlasMapMode,atlasTurkeyOnly,atlasShowAllNames,atlasVictoryMargins,atlasSeatMode,selectedProvince]);
 }
 function close(){hideCountryTooltip();closeDetail();if(overlay){
  const view=overlay;root.AnatolianScreens.close(view);view.remove();overlay=null;document.body.classList.remove('province-map-open');
