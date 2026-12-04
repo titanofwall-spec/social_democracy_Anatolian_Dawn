@@ -867,15 +867,12 @@ function getPartyIdeology(party, Q) {
 
         if (!Q) return baseTooltip.explanationText;
 
-        if (searchString === 'TIP' && Q['TIP_relation'] !== undefined) {
+        if (searchString === 'TIP' || searchString === 'TİP') {
+            var explanation = baseTooltip.explanationText.replace('img/party-tip.png', AnatolianRules.tipFlag(!!Q.socialist_left_formed));
+            if (Q.TIP_relation === undefined) return explanation;
             var ideology = getPartyIdeology(searchString, Q);
-            var relationText = getRelationshipText(Q['TIP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
-        }
-         if (searchString === 'TİP' && Q['TIP_relation'] !== undefined) {
-            var ideology = getPartyIdeology(searchString, Q);
-            var relationText = getRelationshipText(Q['TIP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
+            var relationText = getRelationshipText(Q.TIP_relation);
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
         if(searchString==='TBP'||searchString==='MP'){return baseTooltip.explanationText+'<br>Politics: '+(searchString==='TBP'?'Left (Alevi Democracy)':'Right (National Conservatism)')+'<br>Relation: '+getRelationshipText(Q[searchString+'_relation']);}
         if (searchString === 'Socialist Left') {

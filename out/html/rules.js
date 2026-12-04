@@ -342,6 +342,10 @@
         var content=members.filter(function(p){return partyAvailable(Q,p)&&(!Q.demographic_context||(Q.demographic_context==='kurds'?p!=='IND':p!=='KI'));}).map(function(p){return row(p,false);}).join('');
         return '<span class="mytooltip party-tooltip" style="color:'+partyColors.other+';font-weight:bold">Others<span class="mytooltiptext" style="width:max-content;max-width:none;padding:8px;text-align:left;border:1px solid var(--tooltip-border-color);border-radius:0;background-color:var(--tooltip-bg-color);box-shadow:3px 3px 6px rgba(0,0,0,.4)">'+content+'</span></span>: '+total.toFixed(3)+'%';
     }
+    /** @param {boolean} reopened */
+    function tipFlag(reopened) {
+        return reopened ? 'img/party-tip-reopened.png' : 'img/party-tip.png';
+    }
     /** Flag presentation for the sidebar; vote calculations and other reports stay shared.
      * @param {GameState} Q */
     function projectedPollsHtml(Q){
@@ -349,7 +353,7 @@
         /** @type {Record<string,string>} */
         var names={chp:'CHP',AP:'AP',CGP:Q.CGP_name==='CGP'?'CGP':'MGP',DP:'DP',TIP:'TİP',TBP:'TBP',MHP:'MHP',MSP:Q.MSP_name==='MSP'?'MSP':'MNP'};
         /** @type {Record<string,string>} */
-        var flags={chp:'img/party-chp.png',AP:'img/party-ap.png',CGP:names.CGP==='MGP'?'img/party-mgp.png':'img/party-cgp.png',DP:'img/party-dp.png',TIP:'img/party-tip.png',TBP:'img/party-tbp.png',MHP:'img/MHP.png',MSP:names.MSP==='MNP'?'img/mnp.png':'img/party-msp.png'};
+        var flags={chp:'img/party-chp.png',AP:'img/party-ap.png',CGP:names.CGP==='MGP'?'img/party-mgp.png':'img/party-cgp.png',DP:'img/party-dp.png',TIP:tipFlag(!!Q.socialist_left_formed),TBP:'img/party-tbp.png',MHP:'img/MHP.png',MSP:names.MSP==='MNP'?'img/mnp.png':'img/party-msp.png'};
         var social=['TIP'].concat(socialistMembers);
         var tiles=order.filter(function(p){return Q.parties.indexOf(p)>=0&&partyAvailable(Q,p);}).map(function(p){
             var bloc=p==='TIP'&&Q.socialist_left_formed;
@@ -492,7 +496,7 @@
         else if(!Q.MSP_party_leader||Q.MSP_party_leader==='Banned')Q.MSP_party_leader='Süleyman Arif';
         Q.MSP_full_name=Q.MSP_formed?'Milli Selamet Partisi (National Salvation Party)':'Milli Nizam Partisi (National Order Party)';
     }
-    root.AnatolianRules = {number: number, clamp: clamp, migrateStateAliases: migrateStateAliases, agriculturalPriceStatus: agriculturalPriceStatus, interiorPolicyStatuses: interiorPolicyStatuses, refreshEconomy: refreshEconomy, factionModel: factionModel,
+    root.AnatolianRules = {tipFlag: tipFlag, number: number, clamp: clamp, migrateStateAliases: migrateStateAliases, agriculturalPriceStatus: agriculturalPriceStatus, interiorPolicyStatuses: interiorPolicyStatuses, refreshEconomy: refreshEconomy, factionModel: factionModel,
         refreshFactions: refreshFactions, adjustFactionStrength: adjustFactionStrength, resetCabinet: resetCabinet,
         partyDisplayAvailable:partyDisplayAvailable,orderPartySeats:orderPartySeats,partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
     if (typeof module !== 'undefined' && module.exports) { module.exports = root.AnatolianRules; require('./' + 'macro-economy.js'); require('./' + 'data/province-data.js'); require('./' + 'provinces.js'); require('./' + 'national-coalition.js'); require('./' + 'senate.js'); require('./' + 'peoples-sector.js'); require('./' + 'social-issues.js'); require('./' + 'municipalities.js'); require('./' + 'card-actions.js'); }
