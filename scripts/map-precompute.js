@@ -40,7 +40,7 @@ function build(root){
  for(const name of ['cold-war-registry.js','cold-war-globe-mask.js'])vm.runInContext(fs.readFileSync(path.join(root,'features/maps/cold-war',name),'utf8'),context);
  require(path.join(root,'out/html/data/province-data.js'));const provinces=globalThis.AnatolianProvinceData.provinces,countries=context.window.ColdWarCountries;
  const source=fs.readFileSync(path.join(root,'features/maps/electoral/province-map.js'),'utf8');const colorIds=JSON.parse(source.match(/const provinceColorIds=([^;]+);/)[1]);
- const inputs=['poll-map-base.png','poll-map-ids.png','cold-war-country-ids-detailed.png','cold-war-country-ids-detailed-post-cyprus.png'];
+ const inputs=['poll-map-base.png','poll-map-ids.png','cold-war-country-ids-detailed.png','cold-war-country-ids-detailed-post-cyprus.png','poll-map-sea.png'];
  const dependencyFiles=[...inputs.map(n=>'out/html/img/'+n),'features/maps/electoral/raster-geometry.js','features/maps/electoral/province-map.js','features/maps/cold-war/cold-war-registry.js','features/maps/cold-war/cold-war-globe-mask.js','scripts/map-precompute.js'];
  const hash=crypto.createHash('sha256');for(const file of dependencyFiles)hash.update(fs.readFileSync(path.join(root,file)));hash.update(JSON.stringify(provinces.map(p=>[p.id,p.name])));const signature=hash.digest('hex');
  const stamp=path.join(output,'map-precompute-manifest.json');const outputs=['election-map-geometry.json','globe-geometry.json','globe-geometry-post-cyprus.json'];
@@ -48,8 +48,9 @@ function build(root){
  const previous=fs.existsSync(stamp)?JSON.parse(fs.readFileSync(stamp,'utf8')):null;
  if(previous?.signature===signature&&outputs.every(file=>fs.existsSync(path.join(output,file))&&previous.hashes?.[file]===digest(file)))return;
  const image=name=>png(fs.readFileSync(path.join(root,'out/html/img',name)));
- const base=image(inputs[0]),ids=image(inputs[1]);if(base.width!==ids.width||base.height!==ids.height)throw Error('Map dimensions differ');
- const geometry=require(path.join(root,'features/maps/electoral/raster-geometry.js')).compute({land:base.data,rgba:ids.data,width:ids.width,height:ids.height,provinces,countries,colorIds});
+ const base=image(inputs[0]),ids=image(inputs[1]),sea=image(inputs[4]);
+ if([ids,sea].some(layer=>layer.width!==base.width||layer.height!==base.height))throw Error('Map dimensions differ');
+ const geometry=require(path.join(root,'features/maps/electoral/raster-geometry.js')).compute({land:base.data,rgba:ids.data,sea:sea.data,width:ids.width,height:ids.height,provinces,countries,colorIds});
  fs.writeFileSync(path.join(output,outputs[0]),JSON.stringify(geometry));
  for(let i=0;i<2;i++)fs.writeFileSync(path.join(output,outputs[i+1]),JSON.stringify(globeGeometry(image(inputs[i+2]),countries,context.window.ColdWarGlobeMask)));
  fs.writeFileSync(stamp,JSON.stringify({version:1,signature,outputs,hashes:Object.fromEntries(outputs.map(file=>[file,digest(file)]))},null,2)+'\n');

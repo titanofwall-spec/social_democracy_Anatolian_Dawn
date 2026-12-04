@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "signature": "727e3f151c43e308c8ce9fe5db96983eef69cbbbaf06cc9090e04347cdcdcb97",
+  "signature": "3f89748de16a9d75b1fe1d311f6b5eda2825e0c8974355baacbeb4f9b915a14d",
   "outputs": [
     "election-map-geometry.json",
     "globe-geometry.json",
     "globe-geometry-post-cyprus.json"
   ],
   "hashes": {
-    "election-map-geometry.json": "7e6b17d63315640e61794ecf0fe016bcf71fbe18adb9ec1b4972f7da175b2505",
+    "election-map-geometry.json": "ed26b5e0e53aa76ace48744bb62ea33a592b67d5cbbb16696894b511f56f94a1",
     "globe-geometry.json": "deb50c244453c91132480e4d846dd5d6eea127ea5444b7cddeb1b6e872401421",
     "globe-geometry-post-cyprus.json": "c31a582b64f51b01418a6e0851d67c14e4209e482b1627301317b8fa4a023cec"
   }

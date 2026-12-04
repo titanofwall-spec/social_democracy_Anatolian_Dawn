@@ -24,21 +24,22 @@ function countryTooltipAt(name,event,path){
  countryTooltip.style.top=Math.max(8,Math.min(y+16,innerHeight-countryTooltip.offsetHeight-8))+'px';
 }
 function installRasterGeometry(geometry){
- if(!geometry||geometry.sourceWidth!==3115||geometry.sourceHeight!==1611||geometry.regions.filter(r=>!r.country).length!==P.data.provinces.length)throw Error('Invalid precomputed election map');
+ if(!geometry||typeof geometry.riverPath!=='string'||geometry.sourceWidth!==3115||geometry.sourceHeight!==1611||geometry.regions.filter(r=>!r.country).length!==P.data.provinces.length)throw Error('Invalid precomputed election map');
  rasterGeometry=geometry;
  for(const r of geometry.regions)if(!r.country){rasterCenters.set(r.id,r.center);seatVisuals.setCenter(r.id,r.center);}
  mapMarkup=null;mapTemplate=null;return geometry;
 }
 async function computeRasterFallback(){
- const [base,ids]=await Promise.all([loadMapImage(rasterAssets.base),loadMapImage(rasterAssets.ids)]);
+ const [base,ids,seaTexture]=await Promise.all([loadMapImage(rasterAssets.base),loadMapImage(rasterAssets.ids),loadMapImage(rasterAssets.sea)]);
  const w=ids.naturalWidth,h=ids.naturalHeight,off=document.createElement('canvas');off.width=w;off.height=h;
  const ctx=off.getContext('2d',{willReadFrequently:true});ctx.drawImage(base,0,0);const land=ctx.getImageData(0,0,w,h).data;
  ctx.clearRect(0,0,w,h);ctx.drawImage(ids,0,0);const rgba=ctx.getImageData(0,0,w,h).data;
- return root.AnatolianRasterGeometry.compute({land,rgba,width:w,height:h,provinces:P.data.provinces,countries:root.ColdWarCountries,colorIds:provinceColorIds});
+ ctx.clearRect(0,0,w,h);ctx.drawImage(seaTexture,0,0);const sea=ctx.getImageData(0,0,w,h).data;
+ return root.AnatolianRasterGeometry.compute({land,rgba,sea,width:w,height:h,provinces:P.data.provinces,countries:root.ColdWarCountries,colorIds:provinceColorIds});
 }
 function loadRasterMap(){
  if(rasterLoading)return rasterLoading;
- rasterLoading=fetch('data/election-map-geometry.json?v=2').then(response=>{if(!response.ok)throw Error('Election geometry unavailable');return response.json();})
+ rasterLoading=fetch('data/election-map-geometry.json?v=3').then(response=>{if(!response.ok)throw Error('Election geometry unavailable');return response.json();})
  .then(installRasterGeometry).catch(()=>computeRasterFallback().then(installRasterGeometry))
  .catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
 }
@@ -173,6 +174,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
  const viewport=atlasNode('g',{class:'atlas-geography'});while(defs.nextSibling)viewport.append(defs.nextSibling);svg.append(viewport);
  const turkeyClipId=uid+'-turkey-only';
  const turkeyClipPaths=new Map(),regionById=raster?new Map(rasterGeometry.regions.map(r=>[r.id,r])):null;
+ const regionPaths=raster?[...svg.querySelectorAll('[data-province],[data-country]')]:[];
  if(raster){
   const clip=atlasNode('clipPath',{id:turkeyClipId,clipPathUnits:'userSpaceOnUse'});
   for(const path of paths){const shape=atlasNode('path',{d:path.getAttribute('d'),fill:'#000',stroke:'none'});clip.append(shape);turkeyClipPaths.set(path.dataset.province,shape);}
@@ -186,9 +188,8 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   viewport.append(atlasNode('path',{class:'atlas-turkey-outline',d:rasterGeometry.turkeyOutline,'aria-hidden':'true','pointer-events':'none'}));
  }
  if(raster){
-  const hoverLayer=atlasNode('g',{class:'atlas-region-hover','aria-hidden':'true','pointer-events':'none'});viewport.append(hoverLayer);
-  const regions=new Map(rasterGeometry.regions.map(r=>[r.id,r]));
-  for(const path of svg.querySelectorAll('[data-province],[data-country]'))path.atlasOutline=regions.get(path.dataset.province||path.dataset.country)?.outline;
+  const hoverLayer=atlasNode('g',{class:'atlas-region-hover','aria-hidden':'true','pointer-events':'none'});svg.append(hoverLayer);
+  for(const path of regionPaths)path.atlasOutline=regionById.get(path.dataset.province||path.dataset.country)?.outline;
   function highlight(path){
    hoverLayer.replaceChildren();if(!path||!path.atlasOutline)return;
    hoverLayer.append(atlasNode('path',{d:path.atlasOutline,[path.dataset.country?'data-hover-country':'data-hover-province']:path.dataset.country||path.dataset.province}));
@@ -204,7 +205,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   svg.addEventListener('pointerover',e=>{if(!(canvas.classList.contains('atlas-mode-physical')||canvas.classList.contains('atlas-mode-combined')))return;const p=e.target.closest?.('[data-province]');const id=p?.dataset.province||null;if(id===hoverId)return;clearPhysicalHover();if(p){hoverId=id;for(const q of paths)if(q.dataset.province===id)physHover.append(atlasNode('path',{d:q.getAttribute('d'),fill:'none'}));}});
   svg.addEventListener('pointerleave',clearPhysicalHover);
  }
- viewport.append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
+ (raster?svg:viewport).append(atlasNode('g',{class:'atlas-selection','aria-hidden':'true'}));
  // Keep annotations above the geography and outside the Turkey Only clip.
  const annotations=atlasNode('g',{class:'atlas-annotations','pointer-events':'none'});svg.append(annotations);
  const labels=atlasNode('g',{class:'atlas-labels','aria-hidden':'true'});annotations.append(labels);
@@ -262,10 +263,10 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   if(enabled&&!riverMask){
    riverMask=atlasNode('mask',{id:uid+'-river-texture',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:0,y:0,width:home.w,height:home.h,'mask-type':'luminance'});
    riverMask.append(atlasNode('rect',{x:0,y:0,width:home.w,height:home.h,fill:'#fff',stroke:'none'}));
-   for(const r of rasterGeometry.regions)if(!r.country&&r.riverPath)riverMask.append(atlasNode('path',{d:r.riverPath,fill:'#000',stroke:'none'}));
+   riverMask.append(atlasNode('path',{d:rasterGeometry.riverPath,fill:'#000',stroke:'none'}));
    defs.append(riverMask);
   }
-  for(const path of paths){const r=regionById?.get(path.dataset.province);if(!r)continue;const d=enabled?(r.noRiversPath||r.path):r.path;path.setAttribute('d',d);turkeyClipPaths.get(r.id)?.setAttribute('d',d);}
+  for(const path of regionPaths){const r=regionById.get(path.dataset.province||path.dataset.country);if(!r)continue;const d=enabled?(r.noRiversPath||r.path):r.path;path.setAttribute('d',d);turkeyClipPaths.get(r.id)?.setAttribute('d',d);}
   const physical=svg.querySelector('.atlas-raster-physical');
   if(physical){if(enabled)physical.setAttribute('mask','url(#'+uid+'-river-texture)');else physical.removeAttribute('mask');}
   root.requestAnimationFrame(layout);

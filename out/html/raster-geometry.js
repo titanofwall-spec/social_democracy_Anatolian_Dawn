@@ -33,60 +33,70 @@ function boxPass(input,output,w,h,radius,across,expand){
   }
  }
 }
-function closeMask(mask,horizontal,sealed,w,h,radius){
- boxPass(mask,horizontal,w,h,radius,true,true);
- boxPass(horizontal,sealed,w,h,radius,false,true);
- boxPass(sealed,horizontal,w,h,radius,true,false);
- boxPass(horizontal,sealed,w,h,radius,false,false);
-}
 function adjacent(p,w){const x=p%w;return [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w];}
+function surrounding(p,w){
+ const x=p%w;
+ return [...adjacent(p,w),x?p-w-1:-1,x<w-1?p-w+1:-1,x?p+w-1:-1,x<w-1?p+w+1:-1];
+}
 
-function riverCandidates(labels,w,h){
- const water=new Uint8Array(labels.length),rivers=new Uint8Array(labels.length),core=new Uint8Array(labels.length);
- for(let p=0;p<labels.length;p++)water[p]=labels[p]===0?1:0;
- // A five-pixel-wide water core distinguishes wider bodies from the atlas's thin river strokes.
- boxPass(water,rivers,w,h,2,true,false);
- boxPass(rivers,core,w,h,2,false,false);
- rivers.fill(0);
- const queue=new Uint32Array(labels.length);let tail=0;
- function visit(p){if(water[p]){water[p]=0;queue[tail++]=p;}}
- for(let p=0;p<labels.length;p++)if(water[p]){
-  let wide=0,left=w,right=0,top=h,bottom=0;
-  tail=0;visit(p);
-  for(let head=0;head<tail;head++){
-   const i=queue[head],x=i%w,y=Math.floor(i/w);
-   wide+=core[i];left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
-   for(const n of adjacent(i,w))visit(n);
-  }
-  const width=right-left+1,height=bottom-top+1;
-  // Keep the original banks of seas and lakes, including small compact lakes without a wide core.
-  if(wide*5>=tail||(Math.min(width,height)*3>=Math.max(width,height)&&tail*3>=width*height))continue;
-  const hasPool=wide*20>=tail;
-  for(let i=0;i<tail;i++){
-   rivers[queue[i]]=1;
-   if(!hasPool)core[queue[i]]=0;
-  }
+// The sea texture uses this flat background under land and inland water. Its
+// painted sea separates open water from rivers even where they meet at a mouth.
+function riverCandidates(labels,sea,w,h){
+ const water=new Uint8Array(labels.length),scratch=new Uint8Array(labels.length),core=new Uint8Array(labels.length);
+ for(let p=0;p<labels.length;p++){
+  const i=p*4;
+  if(!labels[p]&&sea[i]===5&&sea[i+1]===23&&sea[i+2]===40)water[p]=1;
  }
- // Preserve the banks around wider pools where a lake and river share one water component.
+ boxPass(water,scratch,w,h,3,true,false);
+ boxPass(scratch,core,w,h,3,false,false);
+ scratch.fill(0);
+ const queue=new Uint32Array(labels.length);let head=0,tail=0;
+ // Protect substantial pools, including those in the middle of a connected river network.
+ function visitCore(p){if(core[p]){core[p]=0;queue[tail++]=p;}}
+ for(let p=0;p<labels.length;p++)if(core[p]){
+  tail=0;visitCore(p);
+  for(let i=0;i<tail;i++)for(const n of adjacent(queue[i],w))visitCore(n);
+  if(tail>=8)for(let i=0;i<tail;i++)scratch[queue[i]]=1;
+ }
  tail=0;
- function protect(p){if(rivers[p]){rivers[p]=0;queue[tail++]=p;}}
- for(let p=0;p<labels.length;p++)if(core[p])protect(p);
- let head=0;
- for(let distance=0;distance<5&&head<tail;distance++){
+ function protect(p){if(water[p]===1){water[p]=2;queue[tail++]=p;}}
+ for(let p=0;p<labels.length;p++)if(scratch[p])protect(p);
+ for(let reach=0;reach<9&&head<tail;reach++){
   const end=tail;
   while(head<end)for(const n of adjacent(queue[head++],w))protect(n);
  }
- return rivers;
+ scratch.fill(0);
+ function visit(p){if(water[p]===1){water[p]=3;queue[tail++]=p;}}
+ for(let p=0;p<labels.length;p++)if(water[p]===1){
+  let left=w,right=0,top=h,bottom=0,joinsPool=false,inland=false,pond=false;
+  tail=0;visit(p);
+  for(let i=0;i<tail;i++){
+   const v=queue[i],x=v%w,y=Math.floor(v/w);
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+   let seaEdge=false;
+   for(const n of adjacent(v,w)){
+    if(n<0||n>=labels.length||(!water[n]&&!labels[n]))seaEdge=true;
+    if(water[n]===2)joinsPool=true;
+   }
+   const neighbors=surrounding(v,w);
+   if(!pond)pond=neighbors.every(n=>water[n]);
+   // Diagonal pixels can be consecutive parts of a thin river stroke.
+   for(const n of neighbors)visit(n);
+   if(!seaEdge)inland=true;
+  }
+  const width=right-left+1,height=bottom-top+1;
+  // Leave compact ponds, short lake-shore fringes and unpainted sea-edge pixels in the source mask.
+  if(!inland||(joinsPool&&Math.max(width,height)<12)||
+     (pond&&Math.min(width,height)*3>=Math.max(width,height)&&tail*3>=width*height))continue;
+  for(let i=0;i<tail;i++)scratch[queue[i]]=1;
+ }
+ return scratch;
 }
 
-function outerRegionPath(labels,w,h,region,scale,belongs,rivers){
+function outerRegionPath(labels,w,h,region,scale,belongs){
  const left=Math.max(0,region.left-4),top=Math.max(0,region.top-4),right=Math.min(w-1,region.right+4),bottom=Math.min(h-1,region.bottom+4);
  const mw=right-left+1,mh=bottom-top+1,source=new Uint16Array(mw*mh),mask=new Uint8Array(source.length);
  for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const i=y*mw+x;source[i]=labels[(top+y)*w+left+x];mask[i]=belongs(source[i])?1:0;}
- // Bridge river channels for the outline while following the original coast around islands.
- const horizontal=new Uint8Array(mask.length),sealed=new Uint8Array(mask.length),radius=3;
- closeMask(mask,horizontal,sealed,mw,mh,radius);
- for(let y=0;y<mh;y++)for(let x=0;x<mw;x++)if(sealed[y*mw+x]&&rivers[(top+y)*w+left+x])mask[y*mw+x]=1;
  const queue=new Uint32Array(mask.length);let head=0,tail=0;
  function outside(i){if(mask[i]===0){mask[i]=2;queue[tail++]=i;}}
  for(let x=0;x<mw;x++){outside(x);outside((mh-1)*mw+x);}
@@ -98,50 +108,20 @@ function outerRegionPath(labels,w,h,region,scale,belongs,rivers){
  return regionPath(mask,mw,mh,{index:1,left:0,right:mw-1,top:0,bottom:mh-1},scale,left,top);
 }
 
-// Mark water connected to the map edge so coastal inlets and straits stay open.
-function exteriorWater(labels,w,h,queue){
- const sea=new Uint8Array(labels.length);let head=0,tail=0;
- function visit(p){if(!labels[p]&&!sea[p]){sea[p]=1;queue[tail++]=p;}}
- for(let x=0;x<w;x++){visit(x);visit((h-1)*w+x);}
- for(let y=1;y<h-1;y++){visit(y*w);visit(y*w+w-1);}
+// Assign the entire river cross-section to the nearest original land.
+function fillRivers(labels,w,rivers){
+ const filled=new Uint16Array(labels),queue=new Uint32Array(labels.length);let head=0,tail=0;
+ for(let p=0;p<labels.length;p++)if(rivers[p]){
+  for(const n of adjacent(p,w))if(labels[n]){filled[p]=labels[n];queue[tail++]=p;break;}
+ }
  while(head<tail){
-  for(const p of adjacent(queue[head++],w))if(p>=0&&p<labels.length)visit(p);
+  const p=queue[head++];
+  for(const n of adjacent(p,w))if(rivers[n]&&!filled[n]){filled[n]=filled[p];queue[tail++]=n;}
  }
- return sea;
+ return filled;
 }
 
-// Close narrow water channels without flood-filling large lakes or the sea.
-// This runs during the build; the browser only switches precomputed SVG paths.
-function riverGeometry(labels,w,h,provinceCount,regions,scale,rivers){
- const mask=new Uint8Array(labels.length),a=new Uint8Array(labels.length),b=new Uint8Array(labels.length),radius=6;
- for(let p=0;p<labels.length;p++)mask[p]=labels[p]>0&&labels[p]<=provinceCount?1:0;
- closeMask(mask,a,b,w,h,radius);
- const filled=new Uint16Array(labels),water=new Uint16Array(labels.length),queue=new Uint32Array(labels.length);let head=0,tail=0;
- // Seed simultaneously from original land; then assign each new river pixel
- // to its nearest province, including channels along provincial borders.
- for(let p=0;p<labels.length;p++)if(rivers[p]&&b[p]){
-  for(const n of adjacent(p,w))if(mask[n]){filled[p]=labels[n];queue[tail++]=p;break;}
- }
- while(head<tail){const p=queue[head++];for(const n of adjacent(p,w))if(rivers[n]&&b[n]&&!filled[n]){filled[n]=filled[p];queue[tail++]=n;}}
- // The closing operation also bridges the Dardanelles, Bosphorus and narrow
- // Aegean inlets. Keep their original sea pixels in the fills and hit regions.
- const coastalIds=new Set(['canakkale','istanbul','izmir']);
- const coastalIndices=new Set(regions.filter(r=>!r.country&&coastalIds.has(r.id)).map(r=>r.index));
- const sea=coastalIndices.size?exteriorWater(labels,w,h,queue):null;
- const changed=new Set();
- for(let p=0;p<labels.length;p++)if(!labels[p]&&filled[p]&&filled[p]<=provinceCount){
-  const province=filled[p];
-  if(sea?.[p]&&coastalIndices.has(province)){filled[p]=0;continue;}
-  water[p]=province;changed.add(province);
- }
- for(const r of regions)if(!r.country&&changed.has(r.index)){
-  const box={index:r.index,left:Math.max(0,r.left-radius),right:Math.min(w-1,r.right+radius),top:Math.max(0,r.top-radius),bottom:Math.min(h-1,r.bottom+radius)};
-  r.riverPath=regionPath(water,w,h,box,scale);
-  r.noRiversPath=regionPath(filled,w,h,box,scale);
- }
-}
-
-function compute({land,rgba,width:w,height:h,provinces,countries,colorIds:provinceColorIds}){
+function compute({land,rgba,sea,width:w,height:h,provinces,countries,colorIds:provinceColorIds}){
   const regions=[],lookup=new Map();
   function add(id,name,hex,country=false){const region={id,name,country,index:regions.length+1,left:w,top:h,right:0,bottom:0,area:0,sx:0,sy:0};regions.push(region);lookup.set(parseInt(hex.replace('#',''),16),region.index);return region;}
   for(const p of provinces)add(p.id,p.name,provinceColorIds[p.id]);
@@ -158,14 +138,29 @@ function compute({land,rgba,width:w,height:h,provinces,countries,colorIds:provin
   for(let p=0;p<labels.length;p++){const r=regions[labels[p]-1];if(!r)continue;const x=p%w,y=Math.floor(p/w);r.left=Math.min(r.left,x);r.right=Math.max(r.right,x);r.top=Math.min(r.top,y);r.bottom=Math.max(r.bottom,y);r.area++;r.sx+=x;r.sy+=y;}
   for(const r of regions)if(r.area){r.mx=r.sx/r.area;r.my=r.sy/r.area;r.distance=Infinity;}
   for(let p=0;p<labels.length;p++){const r=regions[labels[p]-1];if(!r)continue;const x=p%w,y=Math.floor(p/w),d=(x-r.mx)**2+(y-r.my)**2;if(d<r.distance){r.distance=d;r.center=[x,y];}}
-  const scale=1675/w,active=regions.filter(r=>r.area),rivers=riverCandidates(labels,w,h);
-  for(const r of active){r.path=regionPath(labels,w,h,r,scale);r.outline=outerRegionPath(labels,w,h,r,scale,v=>v===r.index,rivers);r.center=r.center.map(v=>(v+.5)*scale);}
+  const scale=1675/w,active=regions.filter(r=>r.area),provinceCount=provinces.length;
+  const filled=fillRivers(labels,w,riverCandidates(labels,sea,w,h));
+  const riverPixels=new Uint16Array(labels.length),changed=new Map();
+  for(let p=0;p<labels.length;p++)if(!labels[p]&&filled[p]){
+   const index=filled[p],region=regions[index-1],x=p%w,y=Math.floor(p/w);
+   if(!changed.has(index))changed.set(index,{index,left:region.left,right:region.right,top:region.top,bottom:region.bottom});
+   const box=changed.get(index);
+   box.left=Math.min(box.left,x);box.right=Math.max(box.right,x);
+   box.top=Math.min(box.top,y);box.bottom=Math.max(box.bottom,y);
+   riverPixels[p]=1;
+  }
+  for(const r of active){
+   const box=changed.get(r.index)||r;
+   r.path=regionPath(labels,w,h,r,scale);
+   if(box!==r)r.noRiversPath=regionPath(filled,w,h,box,scale);
+   r.outline=outerRegionPath(filled,w,h,box,scale,v=>v===r.index);
+   r.center=r.center.map(v=>(v+.5)*scale);
+  }
   const missing=provinces.filter(p=>!active.some(r=>!r.country&&r.id===p.id));if(missing.length)throw Error('Missing province colors: '+missing.map(p=>p.name).join(', '));
-  const provinceCount=provinces.length;
-  const turkeyOutline=outerRegionPath(labels,w,h,{left:0,right:w-1,top:0,bottom:h-1},scale,v=>v>0&&v<=provinceCount,rivers);
-  riverGeometry(labels,w,h,provinceCount,active,scale,rivers);
-  return {width:1675,height:h*scale,regions:active,turkeyOutline,sourceWidth:w,sourceHeight:h};
-
+  const fullMap={left:0,right:w-1,top:0,bottom:h-1};
+  const turkeyOutline=outerRegionPath(filled,w,h,fullMap,scale,v=>v>0&&v<=provinceCount);
+  const riverPath=regionPath(riverPixels,w,h,{...fullMap,index:1},scale);
+  return {width:1675,height:h*scale,regions:active,turkeyOutline,riverPath,sourceWidth:w,sourceHeight:h};
 }
 const api={compute};root.AnatolianRasterGeometry=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);
