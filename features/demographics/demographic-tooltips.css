@@ -3,18 +3,32 @@
 [data-demographic-tooltip]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #demographic-tooltip-layer.demographic-tooltip-panel{
  position:fixed;z-index:2147483500;box-sizing:border-box;
- transform:scale(.5);transform-origin:top left;
- width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+ width:min(560px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
  padding:0;overflow:auto;overscroll-behavior:contain;
- background:var(--content-bg-color);color:var(--text-color);border:1px solid var(--border-color);
- box-shadow:2px 5px 18px var(--tooltip-shadow-color);border-radius:0;
- font-family:Georgia,'Times New Roman',serif;font-size:21.25px;line-height:1.5;font-weight:normal;
+ background:var(--content-bg-color);color:var(--text-color);border:4px double var(--border-color);
+ box-shadow:2px 5px 18px var(--tooltip-shadow-color);
+ font-family:inherit;font-size:15px;line-height:1.4;font-weight:normal;
  text-align:left;text-indent:0;white-space:normal;pointer-events:auto;
 }
 #demographic-tooltip-layer[hidden]{display:none!important}
-#demographic-tooltip-layer img{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:cover;margin:0;float:none;border:0}
-#demographic-tooltip-layer p{margin:0;padding:16px 20px;font:inherit;line-height:inherit;text-align:left;text-indent:0;color:inherit}
-@media(max-width:600px){
- #demographic-tooltip-layer.demographic-tooltip-panel{font-size:18.75px;line-height:1.45}
- #demographic-tooltip-layer p{padding:12px 15px}
+#demographic-tooltip-layer .demographic-tooltip-title{
+ padding:6px 12px;border-bottom:1px solid var(--border-color);background:var(--tab-bg-color);font-weight:bold;
+}
+#demographic-tooltip-layer .demographic-tooltip-body{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:start;padding:12px;
+}
+#demographic-tooltip-layer img{
+ display:block;width:100%;height:auto;max-width:none;max-height:160px;aspect-ratio:auto 4 / 3;object-fit:contain;margin:0;float:none;border:0;
+}
+#demographic-tooltip-layer p{margin:0;padding:0;font:inherit;text-align:left;text-indent:0;color:inherit;overflow-wrap:anywhere}
+@media(max-width:480px){
+ #demographic-tooltip-layer .demographic-tooltip-body{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+ #demographic-tooltip-layer img{height:clamp(56px,16dvh,100px);object-position:left center}
+}
+@media(max-height:420px){
+ #demographic-tooltip-layer img{max-height:64px}
+}
+@media(max-width:360px){
+ #demographic-tooltip-layer.demographic-tooltip-panel{font-size:14px;line-height:1.35}
+ #demographic-tooltip-layer img{max-height:52px}
 }

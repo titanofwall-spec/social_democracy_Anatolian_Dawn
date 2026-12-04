@@ -58,22 +58,21 @@ function restoreDescription(){
 }
 function hide(){clearHide();restoreDescription();owner=null;if(panel)panel.hidden=true;}
 function hideSoon(){clearHide();hideTimer=setTimeout(hide,140);}
-// Preserve each tooltip's previous footprint while reallocating space to text.
-function sizePanel(){
- const image=panel?.querySelector('img');if(!image?.naturalWidth)return;
- panel.style.height='auto';panel.style.fontSize=matchMedia('(max-width:600px)').matches?'15px':'17px';image.style.height='auto';
- const height=panel.offsetHeight,imageHeight=image.offsetHeight;
- panel.style.height=height+'px';panel.style.fontSize='';image.style.height=(imageHeight*.75)+'px';
-}
 function position(){
  if(!owner?.isConnected){hide();return;}
- const anchor=owner.getBoundingClientRect(),box=panel.getBoundingClientRect(),margin=12;
- let left=anchor.right+16;
- if(left+box.width>innerWidth-margin)left=anchor.left-box.width-16;
- left=Math.max(margin,Math.min(innerWidth-box.width-margin,left));
- let top=anchor.top;
- if(top+box.height>innerHeight-margin)top=innerHeight-box.height-margin;
- panel.style.left=left+'px';panel.style.top=Math.max(margin,top)+'px';
+ const anchor=owner.getBoundingClientRect(),box=panel.getBoundingClientRect(),margin=12,gap=8;
+ const maxLeft=document.documentElement.clientWidth-box.width-margin;
+ const maxTop=document.documentElement.clientHeight-box.height-margin;
+ let left=anchor.right+gap,top=anchor.top;
+ if(left>maxLeft){
+  left=anchor.left-box.width-gap;
+  if(left<margin){
+   left=anchor.left;
+   top=anchor.bottom+gap<=maxTop?anchor.bottom+gap:anchor.top-box.height-gap;
+  }
+ }
+ panel.style.left=Math.max(margin,Math.min(maxLeft,left))+'px';
+ panel.style.top=Math.max(margin,Math.min(maxTop,top))+'px';
 }
 function show(trigger){
  const key=trigger?.getAttribute('data-demographic-tooltip'),entry=entries[key];if(!entry)return;
@@ -85,14 +84,16 @@ function show(trigger){
  }
  if(activeKey!==key){
   activeKey=key;
-  const image=document.createElement('img');image.alt=entry.title;image.decoding='async';
+  const title=document.createElement('div');title.className='demographic-tooltip-title';title.textContent=entry.title;title.setAttribute('aria-hidden','true');
+  const body=document.createElement('div');body.className='demographic-tooltip-body';
+  const image=document.createElement('img');image.alt='';image.decoding='async';
   const description=document.createElement('p');description.textContent=entry.description;
-  panel.replaceChildren(image,description);
-  image.addEventListener('load',()=>{if(panel.contains(image)&&owner){sizePanel();position();}});
+  body.append(image,description);panel.replaceChildren(title,body);
+  image.addEventListener('load',()=>{if(panel.contains(image)&&owner)position();});
   // Fetch each full-size supplied photograph only when its tooltip is opened.
   image.src=entry.image;
  }
- panel.hidden=false;sizePanel();position();
+ panel.hidden=false;position();
 }
 function start(){
  decorate(document.body);
