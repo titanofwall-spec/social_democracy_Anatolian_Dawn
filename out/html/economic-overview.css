@@ -12,3 +12,5 @@
 @media(max-width:700px){.economic-window{padding:14px}.economic-heading{align-items:flex-start;flex-direction:column;gap:16px}.economic-indicators{grid-template-columns:1fr;gap:16px}.economic-heading h1{font-size:1.65em}.economic-indicator{padding:14px}.economic-value{font-size:2em}}
 
 @media(max-width:700px){.economic-indicator svg text{font-size:16px}}
+
+.economic-unit{display:block;font-size:.45em;font-weight:normal;line-height:1.4;margin-top:.2em}

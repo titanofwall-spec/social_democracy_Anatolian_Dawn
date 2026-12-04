@@ -74,18 +74,23 @@
     };
   }
 
-  // Retain only the four headline indicators after detailed simulation lags expire.
+  // Retain displayed economic and public-finance figures after detailed simulation lags expire.
   // Captured once from actual model rows; viewing the dashboard never advances time.
   function recordOverview(model, rows) {
     const archive = new Map((model.overviewHistory || []).map(row => [row.month, row]));
     for (const row of rows) {
       if (!Number.isInteger(row.month)) continue;
       const population = settings.population0 * Math.pow(1 + settings.populationGrowth / 100, (row.month + 1) / 12);
-      archive.set(row.month, {month:row.month, realGdpGrowth:row.realGdpGrowth,
-        inflation:row.inflation, unemployment:row.unemployment,
-        realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population});
+      const saved={...archive.get(row.month),month:row.month,realGdpGrowth:row.realGdpGrowth,
+        inflation:row.inflation,unemployment:row.unemployment,
+        realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population};
+      for(const key of ['fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing']) {
+        if(Number.isFinite(row[key]))saved[key]=row[key];
+      }
+      archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
+    model.overviewHistoryVersion = 2;
   }
 
   function ensure(Q) {
@@ -113,7 +118,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistory ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===2 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }
