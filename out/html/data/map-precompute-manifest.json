@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "signature": "d8e83401cb275db30a40fca2dcb3956a464e425a5b93318a19696a11ecaab56c",
+  "signature": "727e3f151c43e308c8ce9fe5db96983eef69cbbbaf06cc9090e04347cdcdcb97",
   "outputs": [
     "election-map-geometry.json",
     "globe-geometry.json",
