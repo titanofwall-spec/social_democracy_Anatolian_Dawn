@@ -2,13 +2,12 @@
 'use strict';
 const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const metrics=[
- {key:'realGdpGrowth',name:'GDP growth',unit:'%',note:'Real GDP · annualized monthly growth'},
- {key:'inflation',name:'Inflation',unit:'%',note:'Consumer prices · annual rate'},
- {key:'unemployment',name:'Unemployment',unit:'%',note:'Share of the labour force'},
- {key:'realGdpPerCapita',name:'GDP per capita',unit:' TL',note:'Real output per person · constant prices'}
+ {key:'realGdpGrowth',name:'GDP growth',unit:'%'},
+ {key:'inflation',name:'Inflation',unit:'%'},
+ {key:'unemployment',name:'Unemployment',unit:'%'},
+ {key:'realGdpPerCapita',name:'GDP per capita',unit:' TL'}
 ];
 const format=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const signed=(v,d=1)=>{const rounded=Number(Math.abs(v).toFixed(d));return (rounded>0?(v>0?'+':'−'):'')+format(rounded,d);};
 function records(Q){
  const model=Q.macro_model;if(!model)return [];
  const rows=new Map();for(const r of [...(model.overviewHistory||[]),...(model.history||[])])if(Number.isInteger(r.month)){
@@ -28,23 +27,19 @@ function chart(rows,key,label,year){
  const dots=points.map(p=>'<circle cx="'+x(p.month)+'" cy="'+y(p[key])+'" r="3"><title>'+months[p.month%12]+' '+year+': '+format(p[key],key==='realGdpPerCapita'?0:1)+'</title></circle>').join('');
  return '<svg viewBox="0 0 520 202" role="img" aria-label="'+label+' by month in '+year+'"><title>'+label+' · '+year+'</title>'+grid+'<g class="economic-series">'+lines+dots+'</g></svg>';
 }
-function card(metric,rows,all,year){
- const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),previous=row&&all.find(r=>r.month===row.month-12),value=row?.[metric.key],before=previous?.[metric.key];
- let change='Previous-year comparison unavailable';if(Number.isFinite(value)&&Number.isFinite(before))change=metric.unit==='%'?signed(value-before)+' percentage points':signed(value-before,0)+' TL'+(before>0?' ('+signed(100*(value/before-1))+'%)':'');
- return '<article class="economic-indicator"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,metric.unit==='%'?1:0)+(Number.isFinite(value)?metric.unit:'')+'</div><p class="economic-change">'+change+'</p><p class="economic-period">'+(row?months[row.month%12]+' '+year+' · compared with '+months[row.month%12]+' '+(year-1):'Awaiting the first monthly figures')+'</p>'+chart(rows,metric.key,metric.name,year)+'<p class="economic-definition">'+metric.note+'</p></article>';
+function card(metric,rows,year){
+ const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=row?.[metric.key];
+ return '<article class="economic-indicator"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,metric.unit==='%'?1:0)+(Number.isFinite(value)?metric.unit:'')+'</div>'+chart(rows,metric.key,metric.name,year)+'</article>';
 }
-let screen=null,selectedYear=null,priorFocus=null;
+let screen=null,priorFocus=null;
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
- const all=records(Q),years=[...new Set(all.filter(r=>r.month>=0).map(r=>1972+Math.floor(r.month/12)))];
- if(!years.length)years.push(Math.max(1972,Math.min(1981,Number(Q.year)||1972)));
- if(!years.includes(selectedYear))selectedYear=years.at(-1);
- const index=years.indexOf(selectedYear),rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===selectedYear);
- screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs"><button class="tab_button active" aria-current="page" type="button">Economic Overview</button></nav><header class="economic-heading"><div><p class="economic-kicker">Republic of Turkey</p><h1 id="economic-title">Economic Overview</h1><p>Monthly economic indicators</p></div><div class="economic-years"><button type="button" data-year="previous" aria-label="Previous year" '+(index===0?'disabled':'')+'>‹</button><label for="economic-year">Year</label><select id="economic-year">'+years.map(y=>'<option '+(y===selectedYear?'selected':'')+'>'+y+'</option>').join('')+'</select><button type="button" data-year="next" aria-label="Next year" '+(index===years.length-1?'disabled':'')+'>›</button></div></header><div class="economic-indicators">'+metrics.map(m=>card(m,rows,all,selectedYear)).join('')+'</div><p class="economic-footnote">Figures show the latest recorded month in the selected year. Changes compare the same month a year earlier. Graphs include recorded months only; 1971 comparisons use the starting baseline.</p></section>';
- screen.querySelector('#economic-year').onchange=e=>{selectedYear=Number(e.target.value);render();screen.querySelector('#economic-year').focus({preventScroll:true});};
- for(const b of screen.querySelectorAll('[data-year]'))b.onclick=()=>{const next=years[index+(b.dataset.year==='next'?1:-1)];if(next!==undefined){selectedYear=next;render();screen.querySelector('#economic-year').focus({preventScroll:true});}};
+ const all=records(Q),years=all.filter(r=>r.month>=0).map(r=>1972+Math.floor(r.month/12));
+ const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
+ const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
+ screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs"><button class="tab_button active" aria-current="page" type="button">Economic Overview</button></nav><header class="economic-heading"><h1 id="economic-title">Economic Overview</h1></header><div class="economic-indicators">'+metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
-function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedYear=null;screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
+function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
 root.AnatolianEconomicOverview={open,close,records,metrics};
 })(globalThis);
