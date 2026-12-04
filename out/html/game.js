@@ -861,20 +861,23 @@ function getPartyIdeology(party, Q) {
 }
 
     //To check if extra dynamic or not
-    function getDynamicTooltipContent(searchString, baseTooltip) {
+    function getDynamicTooltipContent(searchString, baseTooltip, reopened) {
         var Q = window.dendryUI && window.dendryUI.dendryEngine && window.dendryUI.dendryEngine.state ?
                 window.dendryUI.dendryEngine.state.qualities : null;
 
-        if (!Q) return baseTooltip.explanationText;
+        const flag = AnatolianRules.partyFlag(searchString, reopened ?? !!Q?.socialist_left_formed);
+        const explanation = flag
+            ? baseTooltip.explanationText.replace(/<img\b[^>]*>/i, '<img src="' + flag + '">')
+            : baseTooltip.explanationText;
+        if (!Q) return explanation;
 
         if (searchString === 'TIP' || searchString === 'TİP') {
-            var explanation = baseTooltip.explanationText.replace('img/party-tip.png', AnatolianRules.tipFlag(!!Q.socialist_left_formed));
             if (Q.TIP_relation === undefined) return explanation;
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q.TIP_relation);
             return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
-        if(searchString==='TBP'||searchString==='MP'){return baseTooltip.explanationText+'<br>Politics: '+(searchString==='TBP'?'Left (Alevi Democracy)':'Right (National Conservatism)')+'<br>Relation: '+getRelationshipText(Q[searchString+'_relation']);}
+        if(searchString==='TBP'||searchString==='MP'){return explanation+'<br>Politics: '+(searchString==='TBP'?'Left (Alevi Democracy)':'Right (National Conservatism)')+'<br>Relation: '+getRelationshipText(Q[searchString+'_relation']);}
         if (searchString === 'Socialist Left') {
             var socialistLeftParties = [
                 { word: 'TİP', voteQuality: 'TIP_socialist_left_r' },
@@ -891,54 +894,54 @@ function getPartyIdeology(party, Q) {
                 return '<div style="text-align: left;"><span style="display: inline-block; width: 10px; height: 10px; background-color: ' +
                     colour + '; margin-right: 4px;"></span><b>' + party.word + '</b>: ' + vote + '%</div>';
             }).join('');
-            return baseTooltip.explanationText + '<br>' + rows;
+            return explanation + '<br>' + rows;
         }
         if (searchString === 'DP' && Q['DP_relation'] !== undefined) {
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q['DP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
         if ((searchString === 'CGP' || searchString === 'MGP') && Q['CGP_relation'] !== undefined) {
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q['CGP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
         if (searchString === 'AP' && Q['AP_relation'] !== undefined) {
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q['AP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
         if ((searchString === 'MSP' || searchString === 'MNP') && Q['MSP_relation'] !== undefined) {
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q['MSP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText + (!Q.MSP_formed ? '<br><strong>BANNED</strong>' : '');
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText + (!Q.MSP_formed ? '<br><strong>BANNED</strong>' : '');
         }
         if (searchString === 'MHP' && Q['MHP_relation'] !== undefined) {
             var ideology = getPartyIdeology(searchString, Q);
             var relationText = getRelationshipText(Q['MHP_relation']);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
+            return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
         if (searchString === 'CHP') {
             var ideology = getPartyIdeology(searchString, Q);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology;
+            return explanation + '<br>Politics: ' + ideology;
         }
         if (searchString === 'TSİP') {
             var ideology = getPartyIdeology(searchString, Q);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology;
+            return explanation + '<br>Politics: ' + ideology;
         }
         if (searchString === 'TEP') {
             var ideology = getPartyIdeology(searchString, Q);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology;
+            return explanation + '<br>Politics: ' + ideology;
         }
         if (searchString === 'TKP') {
             var ideology = getPartyIdeology(searchString, Q);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology;
+            return explanation + '<br>Politics: ' + ideology;
         }
         if (searchString === 'SDP') {
             var ideology = getPartyIdeology(searchString, Q);
-            return baseTooltip.explanationText + '<br>Politics: ' + ideology;
+            return explanation + '<br>Politics: ' + ideology;
         }
-        return baseTooltip.explanationText;
+        return explanation;
     }
 
     let partyLabels;
@@ -958,7 +961,7 @@ function getPartyIdeology(party, Q) {
 
     const partyTooltipLabels = new Set(['CHP', 'AP', 'DP', 'TIP', 'TİP', 'TKP', 'TSİP', 'TEP', 'SDP', 'CGP', 'MGP', 'MSP', 'MNP', 'MHP', 'CKMP', 'TBP', 'MP', 'T-KDP', 'Socialist Left']);
 
-    function applyWholesome(str) {
+    function applyWholesome(str, reopened) {
         const {tooltips, colours, regex} = getPartyLabelIndex();
         return str.replace(/(<(?:span|strong)[^>]*>.*?<\/(?:span|strong)>|<[^>]+>|[^<]+)/g, (segment) => {
             if (segment.startsWith('<')) {
@@ -966,7 +969,7 @@ function getPartyIdeology(party, Q) {
                 // Existing tooltip containers are preserved to avoid nesting duplicates.
                 if (/^<(?:span|strong)\b/i.test(segment) && !/(?:mytooltip|wide_tooltip|tooltip-text)/.test(segment)) {
                     const wrapper=segment.match(/^(<[^>]+>)([\s\S]*)(<\/(?:span|strong)>)$/i);
-                    if(wrapper)return wrapper[1]+applyWholesome(wrapper[2])+wrapper[3];
+                    if(wrapper)return wrapper[1]+applyWholesome(wrapper[2], reopened)+wrapper[3];
                 }
                 return segment;
             }
@@ -983,7 +986,7 @@ function getPartyIdeology(party, Q) {
                 }
 
                 if (tooltip) {
-                    var tooltipContent = getDynamicTooltipContent(match, tooltip);
+                    var tooltipContent = getDynamicTooltipContent(match, tooltip, reopened);
                     return `<span class='mytooltip${partyTooltipLabels.has(match) ? ' party-tooltip' : ''}' style='${style}'>${innerText}<span class='mytooltiptext'>${tooltipContent}</span></span>`;
                 } else if (colour) {
                     return `<span style='${style}'>${innerText}</span>`;

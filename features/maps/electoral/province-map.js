@@ -448,11 +448,11 @@ function drawParliament(seats){if(!root.d3?.parliament)return;const graph=root.d
 
 function stamp(s){return (s.kind==='senate'?'Senate election, Group '+s.group:s.kind==='local'?'Local election':'General election')+' · '+s.month+'/'+s.year;}
 function flags(s){return s.socialistLeftFormed??(s.kind==='poll'?!!owner.socialist_left_formed:false);}
-function partyFlag(key,name,formed){const files={chp:'img/party-chp.png',AP:'img/party-ap.png',TIP:root.AnatolianRules.tipFlag(formed),CGP:name==='MGP'?'img/party-mgp.png':'img/party-cgp.png',DP:'img/party-dp.png',MSP:name==='MNP'?'img/mnp.png':'img/party-msp.png',MHP:'img/MHP.png',TKP:'img/party-tkp.png',TSIP:'img/party-tsip.png',TEP:'img/party-tep.png',SDP:'img/party-sdp.png',TBP:'img/party-tbp.png',MP:'img/party-mp.png'};return files[key]||'img/independent-placeholder.svg';}
-function styledParty(s,k,votes){const formed=flags(s),name=k==='other'?'Others':formed&&k==='TIP'?'Socialist Left':(s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k);let html;
+function styledParty(s,k,votes){const formed=flags(s),partyName=(s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k),name=formed&&k==='TIP'?'Socialist Left':partyName;
+ const flag=root.AnatolianRules.partyFlag(partyName,formed)||'img/independent-placeholder.svg';let html;
  if(k==='TIP'&&formed){const temp=document.createElement('div'),q={...owner,socialist_left_formed:1};for(const p of ['TIP','TKP','TSIP','TEP','SDP'])q[p+'_poll_votes']=100*(s.votes[p]||0)/(s.totalVotes||1);temp.innerHTML=AnatolianRules.socialistPollHtml(q);html=temp.firstElementChild.outerHTML;}
- else html=root.formatPartyLabel?root.formatPartyLabel(esc(name)):'<span style="color:'+(P.colors[k]||P.colors.other)+'">'+esc(name)+'</span>';
- return '<img class="province-party-flag" src="'+partyFlag(k,(s.partyNames?.[k]==='GP'?'MGP':s.partyNames?.[k])||P.label(owner,k),formed)+'" alt=""><span class="province-party-name">'+html+'</span>';
+ else html=root.formatPartyLabel?root.formatPartyLabel(esc(name),formed):'<span style="color:'+(P.colors[k]||P.colors.other)+'">'+esc(name)+'</span>';
+ return '<img class="province-party-flag" src="'+flag+'" alt=""><span class="province-party-name">'+html+'</span>';
 }
 function partyRows(s,p){
  const rawVotes=p?p.votes:s.votes,rawSeats=p?p.seats:s.seats,national=!p,formed=flags(s),votes=P.reportingVotes(rawVotes,national,formed),seats=P.reportingVotes(rawSeats,national,formed),total=Object.values(votes).reduce((a,b)=>a+b,0)||1;
