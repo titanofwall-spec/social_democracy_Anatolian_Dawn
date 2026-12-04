@@ -125,11 +125,11 @@
 .atlas-customization-appearance{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-customization-details{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-customization-seats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.province-map-window .atlas-customization-options button{min-width:0;min-height:30px;padding:5px 6px;border:1px solid var(--border-color);border-radius:0;background:var(--content-bg-color);color:var(--text-color);font:inherit;font-size:13px;line-height:1.15;text-align:center;cursor:pointer;white-space:normal;overflow-wrap:break-word}
-.province-map-window .atlas-customization-options button:hover:not(:disabled):not(.is-active){background:var(--tab-hover-color)}
-.province-map-window .atlas-customization-options button.is-active{background:var(--tab-bg-color);font-weight:bold;box-shadow:inset 0 0 0 1px var(--border-color)}
-.province-map-window .atlas-customization-options button:focus-visible{outline:2px solid var(--link-color);outline-offset:1px;position:relative;z-index:1}
-.province-map-window .atlas-customization-options button:disabled{background:var(--unavailable-bg-color);color:var(--unavailable-color);cursor:default;opacity:.72}
+.atlas-controls.atlas-customization .atlas-customization-options button{min-width:0;min-height:30px;padding:5px 6px;border:1px solid var(--border-color);border-radius:0;background:var(--content-bg-color);color:var(--text-color);font:inherit;font-size:13px;line-height:1.15;text-align:center;cursor:pointer;white-space:normal;overflow-wrap:break-word}
+.atlas-controls.atlas-customization .atlas-customization-options button:hover:not(:disabled):not(.is-active){background:var(--tab-hover-color)}
+.atlas-controls.atlas-customization .atlas-customization-options button.is-active{background:var(--tab-bg-color);font-weight:bold;box-shadow:inset 0 0 0 1px var(--border-color)}
+.atlas-controls.atlas-customization .atlas-customization-options button:focus-visible{outline:2px solid var(--link-color);outline-offset:1px;position:relative;z-index:1}
+.atlas-controls.atlas-customization .atlas-customization-options button:disabled{background:var(--unavailable-bg-color);color:var(--unavailable-color);cursor:default;opacity:.72}
 @media(max-width:1150px){
  .province-map-dashboard{grid-template-columns:minmax(0,1.22fr) minmax(360px,1fr);gap:16px}
  .province-map-dashboard .province-map-ledger{grid-column:auto;grid-row:auto}
@@ -143,7 +143,7 @@
 @media(max-width:420px){
  .province-map-dashboard .province-map-toolbar.province-map-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .province-map-settings .atlas-controls.atlas-customization{padding:8px}
- .province-map-window .atlas-customization-options button{font-size:12px;padding:5px 3px}
+ .atlas-controls.atlas-customization .atlas-customization-options button{font-size:12px;padding:5px 3px}
 }
 
 /* Anatolian Dawn: Options, victory margins and provincial tooltip fixes (v7). */
@@ -177,3 +177,4 @@
 .province-map-canvas.atlas-turkey-only .atlas-country,
 .province-map-canvas.atlas-turkey-only .atlas-sea,
 .province-map-canvas.atlas-turkey-only [data-hover-country]{display:none!important}
+

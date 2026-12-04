@@ -162,6 +162,8 @@ function marginColor(color,votes){
 
 function setupAtlas(canvas,allowMargin=true,snapshot=null){
  const svg=canvas.querySelector('svg');if(!svg||svg.dataset.atlas)return;canvas.atlasSnapshot=snapshot;svg.dataset.atlas='true';
+ const fixedPresentation=!!canvas.closest('.election-results-map,.municipal-control-map');
+ canvas.classList.toggle('atlas-fixed-presentation',fixedPresentation);
  const uid='atlas-'+(++atlasSerial),paths=[...svg.querySelectorAll('[data-province]')];
  // Additional sea space leaves room for geographic labels without changing any path.
  const raster=svg.dataset.raster==='true',home=raster?{x:0,y:0,w:rasterGeometry.width,h:rasterGeometry.height}:{x:-85,y:-75,w:1845,h:865};
@@ -209,34 +211,36 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
  // Sea positions use the original map coordinates; each candidate is checked against land.
  for(const [name,sx,sy,size] of (raster?[['Black Sea',1050,65,13],['Aegean Sea',60,580,10],['Mediterranean Sea',560,760,13],['Sea of Marmara',270,180,9]]:[['Black Sea',860,-30,13],['Aegean Sea',-35,375,10],['Mediterranean Sea',640,755,13],['Sea of Marmara',210,160,9]])){const text=atlasNode('text',{class:'atlas-sea',x:sx,y:sy,'text-anchor':'middle','font-size':size});if(name==='Aegean Sea')text.setAttribute('transform',`rotate(-90 ${sx} ${sy})`);text.textContent=name;labels.append(text);candidates.push({text,sea:true,x:sx,y:sy,size});}
    const controls=document.createElement('div');controls.className='atlas-controls';
-   const settingsSlot=canvas.closest('.province-map-window')?.querySelector('.province-map-settings');
-   const electionPanel=!!settingsSlot&&allowMargin;
+   const settingsSlot=canvas.closest('.province-map-window')?.querySelector('.province-map-settings')||canvas.parentElement.querySelector(':scope > .province-map-settings');
+   const electionPanel=raster;
    if(electionPanel){
     controls.classList.add('atlas-customization');
     controls.innerHTML='<div class="atlas-customization-title">Map Customization</div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Appearance"><div class="atlas-customization-label">Map Appearance</div><div class="atlas-customization-options atlas-customization-appearance">'+
      '<button type="button" data-atlas-mode="vanilla" aria-pressed="false">Vanilla</button><button type="button" data-atlas-mode="physical" aria-pressed="false">Physical</button><button type="button" data-atlas="turkey-only" aria-pressed="false" title="Hide the sea and neighboring countries with either map appearance.">Turkey Only</button></div></div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Details"><div class="atlas-customization-label">Map Details</div><div class="atlas-customization-options atlas-customization-details">'+
-     '<button type="button" data-atlas="labels" aria-pressed="false">All province names</button><button type="button" data-atlas="margin" aria-pressed="false">Victory margins</button></div></div>'+
-     '<div class="atlas-customization-group" role="group" aria-label="Seat Representation"><div class="atlas-customization-label">Seat Representation</div><div class="atlas-customization-options atlas-customization-seats">'+
-     '<button type="button" data-atlas-seat="none" aria-pressed="false">None</button><button type="button" data-atlas-seat="circular" aria-pressed="false">Circular</button><button type="button" data-atlas-seat="ball" aria-pressed="false">Ball</button></div></div>';
+     '<button type="button" data-atlas="labels" aria-pressed="false">All province names</button>'+(allowMargin?'<button type="button" data-atlas="margin" aria-pressed="false">Victory margins</button>':'')+'</div></div>'+
+     (allowMargin?'<div class="atlas-customization-group" role="group" aria-label="Seat Representation"><div class="atlas-customization-label">Seat Representation</div><div class="atlas-customization-options atlas-customization-seats">'+
+     '<button type="button" data-atlas-seat="none" aria-pressed="false">None</button><button type="button" data-atlas-seat="circular" aria-pressed="false">Circular</button><button type="button" data-atlas-seat="ball" aria-pressed="false">Ball</button></div></div>':'');
    }else{
     // The municipality map retains its original, independent controls.
     controls.innerHTML='<label><input type="checkbox" data-atlas="labels"> All province names</label><label><input type="checkbox" data-atlas-mode="physical" disabled> Physical Map</label>'+(allowMargin?'<label><input type="checkbox" data-atlas="margin"> Victory margins</label>':'');
    }
-  if(settingsSlot)settingsSlot.replaceChildren(controls);else canvas.before(controls);
+  if(!fixedPresentation){if(settingsSlot)settingsSlot.replaceChildren(controls);else canvas.before(controls);}
+  else settingsSlot?.remove();
   canvas.removeAttribute('title');
    const all=controls.querySelector('[data-atlas="labels"]');
    if(!electionPanel)all.checked=atlasShowAllNames;
    const syncDetailButtons=()=>{
     if(!electionPanel)return;
     atlasButtonState(all,atlasShowAllNames);
-    atlasButtonState(controls.querySelector('[data-atlas="margin"]'),atlasVictoryMargins);
+    const marginButton=controls.querySelector('[data-atlas="margin"]');
+    if(marginButton)atlasButtonState(marginButton,atlasVictoryMargins);
    };
    syncDetailButtons();
  const turkeyOnly=controls.querySelector('[data-atlas="turkey-only"]');
  canvas.atlasTurkeyOnlySync=()=>{
-  const enabled=!!turkeyOnly&&raster&&atlasTurkeyOnly;
+  const enabled=raster&&(fixedPresentation||!!turkeyOnly&&atlasTurkeyOnly);
   canvas.classList.toggle('atlas-turkey-only',enabled);
   if(enabled)viewport.setAttribute('clip-path','url(#'+turkeyClipId+')');else viewport.removeAttribute('clip-path');
   if(turkeyOnly)atlasButtonState(turkeyOnly,enabled);
@@ -248,13 +252,14 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   const rect=svg.getBoundingClientRect();
   if(!rect.width)return;
   const fontScale=home.w/rect.width;
+  const showAllNames=!fixedPresentation&&atlasShowAllNames;
   const occupied=[...svg.querySelectorAll('.atlas-seat-markers .atlas-seat-marker')]
     .map(marker=>marker.getBoundingClientRect()).filter(box=>box.width&&box.height);
   const visible=candidates.filter(c=>{
-   const show=!(c.sea&&turkeyOnly&&atlasTurkeyOnly)&&(c.sea||c.major||atlasShowAllNames);
+   const show=!(c.sea&&(fixedPresentation||turkeyOnly&&atlasTurkeyOnly))&&(c.sea||c.major||showAllNames);
    c.text.style.display=show?'':'none';
    if(show){
-    const size=c.sea?c.size:atlasShowAllNames?9.25:10.5;
+    const size=c.sea?c.size:showAllNames?9.25:10.5;
     c.text.setAttribute('font-size',size*fontScale);
     c.text.setAttribute('x',c.x);
     c.text.setAttribute('y',c.y);
@@ -287,7 +292,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
     b.left>=rect.left+pad&&b.right<=rect.right-pad&&b.top>=rect.top+pad&&b.bottom<=rect.bottom-pad&&
     !occupied.some(a=>b.left<a.right+pad&&b.right>a.left-pad&&b.top<a.bottom+pad&&b.bottom>a.top-pad)&&
     (!c.sea||!onLand(b)));
-   if(!chosen&&(c.major||(!c.sea&&atlasShowAllNames))){
+   if(!chosen&&(c.major||(!c.sea&&showAllNames))){
     let bestScore=Infinity;
     for(const option of options){
      const {b,dx,dy}=option;
@@ -316,8 +321,9 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
     // The palette can refresh after the map is painted; publish the current
     // state on the canvas so refresh never silently removes margin shading.
     canvas.atlasMarginSync=()=>{
-     canvas.dataset.atlasVictoryMargins=String(atlasVictoryMargins);
-     for(const p of paths)if(p.atlasColor)p.style.fill=atlasVictoryMargins?marginColor(p.atlasColor,p.atlasVotes):p.atlasColor;
+     const enabled=!fixedPresentation&&atlasVictoryMargins;
+     canvas.dataset.atlasVictoryMargins=String(enabled);
+     for(const p of paths)if(p.atlasColor)p.style.fill=enabled?marginColor(p.atlasColor,p.atlasVotes):p.atlasColor;
     };
     if(electionPanel)margin.onclick=()=>{atlasVictoryMargins=!atlasVictoryMargins;syncDetailButtons();root.AnatolianSyncVictoryMargins?.();};
     else{margin.checked=atlasVictoryMargins;margin.onchange=()=>{atlasVictoryMargins=margin.checked;root.AnatolianSyncVictoryMargins?.();};}
@@ -335,7 +341,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
    const seatAvailable=seatVisuals.available(snapshot);
     const seatInputs=[...controls.querySelectorAll('[data-atlas-seat]')];
     canvas.atlasSeatSync=()=>{
-     const effectiveMode=seatAvailable?atlasSeatMode:'none';
+     const effectiveMode=!fixedPresentation&&seatAvailable?atlasSeatMode:'none';
      for(const input of seatInputs){
       const mode=input.dataset.atlasSeat;
       input.disabled=!seatAvailable&&mode!=='none';
@@ -366,7 +372,10 @@ root.AnatolianSyncAtlasModes=function(){
  const enabled={physical:true};
  if(!['vanilla','physical'].includes(atlasMapMode))atlasMapMode='vanilla';
  for(const c of document.querySelectorAll('.province-map-canvas')){
-  const controls=c.closest('.province-map-window')?.querySelector('.province-map-settings .atlas-controls')||c.previousElementSibling;if(!controls?.classList.contains('atlas-controls'))continue;
+  if(c.classList.contains('atlas-fixed-presentation')){
+   c.classList.remove('atlas-mode-physical');c.atlasTurkeyOnlySync?.();c.atlasMarginSync?.();continue;
+  }
+  const controls=c.closest('.province-map-window')?.querySelector('.province-map-settings .atlas-controls')||c.parentElement.querySelector(':scope > .province-map-settings .atlas-controls')||c.previousElementSibling;if(!controls?.classList.contains('atlas-controls'))continue;
    for(const input of controls.querySelectorAll('[data-atlas-mode]')){
     const mode=input.dataset.atlasMode;
     input.disabled=mode==='vanilla'?false:!enabled[mode];
@@ -400,8 +409,7 @@ function close(){hideCountryTooltip();closeDetail();if(overlay){
 
 // Original province coordinates remain authoritative for every map mode.
 let mapMarkup,mapTemplate;
-function turkeyMapSvg(raster=true){
- if(!raster)return P.data.svg.replace('role="img"','role="group"');
+function turkeyMapSvg(){
  if(!rasterGeometry)return '<svg role="group" aria-label="Loading province map"></svg>';
  if(mapMarkup)return mapMarkup;
  const {width,height,regions}=rasterGeometry;
@@ -486,17 +494,20 @@ function render(s){
  paintMap(body,s,owner,id=>showProvince(id));
 }
 
+function bindCountryTooltips(host){
+ for(const path of host.querySelectorAll('[data-country]')){
+  path.onpointerenter=path.onpointermove=e=>countryTooltipAt(path.dataset.country,e,path);
+  path.onpointerleave=path.onblur=hideCountryTooltip;path.onfocus=e=>countryTooltipAt(path.dataset.country,e,path);
+ }
+ for(const path of host.querySelectorAll('[data-province]'))path.onpointerenter=hideCountryTooltip;
+}
 function paintMap(host,s,Q,onSelect){
  if(!rasterGeometry){
   const canvas=host.querySelector('.province-map-canvas');canvas.innerHTML='<p role="status">Loading map…</p>';
   loadRasterMap().then(()=>{if(!canvas.isConnected)return;mountRasterMap(canvas);paintMap(host,s,Q,onSelect);}).catch(error=>{if(canvas.isConnected)canvas.textContent=error.message;});return;
  }
  for(const canvas of host.querySelectorAll('.province-map-canvas'))if(!canvas.querySelector('svg[data-raster="true"]'))mountRasterMap(canvas);
- for(const path of host.querySelectorAll('[data-country]')){
-  path.onpointerenter=path.onpointermove=e=>countryTooltipAt(path.dataset.country,e,path);
-  path.onpointerleave=path.onblur=hideCountryTooltip;path.onfocus=e=>countryTooltipAt(path.dataset.country,e,path);
- }
- for(const path of host.querySelectorAll('[data-province]'))path.onpointerenter=hideCountryTooltip;
+ bindCountryTooltips(host);
 
  const provinceById=new Map(s.provinces.map(p=>[p.id,p]));
  for(const path of host.querySelectorAll('[data-province]')){const p=provinceById.get(path.dataset.province);if(!p){path.style.fill='#808080';path.removeAttribute('tabindex');path.style.cursor='default';const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent='Not voting in this Senate renewal';path.append(title);continue;}const formed=s.socialistLeftFormed??(s.kind==='poll'?!!Q.socialist_left_formed:false),votes=P.reportingVotes(p.votes,false,formed),winner=s.kind==='local'?(P.provinceOtherParties.includes(p.winner)?'other':p.winner):Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];path.dataset.atlasParty=winner;path.atlasColor=P.colors[winner]||P.colors.other;path.atlasVotes=p.votes;path.style.fill=path.atlasColor;const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=p.name+': '+(formed&&winner==='TIP'?'Socialist Left':P.label(Q,winner))+' '+pct(votes[winner]/p.totalVotes);path.append(title);path.onclick=()=>{selectProvince(host,p.id);onSelect(p.id);};path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProvince(host,p.id);onSelect(p.id);}};}
@@ -507,18 +518,23 @@ function openSnapshot(s,id){open();if(!overlay)return;render(s);overlay.querySel
 function renderElectionResultMap(kind){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities,hosts=document.querySelectorAll('.election-results-map[data-election-kind="'+kind+'"]'),host=hosts[hosts.length-1];if(!Q||!host)return;
  const snapshot=Q.province_election_history?.filter(s=>s.kind===kind&&s.year===Q.year&&s.month===Q.month).slice(-1)[0]||Q.province_election_history?.filter(s=>s.kind===kind).slice(-1)[0];if(!snapshot)return;
- host.innerHTML='<div class="province-map-canvas">'+''+'</div>';paintMap(host,snapshot,Q,id=>openSnapshot(snapshot,id));
+ host.innerHTML='<div class="province-map-canvas"></div>';paintMap(host,snapshot,Q,id=>openSnapshot(snapshot,id));
  const parliaments=document.querySelectorAll(kind==='senate'?'.senate-election-parliament':'.local-election-parliament'),svg=kind==='local'||kind==='senate'?parliaments[parliaments.length-1]:null;if(svg&&kind==='senate')root.AnatolianSenate.renderChamber(svg,Q,snapshot);
 }
 root.renderElectionResultMap=renderElectionResultMap;
-root.renderMunicipalControlMap=function(){
- const Q=root.dendryUI?.dendryEngine?.state?.qualities,host=document.querySelector('.municipal-control-map');if(!Q||!host)return;
+root.renderMunicipalControlMap=function renderMunicipalControlMap(){
+ const Q=root.dendryUI?.dendryEngine?.state?.qualities,hosts=document.querySelectorAll('.municipal-control-map'),host=hosts[hosts.length-1];if(!Q||!host)return;
+ if(!rasterGeometry){
+  host.innerHTML='<p role="status">Loading map…</p>';
+  loadRasterMap().then(()=>{if(host.isConnected)renderMunicipalControlMap();}).catch(error=>{if(host.isConnected)host.textContent=error.message;});return;
+ }
  const snapshot=root.AnatolianMunicipalities.controlSnapshot(Q),historical=!snapshot;
  const provinces=snapshot?.provinces||P.data.provinces.map(p=>({id:p.id,name:p.name,winner:root.AnatolianMunicipalities.startingMunicipalWinners[p.id]}));
- host.innerHTML='<div class="province-map-canvas">'+turkeyMapSvg(false)+'</div><p class="municipal-map-caption">'+(historical?'1968 local elections':'Latest local election · '+snapshot.year)+' · CHP municipalities in red</p>';
+ host.innerHTML='<div class="province-map-canvas"></div><p class="municipal-map-caption">'+(historical?'1968 local elections':'Latest local election · '+snapshot.year)+' · CHP municipalities in red</p>';
+ mountRasterMap(host.querySelector('.province-map-canvas'));bindCountryTooltips(host);
  const provinceById=new Map(provinces.map(p=>[p.id,p]));
  for(const path of host.querySelectorAll('[data-province]')){const p=provinceById.get(path.dataset.province);path.dataset.atlasParty=p?.winner==='chp'?'chp':'other';path.style.fill=p?.winner==='chp'?P.colors.chp:'#808080';const title=document.createElementNS('http://www.w3.org/2000/svg','title');const winner=p?.winner==='GP'?'GP':p?.winner==='IND'?'Independent':p?P.label(Q,p.winner):'';title.textContent=p?p.name+': '+winner+(historical?' (1968)':''):'No recorded municipal election';path.append(title);if(p&&!historical){path.onclick=()=>{selectProvince(host,p.id);openSnapshot(snapshot,p.id);};path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();path.onclick();}};}else{path.removeAttribute('tabindex');path.setAttribute('role','img');}}
- setupAtlas(host.querySelector('.province-map-canvas'),false);
+ setupAtlas(host.querySelector('.province-map-canvas'),false,snapshot);
 };
 
 function generalElectionYears(Q){const early=Q.next_election_year===1975||Q.province_election_history.some(s=>s.kind==='general'&&s.year===1975);return early?[1973,1975,1979]:[1973,1977,1981];}
