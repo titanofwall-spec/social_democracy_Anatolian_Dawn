@@ -52,6 +52,42 @@ function outerRegionPath(labels,w,h,region,scale,belongs){
  return regionPath(mask,mw,mh,{index:1,left:0,right:mw-1,top:0,bottom:mh-1},scale,left,top);
 }
 
+// Close narrow water channels without flood-filling large lakes or the sea.
+// This runs during the build; the browser only switches precomputed SVG paths.
+function riverGeometry(labels,w,h,provinceCount,regions,scale){
+ const mask=new Uint8Array(labels.length),a=new Uint8Array(labels.length),b=new Uint8Array(labels.length),radius=6;
+ for(let p=0;p<labels.length;p++)mask[p]=labels[p]>0&&labels[p]<=provinceCount?1:0;
+ function pass(input,output,across,expand){
+  const lines=across?h:w,length=across?w:h,step=across?1:w;
+  for(let line=0;line<lines;line++){
+   const start=across?line*w:line;let count=0;
+   for(let k=0;k<=radius&&k<length;k++)count+=input[start+k*step];
+   for(let k=0;k<length;k++){
+    const size=Math.min(length-1,k+radius)-Math.max(0,k-radius)+1;
+    output[start+k*step]=expand?(count>0?1:0):(count===size?1:0);
+    if(k-radius>=0)count-=input[start+(k-radius)*step];
+    if(k+radius+1<length)count+=input[start+(k+radius+1)*step];
+   }
+  }
+ }
+ pass(mask,a,true,true);pass(a,b,false,true);pass(b,a,true,false);pass(a,b,false,false);
+ const filled=new Uint16Array(labels),water=new Uint16Array(labels.length),queue=new Uint32Array(labels.length);let head=0,tail=0;
+ const adjacent=p=>{const x=p%w;return [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w];};
+ // Seed simultaneously from original land; then assign each new river pixel
+ // to its nearest province, including channels along provincial borders.
+ for(let p=0;p<labels.length;p++)if(!labels[p]&&b[p]){
+  for(const n of adjacent(p))if(n>=0&&n<labels.length&&mask[n]){filled[p]=labels[n];queue[tail++]=p;break;}
+ }
+ while(head<tail){const p=queue[head++];for(const n of adjacent(p))if(n>=0&&n<labels.length&&!filled[n]&&b[n]){filled[n]=filled[p];queue[tail++]=n;}}
+ const changed=new Set();
+ for(let p=0;p<labels.length;p++)if(!labels[p]&&filled[p]&&filled[p]<=provinceCount){water[p]=filled[p];changed.add(filled[p]);}
+ for(const r of regions)if(!r.country&&changed.has(r.index)){
+  const box={index:r.index,left:Math.max(0,r.left-radius),right:Math.min(w-1,r.right+radius),top:Math.max(0,r.top-radius),bottom:Math.min(h-1,r.bottom+radius)};
+  r.riverPath=regionPath(water,w,h,box,scale);
+  r.noRiversPath=regionPath(filled,w,h,box,scale);
+ }
+}
+
 function compute({land,rgba,width:w,height:h,provinces,countries,colorIds:provinceColorIds}){
   const regions=[],lookup=new Map();
   function add(id,name,hex,country=false){const region={id,name,country,index:regions.length+1,left:w,top:h,right:0,bottom:0,area:0,sx:0,sy:0};regions.push(region);lookup.set(parseInt(hex.replace('#',''),16),region.index);return region;}
@@ -74,6 +110,7 @@ function compute({land,rgba,width:w,height:h,provinces,countries,colorIds:provin
   const missing=provinces.filter(p=>!active.some(r=>!r.country&&r.id===p.id));if(missing.length)throw Error('Missing province colors: '+missing.map(p=>p.name).join(', '));
   const provinceCount=provinces.length;
   const turkeyOutline=outerRegionPath(labels,w,h,{left:0,right:w-1,top:0,bottom:h-1},scale,v=>v>0&&v<=provinceCount);
+  riverGeometry(labels,w,h,provinceCount,active,scale);
   return {width:1675,height:h*scale,regions:active,turkeyOutline,sourceWidth:w,sourceHeight:h};
 
 }

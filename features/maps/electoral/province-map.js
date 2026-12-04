@@ -44,7 +44,7 @@ function loadRasterMap(){
 }
 root.AnatolianProvinceRaster={load:loadRasterMap,assets:rasterAssets,colorIds:provinceColorIds};
 
-let atlasSerial=0,selectedProvince=null,atlasMapMode='vanilla',atlasTurkeyOnly=false,atlasShowAllNames=false,atlasVictoryMargins=false,atlasSeatMode='none';
+let atlasSerial=0,selectedProvince=null,atlasMapMode='vanilla',atlasTurkeyOnly=false,atlasNoRivers=false,atlasShowAllNames=false,atlasVictoryMargins=false,atlasSeatMode='none';
 /* Anatolian Dawn election dashboard: full-width fixed map, no zoom (v1). */
 function atlasNode(tag,attrs={}){const el=document.createElementNS(atlasNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
 function atlasButtonState(button,active){button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));}
@@ -172,9 +172,10 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
  const defs=atlasNode('defs');defs.innerHTML=`<filter id="${uid}-shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#283c41" flood-opacity=".22"/></filter><linearGradient id="${uid}-ink" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".055"/><stop offset="1" stop-color="#30291d" stop-opacity=".035"/></linearGradient>`;svg.prepend(defs);
  const viewport=atlasNode('g',{class:'atlas-geography'});while(defs.nextSibling)viewport.append(defs.nextSibling);svg.append(viewport);
  const turkeyClipId=uid+'-turkey-only';
+ const turkeyClipPaths=new Map(),regionById=raster?new Map(rasterGeometry.regions.map(r=>[r.id,r])):null;
  if(raster){
   const clip=atlasNode('clipPath',{id:turkeyClipId,clipPathUnits:'userSpaceOnUse'});
-  for(const path of paths)clip.append(atlasNode('path',{d:path.getAttribute('d'),fill:'#000',stroke:'none'}));
+  for(const path of paths){const shape=atlasNode('path',{d:path.getAttribute('d'),fill:'#000',stroke:'none'});clip.append(shape);turkeyClipPaths.set(path.dataset.province,shape);}
   defs.append(clip);
  }
  const silhouette=atlasNode('g',{class:'atlas-silhouette',filter:`url(#${uid}-shadow)`,'aria-hidden':'true'}),shade=atlasNode('g',{class:'atlas-ink','aria-hidden':'true'});
@@ -217,7 +218,7 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
     controls.classList.add('atlas-customization');
     controls.innerHTML='<div class="atlas-customization-title">Map Customization</div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Appearance"><div class="atlas-customization-label">Map Appearance</div><div class="atlas-customization-options atlas-customization-appearance">'+
-     '<button type="button" data-atlas-mode="vanilla" aria-pressed="false">Vanilla</button><button type="button" data-atlas-mode="physical" aria-pressed="false">Physical</button><button type="button" data-atlas="turkey-only" aria-pressed="false" title="Hide the sea and neighboring countries with either map appearance.">Turkey Only</button></div></div>'+
+     '<button type="button" data-atlas-mode="vanilla" aria-pressed="false">Vanilla</button><button type="button" data-atlas-mode="physical" aria-pressed="false">Physical</button><button type="button" data-atlas="turkey-only" aria-pressed="false" title="Hide the sea and neighboring countries with either map appearance.">Turkey Only</button><button type="button" data-atlas="no-rivers" aria-pressed="false" title="Fill river channels with each province’s winning-party color.">No Rivers</button></div></div>'+
      '<div class="atlas-customization-group" role="group" aria-label="Map Details"><div class="atlas-customization-label">Map Details</div><div class="atlas-customization-options atlas-customization-details">'+
      '<button type="button" data-atlas="labels" aria-pressed="false">All province names</button>'+(allowMargin?'<button type="button" data-atlas="margin" aria-pressed="false">Victory margins</button>':'')+'</div></div>'+
      (allowMargin?'<div class="atlas-customization-group" role="group" aria-label="Seat Representation"><div class="atlas-customization-label">Seat Representation</div><div class="atlas-customization-options atlas-customization-seats">'+
@@ -247,6 +248,24 @@ function setupAtlas(canvas,allowMargin=true,snapshot=null){
   root.requestAnimationFrame(layout);
  };
  if(turkeyOnly)turkeyOnly.onclick=()=>{atlasTurkeyOnly=!atlasTurkeyOnly;hideCountryTooltip();root.AnatolianSyncAtlasModes?.();};
+ const noRivers=controls.querySelector('[data-atlas="no-rivers"]');let riversMode=false,riverMask=null;
+ canvas.atlasNoRiversSync=()=>{
+  const enabled=raster&&!fixedPresentation&&atlasNoRivers;
+  if(noRivers)atlasButtonState(noRivers,enabled);
+  canvas.classList.toggle('atlas-no-rivers',enabled);
+  if(enabled===riversMode)return;riversMode=enabled;
+  if(enabled&&!riverMask){
+   riverMask=atlasNode('mask',{id:uid+'-river-texture',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:0,y:0,width:home.w,height:home.h,'mask-type':'luminance'});
+   riverMask.append(atlasNode('rect',{x:0,y:0,width:home.w,height:home.h,fill:'#fff',stroke:'none'}));
+   for(const r of rasterGeometry.regions)if(!r.country&&r.riverPath)riverMask.append(atlasNode('path',{d:r.riverPath,fill:'#000',stroke:'none'}));
+   defs.append(riverMask);
+  }
+  for(const path of paths){const r=regionById?.get(path.dataset.province);if(!r)continue;const d=enabled?(r.noRiversPath||r.path):r.path;path.setAttribute('d',d);turkeyClipPaths.get(r.id)?.setAttribute('d',d);}
+  const physical=svg.querySelector('.atlas-raster-physical');
+  if(physical){if(enabled)physical.setAttribute('mask','url(#'+uid+'-river-texture)');else physical.removeAttribute('mask');}
+  root.requestAnimationFrame(layout);
+ };
+ if(noRivers)noRivers.onclick=()=>{atlasNoRivers=!atlasNoRivers;root.AnatolianSyncAtlasModes?.();};
  function layout(){
   if(!svg.isConnected)return;
   const rect=svg.getBoundingClientRect();
@@ -373,7 +392,7 @@ root.AnatolianSyncAtlasModes=function(){
  if(!['vanilla','physical'].includes(atlasMapMode))atlasMapMode='vanilla';
  for(const c of document.querySelectorAll('.province-map-canvas')){
   if(c.classList.contains('atlas-fixed-presentation')){
-   c.classList.remove('atlas-mode-physical');c.atlasTurkeyOnlySync?.();c.atlasMarginSync?.();continue;
+   c.classList.remove('atlas-mode-physical');c.atlasNoRiversSync?.();c.atlasTurkeyOnlySync?.();c.atlasMarginSync?.();continue;
   }
   const controls=c.closest('.province-map-window')?.querySelector('.province-map-settings .atlas-controls')||c.parentElement.querySelector(':scope > .province-map-settings .atlas-controls')||c.previousElementSibling;if(!controls?.classList.contains('atlas-controls'))continue;
    for(const input of controls.querySelectorAll('[data-atlas-mode]')){
@@ -384,6 +403,7 @@ root.AnatolianSyncAtlasModes=function(){
    input.title=input.disabled?'This map texture is not installed.':'';
   }
   for(const mode of ['physical'])c.classList.toggle('atlas-mode-'+mode,atlasMapMode===mode);
+   c.atlasNoRiversSync?.();
    c.atlasTurkeyOnlySync?.();
    c.atlasMarginSync?.();
  }
@@ -399,7 +419,7 @@ root.AnatolianSyncAtlasModes=function(){
 function closeDetail(){if(detail){detail.atlasTooltipCleanup?.();detail.remove();detail=null;if(overlay)overlay.querySelector('.province-current')?.focus({preventScroll:true});}}
 function mapStateKey(){
  // Include all gameplay state to avoid stale polling, archives or restored saves.
- return JSON.stringify([owner,root.AnatolianColorPalette?.current,innerWidth,innerHeight,getComputedStyle(document.body).font,document.body.classList.contains('dark-mode'),atlasMapMode,atlasTurkeyOnly,atlasShowAllNames,atlasVictoryMargins,atlasSeatMode,selectedProvince]);
+ return JSON.stringify([owner,root.AnatolianColorPalette?.current,innerWidth,innerHeight,getComputedStyle(document.body).font,document.body.classList.contains('dark-mode'),atlasMapMode,atlasTurkeyOnly,atlasNoRivers,atlasShowAllNames,atlasVictoryMargins,atlasSeatMode,selectedProvince]);
 }
 function close(){hideCountryTooltip();closeDetail();if(overlay){
  const view=overlay;root.AnatolianScreens.close(view);view.remove();overlay=null;document.body.classList.remove('province-map-open');

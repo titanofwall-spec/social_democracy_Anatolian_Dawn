@@ -172,7 +172,6 @@
 .province-map-canvas .atlas-region-hover path{fill:none;stroke:#e8cc84;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
 
 /* Independent geographic cutout, compatible with both full-resolution appearances. */
-.atlas-customization-appearance [data-atlas="turkey-only"]{grid-column:1/-1}
 .province-map-canvas.atlas-turkey-only{background:transparent!important;border-color:transparent}
 .province-map-canvas.atlas-turkey-only .atlas-country,
 .province-map-canvas.atlas-turkey-only .atlas-sea,
