@@ -38,7 +38,7 @@ async function computeRasterFallback(){
 }
 function loadRasterMap(){
  if(rasterLoading)return rasterLoading;
- rasterLoading=fetch('data/election-map-geometry.json?v=1').then(response=>{if(!response.ok)throw Error('Election geometry unavailable');return response.json();})
+ rasterLoading=fetch('data/election-map-geometry.json?v=2').then(response=>{if(!response.ok)throw Error('Election geometry unavailable');return response.json();})
  .then(installRasterGeometry).catch(()=>computeRasterFallback().then(installRasterGeometry))
  .catch(error=>{rasterLoading=null;throw error;});return rasterLoading;
 }
