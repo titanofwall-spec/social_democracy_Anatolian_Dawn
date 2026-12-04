@@ -35521,6 +35521,16 @@
               },
               ""
             ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "<button class=\"economic-overview-open\" type=\"button\" onclick=\"AnatolianEconomicOverview.open();\">Economic Overview</button>"
+              },
+              ""
+            ]
           }
         ],
         "stateDependencies": [

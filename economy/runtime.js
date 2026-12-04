@@ -74,6 +74,20 @@
     };
   }
 
+  // Retain only the four headline indicators after detailed simulation lags expire.
+  // Captured once from actual model rows; viewing the dashboard never advances time.
+  function recordOverview(model, rows) {
+    const archive = new Map((model.overviewHistory || []).map(row => [row.month, row]));
+    for (const row of rows) {
+      if (!Number.isInteger(row.month)) continue;
+      const population = settings.population0 * Math.pow(1 + settings.populationGrowth / 100, (row.month + 1) / 12);
+      archive.set(row.month, {month:row.month, realGdpGrowth:row.realGdpGrowth,
+        inflation:row.inflation, unemployment:row.unemployment,
+        realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population});
+    }
+    model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
+  }
+
   function ensure(Q) {
     const month = monthOf(Q);
     if (!Number.isInteger(month) || month < 0 || month >= 120 || !Q.started) return null;
@@ -99,6 +113,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistory ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }
@@ -174,6 +189,7 @@
       });
       row.ministryPassiveEffects = passive;
       model.history.push(row);
+      recordOverview(model, [row]);
       if (month % 12 === 11) {
         model.lastCalendarYear = equations.calculateCalendarYear(model.history.slice(-12), model.history.slice(-24, -12));
       }

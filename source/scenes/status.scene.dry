@@ -563,6 +563,8 @@ Real Agricultural Product Prices: [+ agricultural_prices_formatted +] ([+ agricu
 
 [+ {! return AnatolianPeoplesSector.html(Q); !} +]
 
+{!<button class="economic-overview-open" type="button" onclick="AnatolianEconomicOverview.open();">Economic Overview</button>!}
+
 @the_party
 on-arrival: {!
 var factionModelT = AnatolianRules.factionModel(Q);

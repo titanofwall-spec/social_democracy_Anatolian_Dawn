@@ -187,6 +187,8 @@
     "features/demographics/images/capitalists.jpg": "img/demographics/capitalists.jpg",
     "features/demographics/images/petty-bourgeois.jpg": "img/demographics/petty-bourgeois.jpg",
     "features/demographics/images/workers.jpg": "img/demographics/workers.jpg",
-    "features/demographics/images/rural.jpg": "img/demographics/rural.jpg"
+    "features/demographics/images/rural.jpg": "img/demographics/rural.jpg",
+    "economy/overview.js": "economic-overview.js",
+    "economy/overview.css": "economic-overview.css"
   }
 }

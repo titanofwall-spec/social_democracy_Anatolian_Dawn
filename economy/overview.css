@@ -1,0 +1,14 @@
+.economic-overview-open{display:block;width:100%;box-sizing:border-box;margin:18px 0 0;padding:10px;border:4px double var(--border-color);background:var(--content-bg-color);color:var(--text-color);font:inherit;font-weight:bold;cursor:pointer}
+.economic-window{width:100%;box-sizing:border-box;padding:24px;background:var(--content-bg-color);color:var(--text-color);border:1px solid var(--border-color);font:inherit}
+.economic-tabs{margin:0 0 24px;display:flex}.economic-tabs .tab_button{flex:1;font:inherit;font-weight:bold}
+.economic-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 26px;padding-bottom:20px;border-bottom:4px double var(--border-color)}
+.economic-heading h1{font-size:2em;margin:4px 0 8px;text-shadow:none}.economic-heading p{margin:0}.economic-kicker{text-transform:uppercase;font-size:.75em;letter-spacing:.14em}
+.economic-years{display:flex;align-items:center;gap:10px}.economic-years button,.economic-years select{font:inherit;color:var(--text-color);background:var(--content-bg-color);border:1px solid var(--border-color);padding:6px 10px}.economic-years button{cursor:pointer;font-size:1.4em;line-height:1}.economic-years button:disabled{opacity:.4;cursor:default}
+.economic-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.economic-indicator{min-width:0;padding:18px;border:1px solid var(--border-color);background:var(--content-bg-color)}
+.economic-indicator h2{margin:0 0 8px;font-size:1.15em;text-shadow:none}.economic-value{font-size:2.2em;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:bold}.economic-change{font-size:.95em;margin:10px 0 4px}.economic-period,.economic-definition{font-size:.8em;margin:4px 0;opacity:.8}
+.economic-indicator svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible;font:inherit}.economic-indicator svg text{fill:var(--text-color);font-family:inherit;font-size:12px}.economic-gridline{stroke:var(--border-color);stroke-width:.5;opacity:.35}.economic-series{color:var(--text-color)}.economic-series polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.economic-series circle{fill:currentColor;stroke:var(--content-bg-color);stroke-width:1}
+.economic-footnote{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--border-color);font-size:.8em;line-height:1.5}.economic-empty{padding:45px 0;text-align:center;opacity:.75}
+@media(max-width:700px){.economic-window{padding:14px}.economic-heading{align-items:flex-start;flex-direction:column;gap:16px}.economic-indicators{grid-template-columns:1fr;gap:16px}.economic-heading h1{font-size:1.65em}.economic-indicator{padding:14px}.economic-value{font-size:2em}}
+
+@media(max-width:700px){.economic-indicator svg text{font-size:16px}}
