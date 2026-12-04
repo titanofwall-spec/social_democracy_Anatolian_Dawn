@@ -1,3 +1,4 @@
+#economic-overview-screen,#economic-overview-screen *{color:#000;text-shadow:none}
 .economic-overview-open{display:block;width:100%;box-sizing:border-box;margin:18px 0 0;padding:10px;border:4px double var(--border-color);background:var(--content-bg-color);color:var(--text-color);font:inherit;font-weight:bold;cursor:pointer}
 .economic-window{width:100%;box-sizing:border-box;padding:24px;background:var(--content-bg-color);color:var(--text-color);border:1px solid var(--border-color);font:inherit}
 .economic-tabs{margin:0 0 24px;display:flex}.economic-tabs .tab_button{flex:1;font:inherit;font-weight:bold}
@@ -6,8 +7,8 @@
 .economic-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .economic-indicator{min-width:0;padding:18px;border:1px solid var(--border-color);background:var(--content-bg-color)}
 .economic-indicator h2{margin:0 0 8px;font-size:1.15em;text-shadow:none}.economic-value{font-size:2.2em;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:bold}
-.economic-indicator svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible;font:inherit}.economic-indicator svg text{fill:var(--text-color);font-family:inherit;font-size:12px}.economic-gridline{stroke:var(--border-color);stroke-width:.5;opacity:.35}.economic-series{color:var(--text-color)}.economic-series polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.economic-series circle{fill:currentColor;stroke:var(--content-bg-color);stroke-width:1}
-.economic-empty{padding:45px 0;text-align:center;opacity:.75}
+.economic-indicator svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible;font:inherit}.economic-indicator svg text{fill:#000;font-family:inherit;font-size:12px}.economic-gridline{stroke:var(--border-color);stroke-width:.5;opacity:.35}.economic-series{color:var(--text-color)}.economic-series polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.economic-series circle{fill:currentColor;stroke:var(--content-bg-color);stroke-width:1}
+.economic-empty{padding:45px 0;text-align:center}
 @media(max-width:700px){.economic-window{padding:14px}.economic-heading{align-items:flex-start;flex-direction:column;gap:16px}.economic-indicators{grid-template-columns:1fr;gap:16px}.economic-heading h1{font-size:1.65em}.economic-indicator{padding:14px}.economic-value{font-size:2em}}
 
 @media(max-width:700px){.economic-indicator svg text{font-size:16px}}
