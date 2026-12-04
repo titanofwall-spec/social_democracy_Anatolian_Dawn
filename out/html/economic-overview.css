@@ -14,3 +14,15 @@
 @media(max-width:700px){.economic-indicator svg text{font-size:16px}}
 
 .economic-unit{display:block;font-size:.45em;font-weight:normal;line-height:1.4;margin-top:.2em}
+
+.public-finance-accounts{margin-bottom:26px}
+.public-finance-units{font-size:.85em;margin:0 0 14px}
+.public-finance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.public-finance-table{border-collapse:collapse;width:100%;font:inherit;table-layout:fixed}
+.public-finance-table caption{font-size:1.2em;font-weight:bold;text-align:left;margin-bottom:12px}
+.public-finance-table th,.public-finance-table td{padding:10px 0;border-bottom:1px dotted var(--border-color);vertical-align:top}
+.public-finance-table th{font-weight:normal;text-align:left;padding-right:14px;width:72%;overflow-wrap:anywhere}
+.public-finance-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.public-finance-table tfoot th,.public-finance-table tfoot td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+.public-finance-balance{display:flex;justify-content:space-between;gap:16px;padding:14px 0;margin:18px 0 0;border-bottom:4px double var(--border-color);font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:700px){.public-finance-columns{grid-template-columns:1fr;gap:24px}.public-finance-table{font-size:.9em}}

@@ -66,18 +66,23 @@
     const indirectTax=indirectTaxRate*f.nominalGdp0/12*Math.pow(indirectTaxBase/f.nominalGdp0,f.indirectTaxElasticity);
     const importTax=importTaxRate*prev.exchangeRate*prev.importsUsd/1000;
     const fiscalTaxRevenue=directTax+indirectTax+importTax;
-    const fiscalRevenue=fiscalTaxRevenue+f.otherRevenueRate*prev.nominalGdp/12+(inputs.revenueAction??0);
+    const otherRevenue=f.otherRevenueRate*prev.nominalGdp/12,revenueAction=inputs.revenueAction??0;
+    const fiscalRevenue=fiscalTaxRevenue+otherRevenue+revenueAction;
     const fiscalBaseExpenditure=(prev.fiscalBaseExpenditure??f.initialExpenditure)*grow(Math.max(-99,prev.inflation),1);
     const oilBurden=12*prev.exchangeRate*prev.oilPaid*Math.max(0,1-prev.oilNormal/prev.oilPrice)/(1000*prev.nominalGdp);
     const passiveFiscalExpenditure=0.005*(inputs.passiveFiscalContribution??0)*prev.nominalGdp/12;
     const passiveGovernmentExpenditure=p.nominalScale*prev.cpi*governmentBase*(inputs.passiveGovernmentBonus??0)/1200;
-    const expenditureAction=(inputs.expenditureAction??0)+passiveFiscalExpenditure+passiveGovernmentExpenditure;
+    const activeExpenditureAction=inputs.expenditureAction??0;
+    const expenditureAction=activeExpenditureAction+passiveFiscalExpenditure+passiveGovernmentExpenditure;
     const crisisExpenditure=(0.05103*prev.fxStress+0.39230*oilBurden)*prev.nominalGdp/12;
+    const fxCrisisExpenditure=0.05103*prev.fxStress*prev.nominalGdp/12;
+    const oilCrisisExpenditure=0.39230*oilBurden*prev.nominalGdp/12;
     const fiscalExpenditure=Math.max(0,fiscalBaseExpenditure+crisisExpenditure+expenditureAction);
     const fiscalBalance=fiscalRevenue-fiscalExpenditure,deficit=Math.max(0,-fiscalBalance);
     const centralBankFinancing=f.monetizedShare*deficit;
     return {directTaxRate,indirectTaxRate,importTaxRate,taxCollection,taxProgressivity,
       directTax,indirectTax,importTax,fiscalTaxRevenue,fiscalRevenue,fiscalBaseExpenditure,
+      otherRevenue,revenueAction,activeExpenditureAction,fxCrisisExpenditure,oilCrisisExpenditure,
       passiveFiscalExpenditure,passiveGovernmentExpenditure,expenditureAction,crisisExpenditure,
       fiscalExpenditure,fiscalBalance,deficit,centralBankFinancing,otherFinancing:deficit-centralBankFinancing,
       publicDeficitRatio:12*deficit/prev.nominalGdp,oilBurden};

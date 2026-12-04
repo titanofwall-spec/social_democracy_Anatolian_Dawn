@@ -14,6 +14,23 @@ const publicFinanceMetrics=[
  {key:'publicDeficitRatio',name:'Budget deficit / GDP',unit:'%',scale:100},
  {key:'centralBankFinancing',name:'Central-bank financing',unit:' billion TL/month',decimals:3}
 ];
+const financeBreakdown={
+ revenue:[
+  {key:'directTax',name:'Direct taxes'},
+  {key:'indirectTax',name:'Domestic indirect taxes'},
+  {key:'importTax',name:'Import taxes (including customs)'},
+  {key:'otherRevenue',name:'Other government revenue'},
+  {key:'revenueAction',name:'Revenue from actions'}
+ ],
+ expenditure:[
+  {key:'fiscalBaseExpenditure',name:'Ordinary government expenditure'},
+  {key:'fxCrisisExpenditure',name:'Foreign-exchange crisis costs'},
+  {key:'oilCrisisExpenditure',name:'Oil-price shock costs'},
+  {key:'activeExpenditureAction',name:'Action expenditure / savings'},
+  {key:'passiveFiscalExpenditure',name:'Passive fiscal costs / savings'},
+  {key:'passiveGovernmentExpenditure',name:'Passive public-consumption costs / savings'}
+ ]
+};
 const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics}};
 const valueOf=(metric,row)=>Number.isFinite(row?.[metric.key])?row[metric.key]*(metric.scale??1):undefined;
 const decimalsOf=metric=>metric.decimals??(metric.unit==='%'?1:0);
@@ -42,6 +59,21 @@ function card(metric,rows,year){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
  return '<article class="economic-indicator"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.decimals===3?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
 }
+function financeTables(rows){
+ const row=rows.at(-1);
+ const money=(value,direction=1)=>{
+  if(!Number.isFinite(value))return '—';
+  const rounded=Number((value*direction).toFixed(3));
+  return (rounded>0?'+':rounded<0?'−':'')+format(Math.abs(rounded),3);
+ };
+ const table=(kind,title,totalKey)=>{
+  const direction=kind==='expenditure'?-1:1;
+  return '<table class="public-finance-table"><caption>'+title+'</caption><tbody>'+financeBreakdown[kind].map(item=>'<tr data-finance-key="'+item.key+'"><th scope="row">'+item.name+'</th><td>'+money(row?.[item.key],direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-finance-key="'+totalKey+'"><th scope="row">Total '+kind+'</th><td>'+money(row?.[totalKey],direction)+'</td></tr></tfoot></table>';
+ };
+ // Savings may exceed planned spending; the model floors total expenditure at zero.
+ const floored=row&&financeBreakdown.expenditure.every(item=>Number.isFinite(row[item.key]))&&financeBreakdown.expenditure.reduce((sum,item)=>sum+row[item.key],0)<0;
+ return '<section class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div><p class="public-finance-balance"><strong>Budget balance</strong><span data-finance-key="fiscalBalance">'+money(row?.fiscalBalance)+'</span></p>'+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</section>';
+}
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
@@ -49,7 +81,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header><div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
+ screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeTables(rows):'')+'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
@@ -59,5 +91,5 @@ function render(){
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics};
+root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown};
 })(globalThis);
