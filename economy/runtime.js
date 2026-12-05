@@ -84,7 +84,7 @@
       const saved={...archive.get(row.month),month:row.month,realGdpGrowth:row.realGdpGrowth,
         inflation:row.inflation,unemployment:row.unemployment,
         realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population};
-      for(const key of ['fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
+      for(const key of ['nominalGdp','fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
         'directTax','indirectTax','importTax','otherRevenue','revenueAction',
         'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction',
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
@@ -101,7 +101,7 @@
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 6;
+    model.overviewHistoryVersion = 7;
   }
 
   function ensure(Q) {
@@ -129,7 +129,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===6 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===7 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }

@@ -9,15 +9,14 @@ const metrics=[
 ];
 const publicFinanceMetrics=[
  {key:'fiscalBalance',name:'Budget balance',unit:' billion TL/month',decimals:3,zeroLine:true},
- {key:'publicDeficitRatio',name:'Budget deficit / GDP',unit:'%',scale:100},
- {key:'centralBankFinancing',name:'Central-bank financing',unit:' billion TL/month',decimals:3}
+ {key:'budgetBalanceRatio',name:'Budget deficit / surplus (% of GDP)',unit:'%',scale:100,zeroLine:true}
 ];
 const financeBreakdown={
  revenue:[
   {key:'directTax',name:'Direct taxes'},
-  {key:'indirectTax',name:'Domestic indirect taxes'},
+  {key:'indirectTax',name:'Indirect taxes'},
   {key:'importTax',name:'Import taxes (including customs)'},
-  {key:'otherRevenue',name:'Other government revenue'},
+  {key:'otherRevenue',name:'Other revenue'},
   {key:'revenueAction',name:'Revenue from actions'}
  ],
  expenditure:[
@@ -32,7 +31,7 @@ const financeBreakdown={
 const externalPayments=[
  {key:'exportCash',name:'Export receipts',direction:1},
  {key:'importsUsd',name:'Merchandise import payments',direction:-1},
- {key:'cashTradeBalance',name:'Trade balance (cash)',direction:1,subtotal:true},
+ {key:'cashTradeBalance',name:'Trade balance',direction:1,subtotal:true},
  {key:'remittances',name:'Workers’ remittances',direction:1},
  {key:'interestPaid',name:'External interest payments',direction:-1},
  {key:'longLoan',name:'New long-term borrowing',direction:1},
@@ -63,7 +62,7 @@ function records(Q){
  const model=Q.macro_model;if(!model)return [];
  const rows=new Map();for(const r of [...(model.overviewHistory||[]),...(model.history||[])])if(Number.isInteger(r.month)){
   const population=root.AnatolianEconomyBaseline.settings.population0*Math.pow(1+root.AnatolianEconomyBaseline.settings.populationGrowth/100,(r.month+1)/12);
-  rows.set(r.month,{...rows.get(r.month),...r,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
+  rows.set(r.month,{...rows.get(r.month),...r,budgetBalanceRatio:Number.isFinite(r.fiscalBalance)&&r.nominalGdp>0?12*r.fiscalBalance/r.nominalGdp:Number.isFinite(r.publicDeficitRatio)&&r.fiscalBalance<=0?-r.publicDeficitRatio:undefined,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
  }
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
  return [...rows.values()].filter(r=>r.month<=through).sort((a,b)=>a.month-b.month);
