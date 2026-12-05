@@ -68,3 +68,9 @@
 .foreign-indicators svg{margin:8px 0 0}.foreign-indicators svg text{font-size:20px}
 @media(max-width:1100px){.foreign-dashboard{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.foreign-indicators{grid-template-columns:minmax(0,1fr)}.foreign-indicators h2{min-height:0}.foreign-indicators .economic-value{min-height:0}.economic-tabs .tab_button{min-width:0;padding-left:5px;padding-right:5px;font-size:.85em}}
+
+.foreign-trade .economic-balance-card{grid-column:1/-1}
+.foreign-currency .economic-indicator{grid-column:1/-1}
+.foreign-reserve-change{margin:0 0 10px;font-size:.85em;line-height:1.5;text-indent:0}
+.foreign-currency .economic-value{min-height:0;margin-bottom:8px}
+.foreign-trade .economic-balance-card svg text,.foreign-currency svg text{font-size:13px}

@@ -42,15 +42,12 @@ const externalPayments=[
  {key:'otherExternalFlow',name:'Other external flows',direction:1}
 ];
 const foreignTradeMetrics=[
- {key:'exportsUsd',name:'Merchandise exports',unit:' million USD/month',decimals:3},
- {key:'importsUsd',name:'Merchandise imports',unit:' million USD/month',decimals:3},
- {key:'exportCash',name:'Export receipts',unit:' million USD/month',decimals:3},
- {key:'cashTradeBalance',name:'Trade balance (cash)',unit:' million USD/month',decimals:3,zeroLine:true}
+ {key:'cashTradeBalance',name:'Trade balance',unit:' million USD/month',decimals:3,zeroLine:true},
+ {key:'exportCash',name:'Net Exports',unit:' million USD/month',decimals:3},
+ {key:'importsUsd',name:'Net Imports',unit:' million USD/month',decimals:3}
 ];
 const foreignCurrencyMetrics=[
  {key:'reserves',name:'Foreign currency reserves',unit:' billion USD',scale:.001,decimals:3},
- {key:'reserveChange',name:'Change in foreign reserves',unit:' million USD/month',decimals:3,zeroLine:true},
- {key:'exchangeRate',name:'Exchange rate',unit:' TL/USD',decimals:3},
  {key:'importCover',name:'Import cover',unit:' months',decimals:2}
 ];
 const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics},foreign:{title:'Foreign',metrics:[...foreignTradeMetrics,...foreignCurrencyMetrics]}};
@@ -83,9 +80,9 @@ function chart(rows,metric,year){
  const dots=points.map(p=>'<circle '+(metric.zeroLine?'data-balance="'+(p[key]<0?'deficit':p[key]>0?'surplus':'balanced')+'" ':'')+'cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+year+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
  return '<svg viewBox="0 0 520 202" role="img" aria-label="'+label+' by month in '+year+'"><title>'+label+' · '+year+'</title>'+grid+'<g class="economic-series">'+lines+dots+'</g></svg>';
 }
-function card(metric,rows,year){
+function card(metric,rows,year,detail=''){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
- return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
+ return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+detail+chart(rows,metric,year)+'</article>';
 }
 function financeTables(rows){
  const row=rows.at(-1);
@@ -113,7 +110,9 @@ function financeDashboard(rows,year){
  return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+debtTable(rows)+'<div class="finance-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div></div><div class="finance-funding">'+funding+'</div></section>';
 }
 function foreignDashboard(rows,year){
- return '<section class="foreign-dashboard" aria-label="Foreign economy"><div class="foreign-group"><h2 class="foreign-group-title">Foreign Trade</h2><div class="foreign-indicators">'+foreignTradeMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group"><h2 class="foreign-group-title">Foreign Currency</h2><div class="foreign-indicators">'+foreignCurrencyMetrics.map(m=>card(m,rows,year)).join('')+'</div></div></section>';
+ const row=rows.at(-1);
+ const change='<p class="foreign-reserve-change">Change in foreign reserves: <strong>'+signedAmount(row?.reserveChange)+'</strong><span> million USD/month</span></p>';
+ return '<section class="foreign-dashboard" aria-label="Foreign economy"><div class="foreign-group foreign-trade"><h2 class="foreign-group-title">Foreign Trade</h2><div class="foreign-indicators">'+foreignTradeMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group foreign-currency"><h2 class="foreign-group-title">Foreign Currency</h2><div class="foreign-indicators">'+foreignCurrencyMetrics.map(m=>card(m,rows,year,m.key==='reserves'?change:'')).join('')+'</div></div></section>';
 }
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
