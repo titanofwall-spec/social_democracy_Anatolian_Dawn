@@ -15,28 +15,42 @@
 
 .economic-unit{display:block;font-size:.45em;font-weight:normal;line-height:1.4;margin-top:.2em}
 
-.public-finance-accounts{margin-bottom:26px}
-.public-finance-units{font-size:.85em;margin:0 0 14px}
-.public-finance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.public-finance-table{border-collapse:collapse;width:100%;font:inherit;table-layout:fixed}
-.public-finance-table caption{font-size:1.2em;font-weight:bold;text-align:left;margin-bottom:12px}
-.public-finance-table th,.public-finance-table td{padding:10px 0;border-bottom:1px dotted var(--border-color);vertical-align:top}
-.public-finance-table th{font-weight:normal;text-align:left;padding-right:14px;width:72%;overflow-wrap:anywhere}
-.public-finance-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.public-finance-table tfoot th,.public-finance-table tfoot td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
-.public-finance-balance{display:flex;justify-content:space-between;gap:16px;padding:14px 0;margin:18px 0 0;border-bottom:4px double var(--border-color);font-variant-numeric:tabular-nums;font-weight:bold}
-@media(max-width:700px){.public-finance-columns{grid-template-columns:1fr;gap:24px}.public-finance-table{font-size:.9em}}
-
 .economic-balance-card{grid-column:1/-1;text-align:center}
 .economic-balance-card svg{max-width:720px;margin-left:auto;margin-right:auto}
 .economic-zero-line{stroke:#000;stroke-width:1;stroke-dasharray:5 4;opacity:.6}
 .economic-series circle[data-balance="surplus"]{fill:#237a2c}
 .economic-series circle[data-balance="deficit"]{fill:#b6031d}
 
-.public-finance-payments{max-width:720px;margin:0 auto 26px}
-.public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
-
-.public-finance-debt{max-width:720px;margin:0 auto 26px}
-.public-finance-debt .public-finance-table th{width:60%}
+.economic-finance-window .economic-heading{margin-bottom:22px;padding-bottom:16px}
+.public-finance-dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"balance payments" "accounts payments" "funding debt";gap:22px 28px;align-items:start}
+.public-finance-dashboard>*{min-width:0}
+.finance-balance{grid-area:balance}
+.public-finance-dashboard .economic-indicator{padding:0;border:0;background:transparent}
+.finance-balance .economic-balance-card{text-align:left}
+.finance-balance h2{font-size:.9em;letter-spacing:.08em;text-transform:uppercase}
+.finance-balance .economic-value{font-size:2.8em}
+.finance-balance .economic-unit{font-size:.3em}
+.finance-balance svg{max-width:none;margin:8px 0 0}
+.public-finance-accounts{grid-area:accounts;border-top:4px double var(--border-color);padding-top:14px}
+.public-finance-units{font-size:.75em;margin:0 0 12px}
+.public-finance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.public-finance-table{border-collapse:collapse;width:100%;font:inherit;font-size:.85em;line-height:1.4;table-layout:fixed}
+.public-finance-table caption{font-size:1.18em;font-weight:bold;text-align:left;margin-bottom:10px}
+.public-finance-table th,.public-finance-table td{padding:7px 0;border-bottom:1px dotted var(--border-color);vertical-align:top}
+.public-finance-table th{font-weight:normal;text-align:left;padding-right:12px;width:68%;overflow-wrap:anywhere}
+.public-finance-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.public-finance-table tfoot th,.public-finance-table tfoot td,.public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+.public-finance-payments{grid-area:payments;border-left:1px solid var(--border-color);padding-left:24px}
+.finance-caption-unit{display:block;font-size:.7em;font-weight:normal;line-height:1.5;margin-top:5px}
+.finance-funding{grid-area:funding;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--border-color);padding-top:16px}
+.finance-funding h2{font-size:.82em;min-height:2.8em;margin-bottom:5px}
+.finance-funding .economic-value{font-size:1.8em}
+.finance-funding .economic-unit{font-size:.4em}
+.finance-funding svg{height:46px;width:100%;margin:10px 0 0}
+.finance-funding svg text,.finance-funding .economic-gridline{display:none}
+.public-finance-debt{grid-area:debt;border-left:1px solid var(--border-color);padding-left:24px}
+.public-finance-debt .public-finance-table th{width:55%}
 .public-finance-debt td{white-space:normal}
-@media(max-width:700px){.public-finance-debt-unit{display:block;font-size:.85em}}
+.public-finance-debt-unit{display:block;font-size:.8em}
+@media(max-width:1000px){.public-finance-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"balance balance" "accounts accounts" "payments debt" "funding funding"}.finance-balance svg{max-width:720px}.public-finance-payments{border-left:0;padding-left:0}.public-finance-debt{border-top:4px double var(--border-color);padding-top:14px}}
+@media(max-width:620px){.public-finance-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"balance" "accounts" "funding" "payments" "debt";gap:22px}.public-finance-columns{grid-template-columns:minmax(0,1fr);gap:18px}.public-finance-payments{border-top:4px double var(--border-color);padding-top:14px}.public-finance-debt{border-left:0;padding-left:0}.public-finance-table{font-size:.85em}.finance-balance .economic-value{font-size:2.3em}.finance-funding{gap:18px}.finance-funding .economic-value{font-size:1.45em}}

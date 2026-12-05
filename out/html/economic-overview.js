@@ -84,17 +84,21 @@ function financeTables(rows){
  };
  // Savings may exceed planned spending; the model floors total expenditure at zero.
  const floored=row&&financeBreakdown.expenditure.every(item=>Number.isFinite(row[item.key]))&&financeBreakdown.expenditure.reduce((sum,item)=>sum+row[item.key],0)<0;
- return '<section class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div><p class="public-finance-balance"><strong>Budget balance</strong><span data-finance-key="fiscalBalance">'+money(row?.fiscalBalance)+'</span></p>'+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</section>';
+ return '<article class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div>'+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</article>';
 }
 function paymentTable(rows){
  const row=rows.at(-1);
- return '<section class="public-finance-payments" aria-label="Balance of payments"><p class="public-finance-units">Million USD per month</p><table class="public-finance-table"><caption>Balance of payments</caption><tbody>'+externalPayments.map(item=>'<tr data-external-key="'+item.key+'"'+(item.subtotal?' class="public-finance-subtotal"':'')+'><th scope="row">'+item.name+'</th><td>'+signedAmount(row?.[item.key],item.direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-external-key="reserveChange"><th scope="row">Change in foreign reserves</th><td>'+signedAmount(row?.reserveChange)+'</td></tr></tfoot></table></section>';
+ return '<article class="public-finance-payments" aria-label="Balance of payments"><table class="public-finance-table"><caption>Balance of payments<span class="finance-caption-unit">Million USD per month</span></caption><tbody>'+externalPayments.map(item=>'<tr data-external-key="'+item.key+'"'+(item.subtotal?' class="public-finance-subtotal"':'')+'><th scope="row">'+item.name+'</th><td>'+signedAmount(row?.[item.key],item.direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-external-key="reserveChange"><th scope="row">Change in foreign reserves</th><td>'+signedAmount(row?.reserveChange)+'</td></tr></tfoot></table></article>';
 }
 function debtTable(rows){
  const row=rows.at(-1);
  const debt=Number.isFinite(row?.totalDebt)?format(row.totalDebt/1000,3)+'<span class="public-finance-debt-unit"> billion USD</span>':'—';
  const interest=Number.isFinite(row?.interestDue)?signedAmount(row.interestDue,-1)+'<span class="public-finance-debt-unit"> million USD/month</span>':'—';
- return '<section class="public-finance-debt" aria-label="External debt"><table class="public-finance-table"><caption>External Debt</caption><tbody><tr data-debt-key="totalDebt"><th scope="row">Total external debt</th><td>'+debt+'</td></tr><tr data-debt-key="interestDue"><th scope="row">Monthly interest burden</th><td>'+interest+'</td></tr></tbody></table></section>';
+ return '<article class="public-finance-debt" aria-label="External debt"><table class="public-finance-table"><caption>External Debt</caption><tbody><tr data-debt-key="totalDebt"><th scope="row">Total external debt</th><td>'+debt+'</td></tr><tr data-debt-key="interestDue"><th scope="row">Monthly interest burden</th><td>'+interest+'</td></tr></tbody></table></article>';
+}
+function financeDashboard(rows,year){
+ const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year).replace('<svg ','<svg preserveAspectRatio="none" ')).join('');
+ return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+paymentTable(rows)+'<div class="finance-funding">'+funding+'</div>'+debtTable(rows)+'</section>';
 }
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
@@ -103,7 +107,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeTables(rows)+paymentTable(rows)+debtTable(rows):'')+'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
