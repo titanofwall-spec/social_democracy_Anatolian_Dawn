@@ -1952,3 +1952,6 @@ body.game-asset-screen #mid_panel>header.ad-command-header #header-links.ad-comm
 #qualities .tbmm-majority { padding-top: .6em; }
 
 #qualities .tbmm-graph { display: block; width: calc(100% + 1em); max-width: none; height: auto; margin: .7em -.5em 1em; color: var(--text-color); }
+
+/* Auxiliary full-screen views keep their return menu without the title ribbons. */
+body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-overview-active) #mid_panel>header.ad-command-header .ad-title-stack{display:none}
