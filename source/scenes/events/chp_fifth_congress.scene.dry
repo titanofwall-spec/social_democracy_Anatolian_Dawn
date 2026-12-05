@@ -98,14 +98,6 @@ Q.kemalist_marxists_dissent -= 10;
 Q.disk_relation += 10;
 Q.TIP_relation += 10;
 Q.MHP_relation -= 5;
-// Leader swap: Ecevit moves from member to leader (-1), İnönü from leader to member (+1)
-// Net n_advisors change is 0, but apply explicitly for clarity
-if (Q.ecevit_advisor === 1) {
-    Q.n_advisors -= 1; // Ecevit leaves member pool
-}
-if (Q.inonu_advisor === 1) {
-    Q.inonu_advisor = 0; // İnönü deselected as member
-}
 if (!Q.right_kemalist_deal) {
     if (typeof Q.right_kemalists_strength !== "undefined") {
         Q.right_kemalists_strength = 0;
@@ -125,6 +117,17 @@ if (!Q.right_kemalist_deal) {
     Q.right_kemalists_resign = 0;
     Q.right_kemalist_split = 0;
 }
+// Install the new team without opening a free reshuffle.
+for (var key of Object.keys(Q)) {
+    if (/_advisor$/.test(key)) Q[key] = 0;
+}
+Q.ecevit_advisor = 1; // Party leader
+Q[Q.party_secretary_id + "_advisor"] = 1;
+Q.inonu_advisor = 1;
+Q.gunes_advisor = 1;
+Q.eyuboglu_advisor = 1;
+Q.n_advisors = 3;
+Q.shuffle_leadership_timer = 3;
 !}
 
 This marks the end of an era. The old wolf who held firm control over his party for over 30 years is now leaving the leadership post undefeated but also in a state of surrender. Not many words are exchanged between İnönü and Ecevit, and İnönü just takes his coat, salutes the party for one last time and leaves the congress building. Whether he will leave the party completely or not is not known yet.
@@ -132,10 +135,10 @@ This marks the end of an era. The old wolf who held firm control over his party 
 [? if right_kemalist_split : The Right-wing Kemalist faction refuses to accept Ecevit's victory and walks out of the congress hall. Their cadres disperse towards the CGP and other right-wing groupings, leaving our party firmly in the hands of the reformists. ?]
 [? if not right_kemalist_split and right_kemalist_deal : Thanks to the understanding we struck with Satır before the vote, the Right-wing Kemalists grit their teeth and remain within the party, at least for the moment. ?]
 
-- @shufflement: Now it's time for a reshuffle of the party leadership. We will need a dynamic and competent team to lead our party to victory.
+- @shufflement: Return to the game.
 
 @shufflement
-go-to: shuffle_leadership
+go-to: main
 
 @inonu_wins
 view-if: not ecevitVictory

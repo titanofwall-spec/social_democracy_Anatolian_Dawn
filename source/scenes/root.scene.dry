@@ -764,7 +764,7 @@ Q.no_confidence_against_chp = 0;
 
 // Advisors/Leaders
 // n_advisors counts only swappable member slots (not leader or secretary)
-Q.n_advisors = 2;
+Q.n_advisors = 3;
 // timer - this decrements by 1 every turn, and is set to 5 whenever an advisor action is used, so that you can only use one advisor action every 5 months.
 // let's just put all of the timers here...
 // most party affairs and government affairs cards are on a timer.
@@ -882,13 +882,14 @@ Q.greece_attitude = 4;
 Q.uk_attitude = 50 + (Q.west_relation - 50);
 Q.us_attitude = 35 + (Q.us_relation - 50);
 
-// all the initial advisors are centrists.
+// Starting leadership is fixed until Ecevit becomes party leader.
 // Leader and Secretary have advisor=1 for display but are NOT counted in n_advisors.
-// Only Members (Ecevit, Satır) are counted in n_advisors.
+// Only Members (Ecevit, Satır, Güneş) are counted in n_advisors.
 Q.inonu_advisor = 1; // İsmet İnönü (Party Leader, not in n_advisors)
 Q.kirikoglu_advisor = 1; // Kamil Kırıkoğlu (Party Secretary, not in n_advisors)
 Q.ecevit_advisor = 1; // Bülent Ecevit (Member, counted in n_advisors)
 Q.satir_advisor = 1; // Kemal Satır (Member, counted in n_advisors)
+Q.gunes_advisor = 1; // Turan Güneş (Member, counted in n_advisors)
 
 // left advisors
 
