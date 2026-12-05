@@ -46,7 +46,7 @@ window.AnatolianScreens = (function() {
       back.onclick = close; menu.appendChild(back);
       active = { element: element, close: close, parent: parent, next: next,
         menu: menu, items: items, back: back, x: window.scrollX, y: window.scrollY,
-        scale: ['economic-overview-screen', 'national-coalition-overlay'].includes(element.id) ? 0.625 : 1 };
+        scale: 1 };
       element.classList.add('game-asset-view');
       sizeToMenu();
       document.getElementById('mid_panel').appendChild(element);
