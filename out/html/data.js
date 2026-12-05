@@ -301,5 +301,5 @@ globalThis.AnatolianGameColourEntries = colourList;
   ['Çankaya Palace','Çankaya Palace, the presidential residence in Ankara, was the setting for consultations between the president and political leaders during the government crisis.']
 ].forEach(function(entry){
   if (!tooltipList.some(function(t){return t.searchString===entry[0];}))
-    tooltipList.push({searchString:entry[0],explanationText:entry[1]});
+    tooltipList.push({searchString:entry[0],explanationText:entry[1],kind:entry[0]==='Çankaya Palace'?undefined:'character'});
 });

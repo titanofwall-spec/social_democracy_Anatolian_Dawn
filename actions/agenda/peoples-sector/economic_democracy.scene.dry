@@ -7,9 +7,11 @@ frequency: 100
 on-arrival: {! AnatolianCardActions.begin(this,"economic_democracy"); if(!(Q.economic_democracy_timer>0)){Q.economic_democracy_timer=(Q.rubicon_mode ? 3 : 6); if(!Q.timers)Q.timers=[]; if(!Q.timers.includes("economic_democracy"))Q.timers.push("economic_democracy"); Q.month_actions=(Q.month_actions||0)+1;} !}
 card-image: img/peoples-sector.png
 
-= People's Sector
+= People’s Sector
 
-{!<img src="img/peoples-sector.png" alt="People's Sector agricultural investment" style="display:block;max-width:100%;max-height:320px;margin:12px auto;object-fit:contain">!}
+A cornerstone of CHP’s vision of Democratic Left, the People’s Sector constitutes a proposed third sector of the economy alongside the public and private sectors. Through cooperatives, trade unions, mutual aid institutions, and workers’ associations, it seeks to mobilize the savings of the working population into productive investments under their own ownership and democratic control.
+
+Drawing upon a reinterpretation of Republican Peopleism, and the broader humanist currents of social liberalism and democratic socialism; the model distinguishes itself from both capitalism and totalitarian socialism. It rejects the subordination of the individual to the economic power of private capital as much as to the bureaucratic authority of the state. By dispersing the ownership of capital and economic power throughout society, CHP seeks to reconcile economic development with individual liberty and social justice, extending the principles of democracy into economic life and thereby strengthening the foundations of political democracy itself.
 
 - @found_hayat: Found HAYAT
 - @establish_iyak: Found İYAK

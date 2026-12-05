@@ -4,7 +4,7 @@
     'use strict';
     const partyPalette=root.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null);
     const partyColors=partyPalette.current.parties;
-    const partyDisplayOrder=Object.freeze(['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','CP','MP','CGP','AP','DP','IND','MSP','MHP']);
+    const partyDisplayOrder=Object.freeze(['TKP','TEP','TSIP','TIP','SDP','KI','TBP','chp','CP','MP','CGP','AP','DP','MSP','MHP','IND']);
     /** Presentation order only: never reorder simulation or election inputs.
      * @param {string} a @param {string} b */
     function compareParties(a,b){

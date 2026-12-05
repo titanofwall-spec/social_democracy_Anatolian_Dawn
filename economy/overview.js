@@ -231,19 +231,19 @@ function sectorTable(rows){
 function groupedDashboard(groups,rows,year){
  return '<section class="economic-group-dashboard">'+groups.map(group=>'<div class="economic-group'+(group.wide?' economic-group-wide':'')+'"><h2 class="economic-group-title">'+group.title+'</h2>'+(group.sectors?sectorTable(rows):'<div class="economic-group-cards'+(group.wide?' economic-group-three':'')+'">'+group.metrics.map(m=>card({...m,chartWidth:360},rows,year)).join('')+'</div>')+'</div>').join('')+'</section>';
 }
-function tradeMinisterFor(Q){
- const name=String(Q.economic_minister||Q.trade_minister||'Vacant');
- const portrait=/Müezzinoğlu/i.test(name)?'img/portraits/Muezzinoglu.jpg':null;
+function financeMinisterFor(Q){
+ const name=String(Q.finance_minister||'Vacant');
+ const portrait=/Baykal/i.test(name)?'img/portraits/DenizBaykal.jpg':/Müezzinoğlu/i.test(name)?'img/portraits/Muezzinoglu.jpg':null;
  return {name,portrait};
 }
-function tradeMinister(Q){
- const minister=tradeMinisterFor(Q),name=minister.name;
+function financeMinister(Q){
+ const minister=financeMinisterFor(Q),name=minister.name;
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const portrait=minister.portrait?'<img src="'+escape(minister.portrait)+'" alt="'+escape(name)+'">':'<svg viewBox="0 0 100 130" role="img" aria-label="Portrait unavailable"><circle cx="50" cy="38" r="23"/><path d="M12 125v-20c0-28 16-42 38-42s38 14 38 42v20Z"/></svg>';
- return '<figure class="economic-governor" data-minister="'+escape(name)+'">'+portrait+'<figcaption><strong>Minister of Trade</strong><span>'+escape(name)+'</span></figcaption></figure>';
+ return '<figure class="economic-governor" data-minister="'+escape(name)+'">'+portrait+'<figcaption><strong>Minister of Finance</strong><span>'+escape(name)+'</span></figcaption></figure>';
 }
 function bankingDashboard(rows,year,Q){
- const media='<div class="economic-banking-media"><div class="banking-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div>'+tradeMinister(Q)+'</div>';
+ const media='<div class="economic-banking-media"><div class="banking-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div>'+financeMinister(Q)+'</div>';
  return groupedDashboard(bankingGroups,rows,year).replace('<div class="economic-group"><h2 class="economic-group-title">Money Supply</h2>',media+'<div class="economic-group"><h2 class="economic-group-title">Money Supply</h2>');
 }
 function productionDashboard(rows,year){
@@ -308,5 +308,5 @@ function render(){
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.body.classList.remove('economic-overview-active');screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';screen.style.fontFamily=root.getComputedStyle(document.getElementById('content')||document.body).fontFamily;render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
 root.addEventListener?.('resize',()=>root.requestAnimationFrame(()=>root.requestAnimationFrame(fitDetailCharts)));
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,tradeMinisterFor};
+root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor};
 })(globalThis);
