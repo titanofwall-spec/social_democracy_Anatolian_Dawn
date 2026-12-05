@@ -189,6 +189,7 @@
     "features/demographics/images/workers.jpg": "img/demographics/workers.jpg",
     "features/demographics/images/rural.jpg": "img/demographics/rural.jpg",
     "economy/overview.js": "economic-overview.js",
-    "economy/overview.css": "economic-overview.css"
+    "economy/overview.css": "economic-overview.css",
+    "economy/tcmb.png": "img/tcmb.png"
   }
 }

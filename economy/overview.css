@@ -22,7 +22,7 @@
 .economic-series circle[data-balance="deficit"]{fill:#b6031d}
 
 .economic-finance-window .economic-heading{margin-bottom:22px;padding-bottom:16px}
-.public-finance-dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"balance payments" "accounts payments" "funding debt";gap:22px 28px;align-items:start}
+.public-finance-dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"balance external" "accounts external" "funding external";gap:22px 28px;align-items:start}
 .public-finance-dashboard>*{min-width:0}
 .finance-balance{grid-area:balance}
 .public-finance-dashboard .economic-indicator{padding:0;border:0;background:transparent}
@@ -40,7 +40,9 @@
 .public-finance-table th{font-weight:normal;text-align:left;padding-right:12px;width:68%;overflow-wrap:anywhere}
 .public-finance-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .public-finance-table tfoot th,.public-finance-table tfoot td,.public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
-.public-finance-payments{grid-area:payments;border-left:1px solid var(--border-color);padding-left:24px}
+.finance-external{grid-area:external;display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--border-color);padding-left:24px}
+.finance-bank-logo{display:flex;justify-content:center;padding:12px 0 0}
+.finance-bank-logo img{display:block;width:100%;max-width:290px;height:auto;object-fit:contain}
 .finance-caption-unit{display:block;font-size:.7em;font-weight:normal;line-height:1.5;margin-top:5px}
 .finance-funding{grid-area:funding;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--border-color);padding-top:16px}
 .finance-funding h2{font-size:.82em;min-height:2.8em;margin-bottom:5px}
@@ -48,9 +50,9 @@
 .finance-funding .economic-unit{font-size:.4em}
 .finance-funding svg{height:46px;width:100%;margin:10px 0 0}
 .finance-funding svg text,.finance-funding .economic-gridline{display:none}
-.public-finance-debt{grid-area:debt;border-left:1px solid var(--border-color);padding-left:24px}
+.public-finance-debt{padding-top:16px;border-top:4px double var(--border-color)}
 .public-finance-debt .public-finance-table th{width:55%}
 .public-finance-debt td{white-space:normal}
 .public-finance-debt-unit{display:block;font-size:.8em}
-@media(max-width:1000px){.public-finance-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"balance balance" "accounts accounts" "payments debt" "funding funding"}.finance-balance svg{max-width:720px}.public-finance-payments{border-left:0;padding-left:0}.public-finance-debt{border-top:4px double var(--border-color);padding-top:14px}}
-@media(max-width:620px){.public-finance-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"balance" "accounts" "funding" "payments" "debt";gap:22px}.public-finance-columns{grid-template-columns:minmax(0,1fr);gap:18px}.public-finance-payments{border-top:4px double var(--border-color);padding-top:14px}.public-finance-debt{border-left:0;padding-left:0}.public-finance-table{font-size:.85em}.finance-balance .economic-value{font-size:2.3em}.finance-funding{gap:18px}.finance-funding .economic-value{font-size:1.45em}}
+@media(max-width:1000px){.public-finance-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"balance balance" "accounts accounts" "external external" "funding funding"}.finance-balance svg{max-width:720px}.finance-external{border-left:0;padding-left:0}.public-finance-debt{border-top:4px double var(--border-color);padding-top:14px}}
+@media(max-width:620px){.public-finance-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"balance" "accounts" "funding" "external";gap:22px}.public-finance-columns{grid-template-columns:minmax(0,1fr);gap:18px}.public-finance-payments{border-top:4px double var(--border-color);padding-top:14px}.public-finance-debt{border-left:0;padding-left:0}.public-finance-table{font-size:.85em}.finance-balance .economic-value{font-size:2.3em}.finance-funding{gap:18px}.finance-funding .economic-value{font-size:1.45em}}

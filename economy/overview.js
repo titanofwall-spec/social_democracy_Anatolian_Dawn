@@ -98,7 +98,7 @@ function debtTable(rows){
 }
 function financeDashboard(rows,year){
  const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year).replace('<svg ','<svg preserveAspectRatio="none" ')).join('');
- return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+paymentTable(rows)+'<div class="finance-funding">'+funding+'</div>'+debtTable(rows)+'</section>';
+ return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+debtTable(rows)+'<div class="finance-bank-logo"><img src="img/tcmb.png" alt="Türkiye Cumhuriyet Merkez Bankası" width="739" height="415"></div></div><div class="finance-funding">'+funding+'</div></section>';
 }
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
