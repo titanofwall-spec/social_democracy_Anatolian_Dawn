@@ -30,7 +30,7 @@
 .finance-balance h2{font-size:.9em;letter-spacing:.08em;text-transform:uppercase}
 .finance-balance .economic-value{font-size:2.8em}
 .finance-balance .economic-unit{font-size:.3em}
-.finance-balance svg{max-width:none;margin:8px 0 0}
+.finance-balance svg{max-width:none;max-height:225px;margin:8px 0 0}
 .public-finance-accounts{grid-area:accounts;border-top:4px double var(--border-color);padding-top:14px}
 .public-finance-units{font-size:.75em;margin:0 0 12px}
 .public-finance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
@@ -40,15 +40,15 @@
 .public-finance-table th{font-weight:normal;text-align:left;padding-right:12px;width:68%;overflow-wrap:anywhere}
 .public-finance-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .public-finance-table tfoot th,.public-finance-table tfoot td,.public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
-.finance-external{grid-area:external;display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--border-color);padding-left:24px}
-.finance-bank-logo{display:flex;justify-content:center;overflow:hidden;padding:0}
-.finance-bank-logo img{display:block;width:100%;max-width:300px;height:auto;max-height:300px;object-fit:contain}
+.finance-external{grid-area:external;align-self:stretch;display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--border-color);padding-left:24px}
+.finance-bank-logo{display:flex;justify-content:center;align-items:flex-end;flex:1;overflow:hidden;padding:0}
+.finance-bank-logo img{display:block;width:100%;max-width:340px;height:auto;max-height:340px;object-fit:contain}
 .finance-caption-unit{display:block;font-size:.7em;font-weight:normal;line-height:1.5;margin-top:5px}
 .finance-funding{grid-area:funding;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--border-color);padding-top:16px}
 .finance-funding h2{font-size:.82em;min-height:1.5em;margin-bottom:8px}
-.finance-funding .economic-value{font-size:1.8em;min-height:66px}
+.finance-funding .economic-value{font-size:1.8em;min-height:56px}
 .finance-funding .economic-unit{font-size:.4em}
-.finance-funding svg{height:145px;width:100%;margin:12px 0 0}
+.finance-funding svg{height:140px;width:100%;margin:12px 0 0}
 .finance-funding svg text{font-size:16px}
 .public-finance-debt{padding-top:16px;border-top:4px double var(--border-color)}
 .public-finance-debt .public-finance-table th{width:55%}
@@ -77,3 +77,14 @@
 
 .foreign-trade .economic-indicator:not(.economic-balance-card) .economic-value{font-size:1.3em}
 .foreign-trade .economic-indicator:not(.economic-balance-card) .economic-unit{font-size:.55em}
+
+@media(max-width:1000px){.finance-bank-logo{flex:none}.finance-bank-logo img{max-width:300px;max-height:300px}}
+
+@media(min-width:1101px){
+ .foreign-dashboard{align-items:stretch}
+ .foreign-group{display:flex;flex-direction:column}
+ .foreign-indicators{flex:1}
+ .foreign-trade .economic-indicator:not(.economic-balance-card){display:flex;flex-direction:column}
+ .foreign-trade .economic-indicator:not(.economic-balance-card) svg{margin-top:auto}
+}
+.foreign-trade .economic-indicator:not(.economic-balance-card) svg text{font-size:10px}
