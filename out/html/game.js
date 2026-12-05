@@ -1368,7 +1368,7 @@ function getPartyIdeology(party, Q) {
       clone.style.cssText+=';position:static;display:block;visibility:visible;opacity:1;transform:none;margin:0;transition:none;';
       if(character){
         var photo=clone.querySelector('img'),text=document.createElement('div');text.className='character-tooltip-description';
-        var originalPhoto=tip.querySelector('img'),portraitWidth=(originalPhoto?.getBoundingClientRect().width||108)*.85;
+        var originalPhoto=tip.querySelector('img'),portraitWidth=(originalPhoto?.getBoundingClientRect().width||108)*1.0625;
         if(photo)photo.remove();while(clone.firstChild)text.appendChild(clone.firstChild);
         clone.classList.add('character-tooltip-panel');clone.classList.toggle('character-tooltip-no-photo',!photo);
         clone.style.setProperty('--character-portrait-width',portraitWidth+'px');
