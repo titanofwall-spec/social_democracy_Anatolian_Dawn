@@ -90,7 +90,7 @@
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
         'exportsUsd','exchangeRate','importCover','exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
         'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue',
-        'realGdp','government','agriculturalProduction','industrialProduction','realizedInvestmentRate','domesticSavings',
+        'realGdp','investment','exports','imports','netExports','government','agriculturalProduction','industrialProduction','realizedInvestmentRate','domesticSavings',
         'consumption','consumptionGrowth','centralBankRate','lendingRate','realLendingRate','moneySupply','moneyGrowth',
         'nominalCredit','realCredit','shortage','oilPrice','oilPaid','fxStress','principalDue','serviceDue','unpaidService']) {
         if(Number.isFinite(row[key]))saved[key]=row[key];
@@ -107,7 +107,7 @@
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 9;
+    model.overviewHistoryVersion = 10;
   }
 
   function ensure(Q) {
@@ -135,7 +135,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===9 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===10 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }
