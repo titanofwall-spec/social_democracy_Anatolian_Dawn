@@ -35,3 +35,8 @@
 
 .public-finance-payments{max-width:720px;margin:0 auto 26px}
 .public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+
+.public-finance-debt{max-width:720px;margin:0 auto 26px}
+.public-finance-debt .public-finance-table th{width:60%}
+.public-finance-debt td{white-space:normal}
+@media(max-width:700px){.public-finance-debt-unit{display:block;font-size:.85em}}

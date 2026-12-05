@@ -89,7 +89,7 @@
         'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction',
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
         'exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
-        'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange']) {
+        'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue']) {
         if(Number.isFinite(row[key]))saved[key]=row[key];
       }
       // Backfill only differences supported by accounts retained in older saves.
@@ -101,7 +101,7 @@
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 4;
+    model.overviewHistoryVersion = 5;
   }
 
   function ensure(Q) {
@@ -129,7 +129,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===4 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===5 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }
