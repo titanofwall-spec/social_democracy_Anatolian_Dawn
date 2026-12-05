@@ -1967,7 +1967,7 @@ body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-
 #leader-tooltip-layer.character-tooltip{transform:scale(1.05)}
 
 /* Character portraits keep their proportions beside the biography. */
-#leader-tooltip-layer.character-tooltip>.character-tooltip-panel{display:grid!important;grid-template-columns:minmax(0,min(var(--character-portrait-width),32%)) minmax(0,1fr);align-items:start;gap:12px;box-sizing:border-box!important;width:min(540px,calc((100vw - 16px)/1.05))!important;max-width:none!important;padding:12px!important;text-align:left!important}
+#leader-tooltip-layer.character-tooltip>.character-tooltip-panel{display:grid!important;grid-template-columns:minmax(0,min(var(--character-portrait-width),32%)) minmax(0,1fr);align-items:start;gap:12px;box-sizing:border-box!important;width:min(270px,calc((100vw - 16px)/1.05))!important;max-width:none!important;padding:12px!important;text-align:left!important}
 #leader-tooltip-layer.character-tooltip .character-tooltip-panel>img{display:block;width:100%;max-width:100%;height:auto;margin:0;box-sizing:border-box}
 #leader-tooltip-layer.character-tooltip .character-tooltip-description{min-width:0;overflow-wrap:break-word}
 #leader-tooltip-layer.character-tooltip>.character-tooltip-no-photo{grid-template-columns:minmax(0,1fr)}
