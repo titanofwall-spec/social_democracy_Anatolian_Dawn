@@ -38724,7 +38724,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<span class=\"wide_tooltip-wrap\" tabindex=\"0\" style=\"color: #701616;\">"
+                "content": "<span class=\"wide_tooltip-wrap faction-tooltip\" tabindex=\"0\" style=\"color: #701616;\">"
               },
               {
                 "type": "conditional",
@@ -38776,7 +38776,7 @@
                   "",
                   {
                     "type": "magic",
-                    "content": "<span class=\"wide_tooltip-wrap\" tabindex=\"0\" style=\"color: #b31f3b;\">Third Worldists<span class=\"wide_tooltip-tip\">Organized around Yılmaz Alpaslan and his Democratic Left Cadre, the Third Worldists seek to renew the party’s leadership and bring its organizational practices into conformity with its democratic left principles. Critical of the growing influence of business circles within the party and what they perceive as a drift to the Right, they advocate for the formation of a new central administration capable of carrying out CHP’s program of social and economic transformation.</span></span>"
+                    "content": "<span class=\"wide_tooltip-wrap faction-tooltip\" tabindex=\"0\" style=\"color: #b31f3b;\">Third Worldists<span class=\"wide_tooltip-tip\">Organized around Yılmaz Alpaslan and his Democratic Left Cadre, the Third Worldists seek to renew the party’s leadership and bring its organizational practices into conformity with its democratic left principles. Critical of the growing influence of business circles within the party and what they perceive as a drift to the Right, they advocate for the formation of a new central administration capable of carrying out CHP’s program of social and economic transformation.</span></span>"
                   },
                   " strength: ",
                   {
@@ -38800,7 +38800,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<span class=\"wide_tooltip-wrap\" tabindex=\"0\" style=\"color: #c76083;\">"
+                "content": "<span class=\"wide_tooltip-wrap faction-tooltip\" tabindex=\"0\" style=\"color: #c76083;\">"
               },
               {
                 "type": "conditional",
@@ -38848,7 +38848,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<span class=\"wide_tooltip-wrap\" tabindex=\"0\" style=\"color: #ac8bb3;\">"
+                "content": "<span class=\"wide_tooltip-wrap faction-tooltip\" tabindex=\"0\" style=\"color: #ac8bb3;\">"
               },
               {
                 "type": "conditional",
@@ -38928,7 +38928,7 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<span class=\"wide_tooltip-wrap\" tabindex=\"0\" style=\"color: var(--party-CGP-color);\">Right-wing Kemalists<span class=\"wide_tooltip-tip\">Drawing in part from the nationalist reformist currents that emerged within CHP following its defeat in 1950, the Right-wing Kemalists regard Kemalism as a national doctrine distinct from both Liberalism and Socialism. Emphasizing national unity, social solidarity, and the preservation of the Republican reforms; they oppose the introduction of class-based politics into the party. Though many departed alongside Turhan Feyzioğlu in 1967, remnants of this tendency remain within CHP.</span></span>"
+                "content": "<span class=\"wide_tooltip-wrap faction-tooltip\" tabindex=\"0\" style=\"color: var(--party-CGP-color);\">Right-wing Kemalists<span class=\"wide_tooltip-tip\">Drawing in part from the nationalist reformist currents that emerged within CHP following its defeat in 1950, the Right-wing Kemalists regard Kemalism as a national doctrine distinct from both Liberalism and Socialism. Emphasizing national unity, social solidarity, and the preservation of the Republican reforms; they oppose the introduction of class-based politics into the party. Though many departed alongside Turhan Feyzioğlu in 1967, remnants of this tendency remain within CHP.</span></span>"
               },
               " strength: ",
               {
