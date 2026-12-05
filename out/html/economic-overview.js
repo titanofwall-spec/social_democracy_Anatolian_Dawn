@@ -197,8 +197,8 @@ function productionDashboard(rows,year){
   {key:'government',symbol:'G',name:'Government expenditure',unit:' billion TL · 1971 prices',decimals:3},
   {key:'netExports',symbol:'NX',name:'Net exports',unit:' billion TL · 1971 prices',decimals:3,zeroLine:true}
  ];
- const equation='<div class="economic-gdp-equation" aria-label="Y equals C plus I plus G plus net exports"><div><strong>Y</strong><span>'+format(row?.realGdp,3)+'</span></div><b>=</b>'+components.map((m,i)=>(i?'<b>+</b>':'')+'<div><strong>'+m.symbol+'</strong><span>'+format(row?.[m.key],3)+'</span></div>').join('')+'</div>';
- const gdp='<div class="economic-group economic-group-wide economic-gdp"><h2 class="economic-group-title">GDP · Y = C + I + G + NX</h2><p class="economic-gdp-unit">Annualized billion TL · 1971 prices</p>'+equation+'<div class="economic-gdp-headline">'+card({key:'realGdp',name:'Real GDP',unit:' billion TL · 1971 prices',decimals:3},rows,year)+'</div><div class="economic-group-cards economic-gdp-components">'+components.map(m=>card({...m,name:m.symbol+' · '+m.name,chartWidth:300},rows,year,m.key==='netExports'?'<p class="economic-gdp-trade">Exports: '+format(row?.exports,3)+'<br>Imports: '+format(row?.imports,3)+'</p>':'')).join('')+'</div></div>';
+ const equation='<div class="economic-gdp-equation" aria-label="GDP equals household consumption plus investment plus government expenditure plus net exports"><div><strong>GDP</strong><span>'+format(row?.realGdp,3)+'</span></div><b>=</b>'+components.map((m,i)=>(i?'<b>+</b>':'')+'<div><strong>'+m.name+'</strong><span>'+format(row?.[m.key],3)+'</span></div>').join('')+'</div>';
+ const gdp='<div class="economic-group economic-group-wide economic-gdp"><h2 class="economic-group-title">GDP</h2><p class="economic-gdp-unit">Annualized billion TL · 1971 prices</p>'+equation+'<div class="economic-gdp-headline">'+card({key:'realGdp',name:'Real GDP',unit:' billion TL · 1971 prices',decimals:3},rows,year)+'</div><div class="economic-group-cards economic-gdp-components">'+components.map(m=>card({...m,name:m.symbol+' · '+m.name,chartWidth:300},rows,year,m.key==='netExports'?'<p class="economic-gdp-trade">Exports: '+format(row?.exports,3)+'<br>Imports: '+format(row?.imports,3)+'</p>':'')).join('')+'</div></div>';
  return groupedDashboard(productionGroups,rows,year).replace('</section>',gdp+'</section>');
 }
 function crisisNotices(rows){
@@ -224,7 +224,7 @@ function render(){
  };
 
 }
-function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
-function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
+function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.body.classList.remove('economic-overview-active');screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
+function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
 root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,centralBankHeads,centralBankHeadFor};
 })(globalThis);
