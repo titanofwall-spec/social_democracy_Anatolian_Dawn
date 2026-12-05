@@ -88,3 +88,39 @@
  .foreign-trade .economic-indicator:not(.economic-balance-card) svg{margin-top:auto}
 }
 .foreign-trade .economic-indicator:not(.economic-balance-card) svg text{font-size:10px}
+
+/* Economy groups share the same ledger headings, restrained borders and black type. */
+.economic-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.economic-tabs .tab_button{min-width:0;min-height:52px;padding:9px 6px;font-size:.85em;white-space:normal;line-height:1.35}
+.economic-group-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;align-items:start}
+.economic-group{min-width:0}
+.economic-group-title{margin:0 0 18px;padding-bottom:12px;border-bottom:4px double var(--border-color);font-size:1.3em}
+.economic-group-wide{grid-column:1/-1}
+.economic-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-items:start}
+.economic-group-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.economic-group-cards .economic-indicator,.foreign-debt>.economic-indicator{padding:0;border:0;background:transparent;text-align:left;grid-column:auto}
+.economic-group-cards h2,.foreign-debt .economic-indicator h2,.finance-government h2{font-size:.9em;min-height:2.5em}
+.economic-group-cards .economic-value,.foreign-debt .economic-value,.finance-government .economic-value{font-size:1.65em;min-height:68px}
+.economic-group-cards .economic-unit,.foreign-debt .economic-unit,.finance-government .economic-unit{font-size:.43em}
+.economic-group-cards svg{margin:8px 0 0}
+.economic-group-cards svg text{font-size:12px}
+.economic-sector-bar{display:flex;width:100%;height:32px;margin:6px 0 24px;border:1px solid var(--border-color);box-sizing:border-box;overflow:hidden}
+.economic-sector-bar span+span{border-left:2px solid var(--content-bg-color)}
+.economic-sector-0{background:#424242}.economic-sector-1{background:#777}.economic-sector-2{background:#aaa}.economic-sector-3{background:#d5d5d5}
+.economic-sector-key{display:inline-block;width:11px;height:11px;margin-right:10px;border:1px solid #555;vertical-align:middle}
+.economic-sector-table{font-size:1em}
+.economic-sector-table td{font-size:1.15em}
+.foreign-import-supply .economic-indicator:first-child{grid-column:1/-1}
+.foreign-import-supply .economic-indicator:first-child svg{max-height:170px}
+.foreign-debt-ledger{margin-top:20px}
+.foreign-debt-ledger th{width:65%}
+.foreign-debt>.economic-indicator svg{max-height:190px;margin:8px 0 0}
+.finance-government{border-top:4px double var(--border-color);padding-top:14px}
+.finance-government svg{max-height:160px;margin:8px 0 0}
+.finance-external .finance-bank-logo img{max-width:300px;max-height:300px}
+@media(max-width:1100px){.economic-group-dashboard{grid-template-columns:minmax(0,1fr)}.economic-group-wide{grid-column:auto}}
+@media(max-width:700px){.economic-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.economic-tabs .tab_button{grid-column:span 2}.economic-tabs .tab_button:nth-last-child(-n+2){grid-column:span 3}.economic-group-three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.economic-group-cards{grid-template-columns:minmax(0,1fr)}.economic-group-cards h2,.foreign-debt .economic-indicator h2,.finance-government h2{min-height:0}.economic-group-cards .economic-value,.foreign-debt .economic-value,.finance-government .economic-value{min-height:0}.economic-group-cards svg text{font-size:14px}}
+
+@media(min-width:1101px){.foreign-import-supply .economic-group-cards{flex:1;align-items:stretch;grid-template-rows:auto 1fr}.foreign-import-supply .economic-indicator{display:flex;flex-direction:column}.foreign-import-supply .economic-indicator:not(:first-child) svg{margin-top:auto}}
+.foreign-import-supply .economic-indicator:not(:first-child) svg text{font-size:10px}

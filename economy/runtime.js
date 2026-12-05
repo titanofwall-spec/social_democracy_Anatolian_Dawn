@@ -89,9 +89,14 @@
         'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction',
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
         'exportsUsd','exchangeRate','importCover','exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
-        'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue']) {
+        'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue',
+        'realGdp','government','agriculturalProduction','industrialProduction','realizedInvestmentRate','domesticSavings',
+        'consumption','consumptionGrowth','centralBankRate','lendingRate','realLendingRate','moneySupply','moneyGrowth',
+        'nominalCredit','realCredit','shortage','oilPrice','oilPaid','fxStress','principalDue','serviceDue','unpaidService']) {
         if(Number.isFinite(row[key]))saved[key]=row[key];
       }
+      if(row.sectorOutput)saved.sectorOutput={...row.sectorOutput};
+      if(row.debt)saved.debt={...row.debt};
       // Backfill only differences supported by accounts retained in older saves.
       if(!Number.isFinite(saved.cashTradeBalance)&&Number.isFinite(row.exportCash)&&Number.isFinite(row.importsUsd))saved.cashTradeBalance=row.exportCash-row.importsUsd;
       if(!Number.isFinite(saved.reserveChange)&&Number.isFinite(row.reserves)){
@@ -101,7 +106,7 @@
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 7;
+    model.overviewHistoryVersion = 8;
   }
 
   function ensure(Q) {
@@ -129,7 +134,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===7 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===8 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }

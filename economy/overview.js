@@ -49,7 +49,44 @@ const foreignCurrencyMetrics=[
  {key:'reserves',name:'Foreign currency reserves',unit:' billion USD',scale:.001,decimals:3},
  {key:'importCover',name:'Import cover',unit:' months',decimals:2}
 ];
-const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics},foreign:{title:'Foreign',metrics:[...foreignTradeMetrics,...foreignCurrencyMetrics]}};
+const governmentMetric={key:'government',name:'Government consumption',unit:' billion TL · 1971 prices',decimals:3};
+const importSupplyMetrics=[
+ {key:'shortage',name:'Import shortage index',unit:'%',scale:100,decimals:1},
+ {key:'oilPrice',name:'Oil price',unit:' USD/barrel',decimals:2,chartWidth:300},
+ {key:'oilPaid',name:'Oil import payments',unit:' million USD/month',decimals:3,chartWidth:300}
+];
+const productionGroups=[
+ {title:'Production',metrics:[
+  {key:'agriculturalProduction',name:'Agricultural output',unit:' index · Dec 1971 = 100',scale:100,decimals:1},
+  {key:'industrialProduction',name:'Industrial output',unit:' index · Dec 1971 = 100',scale:100,decimals:1}
+ ]},
+ {title:'Economic Structure',sectors:true},
+ {title:'Investment & Savings',metrics:[
+  {key:'realizedInvestmentRate',name:'Investment / GDP',unit:'%',decimals:1},
+  {key:'domesticSavings',name:'Domestic savings',unit:' billion TL · 1971 prices',decimals:3}
+ ]},
+ {title:'Consumption',metrics:[
+  {key:'consumption',name:'Household consumption',unit:' billion TL · 1971 prices',decimals:3},
+  {key:'consumptionGrowth',name:'Consumption growth',unit:'% per year',decimals:1}
+ ]}
+];
+const bankingGroups=[
+ {title:'Interest Rates',wide:true,metrics:[
+  {key:'centralBankRate',name:'Central bank rate',unit:'%',decimals:1},
+  {key:'lendingRate',name:'Lending rate',unit:'%',decimals:1},
+  {key:'realLendingRate',name:'Real lending rate',unit:'%',decimals:1}
+ ]},
+ {title:'Money Supply',metrics:[
+  {key:'moneySupply',name:'Money supply',unit:' billion TL',decimals:3},
+  {key:'moneyGrowth',name:'Money supply growth',unit:'% year-on-year',decimals:1}
+ ]},
+ {title:'Credit',metrics:[
+  {key:'nominalCredit',name:'Nominal bank credit',unit:' billion TL',decimals:3},
+  {key:'realCredit',name:'Real bank credit',unit:' billion TL · 1971 prices',decimals:3}
+ ]}
+];
+const sectors=[{key:'agri',name:'Agriculture'},{key:'industry',name:'Industry'},{key:'construction',name:'Construction'},{key:'services_tax',name:'Services & taxes'}];
+const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics},foreign:{title:'Foreign',metrics:[...foreignTradeMetrics,...foreignCurrencyMetrics]},production:{title:'Production & Investment'},banking:{title:'Money & Banking'}};
 const valueOf=(metric,row)=>Number.isFinite(row?.[metric.key])?row[metric.key]*(metric.scale??1):undefined;
 const decimalsOf=metric=>metric.decimals??(metric.unit==='%'?1:0);
 const format=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -62,7 +99,7 @@ function records(Q){
  const model=Q.macro_model;if(!model)return [];
  const rows=new Map();for(const r of [...(model.overviewHistory||[]),...(model.history||[])])if(Number.isInteger(r.month)){
   const population=root.AnatolianEconomyBaseline.settings.population0*Math.pow(1+root.AnatolianEconomyBaseline.settings.populationGrowth/100,(r.month+1)/12);
-  rows.set(r.month,{...rows.get(r.month),...r,budgetBalanceRatio:Number.isFinite(r.fiscalBalance)&&r.nominalGdp>0?12*r.fiscalBalance/r.nominalGdp:Number.isFinite(r.publicDeficitRatio)&&r.fiscalBalance<=0?-r.publicDeficitRatio:undefined,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
+  rows.set(r.month,{...rows.get(r.month),...r,arrears:r.debt?.A??r.arrears,budgetBalanceRatio:Number.isFinite(r.fiscalBalance)&&r.nominalGdp>0?12*r.fiscalBalance/r.nominalGdp:Number.isFinite(r.publicDeficitRatio)&&r.fiscalBalance<=0?-r.publicDeficitRatio:undefined,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
  }
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
  return [...rows.values()].filter(r=>r.month<=through).sort((a,b)=>a.month-b.month);
@@ -74,7 +111,7 @@ function chart(rows,metric,year){
  const width=metric.chartWidth||520;
  const x=m=>56+(m%12)*(width-80)/11,y=v=>164-(v-lo)/(hi-lo)*132;
  let grid='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3,yy=y(v);grid+='<line x1="56" x2="'+(width-24)+'" y1="'+yy+'" y2="'+yy+'" class="economic-gridline"/><text x="48" y="'+(yy+4)+'" text-anchor="end">'+format(v,decimals)+'</text>';}
- if(metric.zeroLine)grid+='<line x1="56" x2="496" y1="'+y(0)+'" y2="'+y(0)+'" class="economic-zero-line"/>';
+ if(metric.zeroLine)grid+='<line x1="56" x2="'+(width-24)+'" y1="'+y(0)+'" y2="'+y(0)+'" class="economic-zero-line"/>';
  for(let i=0;i<12;i++)grid+='<text x="'+x(i)+'" y="187" text-anchor="middle">'+months[i]+'</text>';
  let lines='',segment=[];for(const p of points){if(segment.length&&p.month!==segment.at(-1).month+1){lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';segment=[];}segment.push(p);}if(segment.length)lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';
  const dots=points.map(p=>'<circle '+(metric.zeroLine?'data-balance="'+(p[key]<0?'deficit':p[key]>0?'surplus':'balanced')+'" ':'')+'cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+year+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
@@ -82,7 +119,7 @@ function chart(rows,metric,year){
 }
 function card(metric,rows,year,detail=''){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
- return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+detail+chart(rows,metric,year)+'</article>';
+ return '<article data-metric="'+metric.key+'" class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+detail+chart(rows,metric,year)+'</article>';
 }
 function financeTables(rows){
  const row=rows.at(-1);
@@ -101,18 +138,34 @@ function paymentTable(rows){
 }
 function debtTable(rows){
  const row=rows.at(-1);
- const debt=Number.isFinite(row?.totalDebt)?format(row.totalDebt/1000,3)+'<span class="public-finance-debt-unit"> billion USD</span>':'—';
- const interest=Number.isFinite(row?.interestDue)?signedAmount(row.interestDue,-1)+'<span class="public-finance-debt-unit"> million USD/month</span>':'—';
- return '<article class="public-finance-debt" aria-label="External debt"><table class="public-finance-table"><caption>External Debt</caption><tbody><tr data-debt-key="totalDebt"><th scope="row">Total external debt</th><td>'+debt+'</td></tr><tr data-debt-key="interestDue"><th scope="row">Monthly interest burden</th><td>'+interest+'</td></tr></tbody></table></article>';
+ const items=[
+  {key:'interestDue',name:'Interest due'},
+  {key:'principalDue',name:'Principal due'},
+  {key:'serviceDue',name:'Total debt service due',subtotal:true},
+  {key:'interestPaid',name:'Interest paid'},
+  {key:'principalPaid',name:'Principal repaid'},
+  {key:'unpaidService',name:'Unpaid debt service'},
+  {key:'arrears',name:'Accumulated arrears'}
+ ];
+ return '<table class="public-finance-table foreign-debt-ledger"><caption>Debt payments<span class="finance-caption-unit">Million USD · monthly flows; arrears are outstanding stock</span></caption><tbody>'+items.map(item=>'<tr data-debt-key="'+item.key+'"'+(item.subtotal?' class="public-finance-subtotal"':'')+'><th scope="row">'+item.name+'</th><td>'+format(row?.[item.key],3)+'</td></tr>').join('')+'</tbody></table>';
 }
 function financeDashboard(rows,year){
  const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year).replace('<svg ','<svg preserveAspectRatio="none" ')).join('');
- return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+debtTable(rows)+'<div class="finance-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div></div><div class="finance-funding">'+funding+'</div></section>';
+ return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+'<div class="finance-government">'+card(governmentMetric,rows,year)+'</div><div class="finance-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div></div><div class="finance-funding">'+funding+'</div></section>';
 }
 function foreignDashboard(rows,year){
  const row=rows.at(-1);
- const change='<p class="foreign-reserve-change">Change in foreign reserves: <strong>'+signedAmount(row?.reserveChange)+'</strong><span> million USD/month</span></p>';
- return '<section class="foreign-dashboard" aria-label="Foreign economy"><div class="foreign-group foreign-trade"><h2 class="foreign-group-title">Foreign Trade</h2><div class="foreign-indicators">'+foreignTradeMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group foreign-currency"><h2 class="foreign-group-title">Foreign Currency</h2><div class="foreign-indicators">'+foreignCurrencyMetrics.map(m=>card(m,rows,year,m.key==='reserves'?change:'')).join('')+'</div></div></section>';
+ const change='<p class="foreign-reserve-change">Change in foreign reserves: <strong>'+signedAmount(row?.reserveChange)+'</strong><span> million USD/month</span></p><p class="foreign-reserve-change">Foreign currency stress: <strong>'+format(Number.isFinite(row?.fxStress)?100*row.fxStress:undefined,1)+'%</strong></p>';
+ return '<section class="foreign-dashboard" aria-label="Foreign economy"><div class="foreign-group foreign-trade"><h2 class="foreign-group-title">Foreign Trade</h2><div class="foreign-indicators">'+foreignTradeMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group foreign-currency"><h2 class="foreign-group-title">Foreign Currency</h2><div class="foreign-indicators">'+foreignCurrencyMetrics.map(m=>card(m,rows,year,m.key==='reserves'?change:'')).join('')+'</div></div><div class="foreign-group foreign-import-supply"><h2 class="foreign-group-title">Import Supply</h2><div class="economic-group-cards">'+importSupplyMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group foreign-debt"><h2 class="foreign-group-title">External Debt</h2>'+card({key:'totalDebt',name:'Total external debt',unit:' billion USD',scale:.001,decimals:3},rows,year)+debtTable(rows)+'</div></section>';
+}
+function sectorTable(rows){
+ const row=rows.at(-1),valid=Number.isFinite(row?.realGdp)&&row.realGdp>0;
+ const share=key=>valid&&Number.isFinite(row.sectorOutput?.[key])?100*row.sectorOutput[key]/row.realGdp:undefined;
+ const bar=sectors.every(item=>Number.isFinite(share(item.key)))?'<div class="economic-sector-bar" role="img" aria-label="Sector shares of GDP">'+sectors.map((item,i)=>'<span class="economic-sector-'+i+'" style="width:'+share(item.key)+'%" title="'+item.name+': '+format(share(item.key),1)+'%"></span>').join('')+'</div>':'';
+ return bar+'<table class="public-finance-table economic-sector-table"><caption>Share of real GDP</caption><tbody>'+sectors.map((item,i)=>'<tr><th scope="row"><span class="economic-sector-key economic-sector-'+i+'"></span>'+item.name+'</th><td>'+format(share(item.key),1)+(Number.isFinite(share(item.key))?'%':'')+'</td></tr>').join('')+'</tbody></table>';
+}
+function groupedDashboard(groups,rows,year){
+ return '<section class="economic-group-dashboard">'+groups.map(group=>'<div class="economic-group'+(group.wide?' economic-group-wide':'')+'"><h2 class="economic-group-title">'+group.title+'</h2>'+(group.sectors?sectorTable(rows):'<div class="economic-group-cards'+(group.wide?' economic-group-three':'')+'">'+group.metrics.map(m=>card({...m,chartWidth:360},rows,year)).join('')+'</div>')+'</div>').join('')+'</section>';
 }
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
@@ -121,7 +174,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year):selectedSection==='production'?groupedDashboard(productionGroups,rows,year):selectedSection==='banking'?groupedDashboard(bankingGroups,rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
