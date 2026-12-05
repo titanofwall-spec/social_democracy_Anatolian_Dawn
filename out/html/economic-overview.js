@@ -142,6 +142,39 @@ function debtTable(rows){
  ];
  return '<table class="public-finance-table foreign-debt-ledger"><caption>Debt payments<span class="finance-caption-unit">Million USD · monthly flows; arrears are outstanding stock</span></caption><tbody>'+items.map(item=>'<tr data-debt-key="'+item.key+'"'+(item.subtotal?' class="public-finance-subtotal"':'')+'><th scope="row">'+item.name+'</th><td>'+format(row?.[item.key],3)+'</td></tr>').join('')+'</tbody></table>';
 }
+function overviewValue(metric,row){
+ const value=valueOf(metric,row),amount=metric.signed?signedAmount(value):format(value,decimalsOf(metric));
+ return amount+(Number.isFinite(value)?(metric.unit==='%'?'%':'<span class="overview-unit">'+metric.unit.trim()+'</span>'):'');
+}
+function overviewStat(metric,row){
+ return '<div class="overview-stat" data-metric="'+metric.key+'"><h3>'+metric.name+'</h3><strong>'+overviewValue(metric,row)+'</strong></div>';
+}
+function overviewDashboard(rows,year){
+ const row=rows.at(-1);
+ const topline=[{key:'realGdp',name:'Real GDP',unit:' billion TL · 1971 prices',decimals:3},metrics[3],metrics[2]];
+ const highlights=[
+  {title:'Public Finance',primary:{...publicFinanceMetrics[0],signed:true},details:[
+   {key:'fiscalRevenue',name:'Revenue',unit:' billion TL/month',decimals:3},
+   {key:'fiscalExpenditure',name:'Expenditure',unit:' billion TL/month',decimals:3},
+   {...publicFinanceMetrics[1],name:'Deficit / surplus (% of GDP)'}
+  ]},
+  {title:'Foreign',primary:foreignCurrencyMetrics[0],details:[
+   foreignCurrencyMetrics[1],
+   {...foreignTradeMetrics[0],signed:true},
+   {key:'totalDebt',name:'External debt',unit:' billion USD',scale:.001,decimals:3}
+  ]},
+  {title:'Production & Investment',primary:productionGroups[0].metrics[1],details:[
+   productionGroups[0].metrics[0],
+   {key:'investment',name:'Investment',unit:' billion TL · 1971 prices',decimals:3}
+  ]},
+  {title:'Money & Banking',primary:bankingGroups[0].metrics[0],details:[
+   bankingGroups[0].metrics[1],
+   bankingGroups[1].metrics[1],
+   bankingGroups[2].metrics[0]
+  ]}
+ ];
+ return '<section class="overview-dashboard" aria-label="Economic dashboard"><div class="overview-topline">'+topline.map(m=>overviewStat(m,row)).join('')+'</div><div class="overview-pulse"><div class="overview-growth">'+card(metrics[0],rows,year)+'</div><div class="overview-inflation">'+card(metrics[1],rows,year)+'</div></div><div class="overview-highlights">'+highlights.map((group,i)=>'<article class="overview-highlight" aria-labelledby="overview-highlight-'+i+'"><h2 id="overview-highlight-'+i+'">'+group.title+'</h2>'+overviewStat(group.primary,row)+'<dl>'+group.details.map(m=>'<div data-metric="'+m.key+'"><dt>'+m.name+'</dt><dd>'+overviewValue(m,row)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
+}
 function financeDashboard(rows,year){
  const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year)).join('');
  return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+'</div><div class="finance-government">'+card(governmentMetric,rows,year)+'</div><div class="finance-funding">'+funding+'</div></section>';
@@ -216,7 +249,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):overviewDashboard(rows,year))+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
  if(screen.isConnected)root.AnatolianScreens.refresh?.();
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;

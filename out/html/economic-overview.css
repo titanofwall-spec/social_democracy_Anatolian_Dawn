@@ -181,3 +181,31 @@
 .economic-gdp-equation strong{font-size:1em;line-height:1.35;align-self:center}
 #economic-overview-screen .economic-window{width:100%;zoom:var(--asset-view-scale,1)}
 @media(max-width:620px){.economic-gdp-equation{grid-template-columns:auto minmax(0,1fr);font-size:1em;gap:12px 14px}.economic-gdp-equation>div:first-child{grid-column:2}.economic-gdp-equation>div{display:flex;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:10px}.economic-gdp-equation strong{font-size:.9em}.economic-gdp-equation span{font-size:1em;white-space:nowrap}}
+
+.overview-topline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:22px;border-bottom:1px solid var(--border-color)}
+.overview-topline>.overview-stat+.overview-stat{border-left:1px solid var(--border-color);padding-left:24px}
+.overview-stat{min-width:0}
+.overview-stat h3{font-size:.85em;font-weight:normal;margin:0 0 8px;line-height:1.35}
+.overview-stat>strong{display:block;font-size:2em;line-height:1.15;font-variant-numeric:tabular-nums}
+.overview-unit{display:block;font-size:.4em;font-weight:normal;line-height:1.4;margin-top:5px}
+.overview-pulse{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:22px 0 24px}
+.overview-pulse>div{min-width:0}
+.overview-pulse .economic-indicator{border:0;padding:0;background:transparent}
+.overview-pulse h2{font-size:1em;margin-bottom:10px}
+.overview-growth .economic-value{font-size:3em}
+.overview-inflation .economic-value{font-size:2.6em}
+.overview-pulse svg{margin:10px 0 0}
+.overview-inflation{border-left:1px solid var(--border-color);padding-left:24px}
+.overview-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;border-top:4px double var(--border-color);padding-top:20px}
+.overview-highlight{min-width:0}
+.overview-highlight:nth-child(even){border-left:1px solid var(--border-color);padding-left:24px}
+.overview-highlight:nth-child(n+3){border-top:1px solid var(--border-color);padding-top:20px}
+.overview-highlight h2{font-size:1.15em;margin:0 0 16px}
+.overview-highlight .overview-stat>strong{font-size:2.2em}
+.overview-highlight dl{margin:18px 0 0;font-size:.85em;line-height:1.35}
+.overview-highlight dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px dotted var(--border-color)}
+.overview-highlight dt{margin:0}
+.overview-highlight dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.overview-highlight dd .overview-unit{font-size:.8em;margin-top:3px}
+@media(max-width:760px){.overview-pulse{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.overview-topline{gap:16px}.overview-topline>.overview-stat+.overview-stat{padding-left:16px}}
+@media(max-width:620px){.overview-topline,.overview-pulse,.overview-highlights{grid-template-columns:minmax(0,1fr)}.overview-topline>.overview-stat+.overview-stat{border-left:0;padding-left:0;border-top:1px solid var(--border-color);padding-top:16px}.overview-inflation,.overview-highlight:nth-child(even){border-left:0;padding-left:0}.overview-inflation,.overview-highlight+.overview-highlight{border-top:1px solid var(--border-color);padding-top:20px}.overview-highlight dl>div{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
