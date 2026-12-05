@@ -97,6 +97,7 @@
       }
       if(row.sectorOutput)saved.sectorOutput={...row.sectorOutput};
       if(row.debt)saved.debt={...row.debt};
+      if(Array.isArray(row.activeCrises))saved.activeCrises=[...row.activeCrises];
       // Backfill only differences supported by accounts retained in older saves.
       if(!Number.isFinite(saved.cashTradeBalance)&&Number.isFinite(row.exportCash)&&Number.isFinite(row.importsUsd))saved.cashTradeBalance=row.exportCash-row.importsUsd;
       if(!Number.isFinite(saved.reserveChange)&&Number.isFinite(row.reserves)){
@@ -106,7 +107,7 @@
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 8;
+    model.overviewHistoryVersion = 9;
   }
 
   function ensure(Q) {
@@ -134,7 +135,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===8 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===9 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }

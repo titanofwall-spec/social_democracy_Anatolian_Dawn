@@ -306,18 +306,123 @@
     worldGrowth:'worldGrowth',priceX:'exportPriceGrowth',priceM:'importPriceGrowth',priceOil:'oilPriceGrowth',foreignPrice:'foreignPriceGrowth',
     oilIntensity:'oilIntensityGrowth',epsEX:'exportFxElasticity',alphaEX:'exportCapacityElasticity',etaWorld:'worldElasticity',importScale:'importScale'
   });
+  // Dis_Soklar_Tek_Sefer_1972_1980.xlsx, Soklar!A2:F9.
+  // State multipliers are applied once to the reference path, never compounded monthly.
+  const externalShocks=freeze([
+    {
+        "month": 0,
+        "date": "1972-01",
+        "id": "agriculture-1972",
+        "name": "Agricultural shock",
+        "description": "Agricultural output is hit by a one-time supply shock.",
+        "kind": "agriculture",
+        "variable": "agshock",
+        "operation": "add_once",
+        "value": -2.4000000000000004
+    },
+    {
+        "month": 0,
+        "date": "1972-01",
+        "id": "food-materials",
+        "name": "Food & raw materials crisis",
+        "description": "Higher non-oil import prices raise the cost of food and raw materials.",
+        "kind": "trade",
+        "variable": "nonoil",
+        "operation": "multiply_state",
+        "value": 1.27484211518522
+    },
+    {
+        "month": 12,
+        "date": "1973-01",
+        "id": "agriculture-1973",
+        "name": "Agricultural crisis",
+        "description": "A severe one-time supply shock reduces agricultural output.",
+        "kind": "agriculture",
+        "variable": "agshock",
+        "operation": "add_once",
+        "value": -128.39999999999998
+    },
+    {
+        "month": 14,
+        "date": "1973-03",
+        "id": "bretton-woods",
+        "name": "Bretton Woods upheaval",
+        "description": "The international monetary upheaval changes export and foreign prices.",
+        "kind": "currency",
+        "variable": "pex",
+        "operation": "multiply_state",
+        "value": 1.2847953620744328
+    },
+    {
+        "month": 14,
+        "date": "1973-03",
+        "id": "bretton-woods",
+        "name": "Bretton Woods upheaval",
+        "description": "The international monetary upheaval changes export and foreign prices.",
+        "kind": "currency",
+        "variable": "extp",
+        "operation": "multiply_state",
+        "value": 1.055707418229805
+    },
+    {
+        "month": 21,
+        "date": "1973-10",
+        "id": "oil-1973",
+        "name": "First oil crisis",
+        "description": "Higher oil prices increase import costs and pressure foreign currency reserves.",
+        "kind": "oil",
+        "variable": "oilprice",
+        "operation": "multiply_state",
+        "value": 3.6921232463558504
+    },
+    {
+        "month": 24,
+        "date": "1974-01",
+        "id": "world-recession",
+        "name": "World recession",
+        "description": "Weaker world demand restricts Turkish export demand.",
+        "kind": "trade",
+        "variable": "worldIndex",
+        "operation": "multiply_state",
+        "value": 0.9415169066642257
+    },
+    {
+        "month": 93,
+        "date": "1979-10",
+        "id": "volcker",
+        "name": "Volcker shock",
+        "description": "Higher foreign borrowing rates increase external debt interest.",
+        "kind": "rates",
+        "variable": "rateScale",
+        "operation": "multiply_state",
+        "value": 1.2142898804316127
+    }
+]);
+  function externalShocksFor(month){
+    const state={agshock:0,nonoil:1,pex:1,extp:1,oilprice:1,worldIndex:1,rateScale:1};
+    for(const shock of externalShocks){
+      if(shock.operation==='multiply_state'&&month>=shock.month)state[shock.variable]*=shock.value;
+      else if(shock.operation==='add_once'&&month===shock.month)state[shock.variable]+=shock.value;
+    }
+    return state;
+  }
+  function externalCrisesFor(month){
+    const active=new Map();
+    for(const shock of externalShocks)if(shock.operation==='multiply_state'?month>=shock.month:month===shock.month)active.set(shock.id,shock);
+    return [...active.values()];
+  }
   function externalInputsFor(month){
     if(!Number.isInteger(month)||month<0||month>=monthlyRemittances.length)throw new RangeError('External inputs require a month in 1972–1981.');
-    const reference=externalReferences[month<12?0:1];
+    const reference=externalReferences[month<12?0:1],shocks=externalShocksFor(month);
     const parameters=Object.fromEntries(Object.entries(externalParameterFields).map(([column,key])=>[key,reference[column]]));
     parameters.maturities={L:reference.longMonths,S:reference.shortMonths,F:reference.imfMonths};
     // Scale annual rate references once, before conversion into monthly interest.
-    parameters.debtRates={L:reference.rateLong*reference.rateScale,S:reference.rateShort*reference.rateScale,
-      F:reference.rateIMF*reference.rateScale,A:reference.rateArrear*reference.rateScale};
-    return {parameters,inputs:{otherExternalFlow:reference.other_external,remittanceFlow:monthlyRemittances[month]}};
+    parameters.debtRates={L:reference.rateLong*reference.rateScale*shocks.rateScale,S:reference.rateShort*reference.rateScale*shocks.rateScale,
+      F:reference.rateIMF*reference.rateScale*shocks.rateScale,A:reference.rateArrear*reference.rateScale*shocks.rateScale};
+    return {parameters,shocks,inputs:{otherExternalFlow:reference.other_external,remittanceFlow:monthlyRemittances[month]}};
   }
   const baseline = Object.freeze({ initial, defaults, fiscalSources, importCoefficients, settings,
-    pregameHistory, settingsFor, createInitialHistory, externalInputsFor,
+    pregameHistory, settingsFor, createInitialHistory, externalInputsFor, externalShocks, externalShocksFor, externalCrisesFor,
     initialLendingRate: initial.lendingRate });
   if (typeof module !== 'undefined' && module.exports) module.exports = baseline;
   else root.AnatolianEconomyBaseline = baseline;

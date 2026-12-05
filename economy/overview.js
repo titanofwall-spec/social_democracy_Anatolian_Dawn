@@ -167,6 +167,14 @@ function sectorTable(rows){
 function groupedDashboard(groups,rows,year){
  return '<section class="economic-group-dashboard">'+groups.map(group=>'<div class="economic-group'+(group.wide?' economic-group-wide':'')+'"><h2 class="economic-group-title">'+group.title+'</h2>'+(group.sectors?sectorTable(rows):'<div class="economic-group-cards'+(group.wide?' economic-group-three':'')+'">'+group.metrics.map(m=>card({...m,chartWidth:360},rows,year)).join('')+'</div>')+'</div>').join('')+'</section>';
 }
+function crisisNotices(rows){
+ const row=rows.at(-1);if(!row)return '';
+ const baseline=root.AnatolianEconomyBaseline;
+ const active=baseline.externalCrisesFor(row.month).filter(shock=>!Array.isArray(row.activeCrises)||row.activeCrises.includes(shock.id));
+ if(!active.length)return '';
+ const icon=kind=>kind==='oil'?'<img src="img/petrol.jpg" alt="">':kind==='agriculture'?'<img class="economic-crisis-farm" src="img/coalition-rural.png" alt="">':kind==='currency'?'<span aria-hidden="true">$</span>':kind==='rates'?'<span aria-hidden="true">%</span>':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30"/></svg>';
+ return '<section class="economic-crises" aria-label="Active economic crises"><h2>Active economic crises</h2><div class="economic-crisis-list">'+active.map(shock=>'<article class="economic-crisis" data-crisis="'+shock.id+'"><div class="economic-crisis-icon">'+icon(shock.kind)+'</div><div><h3>'+shock.name+'</h3><p>'+shock.description+'</p><small>'+(shock.operation==='add_once'?'':'Since ')+months[shock.month%12]+' '+(1972+Math.floor(shock.month/12))+'</small></div></article>').join('')+'</div></section>';
+}
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
@@ -174,7 +182,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year):selectedSection==='production'?groupedDashboard(productionGroups,rows,year):selectedSection==='banking'?groupedDashboard(bankingGroups,rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year):selectedSection==='production'?groupedDashboard(productionGroups,rows,year):selectedSection==='banking'?groupedDashboard(bankingGroups,rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();

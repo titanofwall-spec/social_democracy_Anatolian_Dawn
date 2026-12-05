@@ -1,5 +1,5 @@
 /* SONNN.md equations 1–137. Calibration: SONNN_Son.xlsx, Tüm Başlangıç Değerleri.
- * Active ST values override archived scenarios. No historical shocks are imposed.
+ * Active ST values override archived scenarios; external shocks follow the supplied workbook.
  * API month 0 = January 1972; document t = month + 1. History ends at month-1.
  * Real flows: annualized billion 1971 TL. Money: billion nominal TL.
  * External stocks/flows: million USD, monthly. Rates: annual percent, except
@@ -90,8 +90,8 @@
   // 51–60. Real quantities and USD bills are separate. Oil is within IZ.
   function importDemand(desired, realExchangeRate, t, inputs, p) {
     positive('realExchangeRate', realExchangeRate);
-    const nonOil = grow(p.importPriceGrowth, t), oilNormal = p.oilPrice0 * grow(p.oilPriceGrowth, t);
-    const oilPrice = oilNormal * (1 + (inputs.oilShock ?? 0)); positive('oilPrice', oilPrice);
+    const nonOil = grow(p.importPriceGrowth, t) * (inputs.nonOilPriceScale ?? 1), oilNormal = p.oilPrice0 * grow(p.oilPriceGrowth, t);
+    const oilPrice = oilNormal * (inputs.oilPriceScale ?? 1) * (1 + (inputs.oilShock ?? 0)); positive('oilPrice', oilPrice);
     const demand = record(groups, () => 0), cells = {};
     const baseSpending = { C: p.initial.consumption, I: p.initial.investment, G: p.initial.government, EX: p.initial.exports };
     const baseIZ = sum(spending.map(j => p.importCoefficients[j].intermediate[0] * baseSpending[j]));
@@ -228,6 +228,7 @@
         debtRates: { ...outside.parameters.debtRates, ...parameters.debtRates },
         maturities: { ...outside.parameters.maturities, ...parameters.maturities } };
     }
+    const shocks = outside?.shocks ?? baseline.externalShocksFor(-1);
     const p = settingsFor(parameters), b = p.initial, t = month + 1, lag = n => history[history.length - n];
     const average = (key, first, last) => mean(Array.from({ length: last - first + 1 }, (_, i) => lag(first + i)[key]));
     const prev = lag(1), yearAgo = lag(12), twoYearsAgo = lag(24);
@@ -294,12 +295,12 @@
     const exchangeRate = (inputs.exchangeRate ?? prev.exchangeRate * Math.exp(p.fxRule * clip(p.fxSpeed * Math.max(0,
       Math.log(p.fxTarget / Math.max(1, prev.realExchangeRate))) + p.fxStressSpeed * prev.fxStress, 0, p.fxMaximum))) * (1 + (inputs.exchangeRateChange ?? 0));
     positive('exchangeRate', exchangeRate);
-    const foreignPrice = grow(p.foreignPriceGrowth, t);
+    const foreignPrice = grow(p.foreignPriceGrowth, t) * shocks.extp;
     const delayedExportAction = p.exportLag === 0 ? policies.exportCapacityAction : lag(p.exportLag).exportCapacityAction;
     const exportCapacityShare = clip(prev.exportCapacityShare + delayedExportAction + (inputs.exportCapacityPassive ?? 0) - (inputs.exportCapacityDecay ?? 0), 0, p.maxExportCapacityShare);
     const exportCapacity = exportCapacityShare * b.potentialGdp * Math.pow(potentialGdp / b.potentialGdp, p.exportCapacityElasticity);
-    const desiredExports = Math.min(exportCapacity, b.exports * Math.pow(grow(p.worldGrowth, t), p.worldElasticity) * Math.pow(prev.realExchangeRate / 100, p.exportFxElasticity) * (inputs.worldDemand ?? 1));
-    const exportPrice = b.exportPrice * grow(p.exportPriceGrowth, t);
+    const desiredExports = Math.min(exportCapacity, b.exports * Math.pow(grow(p.worldGrowth, t) * shocks.worldIndex, p.worldElasticity) * Math.pow(prev.realExchangeRate / 100, p.exportFxElasticity) * (inputs.worldDemand ?? 1));
+    const exportPrice = b.exportPrice * grow(p.exportPriceGrowth, t) * shocks.pex;
     const exportCollection = inputs.exportCollection ?? 1, remitCollection = inputs.remitCollection ?? 1;
     number('exportCollection', exportCollection, 0, 1); number('remitCollection', remitCollection, 0, 1);
     const exportCash = exportCollection * prev.exportsUsd;
@@ -309,7 +310,9 @@
     const remitGrowth = inputs.remittanceFlow === undefined ? legacyRemitGrowth : annualize(baseRemittances, prev.baseRemittances);
     const remittances = remitCollection * baseRemittances * (1 + (inputs.remittanceShock ?? 0)); number('remittances', remittances, 0);
     const desired = { C: desiredConsumption, I: desiredInvestment, G: desiredGovernment, EX: desiredExports };
-    const im = importDemand(desired, prev.realExchangeRate, t, inputs, p);
+    const im = importDemand(desired, prev.realExchangeRate, t, { ...inputs,
+      nonOilPriceScale:(inputs.nonOilPriceScale ?? 1)*shocks.nonoil,
+      oilPriceScale:(inputs.oilPriceScale ?? 1)*shocks.oilprice }, p);
     const fxIncome = sum(Array.from({ length: 12 }, (_, i) => lag(i + 1).exportCash + lag(i + 1).remittances));
     const external = calculateExternalDebt({ previous: prev, fxIncome, desiredImportsUsd: im.desiredImportsUsd, exportCash, remittances, exchangeRate, inputs, parameters: p });
     const weights = { ...p.allocationWeights, ...inputs.allocationWeights };
@@ -379,7 +382,7 @@
     // 103–106 and the sector/population satellite, without feedback to capacity.
     const penalty = Math.pow(Math.max(0, (averageSectorFx - 65) / 35), 2);
     const agriculturalProduction = prev.agriculturalProduction * Math.exp((0.025 * (yearAgo.cooperativization - twoYearsAgo.cooperativization) * (1 + 0.10 * (yearAgo.cooperativeBank - 1)) +
-      0.015 * (yearAgo.cooperativeBank - twoYearsAgo.cooperativeBank) + 0.035 * (yearAgo.koykentInvestment - twoYearsAgo.koykentInvestment) + 0.015 * (yearAgo.cooperativeUnions - twoYearsAgo.cooperativeUnions) - 0.015 * penalty + (inputs.agriculturalProductivity ?? 0) / 100) / 12);
+      0.015 * (yearAgo.cooperativeBank - twoYearsAgo.cooperativeBank) + 0.035 * (yearAgo.koykentInvestment - twoYearsAgo.koykentInvestment) + 0.015 * (yearAgo.cooperativeUnions - twoYearsAgo.cooperativeUnions) - 0.015 * penalty + ((inputs.agriculturalProductivity ?? 0) + shocks.agshock) / 100) / 12);
     const industrialProduction = prev.industrialProduction * Math.exp((0.060 * (1 + 0.04 * yearAgo.peoplesSectorIntegration) * (yearAgo.highTechPolicy - twoYearsAgo.highTechPolicy) +
       0.025 * (yearAgo.stateEnterpriseRestructuring - twoYearsAgo.stateEnterpriseRestructuring) - 0.050 * penalty) / 12);
     const agriculturalPriceFactor = Math.pow((moneySupply / (cpi * realGdp)) / (prev.moneySupply / (prev.cpi * prev.realGdp)), 0.35) *
@@ -388,7 +391,8 @@
     const sectorWeights = record(Object.keys(p.sectorShares), j => p.sectorShares[j] * grow(p.sectorGrowth[j], t)), weightSum = sum(Object.values(sectorWeights));
     const sectorOutput = record(Object.keys(sectorWeights), j => realGdp * sectorWeights[j] / weightSum), population = p.population0 * grow(p.populationGrowth, t);
     const exportsUsd = 1000 / 12 * exportPrice * exports, oilPaid = im.oilUsd * allocation.ratios.IZ * productionRatio;
-    const result = { month, t, modelVersion: 5, ...policies, savingsRate, fiscalContribution: f, averageSavings: average('savingsRate', 12, 23), averageUnemployment,
+    const result = { month, t, modelVersion: 5, externalShockState:shocks,
+      activeCrises:outside ? baseline.externalCrisesFor(month).map(shock=>shock.id) : [], ...policies, savingsRate, fiscalContribution: f, averageSavings: average('savingsRate', 12, 23), averageUnemployment,
       investmentEfficiency, effectiveInvestment, laborFactor, capacityGrowth, potentialGdp, creditDemand, creditCeiling, outputCeiling: creditCeiling,
       centralBankRate, lendingSpread, lendingRate, expectedInflation, realLendingRate, circulationPressure, publicDeficitRatio, deficit,
       ...publicFinance, fxLiquidity, moneySupply,
