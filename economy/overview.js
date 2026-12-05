@@ -29,15 +29,32 @@ const financeBreakdown={
   {key:'passiveGovernmentExpenditure',name:'Passive public-consumption costs / savings'}
  ]
 };
+const externalPayments=[
+ {key:'exportCash',name:'Export receipts',direction:1},
+ {key:'importsUsd',name:'Merchandise import payments',direction:-1},
+ {key:'cashTradeBalance',name:'Trade balance (cash)',direction:1,subtotal:true},
+ {key:'remittances',name:'Workers’ remittances',direction:1},
+ {key:'interestPaid',name:'External interest payments',direction:-1},
+ {key:'longLoan',name:'New long-term borrowing',direction:1},
+ {key:'shortLoan',name:'New short-term borrowing',direction:1},
+ {key:'shortRenewal',name:'Short-term loan renewals',direction:1},
+ {key:'principalPaid',name:'Principal repayments',direction:-1},
+ {key:'otherExternalFlow',name:'Other external flows',direction:1}
+];
 const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics}};
 const valueOf=(metric,row)=>Number.isFinite(row?.[metric.key])?row[metric.key]*(metric.scale??1):undefined;
 const decimalsOf=metric=>metric.decimals??(metric.unit==='%'?1:0);
 const format=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function signedAmount(value,direction=1){
+ if(!Number.isFinite(value))return '—';
+ const rounded=Number((value*direction).toFixed(3));
+ return (rounded>0?'+':rounded<0?'−':'')+format(Math.abs(rounded),3);
+}
 function records(Q){
  const model=Q.macro_model;if(!model)return [];
  const rows=new Map();for(const r of [...(model.overviewHistory||[]),...(model.history||[])])if(Number.isInteger(r.month)){
   const population=root.AnatolianEconomyBaseline.settings.population0*Math.pow(1+root.AnatolianEconomyBaseline.settings.populationGrowth/100,(r.month+1)/12);
-  rows.set(r.month,{...r,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
+  rows.set(r.month,{...rows.get(r.month),...r,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
  }
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
  return [...rows.values()].filter(r=>r.month<=through).sort((a,b)=>a.month-b.month);
@@ -60,11 +77,7 @@ function card(metric,rows,year){
 }
 function financeTables(rows){
  const row=rows.at(-1);
- const money=(value,direction=1)=>{
-  if(!Number.isFinite(value))return '—';
-  const rounded=Number((value*direction).toFixed(3));
-  return (rounded>0?'+':rounded<0?'−':'')+format(Math.abs(rounded),3);
- };
+ const money=signedAmount;
  const table=(kind,title,totalKey)=>{
   const direction=kind==='expenditure'?-1:1;
   return '<table class="public-finance-table"><caption>'+title+'</caption><tbody>'+financeBreakdown[kind].map(item=>'<tr data-finance-key="'+item.key+'"><th scope="row">'+item.name+'</th><td>'+money(row?.[item.key],direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-finance-key="'+totalKey+'"><th scope="row">Total '+kind+'</th><td>'+money(row?.[totalKey],direction)+'</td></tr></tfoot></table>';
@@ -73,6 +86,10 @@ function financeTables(rows){
  const floored=row&&financeBreakdown.expenditure.every(item=>Number.isFinite(row[item.key]))&&financeBreakdown.expenditure.reduce((sum,item)=>sum+row[item.key],0)<0;
  return '<section class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div><p class="public-finance-balance"><strong>Budget balance</strong><span data-finance-key="fiscalBalance">'+money(row?.fiscalBalance)+'</span></p>'+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</section>';
 }
+function paymentTable(rows){
+ const row=rows.at(-1);
+ return '<section class="public-finance-payments" aria-label="Balance of payments"><p class="public-finance-units">Million USD per month</p><table class="public-finance-table"><caption>Balance of payments</caption><tbody>'+externalPayments.map(item=>'<tr data-external-key="'+item.key+'"'+(item.subtotal?' class="public-finance-subtotal"':'')+'><th scope="row">'+item.name+'</th><td>'+signedAmount(row?.[item.key],item.direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-external-key="reserveChange"><th scope="row">Change in foreign reserves</th><td>'+signedAmount(row?.reserveChange)+'</td></tr></tfoot></table></section>';
+}
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
@@ -80,7 +97,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeTables(rows):'')+'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
+ screen.innerHTML='<section class="economic-window game-window" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeTables(rows)+paymentTable(rows):'')+'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div></section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
@@ -90,5 +107,5 @@ function render(){
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown};
+root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments};
 })(globalThis);

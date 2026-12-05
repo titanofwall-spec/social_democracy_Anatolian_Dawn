@@ -87,13 +87,21 @@
       for(const key of ['fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
         'directTax','indirectTax','importTax','otherRevenue','revenueAction',
         'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction',
-        'passiveFiscalExpenditure','passiveGovernmentExpenditure']) {
+        'passiveFiscalExpenditure','passiveGovernmentExpenditure',
+        'exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
+        'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange']) {
         if(Number.isFinite(row[key]))saved[key]=row[key];
+      }
+      // Backfill only differences supported by accounts retained in older saves.
+      if(!Number.isFinite(saved.cashTradeBalance)&&Number.isFinite(row.exportCash)&&Number.isFinite(row.importsUsd))saved.cashTradeBalance=row.exportCash-row.importsUsd;
+      if(!Number.isFinite(saved.reserveChange)&&Number.isFinite(row.reserves)){
+        const previous=model.history.find(r=>r.month===row.month-1);
+        if(Number.isFinite(previous?.reserves))saved.reserveChange=row.reserves-previous.reserves;
       }
       archive.set(row.month,saved);
     }
     model.overviewHistory = [...archive.values()].sort((a,b) => a.month-b.month);
-    model.overviewHistoryVersion = 3;
+    model.overviewHistoryVersion = 4;
   }
 
   function ensure(Q) {
@@ -121,7 +129,7 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
-    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===3 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
+    recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===4 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
   }

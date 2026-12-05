@@ -402,6 +402,7 @@
       exports, imports, netExports, absorption, realizedInvestmentRate: 100 * investment / realGdp, domesticSavings: realGdp - consumption - government,
       realGdp, realGdpGrowth, realGdpGrowth12, counterfactualGdp, counterfactualGrowth, counterfactualGrowth12, stableEmploymentGrowth,
       unemployment, counterfactualUnemployment, unmetDemand, smoothedUnmetDemand, importsUsd, reserves, importForecastGrowth,
+      cashTradeBalance:exportCash-importsUsd,reserveChange:reserves-prev.reserves,
       importForecast, importCover, coverStress, shortStress, fx, averageSectorFx, effectiveFx, fxSeverity, fxStress,
       moneyDemandTarget, moneyDemandLog, monetization, logGrowth, monetaryInflation, shortageTarget, shortage, shortagePriceShock,
       rawLogInflation, logInflation, unboundedInflationTrend, inflationTrend, importCostChange, fxPriceShock, cpi, inflation, nextExpectedInflation,

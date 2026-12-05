@@ -32,3 +32,6 @@
 .economic-zero-line{stroke:#000;stroke-width:1;stroke-dasharray:5 4;opacity:.6}
 .economic-series circle[data-balance="surplus"]{fill:#237a2c}
 .economic-series circle[data-balance="deficit"]{fill:#b6031d}
+
+.public-finance-payments{max-width:720px;margin:0 auto 26px}
+.public-finance-subtotal th,.public-finance-subtotal td{font-weight:bold;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
