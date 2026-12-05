@@ -74,3 +74,6 @@
 .foreign-reserve-change{margin:0 0 10px;font-size:.85em;line-height:1.5;text-indent:0}
 .foreign-currency .economic-value{min-height:0;margin-bottom:8px}
 .foreign-trade .economic-balance-card svg text,.foreign-currency svg text{font-size:13px}
+
+.foreign-trade .economic-indicator:not(.economic-balance-card) .economic-value{font-size:1.3em}
+.foreign-trade .economic-indicator:not(.economic-balance-card) .economic-unit{font-size:.55em}
