@@ -1361,10 +1361,20 @@ function getPartyIdeology(party, Q) {
   function hide(){if(frame)cancelAnimationFrame(frame);frame=0;pendingTarget=null;if(layer)layer.remove();layer=null;owner=null;box=null;}
   function show(target,x,y){
     var tip=target.querySelector('.mytooltiptext,.wide_tooltip-tip,.province-group-tip');if(!tip)return;
-    if(owner!==target){hide();owner=target;layer=document.createElement('div');layer.id='leader-tooltip-layer';layer.className='mytooltip wide_tooltip-wrap';layer.classList.toggle('party-tooltip',target.classList.contains('party-tooltip'));layer.classList.toggle('faction-tooltip',target.classList.contains('faction-tooltip'));layer.classList.toggle('character-tooltip',target.classList.contains('character-tooltip'));layer.setAttribute('role','tooltip');
+    var character=target.classList.contains('character-tooltip')||/^(Archbishop Makarios|Nikos Sampson|Deniz Gezmiş|Hikmet Kıvılcımlı|Henry Kissinger|Kamil Kırıkoğlu|Süleyman Demirel|Ferruh Bozbeyli|Turhan Feyzioğlu|Nihat Erim)/.test(tip.textContent.trim());
+    if(owner!==target){hide();owner=target;layer=document.createElement('div');layer.id='leader-tooltip-layer';layer.className='mytooltip wide_tooltip-wrap';layer.classList.toggle('party-tooltip',target.classList.contains('party-tooltip'));layer.classList.toggle('faction-tooltip',target.classList.contains('faction-tooltip'));layer.classList.toggle('character-tooltip',character);layer.setAttribute('role','tooltip');
       var clone=tip.cloneNode(true),computed=getComputedStyle(tip);
       ['box-sizing','width','max-width','padding','font-size','font-family','line-height','font-weight','background-color','color','border','border-radius','box-shadow','text-align'].forEach(function(k){clone.style.setProperty(k,computed.getPropertyValue(k));});
-      clone.style.cssText+=';position:static;display:block;visibility:visible;opacity:1;transform:none;margin:0;transition:none;';layer.appendChild(clone);document.body.appendChild(layer);box=layer.getBoundingClientRect();
+      clone.style.cssText+=';position:static;display:block;visibility:visible;opacity:1;transform:none;margin:0;transition:none;';
+      if(character){
+        var photo=clone.querySelector('img'),text=document.createElement('div');text.className='character-tooltip-description';
+        var originalPhoto=tip.querySelector('img'),portraitWidth=(originalPhoto?.getBoundingClientRect().width||108)*.85;
+        if(photo)photo.remove();while(clone.firstChild)text.appendChild(clone.firstChild);
+        clone.classList.add('character-tooltip-panel');clone.classList.toggle('character-tooltip-no-photo',!photo);
+        clone.style.setProperty('--character-portrait-width',portraitWidth+'px');
+        if(photo)clone.appendChild(photo);clone.appendChild(text);
+      }
+      layer.appendChild(clone);document.body.appendChild(layer);box=layer.getBoundingClientRect();
     }
     var left=Math.max(8,Math.min(innerWidth-box.width-8,x-box.width/2));var top=y-box.height-18;if(top<8)top=Math.min(innerHeight-box.height-8,y+18);
     layer.style.left=left+'px';layer.style.top=Math.max(8,top)+'px';
