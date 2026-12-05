@@ -212,10 +212,10 @@ function centralBankHeadFor(Q){
  return centralBankHeads.find(head=>head.start<=date&&head.end>=date)||null;
 }
 function centralBankHead(Q){
- const head=centralBankHeadFor(Q),name=head?.name||'Not specified';
+ const head=centralBankHeadFor(Q),name=head?.name||'Vacant';
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dateLabel=date=>{const [year,month,day]=date.split('-').map(Number);return day+' '+months[month-1]+' '+year;};
- const portrait=head?.portrait?'<img src="'+escape(head.portrait)+'" alt="'+escape(name)+'">':'<svg viewBox="0 0 100 130" role="img" aria-label="Portrait not yet provided"><circle cx="50" cy="38" r="23"/><path d="M12 125v-20c0-28 16-42 38-42s38 14 38 42v20Z"/></svg>';
+ const portrait=head?.portrait?'<img src="'+escape(head.portrait)+'" alt="'+escape(name)+'">':'<svg viewBox="0 0 100 130" role="img" aria-label="'+(head?'Portrait not yet provided':'Vacant position')+'"><circle cx="50" cy="38" r="23"/><path d="M12 125v-20c0-28 16-42 38-42s38 14 38 42v20Z"/></svg>';
  return '<figure class="economic-governor" data-governor="'+escape(head?.name||'')+'">'+portrait+'<figcaption><strong>Head of Central Bank</strong><span>'+escape(name)+'</span>'+(head?'<small>'+dateLabel(head.start)+' – '+dateLabel(head.end)+'</small>':'')+'</figcaption></figure>';
 }
 function bankingDashboard(rows,year,Q){
