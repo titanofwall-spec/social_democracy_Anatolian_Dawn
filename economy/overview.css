@@ -22,7 +22,7 @@
 .economic-series circle[data-balance="deficit"]{fill:#b6031d}
 
 .economic-finance-window .economic-heading{margin-bottom:22px;padding-bottom:16px}
-.public-finance-dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"balance balance" "accounts external" "funding government";gap:22px 28px;align-items:start}
+.public-finance-dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"balance balance" "accounts external" "outlook outlook";gap:22px 28px;align-items:start}
 .public-finance-dashboard>*{min-width:0}
 .finance-balance{grid-area:balance}
 .public-finance-dashboard .economic-indicator{padding:0;border:0;background:transparent}
@@ -54,8 +54,8 @@
 .public-finance-debt .public-finance-table th{width:55%}
 .public-finance-debt td{white-space:normal}
 .public-finance-debt-unit{display:block;font-size:.8em}
-@media(max-width:1000px){.public-finance-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"balance balance" "accounts accounts" "external external" "funding government"}.finance-balance svg{max-width:720px}.finance-external{border-left:0;padding-left:0}.public-finance-debt{border-top:4px double var(--border-color);padding-top:14px}}
-@media(max-width:620px){.public-finance-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"balance" "accounts" "external" "funding" "government";gap:22px}.public-finance-columns{grid-template-columns:minmax(0,1fr);gap:18px}.public-finance-payments{border-top:4px double var(--border-color);padding-top:14px}.public-finance-debt{border-left:0;padding-left:0}.public-finance-table{font-size:.85em}.finance-balance .economic-value{font-size:2.3em}.finance-funding{gap:18px}.finance-funding .economic-value{font-size:1.45em}}
+@media(max-width:1000px){.public-finance-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"balance balance" "accounts accounts" "external external" "outlook outlook"}.finance-balance svg{max-width:720px}.finance-external{border-left:0;padding-left:0}.public-finance-debt{border-top:4px double var(--border-color);padding-top:14px}}
+@media(max-width:620px){.public-finance-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"balance" "accounts" "external" "outlook";gap:22px}.public-finance-columns{grid-template-columns:minmax(0,1fr);gap:18px}.public-finance-payments{border-top:4px double var(--border-color);padding-top:14px}.public-finance-debt{border-left:0;padding-left:0}.public-finance-table{font-size:.85em}.finance-balance .economic-value{font-size:2.3em}.finance-funding{gap:18px}.finance-funding .economic-value{font-size:1.45em}}
 
 .foreign-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
 .foreign-group{min-width:0}
@@ -209,3 +209,60 @@
 .overview-highlight dd .overview-unit{font-size:.8em;margin-top:3px}
 @media(max-width:760px){.overview-pulse{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.overview-topline{gap:16px}.overview-topline>.overview-stat+.overview-stat{padding-left:16px}}
 @media(max-width:620px){.overview-topline,.overview-pulse,.overview-highlights{grid-template-columns:minmax(0,1fr)}.overview-topline>.overview-stat+.overview-stat{border-left:0;padding-left:0;border-top:1px solid var(--border-color);padding-top:16px}.overview-inflation,.overview-highlight:nth-child(even){border-left:0;padding-left:0}.overview-inflation,.overview-highlight+.overview-highlight{border-top:1px solid var(--border-color);padding-top:20px}.overview-highlight dl>div{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+
+/* Shared row tracks keep paired headings, values and plots aligned. */
+.finance-outlook{grid-area:outlook;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:28px;border-top:4px double var(--border-color);padding-top:16px}
+.finance-outlook .finance-funding,.finance-outlook .finance-government{display:contents}
+.finance-outlook .economic-indicator{display:grid;grid-template-rows:subgrid;grid-row:span 3;grid-column:auto;row-gap:0;padding:0;border:0;min-width:0}
+.finance-outlook svg{width:100%;height:auto;max-width:none;max-height:none;margin:12px 0 0;align-self:end}
+.finance-outlook svg text{font-size:14px}
+.foreign-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:0;min-width:0}
+.foreign-pair>.foreign-group-title{grid-column:span 2;margin-bottom:18px}
+.foreign-pair>.economic-indicator{display:grid;grid-template-rows:subgrid;row-gap:0;padding:0;border:0;margin:0 0 24px;background:transparent;min-width:0;text-align:left}
+.foreign-pair>.foreign-hero{grid-column:span 2;grid-row:span 4}
+.foreign-pair>.foreign-medium{grid-column:span 2;grid-row:span 3}
+.foreign-pair>.foreign-small{grid-column:span 1;grid-row:span 3}
+.foreign-pair>.foreign-cover{grid-column:span 2;grid-row:span 3}
+.foreign-pair svg{width:100%;height:auto;max-height:none;margin:12px 0 0;align-self:end}
+.foreign-pair svg text{font-size:13px}
+.foreign-pair .foreign-small svg text{font-size:10px}
+.foreign-card-notes p{font-size:.85em;line-height:1.4;margin:8px 0;text-indent:0}
+.foreign-payments{grid-column:span 2;grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0;margin-bottom:24px}
+.foreign-payments-unit{font-size:.75em;line-height:1.4;margin:0;text-indent:0}
+.foreign-payments .foreign-debt-ledger{margin-top:12px;align-self:end}
+.foreign-payments .foreign-debt-ledger caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.overview-pulse{grid-template-columns:repeat(2,minmax(0,1fr))}
+.overview-inflation{border-left:0;padding-left:0}
+#economic-overview-screen .economic-indicator h2,#economic-overview-screen .foreign-payments-title{font-size:1.15em;font-weight:700;line-height:1.3;min-height:0;margin:0 0 5px}
+#economic-overview-screen .economic-value{font-size:1.5em;line-height:1.1;min-height:0;margin:0}
+#economic-overview-screen .overview-pulse .economic-value,#economic-overview-screen .overview-stat>strong{font-size:1.65em}
+#economic-overview-screen .foreign-small .economic-value{font-size:1.15em}
+#economic-overview-screen .economic-value .economic-unit,#economic-overview-screen .overview-stat .overview-unit{font-size:.5em;margin-top:3px}
+#economic-overview-screen .overview-stat h3{font-size:1em;font-weight:700;margin:0 0 4px}
+.overview-highlight h2{font-size:1.25em;margin-bottom:10px}
+.overview-highlight dl{margin-top:10px;font-size:.95em}
+.overview-highlight dl>div{padding:5px 0;align-items:baseline;gap:8px}
+.overview-highlight dt{font-weight:700;line-height:1.3}
+.overview-highlight dd{font-size:.9em;line-height:1.3}
+.overview-highlight dd .overview-unit{display:inline;font-size:.85em;margin:0 0 0 4px}
+.economic-gdp-equation span{font-size:1em}
+@media(max-width:1100px) and (min-width:621px){
+ .foreign-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .foreign-pair-top>.foreign-trade-heading{grid-row:1}.foreign-pair-top>.foreign-trade-hero{grid-row:2/span 4}
+ .foreign-pair-top>.foreign-export{grid-row:6/span 3}.foreign-pair-top>.foreign-import{grid-row:6/span 3}
+ .foreign-pair-top>.foreign-currency-heading{grid-row:9}.foreign-pair-top>.foreign-reserve-hero{grid-row:10/span 4}.foreign-pair-top>.foreign-cover{grid-row:14/span 3}
+ .foreign-pair-bottom>.foreign-supply-heading{grid-row:1}.foreign-pair-bottom>.foreign-shortage{grid-row:2/span 3}
+ .foreign-pair-bottom>.foreign-oil-price{grid-row:5/span 3}.foreign-pair-bottom>.foreign-oil-payments{grid-row:5/span 3}
+ .foreign-pair-bottom>.foreign-debt-heading{grid-row:8}.foreign-pair-bottom>.foreign-total-debt{grid-row:9/span 3}.foreign-pair-bottom>.foreign-payments{grid-row:12/span 3}
+}
+@media(max-width:620px){
+ .finance-outlook{grid-template-columns:minmax(0,1fr)}.finance-outlook .economic-indicator+.economic-indicator{margin-top:24px}
+ .foreign-pair{display:flex;flex-direction:column;gap:18px}
+ .foreign-pair>.economic-indicator,.foreign-payments{display:block;margin:0}
+ .foreign-pair>.foreign-group-title{margin:0}
+ .foreign-trade-heading,.foreign-supply-heading{order:1}.foreign-trade-hero,.foreign-shortage{order:2}
+ .foreign-export,.foreign-oil-price{order:3}.foreign-import,.foreign-oil-payments{order:4}
+ .foreign-currency-heading,.foreign-debt-heading{order:5}.foreign-reserve-hero,.foreign-total-debt{order:6}.foreign-cover,.foreign-payments{order:7}
+ .foreign-card-notes:empty{display:none}.foreign-payments-unit{margin-bottom:12px}
+ .overview-inflation{border-top:1px solid var(--border-color);padding-top:20px}
+}
