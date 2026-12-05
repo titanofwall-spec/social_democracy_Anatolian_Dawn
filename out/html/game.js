@@ -878,9 +878,10 @@ function getPartyIdeology(party, Q) {
                 window.dendryUI.dendryEngine.state.qualities : null;
 
         const flag = AnatolianRules.partyFlag(searchString, reopened ?? !!Q?.socialist_left_formed);
+        const authoredText = Q?.president === searchString && baseTooltip.presidentExplanationText ? baseTooltip.presidentExplanationText : Q?.year >= 1978 && baseTooltip.laterExplanationText ? baseTooltip.laterExplanationText : baseTooltip.explanationText;
         const explanation = flag
-            ? baseTooltip.explanationText.replace(/<img\b[^>]*>/i, '<img src="' + flag + '">')
-            : baseTooltip.explanationText;
+            ? authoredText.replace(/<img\b[^>]*>/i, '<img src="' + flag + '">')
+            : authoredText;
         if (!Q) return explanation;
 
         if (searchString === 'TIP' || searchString === 'TİP') {
