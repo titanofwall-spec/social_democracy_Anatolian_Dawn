@@ -160,20 +160,33 @@ function sectorTable(rows){
 function groupedDashboard(groups,rows,year){
  return '<section class="economic-group-dashboard">'+groups.map(group=>'<div class="economic-group'+(group.wide?' economic-group-wide':'')+'"><h2 class="economic-group-title">'+group.title+'</h2>'+(group.sectors?sectorTable(rows):'<div class="economic-group-cards'+(group.wide?' economic-group-three':'')+'">'+group.metrics.map(m=>card({...m,chartWidth:360},rows,year)).join('')+'</div>')+'</div>').join('')+'</section>';
 }
-function financeMinister(Q){
- const raw=String(Q.finance_minister||'').trim();
- const portraits=[
-  {match:/baykal/i,name:'Deniz Baykal',image:'img/portraits/DenizBaykal.jpg'},
-  {match:/müezzinoğlu|muezzinoglu|muezzinoğlu/i,name:'Zeyyat Müezzinoğlu',image:'img/portraits/Muezzinoglu.jpg'}
- ];
- const person=portraits.find(p=>p.match.test(raw));
- const name=person?.name||raw||'Not appointed';
+const centralBankHeads=[
+ {name:'Memduh Güpgüpoğlu',start:'1972-07-25',end:'1975-01-09',portrait:null},
+ {name:'Cafer Tayyar Sadıklar',start:'1976-06-26',end:'1978-09-18',portrait:null},
+ {name:'İsmail Hakkı Aydınoğlu',start:'1978-10-21',end:'1981-01-10',portrait:null},
+ {name:'Osman Şıklar',start:'1981-01-12',end:'1984-01-04',portrait:null}
+];
+function centralBankHeadFor(Q){
+ const year=Number(Q.year),month=Number(Q.cyprus_mode?Q.cyprus_month||Q.month:Q.month);
+ if(!Number.isInteger(year)||!Number.isInteger(month)||month<1||month>12)return null;
+ // Normal turns begin on the first or sixteenth; Rubicon uses weekly turns.
+ // A supplied day takes precedence, including daily Cyprus play.
+ const explicitDay=Number(Q.cyprus_mode?Q.cyprus_day:Q.day);
+ const turnDay=Q.rubicon_mode?1+7*(Math.max(1,Math.min(4,Number(Q.rubicon_week)||1))-1):Number(Q.week)===2?16:1;
+ const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const day=Number.isInteger(explicitDay)&&explicitDay>=1&&explicitDay<=lastDay?explicitDay:turnDay;
+ const date=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+ return centralBankHeads.find(head=>head.start<=date&&head.end>=date)||null;
+}
+function centralBankHead(Q){
+ const head=centralBankHeadFor(Q),name=head?.name||'Not specified';
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const portrait=person?'<img src="'+person.image+'" alt="'+escape(person.name)+'">':'<svg viewBox="0 0 100 130" role="img" aria-label="Unnamed minister"><circle cx="50" cy="38" r="23"/><path d="M12 125v-20c0-28 16-42 38-42s38 14 38 42v20Z"/></svg>';
- return '<figure class="economic-minister" data-minister="'+escape(raw)+'">'+portrait+'<figcaption><strong>Minister of Finance</strong><span>'+escape(name)+'</span>'+(Q.finance_minister_party?'<small>'+escape(Q.finance_minister_party==='I'?'Independent':Q.finance_minister_party)+'</small>':'')+'</figcaption></figure>';
+ const dateLabel=date=>{const [year,month,day]=date.split('-').map(Number);return day+' '+months[month-1]+' '+year;};
+ const portrait=head?.portrait?'<img src="'+escape(head.portrait)+'" alt="'+escape(name)+'">':'<svg viewBox="0 0 100 130" role="img" aria-label="Portrait not yet provided"><circle cx="50" cy="38" r="23"/><path d="M12 125v-20c0-28 16-42 38-42s38 14 38 42v20Z"/></svg>';
+ return '<figure class="economic-governor" data-governor="'+escape(head?.name||'')+'">'+portrait+'<figcaption><strong>Head of Central Bank</strong><span>'+escape(name)+'</span>'+(head?'<small>'+dateLabel(head.start)+' – '+dateLabel(head.end)+'</small>':'')+'</figcaption></figure>';
 }
 function bankingDashboard(rows,year,Q){
- const media='<div class="economic-banking-media"><div class="banking-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div>'+financeMinister(Q)+'</div>';
+ const media='<div class="economic-banking-media"><div class="banking-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div>'+centralBankHead(Q)+'</div>';
  return groupedDashboard(bankingGroups,rows,year).replace('<div class="economic-group"><h2 class="economic-group-title">Money Supply</h2>',media+'<div class="economic-group"><h2 class="economic-group-title">Money Supply</h2>');
 }
 function productionDashboard(rows,year){
@@ -213,5 +226,5 @@ function render(){
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics};
+root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,centralBankHeads,centralBankHeadFor};
 })(globalThis);

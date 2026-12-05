@@ -141,11 +141,11 @@
 
 .economic-banking-media{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(28px,7vw,90px);padding:18px 0;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
 .banking-bank-logo img{display:block;width:210px;max-width:100%;height:auto}
-.economic-minister{margin:0;text-align:center;max-width:200px}
-.economic-minister>img,.economic-minister>svg{display:block;width:108px;height:138px;object-fit:cover;margin:0 auto 9px;filter:grayscale(1);border:1px solid var(--border-color)}
-.economic-minister>svg{fill:#777;background:var(--tab-bg-color)}
-.economic-minister figcaption{display:flex;flex-direction:column;gap:4px;font-size:.85em;line-height:1.3}
-.economic-minister small{font-size:.85em}
+.economic-governor{margin:0;text-align:center;max-width:200px}
+.economic-governor>img,.economic-governor>svg{display:block;width:108px;height:138px;object-fit:cover;margin:0 auto 9px;filter:grayscale(1);border:1px solid var(--border-color)}
+.economic-governor>svg{fill:#777;background:var(--tab-bg-color)}
+.economic-governor figcaption{display:flex;flex-direction:column;gap:4px;font-size:.85em;line-height:1.3}
+.economic-governor small{font-size:.85em}
 .economic-gdp-unit{margin:0 0 16px;font-size:.8em;text-indent:0}
 .economic-gdp-equation{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 22px;border-bottom:1px solid var(--border-color);font-variant-numeric:tabular-nums}
 .economic-gdp-equation>div{min-width:0;text-align:center;display:flex;flex-direction:column;gap:7px}
@@ -164,7 +164,7 @@
 .economic-gdp-components svg text{font-size:10px}
 .economic-gdp-trade{font-size:.72em;line-height:1.45;margin:0 0 10px;text-indent:0}
 @media(max-width:1000px){.economic-gdp-components{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.banking-bank-logo{width:45%}.banking-bank-logo img{width:100%;max-width:160px}.economic-minister{max-width:45%}.economic-minister>img,.economic-minister>svg{width:90px;height:115px}.economic-banking-media{gap:24px}.economic-gdp-equation{gap:4px;font-size:.72em}.economic-gdp-equation span{font-size:1em}.economic-gdp-headline .economic-indicator{display:block}.economic-gdp-headline .economic-value{margin:8px 0}.economic-gdp-headline svg{max-height:none}.economic-gdp-components{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.banking-bank-logo{width:45%}.banking-bank-logo img{width:100%;max-width:160px}.economic-governor{max-width:45%}.economic-governor>img,.economic-governor>svg{width:90px;height:115px}.economic-banking-media{gap:24px}.economic-gdp-equation{gap:4px;font-size:.72em}.economic-gdp-equation span{font-size:1em}.economic-gdp-headline .economic-indicator{display:block}.economic-gdp-headline .economic-value{margin:8px 0}.economic-gdp-headline svg{max-height:none}.economic-gdp-components{grid-template-columns:minmax(0,1fr)}}
 
 .finance-government{grid-area:government}
 .finance-balance .economic-balance-card{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:6px 24px}
