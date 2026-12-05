@@ -179,7 +179,5 @@
 .economic-gdp-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
 .economic-gdp-equation>div{display:grid;grid-template-rows:minmax(2.7em,auto) auto;gap:7px}
 .economic-gdp-equation strong{font-size:1em;line-height:1.35;align-self:center}
-#mid_panel>#economic-overview-screen.game-asset-view{width:calc(var(--asset-menu-width,100%) / 2);margin-left:calc(var(--asset-menu-left,0px) + var(--asset-menu-width,100%) / 4)}
-#economic-overview-screen .economic-window{width:100%;zoom:.5}
-body.economic-overview-active #mid_panel>header.ad-command-header #header-links.ad-command-links{width:calc(var(--asset-command-width,100%) / 2);margin-left:calc(var(--asset-command-left,0px) + var(--asset-command-width,100%) / 4)}
+#economic-overview-screen .economic-window{width:100%;zoom:var(--asset-view-scale,1)}
 @media(max-width:620px){.economic-gdp-equation{grid-template-columns:auto minmax(0,1fr);font-size:1em;gap:12px 14px}.economic-gdp-equation>div:first-child{grid-column:2}.economic-gdp-equation>div{display:flex;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:10px}.economic-gdp-equation strong{font-size:.9em}.economic-gdp-equation span{font-size:1em;white-space:nowrap}}

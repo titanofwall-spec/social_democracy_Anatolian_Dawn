@@ -217,6 +217,7 @@ function render(){
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
  screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
+ if(screen.isConnected)root.AnatolianScreens.refresh?.();
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();

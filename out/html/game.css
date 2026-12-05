@@ -1955,3 +1955,5 @@ body.game-asset-screen #mid_panel>header.ad-command-header #header-links.ad-comm
 
 /* Auxiliary full-screen views keep their return menu without the title ribbons. */
 body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-overview-active) #mid_panel>header.ad-command-header .ad-title-stack{display:none}
+
+#mid_panel>.game-asset-view .coalition-window{zoom:var(--asset-view-scale,1)}

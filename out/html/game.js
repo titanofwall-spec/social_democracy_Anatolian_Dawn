@@ -1,6 +1,11 @@
 // Auxiliary screens reuse their existing launchers and replace the game view.
 window.AnatolianScreens = (function() {
   var active = null;
+  var resizeFrame = 0;
+  function queueSize() {
+    if (!active || resizeFrame) return;
+    resizeFrame = window.requestAnimationFrame(function() { resizeFrame = 0; sizeToMenu(); });
+  }
   function sizeToMenu() {
     if (!active) return;
     var hidden = document.body.classList.contains('game-asset-screen');
@@ -13,19 +18,24 @@ window.AnatolianScreens = (function() {
     var right = Math.min(document.documentElement.clientWidth - 8,
       Math.max.apply(null, panels.map(function(rect) { return rect.right; })));
     if (hidden) document.body.classList.add('game-asset-screen');
-    active.element.style.setProperty('--asset-menu-width', Math.max(0, right - left) + 'px');
+    var width = Math.max(0, right - left) * active.scale;
+    left += (Math.max(0, right - left) - width) / 2;
+    active.element.style.setProperty('--asset-view-scale', active.scale);
+    active.element.style.setProperty('--asset-menu-width', width + 'px');
     active.element.style.setProperty('--asset-menu-left', (left - middle.left) + 'px');
     var header = active.menu.closest('header').getBoundingClientRect();
-    active.menu.style.setProperty('--asset-command-width', Math.max(0, right - left) + 'px');
+    active.menu.style.setProperty('--asset-command-width', width + 'px');
     active.menu.style.setProperty('--asset-command-left', (left - header.left) + 'px');
   }
-  window.addEventListener?.('resize', sizeToMenu);
+  window.addEventListener?.('resize', queueSize);
+  if (window.ResizeObserver) new ResizeObserver(queueSize).observe(document.documentElement);
   document.addEventListener('keydown', function(event) {
     if (active && event.key === 'Escape' && !document.querySelector('.province-detail-backdrop')) {
       event.preventDefault(); active.close();
     }
   });
   return {
+    refresh: queueSize,
     open: function(element, close) {
       if (active) active.close();
       var parent = element.parentNode, next = element.nextSibling;
@@ -35,11 +45,13 @@ window.AnatolianScreens = (function() {
       back.type = 'button'; back.className = 'asset-main-menu'; back.textContent = 'Main Menu';
       back.onclick = close; menu.appendChild(back);
       active = { element: element, close: close, parent: parent, next: next,
-        menu: menu, items: items, back: back, x: window.scrollX, y: window.scrollY };
+        menu: menu, items: items, back: back, x: window.scrollX, y: window.scrollY,
+        scale: ['economic-overview-screen', 'national-coalition-overlay'].includes(element.id) ? 0.625 : 1 };
       element.classList.add('game-asset-view');
       sizeToMenu();
       document.getElementById('mid_panel').appendChild(element);
       document.body.classList.add('game-asset-screen');
+      queueSize();
     },
     focus: function() { active?.back.focus({preventScroll:true}); },
     close: function(element) {
