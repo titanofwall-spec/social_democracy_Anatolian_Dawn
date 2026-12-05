@@ -96,23 +96,47 @@ function records(Q){
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
  return [...rows.values()].filter(r=>r.month<=through).sort((a,b)=>a.month-b.month);
 }
+let toneRows=[];
+const signedResults=new Set(['realGdpGrowth','realGdpGrowth12','consumptionGrowth','fiscalBalance','budgetBalanceRatio','cashTradeBalance','netExports','reserveChange']);
+const favorableDirection={realGdp:1,realGdpPerCapita:1,agriculturalProduction:1,industrialProduction:1,reserves:1,importCover:1,exportCash:1,investment:1,consumption:1,realCredit:1,
+ inflation:-1,unemployment:-1,fxStress:-1,shortage:-1,totalDebt:-1,arrears:-1,unpaidService:-1,interestDue:-1,serviceDue:-1,oilPrice:-1,lendingRate:-1};
+function resultTone(metric,row,previous){
+ const value=row?.[metric.key];if(!Number.isFinite(value))return 'neutral';
+ let score=value;
+ if(!signedResults.has(metric.key)){
+  const direction=favorableDirection[metric.key];previous=previous||toneRows.find(r=>r.month===row.month-1);
+  if(!direction||!Number.isFinite(previous?.[metric.key]))return 'neutral';
+  score=direction*(value-previous[metric.key]);
+ }
+ return Math.abs(score)<1e-9?'neutral':score>0?'positive':'negative';
+}
+function resultText(metric,row,text){return '<span class="economic-result" data-tone="'+resultTone(metric,row)+'">'+text+'</span>';}
 function chart(rows,metric,year){
  const key=metric.key,label=metric.name,decimals=decimalsOf(metric);
  const count=metric.months||12,through=rows.at(-1)?.month??0,start=metric.months?Math.max(0,through-count+1):(year-1972)*12;
  const points=rows.filter(r=>r.month>=start&&r.month<start+count&&Number.isFinite(r[key]));if(!points.length)return '<p class="economic-empty">No recorded figures for this year.</p>';
  const values=points.map(r=>valueOf(metric,r));let lo=Math.min(...values,...(metric.zeroLine?[0]:[])),hi=Math.max(...values,...(metric.zeroLine?[0]:[])),pad=Math.max((hi-lo)*.15,Math.abs(hi)*.03,.1);lo-=pad;hi+=pad;
- const width=metric.chartWidth||520;
- const x=m=>56+(m-start)*(width-80)/(count-1),y=v=>164-(v-lo)/(hi-lo)*132;
+ const width=metric.chartWidth||520,height=metric.chartHeight||202;
+ const x=m=>56+(m-start)*(width-80)/(count-1),y=v=>height-38-(v-lo)/(hi-lo)*(height-70);
  let grid='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3,yy=y(v);grid+='<line x1="56" x2="'+(width-24)+'" y1="'+yy+'" y2="'+yy+'" class="economic-gridline"/><text x="48" y="'+(yy+4)+'" text-anchor="end">'+format(v,decimals)+'</text>';}
  if(metric.zeroLine)grid+='<line x1="56" x2="'+(width-24)+'" y1="'+y(0)+'" y2="'+y(0)+'" class="economic-zero-line"/>';
- for(let i=0;i<count;i++){const m=start+i,crossYear=Math.floor(start/12)!==Math.floor((start+count-1)/12);grid+='<text x="'+x(m)+'" y="187" text-anchor="middle">'+months[m%12]+(crossYear?' '+String(1972+Math.floor(m/12)).slice(-2):'')+'</text>';}
- let lines='',segment=[];for(const p of points){if(segment.length&&p.month!==segment.at(-1).month+1){lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';segment=[];}segment.push(p);}if(segment.length)lines+='<polyline points="'+segment.map(p=>x(p.month)+','+y(valueOf(metric,p))).join(' ')+'"/>';
- const dots=points.map(p=>'<circle '+(metric.zeroLine?'data-balance="'+(p[key]<0?'deficit':p[key]>0?'surplus':'balanced')+'" ':'')+'cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+(1972+Math.floor(p.month/12))+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
- return '<svg viewBox="0 0 '+width+' 202" role="img" aria-label="'+label+(metric.months?' · latest six months':' by month in '+year)+'"><title>'+label+' · '+year+'</title>'+grid+'<g class="economic-series">'+lines+dots+'</g></svg>';
+ for(let i=0;i<count;i++){const m=start+i,crossYear=Math.floor(start/12)!==Math.floor((start+count-1)/12);grid+='<text x="'+x(m)+'" y="'+(height-15)+'" text-anchor="middle">'+months[m%12]+(crossYear?' '+String(1972+Math.floor(m/12)).slice(-2):'')+'</text>';}
+ let lines='';
+ const line=(x1,y1,x2,y2,tone)=>'<path class="economic-trend" data-tone="'+tone+'" d="M'+x1+','+y1+' L'+x2+','+y2+'"/>';
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i];if(q.month!==p.month+1)continue;
+  const pv=valueOf(metric,p),qv=valueOf(metric,q),px=x(p.month),qx=x(q.month);
+  if(signedResults.has(key)&&pv*qv<0){
+   const cross=px+(qx-px)*(-pv)/(qv-pv);
+   lines+=line(px,y(pv),cross,y(0),resultTone(metric,p))+line(cross,y(0),qx,y(qv),resultTone(metric,q));
+  }else lines+=line(px,y(pv),qx,y(qv),resultTone(metric,q,p));
+ }
+ const dots=points.map(p=>'<circle data-tone="'+resultTone(metric,p)+'" cx="'+x(p.month)+'" cy="'+y(valueOf(metric,p))+'" r="3"><title>'+months[p.month%12]+' '+(1972+Math.floor(p.month/12))+': '+format(valueOf(metric,p),decimals)+metric.unit+'</title></circle>').join('');
+ return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+label+(metric.months?' · latest six months':' by month in '+year)+'"><title>'+label+' · '+year+'</title>'+grid+'<g class="economic-series">'+lines+dots+'</g></svg>';
 }
 function card(metric,rows,year,detail=''){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
- return '<article data-metric="'+metric.key+'" class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+detail+chart(rows,metric,year)+'</article>';
+ return '<article data-metric="'+metric.key+'" class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+resultText(metric,row,format(value,decimalsOf(metric))+(Number.isFinite(value)&&metric.unit==='%'?'%':''))+(Number.isFinite(value)&&metric.unit!=='%'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':'')+'</div>'+detail+chart(rows,metric,year)+'</article>';
 }
 function financeTables(rows){
  const row=rows.at(-1);
@@ -144,7 +168,7 @@ function debtTable(rows){
 }
 function overviewValue(metric,row){
  const value=valueOf(metric,row),amount=metric.signed?signedAmount(value):format(value,decimalsOf(metric));
- return amount+(Number.isFinite(value)?(metric.unit==='%'?'%':'<span class="overview-unit">'+metric.unit.trim()+'</span>'):'');
+ return resultText(metric,row,amount+(Number.isFinite(value)&&metric.unit==='%'?'%':''))+(Number.isFinite(value)&&metric.unit!=='%'?'<span class="overview-unit">'+metric.unit.trim()+'</span>':'');
 }
 function overviewStat(metric,row){
  return '<div class="overview-stat" data-metric="'+metric.key+'"><h3>'+metric.name+'</h3><strong>'+overviewValue(metric,row)+'</strong></div>';
@@ -257,14 +281,37 @@ function crisisNotices(rows){
  return '<section class="economic-crises" aria-label="Active economic crises"><h2>Active economic crises</h2><div class="economic-crisis-list">'+active.map(shock=>'<article class="economic-crisis" data-crisis="'+shock.id+'"><div class="economic-crisis-icon">'+icon(shock.kind)+'</div><div><h3>'+shock.name+'</h3><p>'+shock.description+'</p><small>'+(shock.operation==='add_once'?'':'Since ')+months[shock.month%12]+' '+(1972+Math.floor(shock.month/12))+'</small></div></article>').join('')+'</div></section>';
 }
 let screen=null,priorFocus=null,selectedSection='overview';
+function fitDetailCharts(){
+ if(!screen?.isConnected||!['production','foreign'].includes(selectedSection))return;
+ const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q)return;
+ const all=records(Q),year=1972+Math.floor((all.at(-1)?.month||0)/12),rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
+ let specs=[];
+ if(selectedSection==='production'){
+  const groups=screen.querySelectorAll('.economic-group-dashboard>.economic-group');
+  if(groups.length>1)specs=productionGroups[0].metrics.map(metric=>({metric:{...metric,chartWidth:360},reference:groups[1],heading:groups[1].querySelector('h2')}));
+ }else specs=importSupplyMetrics.slice(1).map(metric=>({metric,reference:screen.querySelector('.foreign-payments table'),heading:screen.querySelector('.foreign-payments-title')}));
+ let changed=false;
+ for(const spec of specs){
+  const card=screen.querySelector('[data-metric="'+spec.metric.key+'"]'),svg=card?.querySelector('svg');if(!svg||!spec.reference||!spec.heading)continue;
+  const ownHeading=selectedSection==='production'?card.closest('.economic-group').querySelector('h2'):card.querySelector('h2');
+  const aligned=Math.abs(ownHeading.getBoundingClientRect().top-spec.heading.getBoundingClientRect().top)<2;
+  const box=svg.getBoundingClientRect(),width=spec.metric.chartWidth||520;
+  const height=aligned&&box.width>0?Math.max(202,(spec.reference.getBoundingClientRect().bottom-box.top)*width/box.width):202;
+  if(Math.abs(svg.viewBox.baseVal.height-height)>.5){svg.outerHTML=chart(rows,{...spec.metric,chartHeight:height},year);changed=true;}
+ }
+ if(changed){root.AnatolianScreens.refresh?.();root.requestAnimationFrame(fitDetailCharts);}
+}
+
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
- const all=records(Q),years=all.filter(r=>r.month>=0).map(r=>1972+Math.floor(r.month/12));
+ toneRows=records(Q);
+ const all=toneRows,years=all.filter(r=>r.month>=0).map(r=>1972+Math.floor(r.month/12));
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
  screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):overviewDashboard(rows,year))+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
  if(screen.isConnected)root.AnatolianScreens.refresh?.();
+ root.requestAnimationFrame(fitDetailCharts);
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
@@ -274,5 +321,6 @@ function render(){
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.body.classList.remove('economic-overview-active');screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
+root.addEventListener?.('resize',()=>root.requestAnimationFrame(()=>root.requestAnimationFrame(fitDetailCharts)));
 root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,centralBankHeads,centralBankHeadFor};
 })(globalThis);

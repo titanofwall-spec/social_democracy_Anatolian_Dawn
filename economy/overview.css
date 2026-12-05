@@ -7,7 +7,7 @@
 .economic-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .economic-indicator{min-width:0;padding:18px;border:1px solid var(--border-color);background:var(--content-bg-color)}
 .economic-indicator h2{margin:0 0 8px;font-size:1.15em;text-shadow:none}.economic-value{font-size:2.2em;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:bold}
-.economic-indicator svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible;font:inherit}.economic-indicator svg text{fill:#000;font-family:inherit;font-size:12px}.economic-gridline{stroke:var(--border-color);stroke-width:.5;opacity:.35}.economic-series{color:var(--text-color)}.economic-series polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.economic-series circle{fill:currentColor;stroke:var(--content-bg-color);stroke-width:1}
+.economic-indicator svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible;font:inherit}.economic-indicator svg text{fill:#000;font-family:inherit;font-size:12px}.economic-gridline{stroke:var(--border-color);stroke-width:.5;opacity:.35}.economic-series{color:var(--text-color)}.economic-series .economic-trend{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.economic-series circle{fill:currentColor;stroke:var(--content-bg-color);stroke-width:1}
 .economic-empty{padding:45px 0;text-align:center}
 @media(max-width:700px){.economic-window{padding:14px}.economic-heading{align-items:flex-start;flex-direction:column;gap:16px}.economic-indicators{grid-template-columns:1fr;gap:16px}.economic-heading h1{font-size:1.65em}.economic-indicator{padding:14px}.economic-value{font-size:2em}}
 
@@ -153,10 +153,10 @@
 .economic-gdp-equation span{font-size:1.15em}
 .economic-gdp-equation>b{font-size:1.4em}
 .economic-gdp-headline{padding:20px 0;border-bottom:1px solid var(--border-color);margin-bottom:22px}
-.economic-gdp-headline .economic-indicator{display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.7fr);gap:6px 20px;border:0;padding:0}
+.economic-gdp-headline .economic-indicator{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px;border:0;padding:0}
 .economic-gdp-headline h2{font-size:1em;grid-column:1;align-self:end;margin:0}
 .economic-gdp-headline .economic-value{grid-column:1;align-self:start;font-size:2.3em}
-.economic-gdp-headline svg{grid-column:2;grid-row:1/3;max-height:190px;margin:0}
+.economic-gdp-headline svg{grid-column:2;grid-row:1/3;justify-self:start;width:100%;max-width:680px;max-height:none;margin:0}
 .economic-gdp-components{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .economic-gdp-components .economic-indicator{display:flex;flex-direction:column}
 .economic-gdp-components .economic-balance-card{grid-column:auto;text-align:left}
@@ -167,10 +167,10 @@
 @media(max-width:620px){.banking-bank-logo{width:45%}.banking-bank-logo img{width:100%;max-width:160px}.economic-governor{max-width:45%}.economic-governor>img,.economic-governor>svg{width:90px;height:115px}.economic-banking-media{gap:24px}.economic-gdp-equation{gap:4px;font-size:.72em}.economic-gdp-equation span{font-size:1em}.economic-gdp-headline .economic-indicator{display:block}.economic-gdp-headline .economic-value{margin:8px 0}.economic-gdp-headline svg{max-height:none}.economic-gdp-components{grid-template-columns:minmax(0,1fr)}}
 
 .finance-government{grid-area:government}
-.finance-balance .economic-balance-card{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:6px 24px}
+.finance-balance .economic-balance-card{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
 .finance-balance h2{grid-column:1;align-self:end;margin:0}
 .finance-balance .economic-value{grid-column:1;align-self:start}
-.finance-balance svg{grid-column:2;grid-row:1/3;margin:0;max-height:225px}
+.finance-balance svg{grid-column:2;grid-row:1/3;justify-self:start;width:100%;max-width:680px;max-height:none;margin:0}
 .finance-government .economic-value{min-height:56px}
 .finance-government h2{min-height:1.5em;margin-bottom:8px}
 .finance-government svg{height:auto;width:100%;max-width:520px;max-height:none;margin:12px auto 0}
@@ -266,3 +266,19 @@
  .foreign-card-notes:empty{display:none}.foreign-payments-unit{margin-bottom:12px}
  .overview-inflation{border-top:1px solid var(--border-color);padding-top:20px}
 }
+
+#economic-overview-screen{--economic-positive:#237a2c;--economic-negative:#b6031d;--economic-neutral:#aa8500}
+#economic-overview-screen .economic-result[data-tone="positive"]{color:var(--economic-positive)}
+#economic-overview-screen .economic-result[data-tone="negative"]{color:var(--economic-negative)}
+#economic-overview-screen .economic-result[data-tone="neutral"]{color:var(--economic-neutral)}
+#economic-overview-screen .economic-trend[data-tone="positive"]{stroke:var(--economic-positive)}
+#economic-overview-screen .economic-trend[data-tone="negative"]{stroke:var(--economic-negative)}
+#economic-overview-screen .economic-trend[data-tone="neutral"]{stroke:var(--economic-neutral)}
+#economic-overview-screen .economic-series circle[data-tone="positive"]{fill:var(--economic-positive)}
+#economic-overview-screen .economic-series circle[data-tone="negative"]{fill:var(--economic-negative)}
+#economic-overview-screen .economic-series circle[data-tone="neutral"]{fill:var(--economic-neutral)}
+.overview-highlights{gap:18px;padding-top:20px}
+.overview-highlights .overview-highlight,.overview-highlights .overview-highlight:nth-child(even),.overview-highlights .overview-highlight:nth-child(n+3){border:1px solid var(--border-color);padding:18px;background:var(--content-bg-color)}
+.overview-highlights .overview-highlight h2,.overview-highlights .overview-stat{text-align:center}
+.foreign-oil-price svg,.foreign-oil-payments svg{align-self:start}
+@media(max-width:620px){.finance-balance svg,.economic-gdp-headline svg{max-width:100%;margin-top:12px}}
