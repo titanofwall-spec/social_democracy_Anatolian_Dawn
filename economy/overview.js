@@ -41,7 +41,19 @@ const externalPayments=[
  {key:'principalPaid',name:'Principal repayments',direction:-1},
  {key:'otherExternalFlow',name:'Other external flows',direction:1}
 ];
-const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics}};
+const foreignTradeMetrics=[
+ {key:'exportsUsd',name:'Merchandise exports',unit:' million USD/month',decimals:3},
+ {key:'importsUsd',name:'Merchandise imports',unit:' million USD/month',decimals:3},
+ {key:'exportCash',name:'Export receipts',unit:' million USD/month',decimals:3},
+ {key:'cashTradeBalance',name:'Trade balance (cash)',unit:' million USD/month',decimals:3,zeroLine:true}
+];
+const foreignCurrencyMetrics=[
+ {key:'reserves',name:'Foreign currency reserves',unit:' billion USD',scale:.001,decimals:3},
+ {key:'reserveChange',name:'Change in foreign reserves',unit:' million USD/month',decimals:3,zeroLine:true},
+ {key:'exchangeRate',name:'Exchange rate',unit:' TL/USD',decimals:3},
+ {key:'importCover',name:'Import cover',unit:' months',decimals:2}
+];
+const sections={overview:{title:'Economic Overview',metrics},finance:{title:'Public Finance',metrics:publicFinanceMetrics},foreign:{title:'Foreign',metrics:[...foreignTradeMetrics,...foreignCurrencyMetrics]}};
 const valueOf=(metric,row)=>Number.isFinite(row?.[metric.key])?row[metric.key]*(metric.scale??1):undefined;
 const decimalsOf=metric=>metric.decimals??(metric.unit==='%'?1:0);
 const format=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -73,7 +85,7 @@ function chart(rows,metric,year){
 }
 function card(metric,rows,year){
  const row=rows.filter(r=>Number.isFinite(r[metric.key])).at(-1),value=valueOf(metric,row);
- return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.decimals===3?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
+ return '<article class="economic-indicator'+(metric.zeroLine?' economic-balance-card':'')+'"><h2>'+metric.name+'</h2><div class="economic-value">'+format(value,decimalsOf(metric))+(Number.isFinite(value)?(metric.unit!=='%'&&metric.unit!==' TL'?'<span class="economic-unit">'+metric.unit.trim()+'</span>':metric.unit):'')+'</div>'+chart(rows,metric,year)+'</article>';
 }
 function financeTables(rows){
  const row=rows.at(-1);
@@ -100,6 +112,9 @@ function financeDashboard(rows,year){
  const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year).replace('<svg ','<svg preserveAspectRatio="none" ')).join('');
  return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+debtTable(rows)+'<div class="finance-bank-logo"><img src="img/tcmb.png?v=2" alt="Türkiye Cumhuriyet Merkez Bankası" width="2400" height="2400"></div></div><div class="finance-funding">'+funding+'</div></section>';
 }
+function foreignDashboard(rows,year){
+ return '<section class="foreign-dashboard" aria-label="Foreign economy"><div class="foreign-group"><h2 class="foreign-group-title">Foreign Trade</h2><div class="foreign-indicators">'+foreignTradeMetrics.map(m=>card(m,rows,year)).join('')+'</div></div><div class="foreign-group"><h2 class="foreign-group-title">Foreign Currency</h2><div class="foreign-indicators">'+foreignCurrencyMetrics.map(m=>card(m,rows,year)).join('')+'</div></div></section>';
+}
 let screen=null,priorFocus=null,selectedSection='overview';
 function render(){
  const Q=root.dendryUI?.dendryEngine?.state?.qualities;if(!Q||!screen)return;
@@ -107,7 +122,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year):'<div class="economic-indicators">'+section.metrics.map(m=>card(m,rows,year)).join('')+'</div>')+'</section>';
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
   const x=root.scrollX,y=root.scrollY;selectedSection=button.dataset.economicSection;render();
@@ -117,5 +132,5 @@ function render(){
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
 function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';render();root.AnatolianScreens.open(screen,close);root.AnatolianScreens.focus();}
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments};
+root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics};
 })(globalThis);
