@@ -14,6 +14,7 @@ The achievements in terms of women's rights are one of our proudest memories of 
 
 [? if MSP_in_government == 1 : However, women's rights reforms while we are in a coalition with the Islamists will incur significant coalition dissent! ?]
 
+- @civil_code: Reform the Civil Code.
 - @legalize: Legalize abortions on request, which used to be outlawed, until the 10th week of pregnancy.
 - @legalize2: Extend the availability of abortions on request by offering them in all state-owned hospitals.
 - @labor: Announce directives for establishing equal pay for equal work, regardless of gender.
@@ -23,7 +24,6 @@ The achievements in terms of women's rights are one of our proudest memories of 
 - @guvenlik: Move to include housewives, housemaids and servants in the social security network.
 - @family_planning: Expand family planning.
 - @employment_campaign: Campaign for women's employment.
-- @civil_code: Reform the Civil Code.
 - @return: Do not enact any policies for now.
 - @easy_discard
 - @cancel_advisor_action

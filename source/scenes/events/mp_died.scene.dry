@@ -3,7 +3,7 @@ new-page: true
 tags: event
 priority: 2
 max-visits: 1
-view-if: year > 1975 or (year = 1975 and month >= 2)
+view-if: year > 1974 or (year = 1974 and month >= 2)
 
 MP Died
 

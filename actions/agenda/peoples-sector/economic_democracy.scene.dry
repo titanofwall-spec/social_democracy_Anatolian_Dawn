@@ -17,15 +17,15 @@ Drawing upon a reinterpretation of Republican Peopleism, and the broader humanis
 - @establish_iyak: Found İYAK
 - @reform_iyak: Reform İYAK
 - @reform_meyak: Reform MEYAK
-- @establish_umbrella: Establish Cooperative Umbrella Organizations
-- @expand_umbrella: Expand Cooperative Umbrella Organizations
-- @peoples_sector: Integrate People's Sector into the Five Year Plan
 - @cooperative_bank: Establish the Cooperative Bank
+- @peoples_sector: Integrate People's Sector into the Five Year Plan
 - @nationalize_mines: Nationalize Mines
 - @nationalize_petrol: Nationalize Petroleum
-- @union_investment: Support productive investment by trade unions.
+- @establish_umbrella: Establish Cooperative Umbrella Organizations
 - @cooperative_management: Include cooperatives in the management of relevant public enterprises.
+- @expand_umbrella: Expand Cooperative Umbrella Organizations
 - @consumer_cooperatives: Expand consumer cooperatives.
+- @union_investment: Support productive investment by trade unions.
 - @priority_credit: Provide priority investment credit to the People's Sector.
 - @back_to_main: Back to main menu.
 - @decline: We will not take an action at the moment.
@@ -241,15 +241,15 @@ new-page: true
 - @establish_iyak: Found İYAK
 - @reform_iyak: Reform İYAK
 - @reform_meyak: Reform MEYAK
-- @establish_umbrella: Establish Cooperative Umbrella Organizations
-- @expand_umbrella: Expand Cooperative Umbrella Organizations
-- @peoples_sector: Integrate People's Sector into the Five Year Plan
 - @cooperative_bank: Establish the Cooperative Bank
+- @peoples_sector: Integrate People's Sector into the Five Year Plan
 - @nationalize_mines: Nationalize Mines
 - @nationalize_petrol: Nationalize Petroleum
-- @union_investment: Support productive investment by trade unions.
+- @establish_umbrella: Establish Cooperative Umbrella Organizations
 - @cooperative_management: Include cooperatives in the management of relevant public enterprises.
+- @expand_umbrella: Expand Cooperative Umbrella Organizations
 - @consumer_cooperatives: Expand consumer cooperatives.
+- @union_investment: Support productive investment by trade unions.
 - @priority_credit: Provide priority investment credit to the People's Sector.
 - @back_to_main: Back to main menu.
 - @decline: We will not take an action at the moment.

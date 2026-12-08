@@ -8583,7 +8583,7 @@
       "priority": 2,
       "maxVisits": 1,
       "viewIf": {
-        "$code": "return (((Q['year'] || 0) > 1975) || ((((Q['year'] || 0)===1975) && ((Q['month'] || 0) >= 2))));"
+        "$code": "return (((Q['year'] || 0) > 1974) || ((((Q['year'] || 0)===1974) && ((Q['month'] || 0) >= 2))));"
       },
       "options": [
         {
@@ -42927,6 +42927,10 @@
       "frequency": 100,
       "options": [
         {
+          "id": "@womens_rights.civil_code",
+          "title": "Reform the Civil Code."
+        },
+        {
           "id": "@womens_rights.legalize",
           "title": "Legalize abortions on request, which used to be outlawed, until the 10th week of pregnancy."
         },
@@ -42961,10 +42965,6 @@
         {
           "id": "@womens_rights.employment_campaign",
           "title": "Campaign for women's employment."
-        },
-        {
-          "id": "@womens_rights.civil_code",
-          "title": "Reform the Civil Code."
         },
         {
           "id": "@return",
@@ -51775,20 +51775,12 @@
           "title": "Reform MEYAK"
         },
         {
-          "id": "@economic_democracy.establish_umbrella",
-          "title": "Establish Cooperative Umbrella Organizations"
-        },
-        {
-          "id": "@economic_democracy.expand_umbrella",
-          "title": "Expand Cooperative Umbrella Organizations"
+          "id": "@economic_democracy.cooperative_bank",
+          "title": "Establish the Cooperative Bank"
         },
         {
           "id": "@economic_democracy.peoples_sector",
           "title": "Integrate People's Sector into the Five Year Plan"
-        },
-        {
-          "id": "@economic_democracy.cooperative_bank",
-          "title": "Establish the Cooperative Bank"
         },
         {
           "id": "@economic_democracy.nationalize_mines",
@@ -51799,16 +51791,24 @@
           "title": "Nationalize Petroleum"
         },
         {
-          "id": "@economic_democracy.union_investment",
-          "title": "Support productive investment by trade unions."
+          "id": "@economic_democracy.establish_umbrella",
+          "title": "Establish Cooperative Umbrella Organizations"
         },
         {
           "id": "@economic_democracy.cooperative_management",
           "title": "Include cooperatives in the management of relevant public enterprises."
         },
         {
+          "id": "@economic_democracy.expand_umbrella",
+          "title": "Expand Cooperative Umbrella Organizations"
+        },
+        {
           "id": "@economic_democracy.consumer_cooperatives",
           "title": "Expand consumer cooperatives."
+        },
+        {
+          "id": "@economic_democracy.union_investment",
+          "title": "Support productive investment by trade unions."
         },
         {
           "id": "@economic_democracy.priority_credit",
@@ -52064,8 +52064,8 @@
       "newPage": true,
       "options": [
         {
-          "id": "@police.easterncrime",
-          "title": "Clamp down on organized crime in the East."
+          "id": "@police.local_administration",
+          "title": "Municipal and provincial administration reform."
         },
         {
           "id": "@police.loyalty",
@@ -52084,6 +52084,14 @@
           "title": "Investigate corruption by big businesses."
         },
         {
+          "id": "@police.easterncrime",
+          "title": "Clamp down on organized crime in the East."
+        },
+        {
+          "id": "@police.separatist_activity",
+          "title": "Investigate separatist activities."
+        },
+        {
           "id": "@police.investigate_far_right",
           "title": "Investigate illegal activity among the far right."
         },
@@ -52094,14 +52102,6 @@
         {
           "id": "@police.ohal",
           "title": "Declare OHAL(state of emergency) to put an end to the street fighting."
-        },
-        {
-          "id": "@police.separatist_activity",
-          "title": "Investigate separatist activities."
-        },
-        {
-          "id": "@police.local_administration",
-          "title": "Municipal and provincial administration reform."
         },
         {
           "id": "@root",
@@ -53452,20 +53452,12 @@
           "title": "Reform MEYAK"
         },
         {
-          "id": "@economic_democracy.establish_umbrella",
-          "title": "Establish Cooperative Umbrella Organizations"
-        },
-        {
-          "id": "@economic_democracy.expand_umbrella",
-          "title": "Expand Cooperative Umbrella Organizations"
+          "id": "@economic_democracy.cooperative_bank",
+          "title": "Establish the Cooperative Bank"
         },
         {
           "id": "@economic_democracy.peoples_sector",
           "title": "Integrate People's Sector into the Five Year Plan"
-        },
-        {
-          "id": "@economic_democracy.cooperative_bank",
-          "title": "Establish the Cooperative Bank"
         },
         {
           "id": "@economic_democracy.nationalize_mines",
@@ -53476,16 +53468,24 @@
           "title": "Nationalize Petroleum"
         },
         {
-          "id": "@economic_democracy.union_investment",
-          "title": "Support productive investment by trade unions."
+          "id": "@economic_democracy.establish_umbrella",
+          "title": "Establish Cooperative Umbrella Organizations"
         },
         {
           "id": "@economic_democracy.cooperative_management",
           "title": "Include cooperatives in the management of relevant public enterprises."
         },
         {
+          "id": "@economic_democracy.expand_umbrella",
+          "title": "Expand Cooperative Umbrella Organizations"
+        },
+        {
           "id": "@economic_democracy.consumer_cooperatives",
           "title": "Expand consumer cooperatives."
+        },
+        {
+          "id": "@economic_democracy.union_investment",
+          "title": "Support productive investment by trade unions."
         },
         {
           "id": "@economic_democracy.priority_credit",
@@ -54650,8 +54650,8 @@
       "cardImage": "img/portraits/necdetugur2.png",
       "options": [
         {
-          "id": "@police.easterncrime",
-          "title": "Clamp down on organized crime in the East."
+          "id": "@police.local_administration",
+          "title": "Municipal and provincial administration reform."
         },
         {
           "id": "@police.loyalty",
@@ -54670,6 +54670,14 @@
           "title": "Investigate corruption by big businesses."
         },
         {
+          "id": "@police.easterncrime",
+          "title": "Clamp down on organized crime in the East."
+        },
+        {
+          "id": "@police.separatist_activity",
+          "title": "Investigate separatist activities."
+        },
+        {
           "id": "@police.investigate_far_right",
           "title": "Investigate illegal activity among the far right."
         },
@@ -54680,14 +54688,6 @@
         {
           "id": "@police.ohal",
           "title": "Declare OHAL(state of emergency) to put an end to the street fighting."
-        },
-        {
-          "id": "@police.separatist_activity",
-          "title": "Investigate separatist activities."
-        },
-        {
-          "id": "@police.local_administration",
-          "title": "Municipal and provincial administration reform."
         },
         {
           "id": "@root",
