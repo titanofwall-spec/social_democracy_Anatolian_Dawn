@@ -174,7 +174,9 @@
   }
   function install(e) {
     if(e._actionFinanceInstalled)return;e._actionFinanceInstalled=true;
+    if (e.state?.qualities) {
     ensure(e.state.qualities);
+}
     const compile=e._compileChoices;
     e._compileChoices=function(s){return (compile.call(this,s)||[]).map(c=>{
       const Q=this.state.qualities,r=reason(Q,c.id),d=describe(Q,c.id);
@@ -184,8 +186,7 @@
     e.__changeScene=function(id){if(reason(this.state.qualities,id))return;return change.call(this,id);};
     const run=e._runActions;
     e._runActions=function(actions){
-      const scene=this.game.scenes[this.state.sceneId];
-      if(actions && actions===scene?.onArrival && byScene.has(scene.id)){
+      const scene=this.game.scenes[this.state.sceneId];      if(actions && actions===scene?.onArrival && byScene.has(scene.id)){
         const prior=this._financialActionToken;this._financialActionToken={};
         try{return run.call(this,actions);}finally{this._financialActionToken=prior;}
       }
