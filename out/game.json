@@ -35345,22 +35345,33 @@
           {
             "type": "paragraph",
             "content": [
+              "Budget Balance: ",
+              {
+                "type": "insert",
+                "insert": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
               {
                 "type": "conditional",
                 "content": [
                   "Foreign Exchange Pressure: ",
                   {
                     "type": "insert",
-                    "insert": 3
+                    "insert": 4
                   },
                   " (",
                   {
                     "type": "insert",
-                    "insert": 4
+                    "insert": 5
                   },
                   ") "
                 ],
-                "predicate": 2
+                "predicate": 3
               },
               ""
             ]
@@ -35378,7 +35389,7 @@
                   },
                   " scheduled debt service exceeds available foreign currency. Imports are unfunded; unpaid debt is retained as arrears. "
                 ],
-                "predicate": 5
+                "predicate": 6
               },
               ""
             ]
@@ -35389,34 +35400,14 @@
               {
                 "type": "conditional",
                 "content": [
-                  "Foreign reserves: ",
-                  {
-                    "type": "insert",
-                    "insert": 7
-                  },
-                  " billion USD.",
-                  {
-                    "type": "magic",
-                    "content": "<br>"
-                  },
-                  "External debt: ",
+                  "Import cover: ",
                   {
                     "type": "insert",
                     "insert": 8
                   },
-                  " billion USD.",
-                  {
-                    "type": "magic",
-                    "content": "<br>"
-                  },
-                  "Import cover: ",
-                  {
-                    "type": "insert",
-                    "insert": 9
-                  },
                   ". "
                 ],
-                "predicate": 6
+                "predicate": 7
               },
               ""
             ]
@@ -35427,7 +35418,7 @@
               "Inflation: ",
               {
                 "type": "insert",
-                "insert": 10
+                "insert": 9
               },
               "%"
             ]
@@ -35438,7 +35429,7 @@
               "Unemployment: ",
               {
                 "type": "insert",
-                "insert": 11
+                "insert": 10
               },
               "%"
             ]
@@ -35449,7 +35440,7 @@
               "Real GDP Growth (Annualized): ",
               {
                 "type": "insert",
-                "insert": 12
+                "insert": 11
               },
               "%"
             ]
@@ -35460,31 +35451,9 @@
               "Central Bank Interest Rate: ",
               {
                 "type": "insert",
-                "insert": 13
+                "insert": 12
               },
               "%"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Industrial Production Index (1972=1.00): ",
-              {
-                "type": "insert",
-                "insert": 14
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Agricultural Production Index (1972=1.00): ",
-              {
-                "type": "insert",
-                "insert": 15
-              },
-              ""
             ]
           },
           {
@@ -35493,12 +35462,12 @@
               "Real Agricultural Product Prices: ",
               {
                 "type": "insert",
-                "insert": 16
+                "insert": 13
               },
               " (",
               {
                 "type": "insert",
-                "insert": 17
+                "insert": 14
               },
               ")"
             ]
@@ -35518,7 +35487,7 @@
             "content": [
               {
                 "type": "insert",
-                "insert": 18
+                "insert": 15
               },
               ""
             ]
@@ -35545,6 +35514,12 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['health_economy_status'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianEconomicOverview.sidebarBudgetBalance(Q);"
             }
           },
           {
@@ -35580,18 +35555,6 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['external_reserves_formatted'] || 0);"
-            }
-          },
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['external_debt_formatted'] || 0);"
-            }
-          },
-          {
-            "type": "insert",
-            "fn": {
               "$code": "return (Q['import_cover_formatted'] || 0);"
             }
           },
@@ -35617,18 +35580,6 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['central_bank_interest_rate_formatted'] || 0);"
-            }
-          },
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['industrial_index_formatted'] || 0);"
-            }
-          },
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['agricultural_index_formatted'] || 0);"
             }
           },
           {

@@ -201,6 +201,18 @@ function overviewDashboard(rows,year){
  return '<section class="overview-dashboard" aria-label="Economic dashboard"><div class="overview-topline">'+topline.map(m=>overviewStat(m,row)).join('')+'</div><div class="overview-pulse"><div class="overview-growth">'+card(metrics[0],rows,year)+'</div><div class="overview-inflation">'+card(metrics[1],rows,year)+'</div></div><div class="overview-highlights">'+highlights.map((group,i)=>'<article class="overview-highlight" aria-labelledby="overview-highlight-'+i+'"><h2 id="overview-highlight-'+i+'">'+group.title+'</h2>'+overviewStat(group.primary,row)+'<dl>'+group.details.map(m=>'<div data-metric="'+m.key+'"><dt>'+m.name+'</dt><dd>'+overviewValue(m,row)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
 }
 // AD_FISCAL_YEAR_FORECAST_V1: reuse the existing public-finance table styling.
+// AD_ECONOMY_SIDEBAR_V1: same forecast and signed formatting as the full overview.
+function sidebarBudgetBalance(Q){
+ let report;
+ try { report=root.AnatolianMacro?.fiscalYearForecast(Q); }
+ catch(error){console.warn('Sidebar budget forecast unavailable:',error);return 'Unavailable';}
+ const value=report?.revised?.balance;
+ if(!Number.isFinite(value))return 'Unavailable';
+ const rounded=Number(value.toFixed(3));
+ const color=rounded>0?'#008000':rounded<0?'#c00000':'';
+ const amount=signedAmount(value)+' billion TL';
+ return color?'<span style="color: '+color+'">'+amount+'</span>':amount;
+}
 function fiscalYearPanel(Q){
  let report;
  try { report=root.AnatolianMacro?.fiscalYearForecast(Q); }
@@ -325,5 +337,5 @@ function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.
 // AD_ECONOMY_ACCESS_1972_V1: direct launch is subject to the same rule as the sidebar.
 function open(){if(!root.document||!root.AnatolianMacro?.economyScreenAvailable?.(root.dendryUI?.dendryEngine?.state?.qualities))return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';screen.style.fontFamily=root.getComputedStyle(document.getElementById('content')||document.body).fontFamily;render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
 root.addEventListener?.('resize',()=>root.requestAnimationFrame(()=>root.requestAnimationFrame(fitDetailCharts)));
-root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor};
+root.AnatolianEconomicOverview={open,close,sidebarBudgetBalance,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor};
 })(globalThis);

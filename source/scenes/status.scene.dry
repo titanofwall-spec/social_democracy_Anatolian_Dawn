@@ -538,11 +538,13 @@ Cyprus Problem: [? if cyprus_problem == 0: Unresolved ?][? if cyprus_problem == 
 
 [? if health_economy_status: Health of the Economy: [+ health_economy_status +] ?]
 
+Budget Balance: [+ {! return AnatolianEconomicOverview.sidebarBudgetBalance(Q); !} +]
+
 [? if forex_pressure_formatted: Foreign Exchange Pressure: [+ forex_pressure_formatted +] ([+ forex_pressure_status +]) ?]
 
 [? if external_financing_crisis: **External financing crisis:** scheduled debt service exceeds available foreign currency. Imports are unfunded; unpaid debt is retained as arrears. ?]
 
-[? if external_finance_summary: Foreign reserves: [+ external_reserves_formatted +] billion USD.{!<br>!}External debt: [+ external_debt_formatted +] billion USD.{!<br>!}Import cover: [+ import_cover_formatted +]. ?]
+[? if external_finance_summary: Import cover: [+ import_cover_formatted +]. ?]
 
 
 Inflation: [+ inflation_2 +]%
@@ -552,10 +554,6 @@ Unemployment: [+ unemployed_2 +]%
 Real GDP Growth (Annualized): [+ economic_growth_2 +]%
 
 Central Bank Interest Rate: [+ central_bank_interest_rate_formatted +]%
-
-Industrial Production Index (1972=1.00): [+ industrial_index_formatted +]
-
-Agricultural Production Index (1972=1.00): [+ agricultural_index_formatted +]
 
 Real Agricultural Product Prices: [+ agricultural_prices_formatted +] ([+ agricultural_price_status +])
 
