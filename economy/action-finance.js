@@ -19,8 +19,165 @@
   function ensure(Q) {
     // Existing saves retain their actual macro accounts. Points have no TL value.
     delete Q.budget; delete Q.yearly_budget; delete Q.nationalize_budget;
+    delete Q.labor_event_notices; // retired V3 presentation queue; economic records are retained
     return Q.action_finance ||= {version:1, nextId:1, commitments:[], settlements:{}};
   }
+  // AD_LABOUR_ECONOMICS_V1: source rows 108â€“125; monetary units million 1972 TL.
+  const labourDeferred=new Set([116,121,122,124]);
+  const labourServices=new Set([111,114,117,125]);
+  const labourObservedTypes={strike:[110,118,121],lockout:[119],safety:[111,114],wage:[108,115,121,124],productivity:[109],compensation:[113],insurance:[116,122,124],unemploymentInsurance:[123],placement:[125]};
+  // Events are explicit observations, not assumptions inferred from enactment.
+  // One unique event ID per underlying occurrence; use one net record for overlapping reforms.
+  // AD_LABOUR_BACKGROUND_V1: initialize at action-result arrival; settle monthly without UI events.
+  const labourProgrammeActions=new Set([108,109,110,111,113,114,115,116,117,118,119,120,121,122,123,124,125]);
+  const labourOneTimeActions=new Set([108,109,110,111,118,119,120,121,122,123,124,125]);
+  function initializeLabourResult(entry){
+    if(!entry||!labourProgrammeActions.has(entry.action))return entry;
+    // Result-tab authorization is the source of truth. Old saves are migrated lazily.
+    entry.labourProgramme ||= {version:1,initialisedMonth:entry.authorisedMonth};
+    return entry;
+  }
+  const labourSimulationDefaults=Object.freeze({
+    contractWorkers:10000,realWageChange:.02,contractProductivity:0,
+    strikeWorkforceShare:.0005,strikeDays:2,strikeRecoveredShare:.5,lockoutWorkforceShare:.00025,
+    safetyCoverageShare:.10,safetyAvoidedShare:.05,kitOutputShare:.05,kitProductivityChange:0,
+    compensationTl72:0,insuranceBenefitToPremiumRatio:1,treasuryCoversInsuranceDeficit:false,
+    annualNetPlacements:1000,unemploymentEligibleShare:.01,unemploymentCoveredPayrollShare:1
+  });
+  function generateLabourObservations(Q,month,previous,settings,initialUnemployment=6.8){
+    const entries=ensure(Q).commitments.filter(e=>labourProgrammeActions.has(e.action)).map(initializeLabourResult),records=Q.labor_economic_events||=[];
+    const config={...labourSimulationDefaults,...Q.labor_simulation_parameters};
+    const val=(k,min,max)=>Math.max(min,Math.min(max,Number.isFinite(config[k])?config[k]:labourSimulationDefaults[k]));
+    const employedRef=supplementary.parameter('workforce_reference_1972'),workforce=employedRef/(1-initialUnemployment/100);
+    const unemployment=Math.max(0,Math.min(100,Number.isFinite(previous.unemployment)?previous.unemployment:initialUnemployment));
+    const employed=Math.max(1,workforce*(1-unemployment/100)),unemployed=Math.floor(workforce*unemployment/100);
+    const wage=supplementary.parameter('ssk_daily_gross_wage_1972')*supplementary.parameter('ssk_paid_days_per_month');
+    const tranche=supplementary.parameter('insurance_expansion_tranche');
+    const dailyVA=Math.max(0,previous.nominalGdp*1e9*PRICE_1972/previous.cpi/employed/260);
+    const first=(nums)=>entries.filter(e=>nums.includes(e.action)&&e.start<=month).sort((a,b)=>a.start-b.start||a.id-b.id)[0];
+    const age=(e,delay)=>month-Math.max(e.start,e.authorisedMonth+delay);
+    const due=(e,delay)=>e&&age(e,delay)>=0;
+    const add=(key,type,notice,fields)=>{
+      const id='labour-auto:'+key+':'+month;
+      if(records.some(r=>r.id===id))return;
+      // A real observation of the same kind supersedes the provisional simulation for this month.
+      if(records.some(r=>r.month===month&&r.type===type&&!String(r.id).startsWith('labour-auto:')&&(!r.notice||r.notice===notice)))return;
+      records.push({id,month,type,notice,simulated:true,...fields});
+    };
+    // One industrial dispute per six-month window at most, only under economic stress.
+    // Strike and avoided lockout worker-days are distinct cohorts; multiple rights never multiply them.
+    const strike=first([110,118,121]),lockout=first([119]);
+    const stressed=(previous.inflation??0)>=12||unemployment>=8;
+    if(due(strike,3)&&age(strike,3)%6===0&&stressed){
+      const days=Math.round(employed*val('strikeWorkforceShare',0,.01)*val('strikeDays',0,30));
+      if(days>0)add('strike','strike','strike',{days,dailyValueAddedTl72:dailyVA,recoveredShare:val('strikeRecoveredShare',0,1)});
+    }
+    if(due(lockout,3)&&age(lockout,3)%6===0&&stressed){
+      const days=Math.round(employed*val('lockoutWorkforceShare',0,.01)*val('strikeDays',0,30));
+      if(days>0)add('lockout','lockout','lockout',{days,dailyValueAddedTl72:dailyVA,recoveredShare:val('strikeRecoveredShare',0,1)});
+    }
+    // One private bargaining cohort, one civil-service cohort, one agricultural cohort.
+    // Agreements start after six months, within the source's 3–12 month interval.
+    for(const [notice,nums,publicEmployer] of [['private_wage',[108,115],false],['civil_wage',[121],true],['rural_wage',[124],false]]){
+      const e=first(nums);if(!due(e,6))continue;
+      add(notice,'wage',notice,{commitmentId:e.id,coveredMonthlyPayrollTl72:Math.min(employed,val('contractWorkers',0,1000000))*wage,
+        realWageChange:val('realWageChange',0,.04),productivityChange:val('contractProductivity',-.01,.01),publicEmployer});
+    }
+    // Inspection outcomes use a provisional scoped share, never the full national accident series.
+    const safety=first([111,114]);if(due(safety,12)){
+      const days=supplementary.parameter('workaccidents_lost_days_ref_1972')*val('safetyCoverageShare',0,1)*val('safetyAvoidedShare',0,.10)/12;
+      add('safety','safety','safety',{days,dailyValueAddedTl72:dailyVA,recoveredShare:0});
+    }
+    const kit=first([109]);if(due(kit,12))add('kit','productivity','productivity',{productivityChange:val('kitProductivityChange',-.01,.01),coveredOutputShare:val('kitOutputShare',0,1)});
+    // Legal protection alone has no forced transfer. Each new protection can create a compensation observation.
+    for(const e of entries.filter(e=>e.action===113&&due(e,1)&&age(e,1)===0))add('compensation-'+e.id,'compensation','compensation',{treasuryPaymentTl72:val('compensationTl72',0,1e9)});
+    // Insurance membership is ramped. Unknown actuarial schedules use a balanced provisional fund;
+    // Treasury deficit coverage is opt-in, never inferred from insurance enactment.
+    for(const [notice,number] of [['ssk',116],['bagkur',122],['rural_insurance',124]]){
+      for(const e of entries.filter(e=>e.action===number&&due(e,3))){
+        const members=tranche*Math.min(1,(age(e,3)+1)/12);
+        const contributions=members*supplementary.parameter('ssk_prime_ref_per_member')/12;
+        add(notice+'-'+e.id,'insurance',notice,{commitmentId:e.id,benefitsTl72:contributions*val('insuranceBenefitToPremiumRatio',0,10),contributionsTl72:contributions,treasuryCoversDeficit:config.treasuryCoversInsuranceDeficit===true});
+      }
+    }
+    // Six-month benefit cohorts; the approved annual Treasury appropriation remains the budget charge.
+    const insurance=first([123]);if(due(insurance,6)&&age(insurance,6)%6===0){
+      const people=Math.min(supplementary.parameter('unemployment_beneficiaries_cap'),Math.floor(unemployed*val('unemploymentEligibleShare',0,1)));
+      add('unemployment','unemploymentInsurance','unemploymentInsurance',{eligibleBeneficiaries:people,benefitMonths:supplementary.parameter('unemployment_max_months'),monthlyGrossWage1972Tl:wage,
+        coveredMonthlyPayroll1972Tl:Math.min(employed,supplementary.parameter('ssk_active_1972'))*wage*val('unemploymentCoveredPayrollShare',0,1),treasuryCoversDeficit:false});
+    }
+    // Annual net-placement target, ramped as the service grows, settled once per month.
+    const placement=first([125]);if(due(placement,2)){
+      const a=age(placement,2),target=val('annualNetPlacements',0,2000)/12;
+      const cumulative=n=>{if(n<0)return 0;const rampMonths=Math.min(6,n+1);return target*(rampMonths*(rampMonths+1)/12+Math.max(0,n+1-6));};
+      const jobs=Math.min(unemployed,Math.max(0,Math.floor(cumulative(a)+1e-8)-Math.floor(cumulative(a-1)+1e-8)));
+      if(jobs>0)add('placement','placement','placement',{netJobs:jobs});
+    }
+    return records;
+  }
+
+  function labourEconomics(Q,month,previous,settings,initialUnemployment=6.8) {
+    const entries=ensure(Q).commitments;
+    const active=(e,m)=>{const age=m-e.start-e.schedule.lagMonths;return age<0||(e.schedule.durationMonths!==null&&age>=e.schedule.durationMonths)?0:ramp(age,e.schedule.rampMonths);};
+    const number=(x)=>Number.isFinite(x)&&x>=0?x:0;
+    const actual=(x)=>Number.isFinite(x)&&x>=0;
+    const rate=x=>Number.isFinite(x)&&x>=0&&x<=1;
+    const has=(numbers,m)=>entries.some(e=>numbers.includes(e.action)&&e.start<=m);
+    const workforce=supplementary.parameter('workforce_reference_1972')/(1-initialUnemployment/100);
+    const stateJobs=m=>entries.filter(e=>e.action===117).reduce((a,e)=>a+10000*active(e,m),0);
+    const price=previous.cpi/PRICE_1972/1000;
+    let governmentMillion=0,extraExpenditure=0,outputMillion=0,netJobs=stateJobs(month)-stateJobs(month-1);
+    const observations=[],pending=[],seen=new Set(),inspectorGroups=new Map();
+    // An explicitly shared cohort is counted once for both inspection programmes.
+    for(const e of entries){
+      if(!labourServices.has(e.action))continue;
+      const p=payments(e,month), amount=p.initial+p.annual;
+      if([111,114].includes(e.action)&&e.input?.inspectorCohortId){
+        const key=String(e.input.inspectorCohortId);inspectorGroups.set(key,Math.max(inspectorGroups.get(key)||0,amount));
+      }else governmentMillion+=amount;
+    }
+    governmentMillion+=[...inspectorGroups.values()].reduce((a,b)=>a+b,0);
+    for(const e of entries){if(labourDeferred.has(e.action)&&e.start<=month&&e.cost.annual===null)pending.push({action:e.action,commitment:e.id,reason:'Actual contract or Treasury liability not yet specified'});}
+    for(const event of (Array.isArray(Q.labor_economic_events)?Q.labor_economic_events:[])){
+      if(!event||typeof event.id!=='string'||!event.id.trim()||seen.has(event.id))continue;
+      seen.add(event.id);
+      if(event.month!==month||!labourObservedTypes[event.type]||!has(labourObservedTypes[event.type],month))continue;
+      const x=event; let accepted=false, detail={id:x.id,type:x.type,notice:x.notice};
+      if(['strike','lockout','safety'].includes(x.type)&&actual(x.days)&&actual(x.dailyValueAddedTl72)&&rate(x.recoveredShare??0)){
+        const amount=x.days*x.dailyValueAddedTl72*(1-(x.recoveredShare??0))/1e6;
+        outputMillion+=(x.type==='strike'?-1:1)*amount; accepted=true;detail.outputMillion1972Tl=(x.type==='strike'?-1:1)*amount;
+      }else if(x.type==='productivity'&&Number.isFinite(x.productivityChange)&&Math.abs(x.productivityChange)<=.01&&rate(x.coveredOutputShare)){
+        const amount=previous.realGdp*settings.nominalScale*PRICE_1972*1000/12*x.productivityChange*x.coveredOutputShare;
+        outputMillion+=amount;accepted=true;detail.outputMillion1972Tl=amount;
+      }else if(x.type==='wage'&&actual(x.coveredMonthlyPayrollTl72)&&Number.isFinite(x.realWageChange)&&x.realWageChange>=-1&&Number.isFinite(x.productivityChange)&&x.productivityChange>-1&&typeof x.publicEmployer==='boolean'){
+        const amount=x.coveredMonthlyPayrollTl72*x.realWageChange/1e6;
+        // Labour income and profit redistribution are not additional GDP. ULC is recorded, not an assumed CPI shock.
+        detail.wageDifferenceMillion1972Tl=amount;detail.unitLabourCostChange=(1+x.realWageChange)/(1+x.productivityChange)-1;
+        // If an explicit annual contract charge was already booked, don't charge it a second time.
+        if(x.publicEmployer&&!entries.some(e=>[108,115,121,124].includes(e.action)&&e.id===x.commitmentId&&e.cost.annual!==null&&e.cost.annual!==0))extraExpenditure+=amount;
+        accepted=true;
+      }else if(x.type==='compensation'&&actual(x.treasuryPaymentTl72)){extraExpenditure+=x.treasuryPaymentTl72/1e6;accepted=true;}
+      else if(x.type==='insurance'&&actual(x.benefitsTl72)&&actual(x.contributionsTl72)&&typeof x.treasuryCoversDeficit==='boolean'){
+        detail.fundBalanceMillion1972Tl=(x.contributionsTl72-x.benefitsTl72)/1e6;
+        const commitment=entries.find(e=>e.id===x.commitmentId&&[116,122,124].includes(e.action));
+        if(commitment&&commitment.cost.annual===null&&x.treasuryCoversDeficit)extraExpenditure+=Math.max(0,-detail.fundBalanceMillion1972Tl);
+        accepted=!!commitment;
+      }else if(x.type==='unemploymentInsurance'){
+        try{detail.insurance=supplementary.unemploymentInsurance(x);accepted=true;}catch(err){detail.reason=err.message;}
+        // Approved 197.46m annual Treasury contribution remains the budget charge; no duplicate transfer.
+      }else if(x.type==='placement'&&actual(x.netJobs)&&Number.isInteger(x.netJobs)){
+        netJobs+=x.netJobs;accepted=true;detail.netJobs=x.netJobs;
+      }
+      if(accepted)observations.push(detail);else pending.push({...detail,reason:detail.reason||'Missing or invalid actual inputs'});
+    }
+    // Source's 1,000 placements/year is a candidate target, not verified additional jobs.
+    // Each recorded net placement changes unemployment once; temporary state jobs unwind at expiry.
+    const governmentAction=12*governmentMillion*price/(settings.nominalScale*previous.cpi);
+    const outputFraction=outputMillion*price*12/previous.nominalGdp;
+    return {governmentAction,expenditure:extraExpenditure*price,outputFraction,publicEmployment:100*netJobs/workforce,
+      stateJobs:stateJobs(month),netJobs,observations,pending};
+  }
+
   function resolve(Q, action) {
     const input = Q.action_financial_inputs?.[action.number] || {};
     const cost = {...action.cost};
@@ -56,7 +213,7 @@
       cost.initial = -supplementary.amnestyFoodSavings(input.avoidedPrisonerDays);
     }
     // Null means unpriced/conditional, not free. Known components remain intact.
-    for (const key of ['initial','annual','annualRevenueLoss']) if (cost[key] === null) needed.push(key+' amount or contract');
+    for (const key of ['initial','annual','annualRevenueLoss']) if (cost[key] === null && !(key==='annual'&&labourDeferred.has(action.number))) needed.push(key+' amount or contract');
     if ([97,127,132,160,164].includes(action.number) && !own(input,'channel')) needed.push('confirmed Treasury transaction type (grant, equity or loan)');
     if ([132,160].includes(action.number) && !own(input,'publicShare')) needed.push('actual Treasury share');
     if (own(input,'publicShare')) {
@@ -106,6 +263,10 @@
     const a=byScene.get(scene); if (!a) return null;
     const ledger=ensure(Q);
     if (token?.entry) return token.entry;
+    if(labourOneTimeActions.has(a.number)&&scene.startsWith('labor_affairs.')){
+      const prior=ledger.commitments.find(e=>e.scene===scene);
+      if(prior){initializeLabourResult(prior);if(token)token.entry=prior;return prior;}
+    }
     const q=resolve(Q,a); if (q.needed.length) throw new Error(reason(Q,scene));
     const model=Q.macro_model;
     const start=Math.max(monthOf(Q), (model?.lastMonth ?? monthOf(Q))+1);
@@ -113,6 +274,7 @@
     const entry={id:ledger.nextId++,action:a.number,scene,name:a.name,start,
       cost:q.cost,channel:q.channel,schedule:q.schedule,input:{...q.input},
       sourceCell:a.cost.cell,authorisedMonth:monthOf(Q)};
+    initializeLabourResult(entry);
     ledger.commitments.push(entry);
     if(token) token.entry=entry;
     return entry;
@@ -127,7 +289,7 @@
     const initial=age<d?c.initial*ramp(age,s.rampMonths)/denominator:0;
     const operatingAfterBuild=[53,58,175].includes(entry.action);
     const factor=operatingAfterBuild ? +(age>=d) : active?ramp(age,s.rampMonths):0;
-    return {initial,annual:c.annual/12*factor,revenueLoss:c.annualRevenueLoss/12*(active?ramp(age,s.rampMonths):0)};
+    return {initial,annual:(c.annual??0)/12*factor,revenueLoss:c.annualRevenueLoss/12*(active?ramp(age,s.rampMonths):0)};
   }
   function taxInputs(Q,month,previous) {
     const entries=ensure(Q).commitments;
@@ -162,6 +324,15 @@
     return {directTaxRate:Math.max(0,direct),indirectTaxRate:Math.max(0,indirect),importTaxRate:Math.max(0,imports),revenueMillion1972Tl:revenue};
   }
   function monthly(Q,month,previous) {
+    const inspectionCharges=new Map();
+    const inspectionAnnual=(entry,annual)=>{
+      if(![111,114].includes(entry.action)||!entry.input?.inspectorCohortId)return annual;
+      const key=String(entry.input.inspectorCohortId);
+      const old=inspectionCharges.get(key)||0;
+      const next=Math.max(old,annual);
+      inspectionCharges.set(key,next);
+      return next-old;
+    };
     const ledger=ensure(Q);
     if(ledger.settlements[month])return ledger.settlements[month];
     const tax=taxInputs(Q,month,previous), price=finite('previous price index',previous.cpi)/PRICE_1972/1000;
@@ -169,7 +340,7 @@
     const rows=[];
     for(const e of ledger.commitments){
       const p=payments(e,month);
-      expenditure+=p.annual;
+      expenditure+=inspectionAnnual(e,p.annual);
       revenue-=p.revenueLoss;
       if(e.channel==='expenditure')expenditure+=p.initial;else financial+=p.initial;
       if(p.initial||p.annual||p.revenueLoss)rows.push({id:e.id,action:e.action,...p,channel:e.channel});
@@ -213,6 +384,6 @@
       return run.call(this,actions);
     };
   }
-  const api={ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972};
+  const api={ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

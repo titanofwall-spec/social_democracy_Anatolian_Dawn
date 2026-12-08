@@ -187,6 +187,8 @@
     for (let month = model.lastMonth + 1; month <= target; month++) {
       const passive = passives.effects(model, month + 1);
       const money = actionFinance.monthly(Q, month, model.history.at(-1));
+      actionFinance.generateLabourObservations(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
+      const labour = actionFinance.labourEconomics(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
       const year = 1972 + Math.floor(month / 12);
       const tiger = year >= 1978 && year <= 1980 &&
         (number(Q.Tiger) >= 2 || Q['tiger_' + year + '_effect_applied']);
@@ -205,7 +207,9 @@
           importTaxRate:money.tax.importTaxRate, taxCollection:Q.macro_tax_collection,
           taxProgressivity:Q.macro_tax_progressivity,
           revenueAction:number(Q.macro_revenue_action)+money.revenue,
-          expenditureAction:number(Q.macro_expenditure_action)+money.expenditure,
+          expenditureAction:number(Q.macro_expenditure_action)+money.expenditure+labour.expenditure,
+          governmentAction:labour.governmentAction,
+          laborOutputFraction:labour.outputFraction,
           financialAcquisitions:money.financialAcquisitions,
           // Old FX modifiers are percentage-point interventions in the nominal
           // exchange rate. Crisis severity itself is calculated from accounts.
@@ -221,7 +225,7 @@
           fiscalContribution: number(Q.macro_fiscal_impulse, number(Q.growth_modifier)) +
             settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
             (tiger ? 3 : 0),
-          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier,
+          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier + labour.publicEmployment,
           outputShock: number(Q.macro_output_shock),
           costShock: number(Q.macro_price_shock) +
             (number(Q.inflation_modifier) - number(Q.oil_inflation_effect) - (tiger ? 30 : 0)) / 12
@@ -229,6 +233,7 @@
       });
       row.ministryPassiveEffects = passive;
       row.actionPayments = money.rows;
+      row.labourEconomicEffects = labour;
       model.history.push(row);
       recordOverview(model, [row]);
       if (month % 12 === 11) {

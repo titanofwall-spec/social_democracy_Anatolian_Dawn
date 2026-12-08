@@ -443,65 +443,164 @@ const governmentPolicies=[
     "sets": {}
   },
   {
-    "id": "labor_affairs.lockout_conditions",
-    "label": "Tighten the conditions for lockouts",
-    "effects": null,
-    "support": {},
-    "sets": {}
-  },
-  {
     "id": "labor_affairs.general_strike",
     "label": "Introduce the right to a general strike",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "AP_relation": -15,
+      "DP_relation": -15,
+      "MSP_relation": -15,
+      "MHP_relation": -15,
+      "MP_relation": -15,
+      "CGP_relation": -15,
+      "CP_relation": -15
+    },
+    "support": {
+      "workers": 8
+    },
     "sets": {}
   },
   {
     "id": "labor_affairs.civil_service_unions",
     "label": "Legalize civil-service unions again",
-    "effects": null,
-    "support": {},
-    "sets": {}
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "TIP_relation": 5,
+      "TBP_relation": 5,
+      "TKP_relation": 5,
+      "TSIP_relation": 5,
+      "TEP_relation": 5,
+      "SDP_relation": 5,
+      "AP_relation": -15,
+      "DP_relation": -15,
+      "MSP_relation": -15,
+      "MHP_relation": -15,
+      "MP_relation": -15,
+      "CGP_relation": -15,
+      "CP_relation": 15
+    },
+    "support": {
+      "state_employees": 8
+    },
+    "sets": {
+      "civil_servant_rights": 1
+    }
   },
   {
     "id": "labor_affairs.civil_service_bargaining",
     "label": "Give civil servants collective bargaining and strike rights",
-    "effects": null,
-    "support": {},
-    "sets": {}
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "TIP_relation": 5,
+      "TBP_relation": 5,
+      "TKP_relation": 5,
+      "TSIP_relation": 5,
+      "TEP_relation": 5,
+      "SDP_relation": 5,
+      "AP_relation": -5,
+      "DP_relation": -5,
+      "MSP_relation": -5,
+      "MHP_relation": -5,
+      "MP_relation": -5,
+      "CGP_relation": -5,
+      "CP_relation": 10
+    },
+    "support": {
+      "state_employees": 4
+    },
+    "sets": {
+      "civil_servant_rights": 2
+    }
   },
   {
     "id": "labor_affairs.bag_kur",
     "label": "Expand Bağ-Kur coverage",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "TIP_relation": 5,
+      "TBP_relation": 5,
+      "TKP_relation": 5,
+      "TSIP_relation": 5,
+      "TEP_relation": 5,
+      "SDP_relation": 5,
+      "AP_relation": 5,
+      "DP_relation": 5,
+      "MSP_relation": 5,
+      "MHP_relation": 5,
+      "MP_relation": 5,
+      "CGP_relation": 5,
+      "CP_relation": 5
+    },
+    "support": {
+      "petty_bourgeoisie": 5
+    },
     "sets": {}
   },
   {
     "id": "labor_affairs.unemployment_insurance",
     "label": "Establish unemployment insurance",
-    "effects": null,
-    "support": {},
-    "sets": {}
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "TIP_relation": 10,
+      "TBP_relation": 10,
+      "TKP_relation": 10,
+      "TSIP_relation": 10,
+      "TEP_relation": 10,
+      "SDP_relation": 10,
+      "AP_relation": -15,
+      "DP_relation": -15,
+      "MSP_relation": -15,
+      "MHP_relation": -15,
+      "MP_relation": -15,
+      "CGP_relation": -15,
+      "CP_relation": -15
+    },
+    "support": {
+      "petty_bourgeoisie": 3,
+      "workers": 3,
+      "rural": 3
+    },
+    "sets": {
+      "ps_secure_unemployment": 1
+    }
   },
   {
     "id": "labor_affairs.agricultural_labor_law",
     "label": "Introduce an Agricultural Labour Act",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6,
+      "TIP_relation": 5,
+      "TBP_relation": 5,
+      "TKP_relation": 5,
+      "TSIP_relation": 5,
+      "TEP_relation": 5,
+      "SDP_relation": 5,
+      "AP_relation": 5,
+      "DP_relation": -5,
+      "MSP_relation": 5,
+      "MHP_relation": 5,
+      "MP_relation": 5,
+      "CGP_relation": 5,
+      "CP_relation": 5
+    },
+    "support": {
+      "rural": 6
+    },
     "sets": {}
   },
   {
     "id": "labor_affairs.employment_service",
     "label": "Expand the employment-placement service",
-    "effects": null,
-    "support": {},
-    "sets": {}
-  },
-  {
-    "id": "labor_affairs.hiring_subsidy",
-    "label": "Subsidize new employment",
-    "effects": null,
+    "effects": {
+      "democracystatus": 3,
+      "disk_relation": 6
+    },
     "support": {},
     "sets": {}
   },
@@ -577,13 +676,18 @@ const governmentPolicies=[
   }
 ];
 // AD_POLICY_REPEATABILITY_V1: independent of authored policy effects and financial inputs.
-const oneTimeGovernmentPolicies=new Set(["labor_affairs.lockout_conditions","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
+const oneTimeGovernmentPolicies=new Set(["labor_affairs.bag_kur","labor_affairs.employment_service","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
 function governmentPolicyEnacted(Q,id){return !!Q&&(!!Q.government_policy_enacted?.[id]||!!Q.action_finance?.commitments?.some(e=>e.scene===id));}
-function governmentPolicyReady(id,Q){return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id));}
-function governmentPolicyUnavailableText(Q,id){return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':'This policy is not available yet.';}
+function labourPrerequisite(Q,id){
+ if(id==='labor_affairs.civil_service_unions'&&!Q?.civil_service_constitution_amended)return 'We must first enact Constitutional Reform through the Justice Ministry.';
+ if(id==='labor_affairs.civil_service_bargaining'&&!governmentPolicyEnacted(Q,'labor_affairs.civil_service_unions'))return 'We must first legalize civil-service unions.';
+ return '';
+}
+function governmentPolicyReady(id,Q){return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!labourPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
+function governmentPolicyUnavailableText(Q,id){return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':labourPrerequisite(Q,id)||'This policy is not available yet.';}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
- if(party!=='CHP')return false;
+ if(party!=='CHP'||labourPrerequisite(Q,id))return false;
  const p=governmentPolicies.find(p=>p.id===id);if(!p||p.effects===null)return false;
  if(oneTimeGovernmentPolicies.has(id)&&Q.government_policy_enacted?.[id])return false;
  for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount;

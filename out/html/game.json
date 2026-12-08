@@ -21940,10 +21940,6 @@
           "title": "Remove the right to lock out workers."
         },
         {
-          "id": "@labor_affairs.lockout_conditions",
-          "title": "Tighten the conditions for lockouts."
-        },
-        {
           "id": "@labor_affairs.general_strike",
           "title": "Introduce the right to a general strike."
         },
@@ -21962,6 +21958,14 @@
         {
           "id": "@labor_affairs.agricultural_labor_law",
           "title": "Introduce an Agricultural Labour Act."
+        },
+        {
+          "id": "@labor_affairs.bag_kur",
+          "title": "Expand Bağ-Kur coverage."
+        },
+        {
+          "id": "@labor_affairs.employment_service",
+          "title": "Expand the employment-placement service."
         },
         {
           "id": "@labor_affairs.labour_menu",
@@ -26631,7 +26635,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['nationall'] = (Q['nationall'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.2;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.2;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
+          "$code": "Q['nationall'] = (Q['nationall'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -26651,7 +26655,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Due to the regularization of salaries inflation has slightly increased but this is nothing compared to its benefits."
+          "content": "The economic consequences will depend on the wage agreements actually concluded."
         }
       ]
     },
@@ -29497,7 +29501,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['kitt'] = (Q['kitt'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.2;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 8;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 8;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 4;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;"
+          "$code": "Q['kitt'] = (Q['kitt'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 8;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 8;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 4;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -31728,7 +31732,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['ikincilgrevv'] = (Q['ikincilgrevv'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 8;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.2;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.2;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;"
+          "$code": "Q['ikincilgrevv'] = (Q['ikincilgrevv'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 8;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 4;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -34545,7 +34549,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['healthinspectionss'] = (Q['healthinspectionss'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.2;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.1;"
+          "$code": "Q['healthinspectionss'] = (Q['healthinspectionss'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 5;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -36092,7 +36096,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['lokavtt'] = (Q['lokavtt'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 8;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.2;"
+          "$code": "Q['lokavtt'] = (Q['lokavtt'] || 0) + 1;\nQ['disk_relation'] = (Q['disk_relation'] || 0) + 8;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -40277,18 +40281,6 @@
           "title": "Launch a programme of state employment."
         },
         {
-          "id": "@labor_affairs.bag_kur",
-          "title": "Expand Bağ-Kur coverage."
-        },
-        {
-          "id": "@labor_affairs.employment_service",
-          "title": "Expand the employment-placement service."
-        },
-        {
-          "id": "@labor_affairs.hiring_subsidy",
-          "title": "Subsidize new employment."
-        },
-        {
           "id": "@labor_affairs.labour_menu",
           "title": "Return to the Labour Menu."
         }
@@ -41872,7 +41864,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.2;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
+          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 4;\nQ['democracystatus'] = (Q['democracystatus'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -42781,7 +42773,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 2;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 3;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.2;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.2;"
+          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 2;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + 3;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -43610,88 +43602,6 @@
         "type": "heading",
         "content": "Repeal Penal Code Articles 141, 142 and 163"
       }
-    },
-    "judiciary": {
-      "id": "judiciary",
-      "type": "scene",
-      "title": "Justice Ministry",
-      "newPage": true,
-      "isCard": true,
-      "viewIf": {
-        "$code": "return Q.CHP_in_government === 1 && (Q.justice_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"justice\"))) && Q.judiciary_timer === 0;"
-      },
-      "onArrival": [
-        {
-          "$code": "Q['month_actions'] = (Q['month_actions'] || 0) + 1;\nQ['judiciary_timer'] = (Q['judiciary_timer'] || 0) + 3;"
-        }
-      ],
-      "cardImage": "img/portraits/MuammerAksoy.jpg",
-      "tags": [
-        "govt_affairs",
-        "cabinet"
-      ],
-      "options": [
-        {
-          "id": "@judiciary.amnesty",
-          "title": "Launch a general amnesty."
-        },
-        {
-          "id": "@judiciary.moderation",
-          "title": "Release a circular note of moderation in political cases."
-        },
-        {
-          "id": "@judiciary.prioritize",
-          "title": "Prioritize the investigation of right winger political violence."
-        },
-        {
-          "id": "@judiciary.prisonreform",
-          "title": "Work on improving the treatment of political prisoners in prisons."
-        },
-        {
-          "id": "@judiciary.investigate",
-          "title": "Investigate accusations of police violence and torture."
-        },
-        {
-          "id": "@judiciary.resist",
-          "title": "Resist against DGM, the state security courts."
-        },
-        {
-          "id": "@judiciary.constitutionalcourt",
-          "title": "Bring the DGMs to the constitutional court!"
-        },
-        {
-          "id": "@judiciary.KMD",
-          "title": "Persecute the anti communist KMD which has been used as a tool of fearmongering against moderate leftists for a long time."
-        },
-        {
-          "id": "@judiciary.election_reform",
-          "title": "Electoral reform."
-        },
-        {
-          "id": "@judiciary.repeal_articles",
-          "title": "Repeal Penal Code Articles 141, 142 and 163."
-        },
-        {
-          "id": "@easy_discard"
-        },
-        {
-          "id": "@cancel_advisor_action"
-        },
-        {
-          "id": "@judiciary.navigation_return_main",
-          "title": "Return"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Justice Ministry"
-        },
-        {
-          "type": "paragraph",
-          "content": "Justice is the main instrument through which the state establishes trust and belief in its authority. If we don't do the necessary reforms curbing right-wing influence in the bureaucracy and prevent political persecutions, it will be the stability of our democracy which will suffer the most. Likewise, improving the fairness of our judicial affairs can reestablish the trust in our democracy at a time when every group awaits its faltering for political benefit."
-        }
-      ]
     },
     "labor_affairs.syndicaterecognition": {
       "id": "labor_affairs.syndicaterecognition",
@@ -45120,6 +45030,116 @@
         "type": "paragraph"
       }
     },
+    "judiciary.constitutional_reform": {
+      "id": "judiciary.constitutional_reform",
+      "title": "Constitutional Reform",
+      "newPage": true,
+      "chooseIf": {
+        "$code": "return !Q.civil_service_constitution_amended;"
+      },
+      "unavailableSubtitle": "We have already enacted Constitutional Reform.",
+      "onArrival": [
+        {
+          "$code": "if(!Q.civil_service_constitution_amended){ AnatolianCardActions.commitAdvisor(Q); Q.civil_service_constitution_amended=1; }"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "type": "heading",
+        "content": "Constitutional Reform"
+      }
+    },
+    "judiciary": {
+      "id": "judiciary",
+      "type": "scene",
+      "title": "Justice Ministry",
+      "newPage": true,
+      "isCard": true,
+      "viewIf": {
+        "$code": "return Q.CHP_in_government === 1 && (Q.justice_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"justice\"))) && Q.judiciary_timer === 0;"
+      },
+      "onArrival": [
+        {
+          "$code": "Q['month_actions'] = (Q['month_actions'] || 0) + 1;\nQ['judiciary_timer'] = (Q['judiciary_timer'] || 0) + 3;"
+        }
+      ],
+      "cardImage": "img/portraits/MuammerAksoy.jpg",
+      "tags": [
+        "govt_affairs",
+        "cabinet"
+      ],
+      "options": [
+        {
+          "id": "@judiciary.amnesty",
+          "title": "Launch a general amnesty."
+        },
+        {
+          "id": "@judiciary.moderation",
+          "title": "Release a circular note of moderation in political cases."
+        },
+        {
+          "id": "@judiciary.prioritize",
+          "title": "Prioritize the investigation of right winger political violence."
+        },
+        {
+          "id": "@judiciary.prisonreform",
+          "title": "Work on improving the treatment of political prisoners in prisons."
+        },
+        {
+          "id": "@judiciary.investigate",
+          "title": "Investigate accusations of police violence and torture."
+        },
+        {
+          "id": "@judiciary.resist",
+          "title": "Resist against DGM, the state security courts."
+        },
+        {
+          "id": "@judiciary.constitutionalcourt",
+          "title": "Bring the DGMs to the constitutional court!"
+        },
+        {
+          "id": "@judiciary.KMD",
+          "title": "Persecute the anti communist KMD which has been used as a tool of fearmongering against moderate leftists for a long time."
+        },
+        {
+          "id": "@judiciary.election_reform",
+          "title": "Electoral reform."
+        },
+        {
+          "id": "@judiciary.repeal_articles",
+          "title": "Repeal Penal Code Articles 141, 142 and 163."
+        },
+        {
+          "id": "@judiciary.constitutional_reform",
+          "title": "Constitutional Reform"
+        },
+        {
+          "id": "@easy_discard"
+        },
+        {
+          "id": "@cancel_advisor_action"
+        },
+        {
+          "id": "@judiciary.navigation_return_main",
+          "title": "Return"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Justice Ministry"
+        },
+        {
+          "type": "paragraph",
+          "content": "Justice is the main instrument through which the state establishes trust and belief in its authority. If we don't do the necessary reforms curbing right-wing influence in the bureaucracy and prevent political persecutions, it will be the stability of our democracy which will suffer the most. Likewise, improving the fairness of our judicial affairs can reestablish the trust in our democracy at a time when every group awaits its faltering for political benefit."
+        }
+      ]
+    },
     "labor_affairs.SSK": {
       "id": "labor_affairs.SSK",
       "subtitle": "A lot of our workers depend on state support to make it to the end of the month!",
@@ -45134,7 +45154,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (6 * (1 - (Q['dissent'] || 0)));"
+          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 4;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (6 * (1 - (Q['dissent'] || 0)));"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -47083,14 +47103,14 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 2;\nQ['police_loyalty'] = (Q['police_loyalty'] || 0) - 0.05;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.5;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 1.5;"
+          "$code": "Q['disk_relation'] = (Q['disk_relation'] || 0) + 2;\nQ['police_loyalty'] = (Q['police_loyalty'] || 0) - 0.05;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
         }
       ],
       "content": {
-        "content": "We recruit many of our unemployed citizens in various state institutions. These efforts boost our growth and employment values, though police loyalty is impacted to some extent.",
+        "content": "We recruit many of our unemployed citizens in various state institutions. The programme provides temporary public employment, with positions phased in and withdrawn when the programme ends. Police loyalty is impacted to some extent.",
         "type": "paragraph"
       }
     },
@@ -48096,12 +48116,12 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.lockout_conditions": {
-      "id": "labor_affairs.lockout_conditions",
-      "title": "Tighten the conditions for lockouts",
+    "labor_affairs.general_strike": {
+      "id": "labor_affairs.general_strike",
+      "title": "Introduce the right to a general strike",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.lockout_conditions\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.general_strike\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -48112,17 +48132,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.lockout_conditions\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.general_strike\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.lockout_conditions\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.general_strike\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.lockout_conditions\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.general_strike\",\"CHP\");"
         }
       ],
       "options": [
@@ -48133,7 +48153,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Tighten the conditions for lockouts"
+        "content": "Introduce the right to a general strike"
       }
     },
     "municipalities.transport": {
@@ -49162,12 +49182,12 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.general_strike": {
-      "id": "labor_affairs.general_strike",
-      "title": "Introduce the right to a general strike",
+    "labor_affairs.civil_service_unions": {
+      "id": "labor_affairs.civil_service_unions",
+      "title": "Legalize civil-service unions again",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.general_strike\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_unions\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -49178,17 +49198,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.general_strike\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_unions\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.general_strike\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_unions\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.general_strike\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.civil_service_unions\",\"CHP\");"
         }
       ],
       "options": [
@@ -49199,7 +49219,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Introduce the right to a general strike"
+        "content": "Legalize civil-service unions again"
       }
     },
     "municipalities.industry": {
@@ -50195,12 +50215,12 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.civil_service_unions": {
-      "id": "labor_affairs.civil_service_unions",
-      "title": "Legalize civil-service unions again",
+    "labor_affairs.civil_service_bargaining": {
+      "id": "labor_affairs.civil_service_bargaining",
+      "title": "Give civil servants collective bargaining and strike rights",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_unions\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_bargaining\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -50211,17 +50231,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_unions\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_bargaining\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_unions\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_bargaining\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.civil_service_unions\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.civil_service_bargaining\",\"CHP\");"
         }
       ],
       "options": [
@@ -50232,7 +50252,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Legalize civil-service unions again"
+        "content": "Give civil servants collective bargaining and strike rights"
       }
     },
     "municipalities.no": {
@@ -51064,12 +51084,12 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.civil_service_bargaining": {
-      "id": "labor_affairs.civil_service_bargaining",
-      "title": "Give civil servants collective bargaining and strike rights",
+    "labor_affairs.bag_kur": {
+      "id": "labor_affairs.bag_kur",
+      "title": "Expand Bağ-Kur coverage",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_bargaining\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.bag_kur\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -51080,17 +51100,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_bargaining\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.bag_kur\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_bargaining\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.bag_kur\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.civil_service_bargaining\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.bag_kur\",\"CHP\");"
         }
       ],
       "options": [
@@ -51101,7 +51121,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Give civil servants collective bargaining and strike rights"
+        "content": "Expand Bağ-Kur coverage"
       }
     },
     "municipalities.back_to_main": {
@@ -51535,20 +51555,33 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.bag_kur": {
-      "id": "labor_affairs.bag_kur",
-      "title": "Expand Bağ-Kur coverage",
+    "labor_affairs.unemployment_insurance": {
+      "id": "labor_affairs.unemployment_insurance",
+      "title": "Establish unemployment insurance",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.bag_kur\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.unemployment_insurance\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.unemployment_insurance\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.bag_kur\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.unemployment_insurance\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.bag_kur\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.unemployment_insurance\",\"CHP\");"
         }
       ],
       "options": [
@@ -51559,7 +51592,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Expand Bağ-Kur coverage"
+        "content": "Establish unemployment insurance"
       }
     },
     "municipalities.istanbul": {
@@ -51992,12 +52025,12 @@
         "type": "paragraph"
       }
     },
-    "labor_affairs.unemployment_insurance": {
-      "id": "labor_affairs.unemployment_insurance",
-      "title": "Establish unemployment insurance",
+    "labor_affairs.agricultural_labor_law": {
+      "id": "labor_affairs.agricultural_labor_law",
+      "title": "Introduce an Agricultural Labour Act",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.unemployment_insurance\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.agricultural_labor_law\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -52008,17 +52041,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.unemployment_insurance\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.agricultural_labor_law\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.unemployment_insurance\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.agricultural_labor_law\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.unemployment_insurance\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.agricultural_labor_law\",\"CHP\");"
         }
       ],
       "options": [
@@ -52029,7 +52062,7 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Establish unemployment insurance"
+        "content": "Introduce an Agricultural Labour Act"
       }
     },
     "municipalities.east": {
@@ -52410,12 +52443,12 @@
         }
       ]
     },
-    "labor_affairs.agricultural_labor_law": {
-      "id": "labor_affairs.agricultural_labor_law",
-      "title": "Introduce an Agricultural Labour Act",
+    "labor_affairs.employment_service": {
+      "id": "labor_affairs.employment_service",
+      "title": "Expand the employment-placement service",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.agricultural_labor_law\",Q);"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.employment_service\",Q);"
       },
       "unavailableSubtitle": {
         "content": {
@@ -52426,17 +52459,17 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.agricultural_labor_law\");"
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.employment_service\");"
             }
           }
         ]
       },
       "onArrival": [
         {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.agricultural_labor_law\",this._financialActionToken);"
+          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.employment_service\",this._financialActionToken);"
         },
         {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.agricultural_labor_law\",\"CHP\");"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.employment_service\",\"CHP\");"
         }
       ],
       "options": [
@@ -52447,8 +52480,51 @@
       ],
       "content": {
         "type": "heading",
-        "content": "Introduce an Agricultural Labour Act"
+        "content": "Expand the employment-placement service"
       }
+    },
+    "labor_affairs": {
+      "id": "labor_affairs",
+      "type": "scene",
+      "title": "Labour Affairs",
+      "newPage": true,
+      "isCard": true,
+      "tags": [
+        "govt_affairs",
+        "cabinet"
+      ],
+      "onArrival": [
+        {
+          "$code": "Q['labor_affairs_timer'] = (Q['labor_affairs_timer'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;\nQ['labor_affairs_seen'] = 1;"
+        }
+      ],
+      "viewIf": {
+        "$code": "return Q.CHP_in_government === 1 && (Q.labor_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"labor\"))) && Q.labor_affairs_timer <= 0 && Q.strike_term_seen === 0;"
+      },
+      "cardImage": "img/portraits/OnderSav.jpg",
+      "goTo": [
+        {
+          "id": "labor_affairs.labour_menu"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Labour Affairs"
+        },
+        {
+          "type": "paragraph",
+          "content": "The most remarkable part of our agenda as the Democratic Left is our focus on improving the standards of labour. Currently Turkish labourers suffer from low wages contrasted with ever increasing prices and lack of representation in their workplaces."
+        },
+        {
+          "type": "paragraph",
+          "content": "The cornerstone of our labour policy is the creation of a 'People's Sector' which relates to a hypothetical third sector of the economy in addition to the private and state sectors. Such a sector would be fostered through the creation of a public fund from the salaries of our labourers and be used to buy stocks of various Turkish firms to permanently eliminate monopolies and distribute the benefits of our productive capability across the whole nation."
+        },
+        {
+          "type": "paragraph",
+          "content": "Our relations with the labour movement also depend on the actions we will take to improve the workers' lives."
+        }
+      ]
     },
     "police.investigate_far_left": {
       "id": "police.investigate_far_left",
@@ -52784,33 +52860,6 @@
         "content": "Income and ownership distribution in industrial transformation"
       }
     },
-    "labor_affairs.employment_service": {
-      "id": "labor_affairs.employment_service",
-      "title": "Expand the employment-placement service",
-      "newPage": true,
-      "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.employment_service\",Q);"
-      },
-      "unavailableSubtitle": "This policy is not available yet.",
-      "onArrival": [
-        {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.employment_service\",this._financialActionToken);"
-        },
-        {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.employment_service\",\"CHP\");"
-        }
-      ],
-      "options": [
-        {
-          "id": "@root",
-          "title": "Continue."
-        }
-      ],
-      "content": {
-        "type": "heading",
-        "content": "Expand the employment-placement service"
-      }
-    },
     "police.ban_thkpc": {
       "id": "police.ban_thkpc",
       "viewIf": {
@@ -53022,76 +53071,6 @@
         "type": "heading",
         "content": "Industrial-export incentive programme"
       }
-    },
-    "labor_affairs.hiring_subsidy": {
-      "id": "labor_affairs.hiring_subsidy",
-      "title": "Subsidize new employment",
-      "newPage": true,
-      "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.hiring_subsidy\",Q);"
-      },
-      "unavailableSubtitle": "This policy is not available yet.",
-      "onArrival": [
-        {
-          "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.hiring_subsidy\",this._financialActionToken);"
-        },
-        {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"labor_affairs.hiring_subsidy\",\"CHP\");"
-        }
-      ],
-      "options": [
-        {
-          "id": "@root",
-          "title": "Continue."
-        }
-      ],
-      "content": {
-        "type": "heading",
-        "content": "Subsidize new employment"
-      }
-    },
-    "labor_affairs": {
-      "id": "labor_affairs",
-      "type": "scene",
-      "title": "Labour Affairs",
-      "newPage": true,
-      "isCard": true,
-      "tags": [
-        "govt_affairs",
-        "cabinet"
-      ],
-      "onArrival": [
-        {
-          "$code": "Q['labor_affairs_timer'] = (Q['labor_affairs_timer'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;\nQ['labor_affairs_seen'] = 1;"
-        }
-      ],
-      "viewIf": {
-        "$code": "return Q.CHP_in_government === 1 && (Q.labor_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"labor\"))) && Q.labor_affairs_timer <= 0 && Q.strike_term_seen === 0;"
-      },
-      "cardImage": "img/portraits/OnderSav.jpg",
-      "goTo": [
-        {
-          "id": "labor_affairs.labour_menu"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Labour Affairs"
-        },
-        {
-          "type": "paragraph",
-          "content": "The most remarkable part of our agenda as the Democratic Left is our focus on improving the standards of labour. Currently Turkish labourers suffer from low wages contrasted with ever increasing prices and lack of representation in their workplaces."
-        },
-        {
-          "type": "paragraph",
-          "content": "The cornerstone of our labour policy is the creation of a 'People's Sector' which relates to a hypothetical third sector of the economy in addition to the private and state sectors. Such a sector would be fostered through the creation of a public fund from the salaries of our labourers and be used to buy stocks of various Turkish firms to permanently eliminate monopolies and distribute the benefits of our productive capability across the whole nation."
-        },
-        {
-          "type": "paragraph",
-          "content": "Our relations with the labour movement also depend on the actions we will take to improve the workers' lives."
-        }
-      ]
     },
     "police.pursue_thkpc": {
       "id": "police.pursue_thkpc",

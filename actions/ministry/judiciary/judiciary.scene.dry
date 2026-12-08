@@ -20,6 +20,7 @@ Justice is the main instrument through which the state establishes trust and bel
 - @KMD: Persecute the anti communist KMD which has been used as a tool of fearmongering against moderate leftists for a long time.
 - @election_reform: Electoral reform.
 - @repeal_articles: Repeal Penal Code Articles 141, 142 and 163.
+- @constitutional_reform: Constitutional Reform
 - @easy_discard
 - @cancel_advisor_action
 - @navigation_return_main: Return
@@ -103,5 +104,16 @@ unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavaila
 on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.repeal_articles",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"judiciary.repeal_articles","CHP"); !}
 
 = Repeal Penal Code Articles 141, 142 and 163
+
+- @root: Continue.
+
+@constitutional_reform
+title: Constitutional Reform
+new-page: true
+choose-if: {! return !Q.civil_service_constitution_amended; !}
+unavailable-subtitle: We have already enacted Constitutional Reform.
+on-arrival: {! if(!Q.civil_service_constitution_amended){ AnatolianCardActions.commitAdvisor(Q); Q.civil_service_constitution_amended=1; } !}
+
+= Constitutional Reform
 
 - @root: Continue.

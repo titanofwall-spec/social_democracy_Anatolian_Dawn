@@ -333,7 +333,8 @@
         (1 - p.flexibleDependence[j] * Math.min(1, q.IF / Math.max(epsY, domesticValueAdded[j])) * (1 - allocation.ratios.IF));
     }
     const valueAdded = sum(Object.values(adjustedValueAdded));
-    const productionRatio = Math.min(1, creditCeiling * Math.exp(outputShock / 100) / Math.max(epsY, valueAdded));
+    const laborOutputFactor = Math.max(1e-6, 1 + (inputs.laborOutputFraction ?? 0));
+    const productionRatio = Math.min(1, Math.min(1, creditCeiling * Math.exp(outputShock / 100) / Math.max(epsY, valueAdded)) * laborOutputFactor);
     const finalImports = {}, intermediateImports = {}, actual = {};
     for (const j of spending) {
       const q = im.cells[j].quantities;
@@ -346,7 +347,7 @@
     const imports = sum(spending.map(j => finalImports[j] + productionRatio * intermediateImports[j]));
     const netExports = exports - imports, absorption = consumption + investment + government;
     const desiredOutput = desiredAbsorption + desiredExports - im.desiredImports;
-    const counterfactualGdp = Math.min(desiredOutput, potentialGdp) * Math.exp(outputShock / 100);
+    const counterfactualGdp = Math.min(desiredOutput, potentialGdp) * Math.exp(outputShock / 100) * laborOutputFactor;
     const realGdpGrowth = annualize(realGdp, prev.realGdp), realGdpGrowth12 = pct(realGdp, yearAgo.realGdp);
     const counterfactualGrowth = annualize(counterfactualGdp, prev.counterfactualGdp), counterfactualGrowth12 = pct(counterfactualGdp, yearAgo.counterfactualGdp);
     const stableEmploymentGrowth = 5.5 + 0.40 * (capacityGrowth - 5.5);

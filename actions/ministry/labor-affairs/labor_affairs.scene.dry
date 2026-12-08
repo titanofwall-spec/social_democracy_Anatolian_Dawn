@@ -31,25 +31,26 @@ Our relations with the labour movement also depend on the actions we will take t
 - @ikincilgrev: Partially legalize secondary strikes.
 - @healthinspections: Make health inspections in large factories mandatory.
 - @lokavt: Remove the right to lock out workers.
-- @lockout_conditions: Tighten the conditions for lockouts.
 - @general_strike: Introduce the right to a general strike.
 - @civil_service_unions: Legalize civil-service unions again.
 - @civil_service_bargaining: Give civil servants collective bargaining and strike rights.
 - @unemployment_insurance: Establish unemployment insurance.
 - @agricultural_labor_law: Introduce an Agricultural Labour Act.
+- @bag_kur: Expand Bağ-Kur coverage.
+- @employment_service: Expand the employment-placement service.
 - @labour_menu: Return to the Labour Menu.
 
 @national
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.national",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} nationall += 1; disk_relation += 5; unemployment_modifier += 0.2; growth_modifier -= 0.2; inflation_modifier += 0.5; workers_chp += 4; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-national",["workers"]); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.national",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} nationall += 1; disk_relation += 5; workers_chp += 4; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-national",["workers"]); !}
 choose-if: nationall < 1
 unavailable-subtitle: We have already implemented collective bargaining!
 
 Until now the employers were able to avoid paying their employees their rightful salaries by singling them out and forcing them to sign inhumane contracts. We shall allow that no more. Through collective bargaining the workers will stand as a united block against monopolist pressure.
 
-Due to the regularization of salaries inflation has slightly increased but this is nothing compared to its benefits.
+The economic consequences will depend on the wage agreements actually concluded.
 
 @kit
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.kit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} kitt += 1; disk_relation += 5; inflation_modifier += 0.5; unemployment_modifier += 0.2; AP_relation -= 8; DP_relation -= 8; MSP_relation -= 4; democracystatus += 1; workers_chp += 4; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-kit",["workers"]); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.kit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} kitt += 1; disk_relation += 5; AP_relation -= 8; DP_relation -= 8; MSP_relation -= 4; democracystatus += 1; workers_chp += 4; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-kit",["workers"]); !}
 choose-if: kitt < 1
 unavailable-subtitle: We have already passed workplace democracy reforms!
 
@@ -59,14 +60,14 @@ However, the right sees this as an attempt at bringing 'ungodly' Socialism and o
 
 @ikincilgrev
 subtitle: Secondary strikes are additional strikes launched by labourers of other industries to support the workers striking in the case of exploitation.
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.ikincilgrev",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} ikincilgrevv += 1; disk_relation += 8; inflation_modifier += 0.2; growth_modifier -= 0.2; unemployment_modifier += 0.2; AP_relation -= 5; workers_chp += 4; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-ikincilgrev",["workers"]); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.ikincilgrev",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} ikincilgrevv += 1; disk_relation += 8; AP_relation -= 5; workers_chp += 4; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-ikincilgrev",["workers"]); !}
 choose-if: ikincilgrevv < 1
 unavailable-subtitle: We have already legalized secondary strikes to some extent!
 
 Even though secondary strikes have been banned until now, we foster loopholes enabling the workers to support their brothers in need. AP accuses us of creating class conflict and calls our actions unlawful.
 
 @healthinspections
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.healthinspections",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} healthinspectionss += 1; disk_relation += 5; democracystatus += 1; inflation_modifier += 0.2; unemployment_modifier += 0.2; growth_modifier -= 0.1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-healthinspections",["workers"]); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.healthinspections",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} healthinspectionss += 1; disk_relation += 5; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-healthinspections",["workers"]); !}
 choose-if: healthinspectionss < 1
 unavailable-subtitle: We have already made health inspections mandatory in large factories!
 
@@ -74,7 +75,7 @@ Major factories have often been able to avoid workplace safety and health inspec
 
 @lokavt
 subtitle: Employer lockouts are the inverse of worker strikes; in times of disagreement the employers lock their workplaces out and refuse to pay the workers their salaries until the workers succumb to their demands.
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.lokavt",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} lokavtt += 1; disk_relation += 8; AP_relation -= 5; democracystatus += 1; inflation_modifier += 0.5; unemployment_modifier -= 0.2; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-lokavt",["workers"]); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.lokavt",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} lokavtt += 1; disk_relation += 8; AP_relation -= 5; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !} {! AnatolianNationalCoalition.policy(Q,"labor-lokavt",["workers"]); !}
 choose-if: lokavtt < 1
 unavailable-subtitle: We have already removed the right to lock out workers!
 
@@ -87,18 +88,15 @@ Employers can no longer lock workers out of their workplaces to force concession
 - @syndicaterecognition: Ease the conditions for the recognition of syndicates for negotiations
 - @SSK: Expand the Social Security Institution, SSK.
 - @istihdam: Launch a programme of state employment.
-- @bag_kur: Expand Bağ-Kur coverage.
-- @employment_service: Expand the employment-placement service.
-- @hiring_subsidy: Subsidize new employment.
 - @labour_menu: Return to the Labour Menu.
 
 @hukukikoruma
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.hukukikoruma",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 4; inflation_modifier += 0.2; unemployment_modifier -= 0.2; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.hukukikoruma",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 4; democracystatus += 1; {! AnatolianRules.refreshEconomy(Q); !}
 
 Syndicate representatives, often from the left wing DİSK, are often harassed by both owners of big business and the sycophant state officials following the lead of their de facto financers. We are preventing this onslaught by increasing legal protections for the union representatives.
 
 @workplaceinspections
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.workplaceinspections",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; workers_chp += 3; unemployment_modifier += 0.2; inflation_modifier += 0.2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.workplaceinspections",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; workers_chp += 3; {! AnatolianRules.refreshEconomy(Q); !}
 
 Workplace investigations regarding violations of the labour laws are one of the important responsibilities of the Labour Ministry. The workers appreciate us finally taking action on this front.
 
@@ -110,26 +108,15 @@ Some of our smaller syndicates have struggled with getting recognition from the 
 @SSK
 subtitle: A lot of our workers depend on state support to make it to the end of the month!
 choose-if: true
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.SSK",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 4;  inflation_modifier += 0.2; unemployment_modifier += 0.5; workers_chp += 6 * (1 - dissent); {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.SSK",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 4;  workers_chp += 6 * (1 - dissent); {! AnatolianRules.refreshEconomy(Q); !}
 
 We increased spending for the Social Security Institute. Our labourers appreciate this greatly.
 
 @istihdam
 choose-if: true
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.istihdam",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; police_loyalty -= 0.05; growth_modifier += 0.5; inflation_modifier += 0.5; unemployment_modifier -= 1.5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.istihdam",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; police_loyalty -= 0.05; {! AnatolianRules.refreshEconomy(Q); !}
 
-We recruit many of our unemployed citizens in various state institutions. These efforts boost our growth and employment values, though police loyalty is impacted to some extent.
-
-@lockout_conditions
-title: Tighten the conditions for lockouts
-new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.lockout_conditions",Q); !}
-unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"labor_affairs.lockout_conditions"); !} +]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.lockout_conditions",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.lockout_conditions","CHP"); !}
-
-= Tighten the conditions for lockouts
-
-- @root: Continue.
+We recruit many of our unemployed citizens in various state institutions. The programme provides temporary public employment, with positions phased in and withdrawn when the programme ends. Police loyalty is impacted to some extent.
 
 @general_strike
 title: Introduce the right to a general strike
@@ -168,7 +155,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.civil_service_b
 title: Expand Bağ-Kur coverage
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.bag_kur",Q); !}
-unavailable-subtitle: This policy is not available yet.
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"labor_affairs.bag_kur"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.bag_kur",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.bag_kur","CHP"); !}
 
 = Expand Bağ-Kur coverage
@@ -201,20 +188,10 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.agricultural_la
 title: Expand the employment-placement service
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.employment_service",Q); !}
-unavailable-subtitle: This policy is not available yet.
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"labor_affairs.employment_service"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.employment_service",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.employment_service","CHP"); !}
 
 = Expand the employment-placement service
 
 - @root: Continue.
 
-@hiring_subsidy
-title: Subsidize new employment
-new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("labor_affairs.hiring_subsidy",Q); !}
-unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianActionFinance.authorize(Q,"labor_affairs.hiring_subsidy",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"labor_affairs.hiring_subsidy","CHP"); !}
-
-= Subsidize new employment
-
-- @root: Continue.

@@ -3585,9 +3585,7 @@
     },
     {
       "number": 112,
-      "scenes": [
-        "labor_affairs.lockout_conditions"
-      ],
+      "scenes": [],
       "ministry": "Çalışma Bakanlığı",
       "name": "Lokavt şartlarını ağırlaştırmak",
       "plan": "Ortak",
@@ -3610,7 +3608,10 @@
         "qualification": "Ek doğrudan gider yok varsayımı",
         "rule": "Lokavt şartları mevzuat değişikliği.",
         "cell": "D110:I110"
-      }
+      },
+      "retiredScenes": [
+        "labor_affairs.lockout_conditions"
+      ]
     },
     {
       "number": 113,
@@ -3957,14 +3958,18 @@
         "unemployment_beneficiaries_cap"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 5,
+        "annual": 197.46,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Sigorta/koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Ödeme = hak kazanan işsiz sayısı × aylık ödeme × süre; işçi/işveren primleri düşülür. Devlet finansman payı bilinmiyor.",
-        "cell": "D121:I121"
+        "cell": "D121:I121",
+        "research": {
+          "cell": "C11:G11",
+          "note": "Establishment appropriation plus annual Treasury contribution."
+        }
       }
     },
     {
@@ -4038,9 +4043,7 @@
     },
     {
       "number": 126,
-      "scenes": [
-        "labor_affairs.hiring_subsidy"
-      ],
+      "scenes": [],
       "ministry": "Çalışma Bakanlığı",
       "name": "Yeni istihdamı sübvanse et",
       "plan": "Ortak",
@@ -4071,7 +4074,10 @@
         "qualification": "Ölçekli tasarım tahmini",
         "rule": "5.000 yeni işe alınan × 31.559 TL yıllık ücret vekili × %20 destek; ücret vekili özel sektör gerçek maaşı değildir.",
         "cell": "D124:I124"
-      }
+      },
+      "retiredScenes": [
+        "labor_affairs.hiring_subsidy"
+      ]
     },
     {
       "number": 127,
