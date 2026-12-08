@@ -169,8 +169,16 @@
     return result;
   }
   function summary(Q) {
+    // AD_FISCAL_YEAR_FORECAST_V1
+    try {
+      const report = root.AnatolianMacro?.fiscalYearForecast(Q);
+      if (report?.complete) {
+        const year = 1972 + Math.floor(report.start / 12);
+        return 'Projected budget balance (March '+year+'–February '+(year+1)+'): '+fmt(report.revised.balance)+' billion TL';
+      }
+    } catch (error) { console.warn('Fiscal-year budget summary unavailable:',error); }
     const row=Q.macro_model?.history?.at(-1);
-    return row && Number.isFinite(row.fiscalBalance)?'Budget balance: '+fmt(row.fiscalBalance)+' billion TL/month':'';
+    return row && Number.isFinite(row.fiscalBalance)?'Monthly budget balance: '+fmt(row.fiscalBalance)+' billion TL (annual forecast unavailable)':'';
   }
   function install(e) {
     if(e._actionFinanceInstalled)return;e._actionFinanceInstalled=true;

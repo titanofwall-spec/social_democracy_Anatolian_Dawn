@@ -168,10 +168,11 @@
     Q.agricultural_product_prices = row.realAgriculturalPrice;
   }
 
-  function step(Q) {
+  function step(Q, forecasting = false) {
     const model = ensure(Q);
     if (!model) return null;
     captureFx(Q, model);
+    const previousMonth = model.lastMonth;
     const target = monthOf(Q);
     for (let month = model.lastMonth + 1; month <= target; month++) {
       const passive = passives.effects(model, month + 1);
@@ -243,6 +244,7 @@
       delete Q.macro_exchange_rate_change;
     }
     publish(Q, model);
+    if (!forecasting) captureFiscalOpening(Q, model, previousMonth);
     return model;
   }
 
@@ -269,7 +271,67 @@
     promoteExports(Q, second ? 0.06 : 0.04);
     Q.macro_exchange_rate_change = (1 + number(Q.macro_exchange_rate_change)) * (second ? 1.4 : 1.3) - 1;
   }
-  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports };
+  // AD_FISCAL_YEAR_FORECAST_V1: only the forecast copy advances time.
+  function fiscalYearForecast(Q) {
+    const current = monthOf(Q);
+    if (!Q.started || !Number.isInteger(current) || current < 0 || current >= 120) return null;
+    // January and February 1972 preview the first playable March fiscal year.
+    const start = Math.max(2, Math.floor((current - 2) / 12) * 12 + 2);
+    const end = start + 11;
+    const copy = structuredClone(Q);
+    const model = ensure(copy);
+    if (!model) return null;
+    const recorded = new Map();
+    const liveModel = Q.macro_model;
+    for (const row of [...(liveModel?.overviewHistory || []), ...(liveModel?.history || [])]) {
+      if (row.month <= liveModel.lastMonth && row.month <= current && !row.synthetic &&
+          Number.isFinite(row.fiscalRevenue) && Number.isFinite(row.fiscalExpenditure)) recorded.set(row.month, row);
+    }
+    const forecast = new Map();
+    // Observe today's cabinet and queued inputs before advancing the copy.
+    // If today is not settled yet, evaluate it as provisional rather than actual.
+    if (model.lastMonth < current) {
+      const lastBeforeStep = model.lastMonth;
+      step(copy, true);
+      for (const row of model.history) if (row.month > lastBeforeStep) forecast.set(row.month, row);
+    } else captureFx(copy, model);
+    for (let m = Math.max(current + 1, model.lastMonth + 1); m <= Math.min(end, 119); m++) {
+      copy.year = 1972 + Math.floor(m / 12);
+      copy.month = m % 12 + 1;
+      copy.week = 1;
+      copy.rubicon_week = 1;
+      step(copy, true);
+      forecast.set(m, model.history.at(-1));
+    }
+    const rows = [];
+    for (let m = start; m <= end; m++) {
+      const actual = recorded.get(m), row = actual || forecast.get(m);
+      const valid = row && Number.isFinite(row.fiscalRevenue) && Number.isFinite(row.fiscalExpenditure);
+      rows.push({month:m, status:valid ? (actual ? 'recorded' : 'projected') : 'unavailable',
+        revenue:valid ? row.fiscalRevenue : null, expenditure:valid ? row.fiscalExpenditure : null,
+        balance:valid ? row.fiscalRevenue - row.fiscalExpenditure : null});
+    }
+    const total = items => ({revenue:items.reduce((s,r)=>s+r.revenue,0),
+      expenditure:items.reduce((s,r)=>s+r.expenditure,0),balance:items.reduce((s,r)=>s+r.balance,0),months:items.length});
+    const actual = total(rows.filter(r=>r.status==='recorded'));
+    const future = total(rows.filter(r=>r.status==='projected'));
+    const complete = actual.months + future.months === 12;
+    return {start,end,current,rows,actual,future,complete,
+      revised:complete ? total(rows) : null,
+      original:Q.macro_model?.fiscalYearOpening?.[start] || null};
+  }
+  function captureFiscalOpening(Q, model, previousMonth) {
+    const current = monthOf(Q);
+    if (current < 2 || current % 12 !== 2 || previousMonth >= current) return;
+    const openings = model.fiscalYearOpening ||= {};
+    if (openings[current]) return;
+    // Forecast errors must never prevent the actual game from advancing.
+    try {
+      const report = fiscalYearForecast(Q);
+      if (report?.complete) openings[current] = {...report.revised, month:current};
+    } catch (error) { console.warn('Fiscal-year opening forecast unavailable:', error); }
+  }
+  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports, fiscalYearForecast };
   root.AnatolianMacro = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

@@ -200,6 +200,21 @@ function overviewDashboard(rows,year){
  ];
  return '<section class="overview-dashboard" aria-label="Economic dashboard"><div class="overview-topline">'+topline.map(m=>overviewStat(m,row)).join('')+'</div><div class="overview-pulse"><div class="overview-growth">'+card(metrics[0],rows,year)+'</div><div class="overview-inflation">'+card(metrics[1],rows,year)+'</div></div><div class="overview-highlights">'+highlights.map((group,i)=>'<article class="overview-highlight" aria-labelledby="overview-highlight-'+i+'"><h2 id="overview-highlight-'+i+'">'+group.title+'</h2>'+overviewStat(group.primary,row)+'<dl>'+group.details.map(m=>'<div data-metric="'+m.key+'"><dt>'+m.name+'</dt><dd>'+overviewValue(m,row)+'</dd></div>').join('')+'</dl></article>').join('')+'</div></section>';
 }
+// AD_FISCAL_YEAR_FORECAST_V1: reuse the existing public-finance table styling.
+function fiscalYearPanel(Q){
+ let report;
+ try { report=root.AnatolianMacro?.fiscalYearForecast(Q); }
+ catch(error){console.warn('Fiscal-year forecast unavailable:',error);return '<p>Fiscal-year forecast temporarily unavailable.</p>';}
+ if(!report)return '';
+ const year=1972+Math.floor(report.start/12);
+ const money=v=>Number.isFinite(v)?signedAmount(v):'Unavailable';
+ const row=(label,value)=>'<tr><th scope="row">'+label+'</th><td>'+money(value)+'</td></tr>';
+ const monthLabel=m=>months[m%12]+' '+(1972+Math.floor(m/12));
+ return '<article class="public-finance-accounts" aria-label="Fiscal-year budget forecast"><h2>Fiscal year '+year+'–'+(year+1)+'</h2><p>March–February · billion nominal TL'+(report.current<report.start?' · upcoming fiscal year':'')+'</p>'+ 
+ '<table class="public-finance-table"><caption>Budget outlook</caption><tbody>'+row('Original March projection',report.original?.balance)+row('Recorded balance ('+report.actual.months+' months)',report.actual.balance)+row('Remaining projected balance ('+report.future.months+' months)',report.future.balance)+row('Projected annual revenue',report.revised?.revenue)+row('Projected annual expenditure',report.revised?.expenditure)+'</tbody><tfoot>'+row('Revised annual budget balance',report.revised?.balance)+'</tfoot></table>'+ 
+ (report.complete?'':'<p>A full-year total is unavailable because some months fall outside the available economic model or recorded history.</p>')+
+ '<details><summary>Monthly budget breakdown</summary><table class="public-finance-table"><thead><tr><th>Month</th><th>Account</th><th>Revenue</th><th>Expenditure</th><th>Balance</th></tr></thead><tbody>'+report.rows.map(r=>'<tr><th scope="row">'+monthLabel(r.month)+'</th><td>'+r.status+'</td><td>'+money(r.revenue)+'</td><td>'+money(r.expenditure)+'</td><td>'+money(r.balance)+'</td></tr>').join('')+'</tbody></table></details><p>Forecast assumes existing policies and commitments; settled months are not rewritten.</p></article>';
+}
 function financeDashboard(rows,year){
  const funding=publicFinanceMetrics.slice(1).map(metric=>card(metric,rows,year)).join('');
  return '<section class="public-finance-dashboard" aria-label="Public finance dashboard"><div class="finance-balance">'+card(publicFinanceMetrics[0],rows,year)+'</div>'+financeTables(rows)+'<div class="finance-external">'+paymentTable(rows)+'</div><div class="finance-outlook"><div class="finance-funding">'+funding+'</div><div class="finance-government">'+card(governmentMetric,rows,year)+'</div></div></section>';
@@ -296,7 +311,7 @@ function render(){
  const year=years.at(-1)||Math.max(1972,Math.min(1981,Number(Q.year)||1972));
  const rows=all.filter(r=>r.month>=0&&1972+Math.floor(r.month/12)===year);
  const section=sections[selectedSection];
- screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):overviewDashboard(rows,year))+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
+ screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(['finance','overview'].includes(selectedSection)?fiscalYearPanel(Q):'')+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):overviewDashboard(rows,year))+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
  if(screen.isConnected)root.AnatolianScreens.refresh?.();
  root.requestAnimationFrame(fitDetailCharts);
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
