@@ -576,15 +576,22 @@ const governmentPolicies=[
     "sets": {}
   }
 ];
-function governmentPolicyReady(id){return governmentPolicies.some(p=>p.id===id&&p.effects!==null);}
+// AD_POLICY_REPEATABILITY_V1: independent of authored policy effects and financial inputs.
+const oneTimeGovernmentPolicies=new Set(["labor_affairs.lockout_conditions","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
+function governmentPolicyEnacted(Q,id){return !!Q&&(!!Q.government_policy_enacted?.[id]||!!Q.action_finance?.commitments?.some(e=>e.scene===id));}
+function governmentPolicyReady(id,Q){return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id));}
+function governmentPolicyUnavailableText(Q,id){return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':'This policy is not available yet.';}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
  if(party!=='CHP')return false;
  const p=governmentPolicies.find(p=>p.id===id);if(!p||p.effects===null)return false;
+ if(oneTimeGovernmentPolicies.has(id)&&Q.government_policy_enacted?.[id])return false;
  for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount;
  for(const [key,value]of Object.entries(p.sets))Q[key]=value;
  for(const [c,amount]of Object.entries(p.support))Q[c+'_chp']=root.AnatolianRules.number(Q[c+'_chp'])+amount;
- root.AnatolianRules.refreshEconomy(Q);return true;
+ root.AnatolianRules.refreshEconomy(Q);
+ if(oneTimeGovernmentPolicies.has(id))(Q.government_policy_enacted||={})[id]=true;
+ return true;
 }
-const api={governmentPolicies,governmentPolicyReady,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
+const api={governmentPolicies,governmentPolicyReady,governmentPolicyUnavailableText,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

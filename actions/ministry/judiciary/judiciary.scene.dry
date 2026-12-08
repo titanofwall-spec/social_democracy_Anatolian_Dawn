@@ -18,11 +18,11 @@ Justice is the main instrument through which the state establishes trust and bel
 - @resist: Resist against DGM, the state security courts.
 - @constitutionalcourt: Bring the DGMs to the constitutional court!
 - @KMD: Persecute the anti communist KMD which has been used as a tool of fearmongering against moderate leftists for a long time.
+- @election_reform: Electoral reform.
+- @repeal_articles: Repeal Penal Code Articles 141, 142 and 163.
 - @easy_discard
 - @cancel_advisor_action
 - @navigation_return_main: Return
-- @election_reform: Electoral reform.
-- @repeal_articles: Repeal Penal Code Articles 141, 142 and 163.
 
 @amnesty
 subtitle: This has been one of our promises for the election [? if MSP_in_government == 1 : and one of the policy agreements we had with MSP?].
@@ -87,8 +87,8 @@ go-to: main
 @election_reform
 title: Electoral reform
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("judiciary.election_reform"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("judiciary.election_reform",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"judiciary.election_reform"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.election_reform",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"judiciary.election_reform","CHP"); !}
 
 = Electoral reform
@@ -98,8 +98,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.election_reform",th
 @repeal_articles
 title: Repeal Penal Code Articles 141, 142 and 163
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("judiciary.repeal_articles"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("judiciary.repeal_articles",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"judiciary.repeal_articles"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.repeal_articles",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"judiciary.repeal_articles","CHP"); !}
 
 = Repeal Penal Code Articles 141, 142 and 163

@@ -18,11 +18,11 @@ The Interior Ministry controls internal security throughout the Turkish Republic
 - @investigate_far_right: Investigate illegal activity among the far right.
 - @investigate_far_left: Investigate illegal activity among the far left.
 - @ohal: Declare OHAL(state of emergency) to put an end to the street fighting.
+- @separatist_activity: Investigate separatist activities.
+- @local_administration: Municipal and provincial administration reform.
 - @root: Take no action for now.
 - @easy_discard
 - @cancel_advisor_action
-- @separatist_activity: Investigate separatist activities.
-- @local_administration: Municipal and provincial administration reform.
 
 @loyalty
 on-arrival: {! AnatolianActionFinance.authorize(Q,"police.loyalty",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} {! Q.police_loyalty=Math.min(1,AnatolianRules.number(Q.police_loyalty)+0.2); !}
@@ -280,7 +280,7 @@ Further persecutions of TKP/ML remove up to twenty thousand members from the act
 @separatist_activity
 title: Investigate separatist activities
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.separatist_activity"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.separatist_activity",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"police.separatist_activity",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"police.separatist_activity","CHP"); !}
 
@@ -291,8 +291,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"police.separatist_activity",t
 @local_administration
 title: Municipal and provincial administration reform
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.local_administration"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("police.local_administration",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"police.local_administration"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"police.local_administration",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"police.local_administration","CHP"); !}
 
 = Municipal and provincial administration reform

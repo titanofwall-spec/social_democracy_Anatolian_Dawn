@@ -23,12 +23,12 @@ Drawing upon a reinterpretation of Republican Peopleism, and the broader humanis
 - @cooperative_bank: Establish the Cooperative Bank
 - @nationalize_mines: Nationalize Mines
 - @nationalize_petrol: Nationalize Petroleum
-- @back_to_main: Back to main menu.
-- @decline: We will not take an action at the moment.
 - @union_investment: Support productive investment by trade unions.
 - @cooperative_management: Include cooperatives in the management of relevant public enterprises.
 - @consumer_cooperatives: Expand consumer cooperatives.
 - @priority_credit: Provide priority investment credit to the People's Sector.
+- @back_to_main: Back to main menu.
+- @decline: We will not take an action at the moment.
 
 @found_hayat
 title: Found HAYAT
@@ -247,17 +247,17 @@ new-page: true
 - @cooperative_bank: Establish the Cooperative Bank
 - @nationalize_mines: Nationalize Mines
 - @nationalize_petrol: Nationalize Petroleum
-- @back_to_main: Back to main menu.
-- @decline: We will not take an action at the moment.
 - @union_investment: Support productive investment by trade unions.
 - @cooperative_management: Include cooperatives in the management of relevant public enterprises.
 - @consumer_cooperatives: Expand consumer cooperatives.
 - @priority_credit: Provide priority investment credit to the People's Sector.
+- @back_to_main: Back to main menu.
+- @decline: We will not take an action at the moment.
 
 @union_investment
 title: Support productive investment by trade unions
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.union_investment"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.union_investment",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.union_investment",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.union_investment","CHP"); !}
 
@@ -268,8 +268,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.union_inve
 @cooperative_management
 title: Include cooperatives in the management of relevant public enterprises
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.cooperative_management"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.cooperative_management",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_democracy.cooperative_management"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.cooperative_management",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.cooperative_management","CHP"); !}
 
 = Include cooperatives in the management of relevant public enterprises
@@ -279,7 +279,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.cooperativ
 @consumer_cooperatives
 title: Expand consumer cooperatives
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.consumer_cooperatives"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.consumer_cooperatives",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.consumer_cooperatives",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.consumer_cooperatives","CHP"); !}
 
@@ -290,7 +290,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.consumer_c
 @priority_credit
 title: Provide priority investment credit to the People's Sector
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.priority_credit"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.priority_credit",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.priority_credit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.priority_credit","CHP"); !}
 

@@ -61,13 +61,13 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.yatirim",
 - @cooperative: Support cooperative formation.
 - @east: Support agriculture in the East with special subsidies.
 - @hashas: Re-legalize Poppy cultivation.
-- @agriculture_menu: Go back to the agricultural menu.
 - @raise_floor: Raise agricultural support prices.
 - @lower_floor: Lower agricultural support prices.
 - @input_subsidies: Subsidize fertilizer, seed and diesel.
 - @irrigation: Expand agricultural irrigation investment.
 - @mechanization: Support agricultural mechanization.
 - @extension: Expand agricultural education and extension services.
+- @agriculture_menu: Go back to the agricultural menu.
 
 @landreform
 subtitle: Six stages; each provides benefits only when its implementation period ends (3, 4, 6, 8, 10 and 12 months respectively).
@@ -102,7 +102,7 @@ We overturn the ban on poppy cultivation, allowing Turkish farmers to once again
 @raise_floor
 title: Raise agricultural support prices
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.raise_floor"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.raise_floor",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.raise_floor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.raise_floor","CHP"); !}
 
@@ -113,7 +113,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.raise_flo
 @lower_floor
 title: Lower agricultural support prices
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.lower_floor"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.lower_floor",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.lower_floor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.lower_floor","CHP"); !}
 
@@ -124,7 +124,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.lower_flo
 @input_subsidies
 title: Subsidize fertilizer, seed and diesel
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.input_subsidies"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.input_subsidies",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.input_subsidies",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.input_subsidies","CHP"); !}
 
@@ -135,7 +135,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.input_sub
 @irrigation
 title: Expand agricultural irrigation investment
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.irrigation"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.irrigation",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.irrigation",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.irrigation","CHP"); !}
 
@@ -146,7 +146,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.irrigatio
 @mechanization
 title: Support agricultural mechanization
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.mechanization"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.mechanization",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.mechanization",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.mechanization","CHP"); !}
 
@@ -157,7 +157,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.mechaniza
 @extension
 title: Expand agricultural education and extension services
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.extension"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("agricultural_policy.extension",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"agricultural_policy.extension",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"agricultural_policy.extension","CHP"); !}
 

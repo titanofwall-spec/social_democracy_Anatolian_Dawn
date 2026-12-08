@@ -21,12 +21,12 @@ The achievements in terms of women's rights are one of our proudest memories of 
 - @maternity1: Work on extending the standardized maternity leaves from 16 weeks to 24 weeks.
 - @maternity2: Extend the maternity leaves to 24 weeks.
 - @guvenlik: Move to include housewives, housemaids and servants in the social security network.
-- @return: Do not enact any policies for now.
-- @easy_discard
-- @cancel_advisor_action
 - @family_planning: Expand family planning.
 - @employment_campaign: Campaign for women's employment.
 - @civil_code: Reform the Civil Code.
+- @return: Do not enact any policies for now.
+- @easy_discard
+- @cancel_advisor_action
 
 @legalize
 view-if: legalizee == 0
@@ -87,7 +87,7 @@ We move to include housewives, maids and servants in the social security service
 @family_planning
 title: Expand family planning
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.family_planning"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.family_planning",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.family_planning",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.family_planning","CHP"); !}
 
@@ -98,7 +98,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.family_planning
 @employment_campaign
 title: Campaign for women's employment
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.employment_campaign"); !}
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.employment_campaign",Q); !}
 unavailable-subtitle: This policy is not available yet.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.employment_campaign",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.employment_campaign","CHP"); !}
 
@@ -109,8 +109,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.employment_camp
 @civil_code
 title: Reform the Civil Code
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.civil_code"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("womens_rights.civil_code",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"womens_rights.civil_code"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.civil_code",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.civil_code","CHP"); !}
 
 = Reform the Civil Code

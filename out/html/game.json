@@ -21755,12 +21755,12 @@
           "title": "Expand education opportunities in the Köykents."
         },
         {
-          "id": "@education_science.noonetime",
-          "title": "Return to the ministry menu."
-        },
-        {
           "id": "@education_science.free_university",
           "title": "Make higher education free."
+        },
+        {
+          "id": "@education_science.noonetime",
+          "title": "Return to the ministry menu."
         }
       ],
       "content": {
@@ -21940,10 +21940,6 @@
           "title": "Remove the right to lock out workers."
         },
         {
-          "id": "@labor_affairs.labour_menu",
-          "title": "Return to the Labour Menu."
-        },
-        {
           "id": "@labor_affairs.lockout_conditions",
           "title": "Tighten the conditions for lockouts."
         },
@@ -21960,10 +21956,6 @@
           "title": "Give civil servants collective bargaining and strike rights."
         },
         {
-          "id": "@labor_affairs.bag_kur",
-          "title": "Expand Bağ-Kur coverage."
-        },
-        {
           "id": "@labor_affairs.unemployment_insurance",
           "title": "Establish unemployment insurance."
         },
@@ -21972,12 +21964,8 @@
           "title": "Introduce an Agricultural Labour Act."
         },
         {
-          "id": "@labor_affairs.employment_service",
-          "title": "Expand the employment-placement service."
-        },
-        {
-          "id": "@labor_affairs.hiring_subsidy",
-          "title": "Subsidize new employment."
+          "id": "@labor_affairs.labour_menu",
+          "title": "Return to the Labour Menu."
         }
       ],
       "content": {
@@ -34230,10 +34218,6 @@
           "title": "Re-legalize Poppy cultivation."
         },
         {
-          "id": "@agricultural_policy.agriculture_menu",
-          "title": "Go back to the agricultural menu."
-        },
-        {
           "id": "@agricultural_policy.raise_floor",
           "title": "Raise agricultural support prices."
         },
@@ -34256,6 +34240,10 @@
         {
           "id": "@agricultural_policy.extension",
           "title": "Expand agricultural education and extension services."
+        },
+        {
+          "id": "@agricultural_policy.agriculture_menu",
+          "title": "Go back to the agricultural menu."
         }
       ],
       "content": {
@@ -40289,6 +40277,18 @@
           "title": "Launch a programme of state employment."
         },
         {
+          "id": "@labor_affairs.bag_kur",
+          "title": "Expand Bağ-Kur coverage."
+        },
+        {
+          "id": "@labor_affairs.employment_service",
+          "title": "Expand the employment-placement service."
+        },
+        {
+          "id": "@labor_affairs.hiring_subsidy",
+          "title": "Subsidize new employment."
+        },
+        {
           "id": "@labor_affairs.labour_menu",
           "title": "Return to the Labour Menu."
         }
@@ -40395,7 +40395,7 @@
       "title": "Expand family planning",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.family_planning\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.family_planning\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -41956,7 +41956,7 @@
       "title": "Campaign for women's employment",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.employment_campaign\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.employment_campaign\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -42736,9 +42736,22 @@
       "title": "Electoral reform",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"judiciary.election_reform\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"judiciary.election_reform\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"judiciary.election_reform\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"judiciary.election_reform\",this._financialActionToken);"
@@ -42854,9 +42867,22 @@
       "title": "Reform the Civil Code",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.civil_code\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"womens_rights.civil_code\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"womens_rights.civil_code\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"womens_rights.civil_code\",this._financialActionToken);"
@@ -42926,16 +42952,6 @@
           "title": "Move to include housewives, housemaids and servants in the social security network."
         },
         {
-          "id": "@return",
-          "title": "Do not enact any policies for now."
-        },
-        {
-          "id": "@easy_discard"
-        },
-        {
-          "id": "@cancel_advisor_action"
-        },
-        {
           "id": "@womens_rights.family_planning",
           "title": "Expand family planning."
         },
@@ -42946,6 +42962,16 @@
         {
           "id": "@womens_rights.civil_code",
           "title": "Reform the Civil Code."
+        },
+        {
+          "id": "@return",
+          "title": "Do not enact any policies for now."
+        },
+        {
+          "id": "@easy_discard"
+        },
+        {
+          "id": "@cancel_advisor_action"
         }
       ],
       "content": {
@@ -43282,7 +43308,7 @@
       "title": "Raise agricultural support prices",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.raise_floor\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.raise_floor\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -43550,9 +43576,22 @@
       "title": "Repeal Penal Code Articles 141, 142 and 163",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"judiciary.repeal_articles\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"judiciary.repeal_articles\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"judiciary.repeal_articles\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"judiciary.repeal_articles\",this._financialActionToken);"
@@ -43625,6 +43664,14 @@
           "title": "Persecute the anti communist KMD which has been used as a tool of fearmongering against moderate leftists for a long time."
         },
         {
+          "id": "@judiciary.election_reform",
+          "title": "Electoral reform."
+        },
+        {
+          "id": "@judiciary.repeal_articles",
+          "title": "Repeal Penal Code Articles 141, 142 and 163."
+        },
+        {
           "id": "@easy_discard"
         },
         {
@@ -43633,14 +43680,6 @@
         {
           "id": "@judiciary.navigation_return_main",
           "title": "Return"
-        },
-        {
-          "id": "@judiciary.election_reform",
-          "title": "Electoral reform."
-        },
-        {
-          "id": "@judiciary.repeal_articles",
-          "title": "Repeal Penal Code Articles 141, 142 and 163."
         }
       ],
       "content": [
@@ -44912,7 +44951,7 @@
       "title": "Lower agricultural support prices",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.lower_floor\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.lower_floor\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -46836,7 +46875,7 @@
       "title": "Subsidize fertilizer, seed and diesel",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.input_subsidies\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.input_subsidies\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -47848,7 +47887,7 @@
       "title": "Expand agricultural irrigation investment",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.irrigation\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.irrigation\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -48062,9 +48101,22 @@
       "title": "Tighten the conditions for lockouts",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.lockout_conditions\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.lockout_conditions\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.lockout_conditions\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.lockout_conditions\",this._financialActionToken);"
@@ -48987,7 +49039,7 @@
       "title": "Support agricultural mechanization",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.mechanization\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.mechanization\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -49115,9 +49167,22 @@
       "title": "Introduce the right to a general strike",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.general_strike\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.general_strike\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.general_strike\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.general_strike\",this._financialActionToken);"
@@ -49829,7 +49894,7 @@
       "title": "Expand agricultural education and extension services",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.extension\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.extension\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -49986,9 +50051,22 @@
       "title": "Make higher education free",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"education_science.free_university\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"education_science.free_university\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"education_science.free_university\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"education_science.free_university\",this._financialActionToken);"
@@ -50122,9 +50200,22 @@
       "title": "Legalize civil-service unions again",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_unions\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_unions\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_unions\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_unions\",this._financialActionToken);"
@@ -50978,9 +51069,22 @@
       "title": "Give civil servants collective bargaining and strike rights",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_bargaining\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.civil_service_bargaining\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.civil_service_bargaining\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.civil_service_bargaining\",this._financialActionToken);"
@@ -51436,7 +51540,7 @@
       "title": "Expand Bağ-Kur coverage",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.bag_kur\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.bag_kur\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -51715,14 +51819,6 @@
           "title": "Nationalize Petroleum"
         },
         {
-          "id": "@economic_democracy.back_to_main",
-          "title": "Back to main menu."
-        },
-        {
-          "id": "@economic_democracy.decline",
-          "title": "We will not take an action at the moment."
-        },
-        {
           "id": "@economic_democracy.union_investment",
           "title": "Support productive investment by trade unions."
         },
@@ -51737,6 +51833,14 @@
         {
           "id": "@economic_democracy.priority_credit",
           "title": "Provide priority investment credit to the People's Sector."
+        },
+        {
+          "id": "@economic_democracy.back_to_main",
+          "title": "Back to main menu."
+        },
+        {
+          "id": "@economic_democracy.decline",
+          "title": "We will not take an action at the moment."
         }
       ],
       "content": [
@@ -51893,9 +51997,22 @@
       "title": "Establish unemployment insurance",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.unemployment_insurance\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.unemployment_insurance\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.unemployment_insurance\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.unemployment_insurance\",this._financialActionToken);"
@@ -52157,7 +52274,7 @@
       "title": "Support productive investment by trade unions",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.union_investment\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.union_investment\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -52298,9 +52415,22 @@
       "title": "Introduce an Agricultural Labour Act",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.agricultural_labor_law\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.agricultural_labor_law\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"labor_affairs.agricultural_labor_law\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"labor_affairs.agricultural_labor_law\",this._financialActionToken);"
@@ -52592,9 +52722,22 @@
       "title": "Include cooperatives in the management of relevant public enterprises",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.cooperative_management\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.cooperative_management\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_democracy.cooperative_management\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_democracy.cooperative_management\",this._financialActionToken);"
@@ -52646,7 +52789,7 @@
       "title": "Expand the employment-placement service",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.employment_service\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.employment_service\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -52831,7 +52974,7 @@
       "title": "Expand consumer cooperatives",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.consumer_cooperatives\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.consumer_cooperatives\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -52885,7 +53028,7 @@
       "title": "Subsidize new employment",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.hiring_subsidy\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"labor_affairs.hiring_subsidy\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -53315,7 +53458,7 @@
       "title": "Provide priority investment credit to the People's Sector",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.priority_credit\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_democracy.priority_credit\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -53399,14 +53542,6 @@
           "title": "Nationalize Petroleum"
         },
         {
-          "id": "@economic_democracy.back_to_main",
-          "title": "Back to main menu."
-        },
-        {
-          "id": "@economic_democracy.decline",
-          "title": "We will not take an action at the moment."
-        },
-        {
           "id": "@economic_democracy.union_investment",
           "title": "Support productive investment by trade unions."
         },
@@ -53421,6 +53556,14 @@
         {
           "id": "@economic_democracy.priority_credit",
           "title": "Provide priority investment credit to the People's Sector."
+        },
+        {
+          "id": "@economic_democracy.back_to_main",
+          "title": "Back to main menu."
+        },
+        {
+          "id": "@economic_democracy.decline",
+          "title": "We will not take an action at the moment."
         }
       ],
       "content": [
@@ -54223,7 +54366,7 @@
       "title": "Investigate separatist activities",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"police.separatist_activity\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"police.separatist_activity\",Q);"
       },
       "unavailableSubtitle": "This policy is not available yet.",
       "onArrival": [
@@ -54492,9 +54635,22 @@
       "title": "Municipal and provincial administration reform",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"police.local_administration\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"police.local_administration\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"police.local_administration\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"police.local_administration\",this._financialActionToken);"
@@ -54567,6 +54723,14 @@
           "title": "Declare OHAL(state of emergency) to put an end to the street fighting."
         },
         {
+          "id": "@police.separatist_activity",
+          "title": "Investigate separatist activities."
+        },
+        {
+          "id": "@police.local_administration",
+          "title": "Municipal and provincial administration reform."
+        },
+        {
           "id": "@root",
           "title": "Take no action for now."
         },
@@ -54575,14 +54739,6 @@
         },
         {
           "id": "@cancel_advisor_action"
-        },
-        {
-          "id": "@police.separatist_activity",
-          "title": "Investigate separatist activities."
-        },
-        {
-          "id": "@police.local_administration",
-          "title": "Municipal and provincial administration reform."
         }
       ],
       "content": [
