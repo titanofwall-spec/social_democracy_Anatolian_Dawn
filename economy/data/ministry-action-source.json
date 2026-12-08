@@ -14,6 +14,11 @@
     "supplementary": {
       "file": "CHP_Ek_Ekonomik_Girdiler.xlsx",
       "sha256": "5784cb735d176590bd7e110b32321ad3338f570076ffbff28bedcb6b8bd4c371"
+    },
+    "researchedCosts": {
+      "file": "Eylem_Maliyetleri_Arastirma.xlsx",
+      "sheet": "sheet1",
+      "sha256": "dfb821c339be3a5e411571fb6cc2c8156ae4fcbc7b12b346cebce8458f994f03"
     }
   },
   "sourcePriority": [
@@ -22,9 +27,9 @@
     "218_equation_specification"
   ],
   "planMultipliers": {
-    "ISI": 1.0,
-    "DLI": 1.0,
-    "EOI": 1.0
+    "ISI": 1,
+    "DLI": 1,
+    "EOI": 1
   },
   "tradeCalibration": {
     "tariffPass": 0.8,
@@ -276,14 +281,19 @@
         "tmo_purchase_step_tl72_per_kg"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 0,
+        "annual": 69.99,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Buğday örneği: 1.399.738 ton × 50 TL/ton (5 krş/kg) = 69,99 mn TL ek brüt alım; satış gelirleri ve görev zararı düşülmeden bütçe maliyeti sayılmaz.",
-        "cell": "D8:I8"
+        "cell": "D8:I8",
+        "research": {
+          "cell": "C2:G2",
+          "note": "Annual gross procurement increase; net duty loss is separate.",
+          "grossProcurementProxy": true
+        }
       }
     },
     {
@@ -309,14 +319,19 @@
         "tmo_purchase_step_tl72_per_kg"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 0,
+        "annual": -69.99,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Aynı miktar ve 5 krş/kg indirimde 69,99 mn TL brüt alım azalması; tasarruf ancak kamu transferi düşerse oluşur.",
-        "cell": "D9:I9"
+        "cell": "D9:I9",
+        "research": {
+          "cell": "C3:G3",
+          "note": "Annual gross procurement reduction; Treasury savings depend on reduced transfers.",
+          "grossProcurementProxy": true
+        }
       }
     },
     {
@@ -570,14 +585,18 @@
         "guarantee_contract_years"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 0,
+        "annual": 10,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Alım garantisinin ek maliyeti = garanti kapsamında alınan miktar × piyasa üzeri fiyat + satılamayan mal zararı. Sözleşme yok.",
-        "cell": "D16:I16"
+        "cell": "D16:I16",
+        "research": {
+          "cell": "C4:G4",
+          "note": "Annual maximum guarantee burden; game assumption."
+        }
       }
     },
     {
@@ -673,14 +692,20 @@
       },
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 50,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Birleşme ve entegrasyon özel kesimdeyse gider yok; kamu sermaye katkısı varsa proje maliyeti × Hazine payı.",
-        "cell": "D19:I19"
+        "cell": "D19:I19",
+        "research": {
+          "cell": "C5:G5",
+          "note": "Public project capital contribution, over 24 months.",
+          "channel": "equity",
+          "projectMonths": 24
+        }
       }
     },
     {
@@ -828,14 +853,19 @@
         "joint_venture_foreign_share"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 25,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Devletin ortaklık sermayesi = proje özsermayesi × kamu iştirak oranı; özel/halk kaynakları bütçe gideri değil.",
-        "cell": "D23:I23"
+        "cell": "D23:I23",
+        "research": {
+          "cell": "C6:G6",
+          "note": "Public equity contribution.",
+          "channel": "equity"
+        }
       }
     },
     {
@@ -905,14 +935,20 @@
         "transition_allowance_max_months"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 15,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Tarife değişikliği gelir kanalında; geçiş yardımı = yararlanıcı × ödeme × süre; işgücü kapsamı belirsiz.",
-        "cell": "D25:I25"
+        "cell": "D25:I25",
+        "research": {
+          "cell": "C7:G7",
+          "note": "Six-month temporary workforce transfer.",
+          "channel": "expenditure",
+          "projectMonths": 6
+        }
       }
     },
     {
@@ -968,14 +1004,18 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 25,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Gönüllü örgütlenme/yasal değişiklik sıfır; satın alma veya tazminat varsa varlık değerlemesi gerekir.",
-        "cell": "D27:I27"
+        "cell": "D27:I27",
+        "research": {
+          "cell": "C8:G8",
+          "note": "Transfer support fund; not comprehensive nationalization compensation."
+        }
       }
     },
     {
@@ -1307,14 +1347,21 @@
         "public_import_distribution_cost_share"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 70,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Brüt kamu alımı = ithal miktar × CIF birim fiyat × kur; bütçe yükü = net zarar + lojistik - satış geliri; miktar bilinmiyor.",
-        "cell": "D37:I37"
+        "cell": "D37:I37",
+        "research": {
+          "cell": "C9:G9",
+          "note": "One programme: revolving capital financing plus 7 million TL net expense.",
+          "channel": "loan",
+          "projectMonths": 1,
+          "programExpense": 7
+        }
       }
     },
     {
@@ -1812,14 +1859,18 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 0,
+        "annual": -2.59,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Tasarruf",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "İptal edilen ödenek ve sözleşmeler kadar tasarruf; hangi yatırımın kaldırıldığı bilinmeden sabit bedel yok.",
-        "cell": "D53:I53"
+        "cell": "D53:I53",
+        "research": {
+          "cell": "C10:G10",
+          "note": "Annual investment savings; no net saving if reallocated."
+        }
       }
     },
     {
@@ -4348,14 +4399,18 @@
         "military_import_order_cap"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 70,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "İthalat/koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Kamu sözleşmesinin TL karşılığı; mevcut savunma ödeneği içinde mi ek mi olduğu ve miktar belirlenmeli.",
-        "cell": "D133:I133"
+        "cell": "D133:I133",
+        "research": {
+          "cell": "C12:G12",
+          "note": "Standard procurement package."
+        }
       }
     },
     {
@@ -4580,14 +4635,18 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 2,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Mevcut kapasiteyi aşan ek görev, yol ve hizmet ödeneği üzerinden; kapsam ve süre belirlenmeden maliyet yok.",
-        "cell": "D140:I140"
+        "cell": "D140:I140",
+        "research": {
+          "cell": "C13:G13",
+          "note": "Additional appropriation for one operational period."
+        }
       }
     },
     {
@@ -4609,14 +4668,19 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 44,
+        "annual": 528,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Ek görev ve geçici idarî giderler × süre; bölge ve süre tanımlanmadan kesin bedel yok.",
-        "cell": "D141:I141"
+        "cell": "D141:I141",
+        "research": {
+          "cell": "C14:G14",
+          "note": "First month 44; subsequent active months 44, without double-counting first month.",
+          "monthlyContinuation": 44
+        }
       }
     },
     {
@@ -4698,14 +4762,18 @@
         "abortion_incremental_cost_per_procedure"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 9.15,
+        "annual": 10,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Sağlık/koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Ek hizmet sayısı × işlem başı ek maliyet + donatım; 1972 hastane tarife verisi bulunmadı.",
-        "cell": "D144:I144"
+        "cell": "D144:I144",
+        "research": {
+          "cell": "C15:G15",
+          "note": "Equipment plus annual service; provisional game assumptions."
+        }
       }
     },
     {
@@ -5025,14 +5093,18 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 0,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Fon/koşullu",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "İYAK kuruluş yönetim gideri + devlet sermayesi varsa; işçi kesintisi kamu gideri değil.",
-        "cell": "D154:I154"
+        "cell": "D154:I154",
+        "research": {
+          "cell": "C16:G16",
+          "note": "Worker-financed fund; assumes no public contribution."
+        }
       }
     },
     {
@@ -5196,14 +5268,19 @@
         "mine_compensation_ref_14"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 210,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Kamulaştırma",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "1979 örnek: 14 maden için 41,3094 mn TL (~6,16 mn 1972 TL); sektör geneline ölçeklenemez. 2172 sayılı Kanun kapsamında varlık değerlemesi ve ödeme takvimi gerekir.",
-        "cell": "D159:I159"
+        "cell": "D159:I159",
+        "research": {
+          "cell": "C17:G17",
+          "note": "Compensation for 371 mining sites.",
+          "channel": "asset"
+        }
       }
     },
     {
@@ -5225,14 +5302,19 @@
       "timing": {},
       "supplementaryInputKeys": [],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 179,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Kamulaştırma",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Petrol ruhsatı, tesis ve şirket paylarının tazminatı; TPAO sermaye ihtiyacı ve devralınacak özel varlıklar belirlenmeli.",
-        "cell": "D160:I160"
+        "cell": "D160:I160",
+        "research": {
+          "cell": "C18:G18",
+          "note": "ATAŞ-limited valuation, not sector-wide compensation.",
+          "channel": "asset"
+        }
       }
     },
     {
@@ -5257,14 +5339,19 @@
         "joint_venture_public_share"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 708.38,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Sermaye",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "1974 Türk-İş holding tartışmasında 1 milyar TL sermaye (~708,38 mn 1972 TL); HAYAT için doğrulanmış kamu taahhüdü değildir. Devlet payı ve ödenmiş sermaye belirlenmeli.",
-        "cell": "D161:I161"
+        "cell": "D161:I161",
+        "research": {
+          "cell": "C19:G19",
+          "note": "Total founding capital commitment; Treasury share unknown.",
+          "channel": "equity"
+        }
       }
     },
     {
@@ -5294,14 +5381,19 @@
         "bank_capital_expansion_ref"
       ],
       "cost": {
-        "initial": null,
-        "annual": null,
+        "initial": 20,
+        "annual": 0,
         "annualRevenueLoss": 0,
         "unit": "million_TL_1972",
         "classification": "Kredi/sermaye",
-        "qualification": "Eksik / koşullu",
+        "qualification": "8 December 2026 researched / approved game cost",
         "rule": "Örnek 100 mn TL ek kredi kapasitesi; mevduat/reeskontla finanse edilirse anapara gider değil; Hazine sermaye aktarımı varsa tutarı kadar.",
-        "cell": "D162:I162"
+        "cell": "D162:I162",
+        "research": {
+          "cell": "C20:G20",
+          "note": "Capital reinforcement for credit capacity.",
+          "channel": "equity"
+        }
       }
     },
     {
