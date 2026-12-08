@@ -1,0 +1,2483 @@
+{
+  "schema": "supplementary-economic-inputs/1",
+  "source": {
+    "file": "CHP_Ek_Ekonomik_Girdiler.xlsx",
+    "sha256": "5784cb735d176590bd7e110b32321ad3338f570076ffbff28bedcb6b8bd4c371"
+  },
+  "guide": [
+    {
+      "topic": "Sürüm",
+      "text": "218 ek girdiler / araştırma adayı",
+      "cell": "Kılavuz!A2:B2"
+    },
+    {
+      "topic": "Kapsam",
+      "text": "Tarihsel veriler, Excel adayları, önerilen yeni tasarım parametreleri ve eksik sözleşme/durum girdileri ayrı statülerdedir. Öneriler kullanıcı onayı olmadan nihai katsayı yapılmaz. Null = bilinmiyor; sıfır değil. Tüm 175 satır tarandı; bu paket ekonomik motorun yeniden kalibre edildiğini göstermez.",
+      "cell": "Kılavuz!A3:B3"
+    },
+    {
+      "topic": "Vergi verisi",
+      "text": "Grup satırlarının kişi toplamı 614310, kaynakta yazan toplam 615311. Net gelir toplamı 16705671 bin TL. Net gelir, vergi matrahı için vekildir. 1973 nominal tutarları 1972 başlangıç değerleri değildir.",
+      "cell": "Kılavuz!A4:B4"
+    },
+    {
+      "topic": "Kural 1",
+      "text": "Para birimleri: 1972 TL birim maliyet cari aya P_t/P72 ile; nominal TL→milyar /1e9; USD→milyon /1e6; mevcut 179. denklem uygulanır.",
+      "cell": "Kılavuz!A5:B5"
+    },
+    {
+      "topic": "Kural 2",
+      "text": "Sözleşme taahhüdü != fiili teslim/çekiliş. Aynı işlem kimliğini bütçe, döviz, banka ve yatırım kanallarında kullan; finansal işlem ve reel üretimi ayır.",
+      "cell": "Kılavuz!A6:B6"
+    },
+    {
+      "topic": "Kural 3",
+      "text": "Fiilî kapsama=benzersiz etkilenen birimler / ilgili toplam; tavan 1. Eylem ölçeği yerine ulusal katsayı verme.",
+      "cell": "Kılavuz!A7:B7"
+    },
+    {
+      "topic": "Kural 4",
+      "text": "Geçmiş 1973/1974 gerçek verileri başlangıç 1972 actual state olarak dayatma; yalnız vekil/kalibrasyon dayanağı.",
+      "cell": "Kılavuz!A8:B8"
+    },
+    {
+      "topic": "Kural 5",
+      "text": "IMF eylemi 48 kullanılabilir ve koşullu; otomatik etkinleşmez. 1× plan çarpanı, 214–218 ve popülerlik hariç kuralı korunur.",
+      "cell": "Kılavuz!A9:B9"
+    },
+    {
+      "topic": "Kural 6",
+      "text": "Sabit koşullu referanslar mevcut Excelden; kullanıcı onayı gereken öneriler ayrı. Sözleşme/fiilî olay eksikse hata/koşul bekleniyor durumuna düş; otomatik 0 değil.",
+      "cell": "Kılavuz!A10:B10"
+    },
+    {
+      "topic": "Kural 7",
+      "text": "Tarihsel vekiller ve öneri parametreleri nihai kalibre edilmiş değerler değildir. Null girdiler çözülmeden ilgili eylemin koşulsuz çalıştırılması yasaktır.",
+      "cell": "Kılavuz!A11:B11"
+    },
+    {
+      "topic": "Denetim",
+      "text": "175 eylem; 57 eylemde en az bir mali hücre boş. Boş mali hücre, otomatik sıfır veya tanımsız etki değildir.",
+      "cell": "Kılavuz!A12:B12"
+    },
+    {
+      "topic": "Durum",
+      "text": "Öneri değerleri onaysız etkinleştirilmez. Mevcut kaynak dosyaları değiştirilmedi.",
+      "cell": "Kılavuz!A13:B13"
+    }
+  ],
+  "parameters": {
+    "sown_field_area_1972_ha": {
+      "actions": [
+        7,
+        12,
+        13,
+        15,
+        169
+      ],
+      "value": 16100000,
+      "unit": "ha",
+      "status": "Tarihsel (yaklaşık)",
+      "rule": "Nadas hariç tarla bitkileri alanı; bağ/bahçe hariç. Ulusal tarla verim etkisinin paydası; tüm tarım katma değerine aktarımda tarla üretim payı gerekir.",
+      "citation": "https://documents1.worldbank.org/curated/en/913161468310471340/pdf/multi-page.pdf",
+      "cell": "Girdiler!A2:G2"
+    },
+    "cultivated_including_fallow_1972_ha": {
+      "actions": [
+        7,
+        12,
+        13,
+        15,
+        169
+      ],
+      "value": 25100000,
+      "unit": "ha",
+      "status": "Tarihsel (yaklaşık)",
+      "rule": "Nadas dahil; aktif ekili alan yerine kullanılmaz.",
+      "citation": "https://documents1.worldbank.org/curated/en/913161468310471340/pdf/multi-page.pdf",
+      "cell": "Girdiler!A3:G3"
+    },
+    "arable_fao_1972_ha": {
+      "actions": [
+        7,
+        13
+      ],
+      "value": 25573000,
+      "unit": "ha",
+      "status": "Tarihsel (FAO/WDI aktarımı)",
+      "rule": "Alternatif tanım, nadas dahil; aktif alan ile karıştırma.",
+      "citation": "https://www.indexmundi.com/facts/turkey/indicator/AG.LND.ARBL.HA",
+      "cell": "Girdiler!A4:G4"
+    },
+    "irrigated_reference_1972_ha": {
+      "actions": [
+        13
+      ],
+      "value": 1700000,
+      "unit": "ha",
+      "status": "Tarihsel (yaklaşık)",
+      "rule": "Başlangıç sulanan alanı; yeni sulama net artışı mevcut alanla örtüşmez.",
+      "citation": "https://documents1.worldbank.org/curated/en/913161468310471340/pdf/multi-page.pdf",
+      "cell": "Girdiler!A5:G5"
+    },
+    "irrigation_project_total_usd": {
+      "actions": [
+        13
+      ],
+      "value": 36600000,
+      "unit": "USD",
+      "status": "Tarihsel proje tahmini",
+      "rule": "20.01.1972 IDA: rehabilitasyon, yeni sulama, drenaj, kredi, yol ve hizmetler birlikte.",
+      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf",
+      "cell": "Girdiler!A6:G6"
+    },
+    "irrigation_project_area_acres": {
+      "actions": [
+        13
+      ],
+      "value": 123000,
+      "unit": "acre",
+      "status": "Tarihsel proje tahmini",
+      "rule": "Toplam hizmet alanı; 64.000 acre önceden kısmen hizmet alıyordu.",
+      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf",
+      "cell": "Girdiler!A7:G7"
+    },
+    "irrigation_cost_tl72_per_ha": {
+      "actions": [
+        13
+      ],
+      "value": 11000,
+      "unit": "1972 TL/ha",
+      "status": "Tarihsel vekil / yuvarlatılmış",
+      "rule": "36,6 mn USD × 15 TL / (123.000 × 0,404685642 ha)=11.029 TL/ha; appraisal kuru 15; Aralık 1971 yeni kur 14 ile 10.294. 11.000 vekili, saf yeni inşaat maliyeti değil. 8.000–20.000 duyarlılık önerisi.",
+      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf | https://documents1.worldbank.org/curated/en/947211468110979613/pdf/multi-page.pdf",
+      "cell": "Girdiler!A8:G8"
+    },
+    "wheat_output_1972_t": {
+      "actions": [
+        10,
+        11
+      ],
+      "value": 12000000,
+      "unit": "ton/yıl",
+      "status": "Tarihsel (geçici tahmin)",
+      "rule": "TCMB 1972; hasat üretimi. TMO alım miktarı ile aynı değildir.",
+      "citation": "https://www.tcmb.gov.tr/wps/wcm/connect/5c90d167-20bb-4bfd-a13e-f7fb2cb273e7/1972_Yillik_Rapor.pdf",
+      "cell": "Girdiler!A9:G9"
+    },
+    "wheat_tmo_purchase_ref_t": {
+      "actions": [
+        10,
+        11
+      ],
+      "value": 1399738,
+      "unit": "ton/yıl",
+      "status": "Mevcut Excel referansı",
+      "rule": "TMO toplam hububat 1.478.393 ton (31.12.1972); buğdaya ait Excel referansını ayrıca doğrulamak gerekir. Hasat ve fiilî alım ile sınırla.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no) | https://www.tcmb.gov.tr/wps/wcm/connect/5c90d167-20bb-4bfd-a13e-f7fb2cb273e7/1972_Yillik_Rapor.pdf",
+      "cell": "Girdiler!A10:G10"
+    },
+    "tmo_purchase_step_tl72_per_kg": {
+      "actions": [
+        10,
+        11
+      ],
+      "value": 0.05,
+      "unit": "1972 TL/kg",
+      "status": "Mevcut Excel",
+      "rule": "Artış/azalış kademe; fiyat endekslemesi önerisi: P/P72.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A11:G11"
+    },
+    "ssk_daily_gross_wage_1972": {
+      "actions": [
+        24,
+        27,
+        108,
+        116,
+        123,
+        124,
+        148,
+        149,
+        151
+      ],
+      "value": 43.88,
+      "unit": "1972 TL/gün",
+      "status": "Tarihsel",
+      "rule": "TCMB 1979, tablo 67; SSK ortalama brüt ücret. Model cari ücret serisi varsa onu kullan; tarihsel seri dayatma.",
+      "citation": "https://tcmb.gov.tr/wps/wcm/connect/48fac229-7341-4d4f-b0df-79dd592c4aeb/1979_Yillik_Rapor.pdf",
+      "cell": "Girdiler!A12:G12"
+    },
+    "ssk_paid_days_per_month": {
+      "actions": [
+        116,
+        123
+      ],
+      "value": 30,
+      "unit": "gün/ay",
+      "status": "Öneri / hesap konvansiyonu",
+      "rule": "Aylık vekil ücret = 43,88×30=1.316,40; sigorta kazancı fiilî prim günü mevcutsa öncelikli.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A13:G13"
+    },
+    "ssk_active_1972": {
+      "actions": [
+        116,
+        123,
+        148,
+        149,
+        151
+      ],
+      "value": 1525000,
+      "unit": "kişi (yıl sonu)",
+      "status": "Tarihsel",
+      "rule": "SSK kapsamı; tüm ulusal istihdam değildir.",
+      "citation": "https://www.sbb.gov.tr/wp-content/uploads/2022/08/TurkiyeDe-Sosyal-Guvenlik-Sistemi-ve-Sorunlarin-Cozumlenmesi_Emel-Orhon.pdf",
+      "cell": "Girdiler!A14:G14"
+    },
+    "ssk_premiums_1972": {
+      "actions": [
+        116
+      ],
+      "value": 4284.629,
+      "unit": "mn 1972 TL/yıl",
+      "status": "Tarihsel",
+      "rule": "SSK toplam prim geliri. 4.284,629 mn/1,525 mn=2.809,59 TL/üye/yıl kaba ortalama, marjinal prim oranı değil.",
+      "citation": "https://www.sbb.gov.tr/wp-content/uploads/2022/08/TurkiyeDe-Sosyal-Guvenlik-Sistemi-ve-Sorunlarin-Cozumlenmesi_Emel-Orhon.pdf",
+      "cell": "Girdiler!A15:G15"
+    },
+    "ssk_prime_ref_per_member": {
+      "actions": [
+        116
+      ],
+      "value": 2809.592786885246,
+      "unit": "1972 TL/kişi/yıl",
+      "status": "Türetilmiş vekil",
+      "rule": "Yıl sonu üye paydası, yıl içi yeni üyeler nedeniyle kaba. Hak gideri ayrıca gerekli.",
+      "citation": "https://www.sbb.gov.tr/wp-content/uploads/2022/08/TurkiyeDe-Sosyal-Guvenlik-Sistemi-ve-Sorunlarin-Cozumlenmesi_Emel-Orhon.pdf",
+      "cell": "Girdiler!A16:G16"
+    },
+    "bagkur_members_aug1973": {
+      "actions": [
+        122,
+        152
+      ],
+      "value": 756000,
+      "unit": "kişi",
+      "status": "Tarihsel (1973 Ağustos)",
+      "rule": "1972 başlangıç stoku olarak kullanılmaz; Bağ-Kur kayıtları 1 Ekim 1972 başladı.",
+      "citation": "https://www.sbb.gov.tr/wp-content/uploads/2022/08/TurkiyeDe-Sosyal-Guvenlik-Sistemi-ve-Sorunlarin-Cozumlenmesi_Emel-Orhon.pdf | https://www.tcmb.gov.tr/wps/wcm/connect/5c90d167-20bb-4bfd-a13e-f7fb2cb273e7/1972_Yillik_Rapor.pdf",
+      "cell": "Girdiler!A17:G17"
+    },
+    "maternity_weeks_ssk_1972": {
+      "actions": [
+        149,
+        151
+      ],
+      "value": 12,
+      "unit": "hafta",
+      "status": "Tarihsel hukuk",
+      "rule": "506 md.49: 6+6 hafta; önceki 120 gün prim koşulu. Kamu personelinin rejimi ayrı.",
+      "citation": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc047/kanuntbmmc047/kanuntbmmc04700506.pdf",
+      "cell": "Girdiler!A18:G18"
+    },
+    "maternity_replacement_ssk": {
+      "actions": [
+        149,
+        151
+      ],
+      "value": 0.6666666666666666,
+      "unit": "oran",
+      "status": "Tarihsel hukuk",
+      "rule": "506 md.89. SSK günlük brüt prime esas kazancın 2/3’ü.",
+      "citation": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc047/kanuntbmmc047/kanuntbmmc04700506.pdf",
+      "cell": "Girdiler!A19:G19"
+    },
+    "maternity_min_contrib_days": {
+      "actions": [
+        149,
+        151
+      ],
+      "value": 120,
+      "unit": "gün",
+      "status": "Tarihsel hukuk",
+      "rule": "Doğumdan önce bir yıl içinde 120 gün analık primi; hak sahibi sayısı buradan hesaplanır.",
+      "citation": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc047/kanuntbmmc047/kanuntbmmc04700506.pdf",
+      "cell": "Girdiler!A20:G20"
+    },
+    "unemployment_replacement": {
+      "actions": [
+        123
+      ],
+      "value": 0.4,
+      "unit": "oran",
+      "status": "Mevcut Excel aday",
+      "rule": "1972 tarihsel oran değildir.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A21:G21"
+    },
+    "unemployment_max_months": {
+      "actions": [
+        123
+      ],
+      "value": 6,
+      "unit": "ay",
+      "status": "Mevcut Excel aday",
+      "rule": "10.000 yararlanıcı üst sınırı; fiilî hak sahibi ve süreyle sınırla.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A22:G22"
+    },
+    "unemployment_contribution_employee": {
+      "actions": [
+        123
+      ],
+      "value": 0.01,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "Yeni sigorta tasarımı; prim tüm kapsanan çalışan bordrosuna, ödeme uygun işsizlere. İşveren payı ayrıca.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A23:G23"
+    },
+    "unemployment_contribution_employer": {
+      "actions": [
+        123
+      ],
+      "value": 0.02,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "Yeni sigorta tasarımı; Hazine otomatik garanti vermez, açık ayrı politika.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A24:G24"
+    },
+    "prison_food_cost_1972": {
+      "actions": [
+        98
+      ],
+      "value": 1.95,
+      "unit": "1972 TL/mahpus-gün",
+      "status": "Tarihsel bütçe ödeneği",
+      "rule": "18.12.1972 Milliyet: günlük yiyecek. Yalnız kaçınılan değişken gider; sabit personel hariç.",
+      "citation": "https://www.gastearsivi.com/gazete/milliyet2/1972-12-18/1",
+      "cell": "Girdiler!A25:G25"
+    },
+    "university_students_1972_73": {
+      "actions": [
+        59
+      ],
+      "value": 167918,
+      "unit": "kişi",
+      "status": "Tarihsel (ikincil tablo)",
+      "rule": "Fakülte/yüksekokul öğrenci sayısı, harç ödeyen sayısı değildir.",
+      "citation": "https://www.academia.edu/107955413/%C4%B0ki_Darbe_Aras%C4%B1_D%C3%B6nemde_T%C3%BCrki_ye_De_%C3%9Cni_versi_teler_1960-1980_",
+      "cell": "Girdiler!A26:G26"
+    },
+    "university_fee_receipt_example": {
+      "actions": [
+        59
+      ],
+      "value": 2.40635,
+      "unit": "mn 1972 TL/yıl",
+      "status": "Mevcut Excel kurum örneği",
+      "rule": "Bir akademiye ait tahmin; ulusal harç toplamı yerine kullanılamaz.",
+      "citation": "CHP_Eylem_Bedelleri_1972.xlsx, E:I sütunları (eylem no)",
+      "cell": "Girdiler!A27:G27"
+    },
+    "workforce_reference_1972": {
+      "actions": [
+        24,
+        91,
+        117,
+        125,
+        126,
+        137,
+        153,
+        175,
+        177
+      ],
+      "value": 14100000,
+      "unit": "istihdam edilen kişi",
+      "status": "Tarihsel (yaklaşık)",
+      "rule": "15–64 yaş istihdam tahmini. Model işgücü = istihdam/(1-u/100); başlangıç u ile tutarlılaştır. İşgücü stoku olarak 14,1 mn kullanma.",
+      "citation": "https://www.sbb.gov.tr/wp-content/uploads/2022/08/TurkiyeDe-Sosyal-Guvenlik-Sistemi-ve-Sorunlarin-Cozumlenmesi_Emel-Orhon.pdf",
+      "cell": "Girdiler!A28:G28"
+    },
+    "workaccidents_lost_days_ref_1972": {
+      "actions": [
+        111,
+        114
+      ],
+      "value": 890625,
+      "unit": "gün/yıl",
+      "status": "Kapsamı teyit edilmeli / etkin değil",
+      "rule": "TÜHİS tablosundaki seri; kapsam ulusal tüm işçiler olarak varsayılmaz. Kapsanan işyerleri payıyla uygula. Ulusal katsayı olarak etkinleştirilmesin.",
+      "citation": "https://tuhis.org.tr/pdf/931.pdf",
+      "cell": "Girdiler!A29:G29"
+    },
+    "female_ssk_share_1972": {
+      "actions": [
+        148,
+        149,
+        151
+      ],
+      "value": 0.09,
+      "unit": "oran",
+      "status": "Tarihsel (yaklaşık)",
+      "rule": "SSK kadın işçi payı; kamu ve tarım dahil ulusal kadın bordrosu değildir.",
+      "citation": "https://www.anadolusanat.org/kc/orjinal/tib13.pdf",
+      "cell": "Girdiler!A30:G30"
+    },
+    "tax_top_threshold_1972": {
+      "actions": [
+        61,
+        70
+      ],
+      "value": 1000000,
+      "unit": "1972 TL/yıl",
+      "status": "Tarihsel eşik + tasarım tercihi",
+      "rule": "202 sayılı Kanun md.51: >=1 mn TL matraha %60. Yeni üst dilim için bu eşiği öneriyorum; +5 yp yalnız aşan dilime, vergi uçurumunu büyütme. 1973 tablosuyla eşik aynı nominal tutar ise karşılaştırılabilir.",
+      "citation": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc046/kanuntbmmc046/kanuntbmmc04600202.pdf | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A31:G31"
+    },
+    "tax_lower_threshold_1972": {
+      "actions": [
+        60,
+        70
+      ],
+      "value": 2500,
+      "unit": "1972 TL/yıl",
+      "status": "Tarihsel ilk dilim + tasarım tercihi",
+      "rule": "202 sayılı Kanun ilk dilimi. -2,5 yp ilk dilim marjinal oranına; tüm geliri düşük hanelerle sınırlı bir indirim istenirse ayrı kural gerekir.",
+      "citation": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc046/kanuntbmmc046/kanuntbmmc04600202.pdf | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A32:G32"
+    },
+    "declared_upper_excess_1973": {
+      "actions": [
+        61,
+        70
+      ],
+      "value": 768.458,
+      "unit": "mn 1973 TL/yıl",
+      "status": "Türetilmiş tarihsel veri",
+      "rule": "DİE beyanname tablosunda 1 mn TL üzerindeki aşan matrah: Σ(gelir−1 mn×kişi). Ücret stopajı ve tüm ekonomi dahil değil; 1972 verisi değil. Net gelir vergiye tabi matrahın vekilidir; tahakkuk tahsilat değildir.",
+      "citation": "https://open.metu.edu.tr/bitstream/handle/11511/111042/1978%20-%20guz%20-21%20130-141%20T%C3%9CRK%C4%B0YE%27DE%20GEL%C4%B0R%20VERG%C4%B0S%C4%B0%20ALINAB%C4%B0L%C4%B0RL%C4%B0%C4%9E%C4%B0.pdf",
+      "cell": "Girdiler!A33:G33"
+    },
+    "declared_first_bracket_base_1973": {
+      "actions": [
+        60,
+        70
+      ],
+      "value": 1463.5245,
+      "unit": "mn 1973 TL/yıl",
+      "status": "Türetilmiş, geçici vekil",
+      "rule": "İlk 2.500 TL’nin tüm pozitif beyanlarda toplamı; yalnız düşük gelirli hane grubu değil. Kaynakta kişi toplamı tutarsız; grup satırları kullanıldı. Net gelir vergiye tabi matrahın vekilidir.",
+      "citation": "https://open.metu.edu.tr/bitstream/handle/11511/111042/1978%20-%20guz%20-21%20130-141%20T%C3%9CRK%C4%B0YE%27DE%20GEL%C4%B0R%20VERG%C4%B0S%C4%B0%20ALINAB%C4%B0L%C4%B0RL%C4%B0%C4%9E%C4%B0.pdf",
+      "cell": "Girdiler!A34:G34"
+    },
+    "declared_total_income_1973": {
+      "actions": [
+        60,
+        61,
+        65,
+        70
+      ],
+      "value": 16705.671,
+      "unit": "mn 1973 TL/yıl",
+      "status": "Tarihsel beyan örneklemi",
+      "rule": "Beyan edilen net gelir; ücret stopaj matrahı ve tüm dolaysız vergi tabanı ile eşitleme.",
+      "citation": "https://open.metu.edu.tr/bitstream/handle/11511/111042/1978%20-%20guz%20-21%20130-141%20T%C3%9CRK%C4%B0YE%27DE%20GEL%C4%B0R%20VERG%C4%B0S%C4%B0%20ALINAB%C4%B0L%C4%B0RL%C4%B0%C4%9E%C4%B0.pdf",
+      "cell": "Girdiler!A35:G35"
+    },
+    "declared_taxpayers_1973": {
+      "actions": [
+        60,
+        61,
+        70
+      ],
+      "value": 614310,
+      "unit": "beyanname",
+      "status": "Türetilmiş, kaynakta tutarsızlık",
+      "rule": "Pozitif beyanname grup satırlarının toplamı 614.310; kaynak basılı toplamı 615.311. Fark 1.001; bağımsız doğrulama gerekli.",
+      "citation": "https://open.metu.edu.tr/bitstream/handle/11511/111042/1978%20-%20guz%20-21%20130-141%20T%C3%9CRK%C4%B0YE%27DE%20GEL%C4%B0R%20VERG%C4%B0S%C4%B0%20ALINAB%C4%B0L%C4%B0RL%C4%B0%C4%9E%C4%B0.pdf",
+      "cell": "Girdiler!A36:G36"
+    },
+    "upper_bracket_rate_increment": {
+      "actions": [
+        61,
+        70
+      ],
+      "value": 0.05,
+      "unit": "oran",
+      "status": "Mevcut Excel",
+      "rule": "Yalnız aşan matrah; 65’in efektif artışı ile aynı vergi tekrar sayılmaz.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A37:G37"
+    },
+    "lower_bracket_rate_cut": {
+      "actions": [
+        70
+      ],
+      "value": 0.025,
+      "unit": "oran",
+      "status": "Mevcut Excel",
+      "rule": "İlk dilim indirimi; aynı tarife yeniden fiyatlandırılır.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A38:G38"
+    },
+    "guarantee_purchase_ref_72": {
+      "actions": [
+        18
+      ],
+      "value": 100,
+      "unit": "mn 1972 TL/yıl",
+      "status": "Öneri",
+      "rule": "Sözleşme yoksa standart tek yıllık kamu alım değeri üst sınırı. Q_cap=100mn×P/P72 / piyasa fiyatı; mevcut kamu girdi alımı ve teslimatla sınırla.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A39:G39"
+    },
+    "guarantee_price_premium": {
+      "actions": [
+        18
+      ],
+      "value": 0.05,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "P_gar=P_market×1,05; 0–10% duyarlılık. Tam teslimde referans ek fiyat farkı 5 mn 1972 TL/yıl; brüt kamu alımı zaten mevcut bütçedeyse ikinci defa gider değil.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A40:G40"
+    },
+    "guarantee_contract_years": {
+      "actions": [
+        18
+      ],
+      "value": 5,
+      "unit": "yıl",
+      "status": "Öneri",
+      "rule": "Uzun vadeli alım taahhüdü; her yıl teslimat ve kamu talebi ile sınırla.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A41:G41"
+    },
+    "credit_tranche_72": {
+      "actions": [
+        24,
+        164,
+        168
+      ],
+      "value": 100,
+      "unit": "mn 1972 TL",
+      "status": "Mevcut Excel",
+      "rule": "Anapara kredi stoku; kredi açığı/uygun talep ve banka bilançosu ile sınırla.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A42:G42"
+    },
+    "credit_interest_subsidy": {
+      "actions": [
+        24,
+        168
+      ],
+      "value": 0.03,
+      "unit": "oran/yıl",
+      "status": "Mevcut Excel koşullu",
+      "rule": "Yalnız Hazine üstlenirse 3 mn TL/yıl tam bakiye üzerinden; amortismanla azalır.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A43:G43"
+    },
+    "joint_venture_equity_ref_72": {
+      "actions": [
+        25,
+        26,
+        81,
+        163
+      ],
+      "value": 100,
+      "unit": "mn 1972 TL",
+      "status": "Öneri",
+      "rule": "Standart proje özsermaye zarfı; ölçek varsayımı 24 ve 168 kredi dilimine paralel. Kamu payı ve ortakların fiilî ödeme gücü ayrıca.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir. | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A44:G44"
+    },
+    "joint_venture_public_share": {
+      "actions": [
+        25,
+        26,
+        81,
+        163
+      ],
+      "value": 0.2,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "Kamu eş finansmanı varsa; diğer ortaklar gerçekleşen finansmanı sağlar. Hazine katkısı hisse alımı ise finansal işlem.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A45:G45"
+    },
+    "joint_venture_foreign_share": {
+      "actions": [
+        25,
+        26,
+        81
+      ],
+      "value": 0.2,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "Taahhüt değil fiilî ödeme; yurt dışı ortak yoksa bu parametre uygulanmaz.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A46:G46"
+    },
+    "transition_beneficiaries_cap": {
+      "actions": [
+        27
+      ],
+      "value": 10000,
+      "unit": "kişi",
+      "status": "Öneri",
+      "rule": "Yalnız fiilen işten ayrılan/kapsamda kalan; işsizlik sigortasıyla aynı ay için çift ödeme yok.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A47:G47"
+    },
+    "transition_allowance_replacement": {
+      "actions": [
+        27
+      ],
+      "value": 0.4,
+      "unit": "oran",
+      "status": "Öneri",
+      "rule": "123 ile uyumlu tasarım vekili; net ücret yerine brüt referans tanımına dikkat.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir. | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A48:G48"
+    },
+    "transition_allowance_max_months": {
+      "actions": [
+        27
+      ],
+      "value": 6,
+      "unit": "ay",
+      "status": "Öneri",
+      "rule": "Fiilî süreyle sınırlı; 123 ile çakışma netleştirilir.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir. | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A49:G49"
+    },
+    "public_import_distribution_cost_share": {
+      "actions": [
+        39
+      ],
+      "value": 0.03,
+      "unit": "oran/CIF TL",
+      "status": "Öneri",
+      "rule": "Mevcut %5 kanal kaydırma korunur; 0–6% duyarlılık. Satış fiyatı fiilî fiyat; net maliyet=max(0,CIF+lojistik−satış) ancak kâr varsa kamu geliri.",
+      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
+      "cell": "Girdiler!A50:G50"
+    },
+    "luxury_import_share_ref": {
+      "actions": [
+        71
+      ],
+      "value": 0.05,
+      "unit": "oran",
+      "status": "Mevcut Excel örneği",
+      "rule": "Sektörel veri bulunmazsa geçici vekil; gümrük matrahı içindeki pay, tüm tüketim payı değil.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A51:G51"
+    },
+    "university_fee_annual_proxy_72": {
+      "actions": [
+        59
+      ],
+      "value": null,
+      "unit": "1972 TL/harç ödeyen öğrenci/yıl",
+      "status": "Eksik tarihsel veri",
+      "rule": "167.918 öğrenci toplamı ve akademi harç tahmini ulusal harç oranı üretmeye yeterli değil. Bütçe gerçekleşmelerinden fiilî tahsilat girilmeli; öğrenci başı harç uydurulmasın.",
+      "citation": "CHP_Eylem_Bedelleri_1972.xlsx, E:I sütunları (eylem no) | https://www.academia.edu/107955413/%C4%B0ki_Darbe_Aras%C4%B1_D%C3%B6nemde_T%C3%BCrki_ye_De_%C3%9Cni_versi_teler_1960-1980_",
+      "cell": "Girdiler!A52:G52"
+    },
+    "bank_capital_expansion_ref": {
+      "actions": [
+        160,
+        164
+      ],
+      "value": null,
+      "unit": "mn 1972 TL",
+      "status": "Sözleşme/kuruluş tercihi",
+      "rule": "17,71 mn kuruluş ödeneği ve 100 mn ek kredi kapasitesi ödenmiş sermayenin kendisi değildir. Sermaye açığı=max(0,gerekli özkaynak−mevcut özkaynak); mevduat/reeskont ayrı.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no) | CHP_Eylem_Bedelleri_1972.xlsx, E:I sütunları (eylem no)",
+      "cell": "Girdiler!A53:G53"
+    },
+    "mine_compensation_ref_14": {
+      "actions": [
+        161
+      ],
+      "value": 6.16,
+      "unit": "mn 1972 TL",
+      "status": "Mevcut Excel tarihsel vekili",
+      "rule": "14 maden için örnek; ulusal maden değerini temsil etmez. Yalnız aynı ölçek seçilirse vekil.",
+      "citation": "CHP_Eylem_Bedelleri_1972.xlsx, E:I sütunları (eylem no)",
+      "cell": "Girdiler!A54:G54"
+    },
+    "military_import_order_cap": {
+      "actions": [
+        135
+      ],
+      "value": 50,
+      "unit": "mn USD",
+      "status": "Mevcut Excel aday",
+      "rule": "Fiilî teslimat ve döviz finansmanı; kredi şartı sözleşmeden. Mevcut ödenekten mi ek ödenekten mi karşılandığı ayrı.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A55:G55"
+    },
+    "abortion_incremental_cost_per_procedure": {
+      "actions": [
+        146
+      ],
+      "value": null,
+      "unit": "1972 TL/işlem",
+      "status": "Eksik tarihsel veri",
+      "rule": "10.000 ek işlem/yıl mevcut ölçek; 1972 hastane tarife/maliyet belgesi bulunmadı. 1983 sonrası nominal ücretleri doğrudan kullanma.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no) | CHP_Eylem_Bedelleri_1972.xlsx, E:I sütunları (eylem no)",
+      "cell": "Girdiler!A56:G56"
+    },
+    "unemployment_beneficiaries_cap": {
+      "actions": [
+        123
+      ],
+      "value": 10000,
+      "unit": "kişi/dilim",
+      "status": "Mevcut Excel",
+      "rule": "Yeni kabul edilen kohort, eşzamanlı stok değildir; hak kazanılan ay boyunca izlenir.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A57:G57"
+    },
+    "insurance_expansion_tranche": {
+      "actions": [
+        116,
+        122,
+        152
+      ],
+      "value": 10000,
+      "unit": "kişi/dilim",
+      "status": "Mevcut Excel",
+      "rule": "Kayıtlı ve ödemeye uygun yeni üye; eski üyeler mükerrer kayıt edilmez.",
+      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
+      "cell": "Girdiler!A58:G58"
+    },
+    "tax_wage_withholding_distribution": {
+      "actions": [
+        60,
+        61,
+        65,
+        70
+      ],
+      "value": null,
+      "unit": "gelir dilimi bazında kişi/matrah",
+      "status": "Eksik tarihsel veri",
+      "rule": "1973 beyanname tablosu ücret stopajını temsil etmez. Ayrı dağılım elde edilene kadar yalnız beyan segmenti hesaplanır; genel efektif vergiye iki kez yansıtılmaz.",
+      "citation": "https://open.metu.edu.tr/bitstream/handle/11511/111042/1978%20-%20guz%20-21%20130-141%20T%C3%9CRK%C4%B0YE%27DE%20GEL%C4%B0R%20VERG%C4%B0S%C4%B0%20ALINAB%C4%B0L%C4%B0RL%C4%B0%C4%9E%C4%B0.pdf",
+      "cell": "Girdiler!A59:G59"
+    }
+  },
+  "actionAudit": {
+    "4": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Bölge kimliği ve statüsü; bir bölge. 5/6/53/94 aynı proje defterinde izlenir.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A2:J2"
+    },
+    "5": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yeni bölge kimliği, kullanılabilir altyapı ödeneği; 6 ile çakışan proje tutarı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A3:J3"
+    },
+    "6": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Bölge tarım alanı/ürün payı ve başlangıç kayıp oranı; fiziksel teslim kaydı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A4:J4"
+    },
+    "7": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Aktif tarla alanı 16,1 mn ha vekil; 100.000 dönüm=10.000 ha; fiilen işletilen pay ve devredilebilir arazi.",
+      "parameters": [
+        "sown_field_area_1972_ha",
+        "cultivated_including_fallow_1972_ha",
+        "arable_fao_1972_ha"
+      ],
+      "cell": "Eylem denetimi!A5:J5"
+    },
+    "8": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "500 kooperatif; kapsanan satış değeri, mevcut aracılık marjı ve yeni üye payı. Maliyet tasarrufu gerçek satışa göre.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A6:J6"
+    },
+    "9": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Ruhsatlı yasal üretim, resmî alım/satış değeri ve eski ürünün net geliri; yaptırım ve yasal tahsilat olaydan. İzin tek başına artış yaratmaz.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A7:J7"
+    },
+    "10": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "TMO fiilî alım/satım ve stok, başlangıç destek fiyatı; referans alım 1.399.738 ton, 0,05 TL/kg kademe.",
+      "parameters": [
+        "wheat_output_1972_t",
+        "wheat_tmo_purchase_ref_t",
+        "tmo_purchase_step_tl72_per_kg"
+      ],
+      "cell": "Eylem denetimi!A8:J8"
+    },
+    "11": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "10 ile aynı, fiyat ve alım farkı netleştirilir.",
+      "parameters": [
+        "wheat_output_1972_t",
+        "wheat_tmo_purchase_ref_t",
+        "tmo_purchase_step_tl72_per_kg"
+      ],
+      "cell": "Eylem denetimi!A9:J9"
+    },
+    "12": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Kapsanan alan ve gerçek destek dağıtımı; 65,59 mn TL/yıl zarfı. Fiilen desteklenen tarla ha üzerinden etki.",
+      "parameters": [
+        "sown_field_area_1972_ha",
+        "cultivated_including_fallow_1972_ha"
+      ],
+      "cell": "Eylem denetimi!A10:J10"
+    },
+    "13": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "11.000 TL72/ha proje vekili; 100 mn TL zarf tamamlanırsa yaklaşık 9.091 hizmet ha. Yeni/rehabilite alan ayrı; %15 verim mevcut.",
+      "parameters": [
+        "sown_field_area_1972_ha",
+        "cultivated_including_fallow_1972_ha",
+        "arable_fao_1972_ha",
+        "irrigated_reference_1972_ha",
+        "irrigation_project_total_usd",
+        "irrigation_project_area_acres",
+        "irrigation_cost_tl72_per_ha"
+      ],
+      "cell": "Eylem denetimi!A11:J11"
+    },
+    "14": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Teslim edilen traktör ve yerli/ithal tedarik payı; mevcut 5.000 adet, 320 mn toplam ve 160 mn ilave hedef.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A12:J12"
+    },
+    "15": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yayım gören tekil tarla alanı ve mezun/katılım; personel kapasitesine bağlı.",
+      "parameters": [
+        "sown_field_area_1972_ha",
+        "cultivated_including_fallow_1972_ha"
+      ],
+      "cell": "Eylem denetimi!A13:J13"
+    },
+    "16": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Koruma oranı ve tarife kapsamı belirlenince vergi/ithalat kanalı; kota kendi başına harcama değil.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A14:J14"
+    },
+    "17": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A15:J15"
+    },
+    "18": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "5 yıllık, yıllık 100 mn TL72 değerli alım tavanı ve %5 prim önerisi; fiilî teslim, piyasa fiyatı, mevcut kamu talebi.",
+      "parameters": [
+        "guarantee_purchase_ref_72",
+        "guarantee_price_premium",
+        "guarantee_contract_years"
+      ],
+      "cell": "Eylem denetimi!A16:J16"
+    },
+    "19": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A17:J17"
+    },
+    "20": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A18:J18"
+    },
+    "21": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Ek kamu sermayesi kararı varsa pay ve tutar; yoksa mevcut 174 yatırım zarfı, yeni bütçe taahhüdü oluşturma.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A19:J19"
+    },
+    "22": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A20:J20"
+    },
+    "23": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilen ek özel yatırım, proje kimliği; 50 mn TL hedef mevcut.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A21:J21"
+    },
+    "24": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Kredi çekilişi, kalan bakiye, vade/faiz ve iş başı sermaye. 100 mn dilim, %3 fark koşullu; iş başı sermaye=sektör K/istihdam veya proje verisi.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "workforce_reference_1972",
+        "credit_tranche_72",
+        "credit_interest_subsidy"
+      ],
+      "cell": "Eylem denetimi!A22:J22"
+    },
+    "25": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Ödenmiş sermaye, yerli/yabancı/kamu payı ve gerçekleşen yatırım; 100 mn proje ve %20 kamu/%20 dış payı öneri, anlaşmayla değiştirilir.",
+      "parameters": [
+        "joint_venture_equity_ref_72",
+        "joint_venture_public_share",
+        "joint_venture_foreign_share"
+      ],
+      "cell": "Eylem denetimi!A23:J23"
+    },
+    "26": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Fiilî anlaşma, ithal ekipman ve lisans bedeli/teslim, ortak sermaye; 25 ile aynı proje kimliğinde netleştir.",
+      "parameters": [
+        "joint_venture_equity_ref_72",
+        "joint_venture_public_share",
+        "joint_venture_foreign_share"
+      ],
+      "cell": "Eylem denetimi!A24:J24"
+    },
+    "27": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "İşten çıkan/kapsanan çalışan, yeniden eğitim birim maliyeti ve yeniden istihdam; 10.000 kişi, %40, 6 ay önerisi; 123 ile çakışma yok.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "transition_beneficiaries_cap",
+        "transition_allowance_replacement",
+        "transition_allowance_max_months"
+      ],
+      "cell": "Eylem denetimi!A25:J25"
+    },
+    "28": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Seçici koruma ve tahsis düzenlemesi; yeni hibe varsa 23. satırla mükerrer yazma.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A26:J26"
+    },
+    "29": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Kapsanan kâr/ücret toplamı; %5 dağılım değişimi, MPC farkı 0,25 mevcut; varlık devri varsa gerçek tazminat.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A27:J27"
+    },
+    "30": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A28:J28"
+    },
+    "31": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Muaf girdi ithalatının vergi matrahı × kaldırılan vergi oranı; gelir kaybı olarak ayrı hesaplanır.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A29:J29"
+    },
+    "32": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A30:J30"
+    },
+    "33": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A31:J31"
+    },
+    "34": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A32:J32"
+    },
+    "35": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A33:J33"
+    },
+    "36": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A34:J34"
+    },
+    "37": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A35:J35"
+    },
+    "38": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A36:J36"
+    },
+    "39": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Temel mal ithalatının %5’i mevcut; CIF, kur, satış tahsilatı, lojistik (CIF %3 öneri). Aynı ithalatı tekrar sayma.",
+      "parameters": [
+        "public_import_distribution_cost_share"
+      ],
+      "cell": "Eylem denetimi!A37:J37"
+    },
+    "40": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A38:J38"
+    },
+    "41": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A39:J39"
+    },
+    "42": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Akreditif kapsamındaki ihracat alacağı ve fiilî tahsilat açığı; kapsamı onaylanan krediyle sınırla.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A40:J40"
+    },
+    "43": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A41:J41"
+    },
+    "44": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A42:J42"
+    },
+    "45": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 mn USD limit, 12 ay, %8 mevcut örnek; fiilî çekiliş ve vade kohortu.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A43:J43"
+    },
+    "46": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A44:J44"
+    },
+    "47": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yalnız alacaklı anlaşması varsa vade, faiz, anapara; kur düzeltmesi ayrı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A45:J45"
+    },
+    "48": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Etkin ve koşullu IMF eylemi. Anlaşma şartı, fiilî dilim, vade ve servis; eski Excel devre dışı etiketi geçerli değil.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A46:J46"
+    },
+    "49": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yeni mezun sayısı, reform kapsamı ve işgücüne katılım; öğrenci stoku üzerinden anlık etki yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A47:J47"
+    },
+    "50": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 merkez; kursiyer/merkez kapasitesi, bitirme ve işe giriş; ek verim yalnız gerçekleşen kohort.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A48:J48"
+    },
+    "51": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A49:J49"
+    },
+    "52": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A50:J50"
+    },
+    "53": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "75 derslik×30, 70 öğretmen mevcut; doluluk, ek mezun, istihdam.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A51:J51"
+    },
+    "54": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "5.000 yararlanıcı, 5 yp terk azalması mevcut; fiilî mezun ve mevcut burs alanlarla örtüşme.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A52:J52"
+    },
+    "55": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "İptal edilebilir henüz taahhüt edilmemiş okul yatırımı; ödeneğin başka okula tahsisi. Bütçe defterinden.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A53:J53"
+    },
+    "56": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilî ölçülen eğitim çıktısı varsa kohort; aksi halde yalnız mevcut yayın gideri.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A54:J54"
+    },
+    "57": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A55:J55"
+    },
+    "58": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 derslik×30, 100 öğretmen; gerçek doluluk ve ek mezun.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A56:J56"
+    },
+    "59": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider, gelir kaybı",
+      "requiredStateOrContract": "Harç tahsilatı ve harç ödeyen öğrenci sayısı, üniversite bütçe defteri; 167.918 toplam öğrenci tarihsel, ulusal harç toplamı henüz yok.",
+      "parameters": [
+        "university_students_1972_73",
+        "university_fee_receipt_example",
+        "university_fee_annual_proxy_72"
+      ],
+      "cell": "Eylem denetimi!A57:J57"
+    },
+    "60": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Tarife dilimleri, fiyat endeksi son güncelleme, beyan ve stopaj gelir dağılımı; 1963 tarife ve 1973 beyan verisi ayrı sayfada.",
+      "parameters": [
+        "tax_lower_threshold_1972",
+        "declared_first_bracket_base_1973",
+        "declared_total_income_1973",
+        "declared_taxpayers_1973",
+        "tax_wage_withholding_distribution"
+      ],
+      "cell": "Eylem denetimi!A58:J58"
+    },
+    "61": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "1 mn TL üst eşik önerisi; +5 yp aşan matrah, 1973 beyan tablosu; stopaj ayrı, mevcut efektif vergi kanalına mükerrer ekleme yok.",
+      "parameters": [
+        "tax_top_threshold_1972",
+        "declared_upper_excess_1973",
+        "declared_total_income_1973",
+        "declared_taxpayers_1973",
+        "upper_bracket_rate_increment",
+        "tax_wage_withholding_distribution"
+      ],
+      "cell": "Eylem denetimi!A59:J59"
+    },
+    "62": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Cari gümrük matrahı ve iç dolaylı vergi matrahı; 134. denklemden aynı nominal ölçekte.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A60:J60"
+    },
+    "63": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A61:J61"
+    },
+    "64": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A62:J62"
+    },
+    "65": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Mevcut efektif +0,5 yp korunur; 61/70 aynı matrahta uygulandıysa aynı ek vergi iki kez alınmaz; farkı kaydet.",
+      "parameters": [
+        "declared_total_income_1973",
+        "tax_wage_withholding_distribution"
+      ],
+      "cell": "Eylem denetimi!A63:J63"
+    },
+    "66": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Dolaysız vergi oranı artışı; 134. denklem.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A64:J64"
+    },
+    "67": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Yurt içi dolaylı vergi oranı artışı; 134. denklem.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A65:J65"
+    },
+    "68": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Dolaysız vergi oranı indirimi; 134. denklem.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A66:J66"
+    },
+    "69": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Yurt içi dolaylı vergi oranı indirimi; 134. denklem.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A67:J67"
+    },
+    "70": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Alt ilk 2.500 ve üst 1 mn TL eşik önerisi; gelir dilimi matrahları, MPC değerleri; +5/−2,5 yp. Stopaj dağılımı eksik.",
+      "parameters": [
+        "tax_top_threshold_1972",
+        "tax_lower_threshold_1972",
+        "declared_upper_excess_1973",
+        "declared_first_bracket_base_1973",
+        "declared_total_income_1973",
+        "declared_taxpayers_1973",
+        "upper_bracket_rate_increment",
+        "lower_bracket_rate_cut",
+        "tax_wage_withholding_distribution"
+      ],
+      "cell": "Eylem denetimi!A68:J68"
+    },
+    "71": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Vergili lüks ithalat/vergili ithalat; %5 mevcut örnek, +10 yp lüks tarifesi.",
+      "parameters": [
+        "luxury_import_share_ref"
+      ],
+      "cell": "Eylem denetimi!A69:J69"
+    },
+    "72": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Gümrük vergisi oranı artışı; ithal matrahı üzerinden.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A70:J70"
+    },
+    "73": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "gelir kaybı",
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Gümrük vergisi oranı indirimi; ithal matrahı üzerinden.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A71:J71"
+    },
+    "74": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yalnız yeni imzalı ve tahsil edilmiş anlaşma olursa tutar; diplomasi tek başına sıfır.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A72:J72"
+    },
+    "75": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "74 ile aynı; fiilî ticaret/işçi/sermaye anlaşması.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A73:J73"
+    },
+    "76": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Üyelik gerçekleşirse ülke/ürün bazlı anlaşma tarifesi ve kapsama; başvuru sıfır.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A74:J74"
+    },
+    "77": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "İptal edilen mevcut ABD yardım taahhütleri ve tesis giderleri; yalnız ambargo olayı ve bütçe defteri.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A75:J75"
+    },
+    "78": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "80–83 önkoşulu; sözleşme yoksa ek finansman yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A76:J76"
+    },
+    "79": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Somut anlaşma 80–83 kanallarına.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A77:J77"
+    },
+    "80": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 mn USD, 10 yıl, 2 yıl ödemesiz, %4 Excel adayı; fiilî çekiliş ve bağlı ithalat.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A78:J78"
+    },
+    "81": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Proje ve ortak finansman kaydı; 25/26 ortak proje kuralları.",
+      "parameters": [
+        "joint_venture_equity_ref_72",
+        "joint_venture_public_share",
+        "joint_venture_foreign_share"
+      ],
+      "cell": "Eylem denetimi!A79:J79"
+    },
+    "82": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "10 mn USD/yıl sipariş mevcut; ihracata ayrılabilir ürün, fiyat ve tahsilat.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A80:J80"
+    },
+    "83": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "%10 tedarik payı mevcut; iki CIF fiyatı fiilî sözleşmeden, aynı fiyat ise tasarruf yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A81:J81"
+    },
+    "84": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "85–88 önkoşulu; gerçekleşen anlaşma ayrı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A82:J82"
+    },
+    "85": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 mn USD, 36 ay, %5 Excel adayı; fiilî petrol faturası ve kredi.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A83:J83"
+    },
+    "86": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "10 mn USD/yıl yasal transit hacmi, %3 komisyon mevcut; gerçekleşen lojistik gideri ve hacim.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A84:J84"
+    },
+    "87": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 mn USD, 60 ay, %5 Excel adayı; 85 ile aynı fatura çift finanse edilmez.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A85:J85"
+    },
+    "88": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilî işçi kabul sayısı ve kişi başı transfer; +1 mn USD/ay mevcut üst referans; ikili anlaşma verisi gerekir.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A86:J86"
+    },
+    "89": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Temsilcilik kurulursa fiilî kadro/kira, yoksa doğrudan gider yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A87:J87"
+    },
+    "90": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 mn TL zarf mevcut; ithal makine payı ve gerçekleşen yatırım.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A88:J88"
+    },
+    "91": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "5.000 işe giriş, işgücü ve ek işletme geliri; 157,8 mn ücret mevcut; işgücü ≠ nüfus.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A89:J89"
+    },
+    "92": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "500 örgüt; kapsanan girdi/pazarlama gideri ve 158 ile ortak kooperatif kimliği.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A90:J90"
+    },
+    "93": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Tamamlanan hat ve yük ton-km payı; 100 mn/yıl, %5 maliyet düşüşü mevcut.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A91:J91"
+    },
+    "94": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Gerçekleşen tesis ve sektörel iş başı sermaye; 30 mn TL mevcut.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A92:J92"
+    },
+    "95": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Modernize tesislerin üretim maliyet payı ve çakışan E_add kanalı; fiilî proje.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A93:J93"
+    },
+    "96": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "OSB yerleşen yeni üretici ve gerçekleşen yatırım; 50 mn TL mevcut.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A94:J94"
+    },
+    "97": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Faal ek işyeri ve kredi/hibe payı; 302 işyeri mevcut referans.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A95:J95"
+    },
+    "98": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Tahliye olayı, tahliye edilen kişi ve gün; 1,95 TL72/mahpus-gün yiyecek vekili; personel tasarrufu yok.",
+      "parameters": [
+        "prison_food_cost_1972"
+      ],
+      "cell": "Eylem denetimi!A96:J96"
+    },
+    "99": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A97:J97"
+    },
+    "100": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A98:J98"
+    },
+    "101": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A99:J99"
+    },
+    "102": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A100:J100"
+    },
+    "103": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A101:J101"
+    },
+    "104": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A102:J102"
+    },
+    "105": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A103:J103"
+    },
+    "106": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Fiilî ek seçim organizasyon gideri varsa; yasa değişikliği tek başına sıfır.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A104:J104"
+    },
+    "107": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A105:J105"
+    },
+    "108": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "İmzalı sözleşme ve kapsanan ücret bordrosu; %2 hedef; 115 ile mükerrer değil.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972"
+      ],
+      "cell": "Eylem denetimi!A106:J106"
+    },
+    "109": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Kapsanan KİT üretim payı; merkez 0, duyarlılık mevcut.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A107:J107"
+    },
+    "110": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilî grev işgünü, işçi günlük katma değer ve telafi edilen pay; olay defteri.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A108:J108"
+    },
+    "111": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 denetçi; 1972 tarihsel 890.625 kayıp gün seri vekili, işyeri kapsamı; 114 ile aynı kayıp gününü tekrar sayma.",
+      "parameters": [
+        "workaccidents_lost_days_ref_1972"
+      ],
+      "cell": "Eylem denetimi!A109:J109"
+    },
+    "112": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Önlenen lokavt günleri için olay karşı-olgusu ve günlük katma değer; gözlenmeyen olay bonusu yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A110:J110"
+    },
+    "113": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilî işe iade/ücret tazminatı kaydı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A111:J111"
+    },
+    "114": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 müfettiş; kapsanan işyeri, fiilî prim ve kayıp gün farkı.",
+      "parameters": [
+        "workaccidents_lost_days_ref_1972"
+      ],
+      "cell": "Eylem denetimi!A112:J112"
+    },
+    "115": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Yeni kapsanan bordro ve gerçekleşen toplu sözleşme; 108 ile aynı etkiyi sayma.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A113:J113"
+    },
+    "116": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "10.000 yeni üye; 1972 prim vekili 2.809,59 TL/üye/yıl, hak gideri/prim tarifesi ayrı; Hazine yalnız üstlenilen açık.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "ssk_paid_days_per_month",
+        "ssk_active_1972",
+        "ssk_premiums_1972",
+        "ssk_prime_ref_per_member",
+        "insurance_expansion_tranche"
+      ],
+      "cell": "Eylem denetimi!A114:J114"
+    },
+    "117": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A115:J115"
+    },
+    "118": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "110 olay defteri; çakışan işgünü tek.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A116:J116"
+    },
+    "119": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "112 olay defteri; çakışan işgünü tek.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A117:J117"
+    },
+    "120": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A118:J118"
+    },
+    "121": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Memur bordrosu ve imzalanan sözleşme; %2 aday, fiilî fark; grev olaydan.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A119:J119"
+    },
+    "122": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "10.000 yeni üye; Bağ-Kur prim basamağı, hak ödemeleri ve Hazine açık payı. Sağlık yok; 1973 üye referansı başlangıç değil.",
+      "parameters": [
+        "bagkur_members_aug1973",
+        "insurance_expansion_tranche"
+      ],
+      "cell": "Eylem denetimi!A120:J120"
+    },
+    "123": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "10.000 hak sahibi, %40, en çok 6 ay; brüt 43,88×30 TL72 ücret vekili; işçi %1, işveren %2 prim önerisi; kapsanan çalışan bordrosu zorunlu.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "ssk_paid_days_per_month",
+        "ssk_active_1972",
+        "unemployment_replacement",
+        "unemployment_max_months",
+        "unemployment_contribution_employee",
+        "unemployment_contribution_employer",
+        "unemployment_beneficiaries_cap"
+      ],
+      "cell": "Eylem denetimi!A121:J121"
+    },
+    "124": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Yeni yasal kayıtlı tarım bordrosu, ücret ve prim farkı, ek denetim; yasa tek başına sıfır.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972"
+      ],
+      "cell": "Eylem denetimi!A122:J122"
+    },
+    "125": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Fiilî karşı-olgusal ek yerleştirme; 1.000/yıl hedef; işgücü.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A123:J123"
+    },
+    "126": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Mevcut 2.500 net istihdam; fiilî işe giriş, sübvansiyon bitince kalıcılık.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A124:J124"
+    },
+    "127": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 mn destek transfer mi hisse mi; gerçek üretken yatırım.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A125:J125"
+    },
+    "128": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A126:J126"
+    },
+    "129": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "406,22 mn TL/yıl; mal/hizmet, teçhizat ve ücret payları, ithalat; bütçe/program dağılımı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A127:J127"
+    },
+    "130": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Denetlenen harcama ve doğrulanan iptal; %1 tasarruf hedefi.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A128:J128"
+    },
+    "131": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 mn yatırım; yerli/ithal teslimat payı ve proje kimliği.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A129:J129"
+    },
+    "132": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "5,84 mn kuruluş sermayesi, Hazine payı ve fiilî tesis harcaması.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A130:J130"
+    },
+    "133": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "MKE ithal alım bütçesi, %5 kaydırma ve yerli kapasite/ithal girdi.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A131:J131"
+    },
+    "134": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 mn yatırım, 131–133 proje kimliği ve fiilî teslimat.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A132:J132"
+    },
+    "135": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "50 mn USD sipariş; teslim takvimi, bütçe/ek ödenek tercihi ve varsa kredi sözleşmesi.",
+      "parameters": [
+        "military_import_order_cap"
+      ],
+      "cell": "Eylem denetimi!A133:J133"
+    },
+    "136": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Fiilî tasfiye edilen ve tazminat, ikame işe alım; personel kaydı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A134:J134"
+    },
+    "137": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "1.000 polis, fiilî ek işe giriş; işgücü.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A135:J135"
+    },
+    "138": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A136:J136"
+    },
+    "139": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A137:J137"
+    },
+    "140": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A138:J138"
+    },
+    "141": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A139:J139"
+    },
+    "142": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "1.000 personel-gün mevcut referans; ek harcırah ve gerçek lojistik faturası. 1972 birim harcırah doğrulanmadı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A140:J140"
+    },
+    "143": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Fiilî bölgesel ek görev süresi ve gideri, telafi edilmemiş işyeri-gün; olay defteri, ilan otomatik ekonomik şok değil.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A141:J141"
+    },
+    "144": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Yeni merkezi/yerel transfer ve gerçek hizmet gideri; konsolide hesap.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A142:J142"
+    },
+    "145": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A143:J143"
+    },
+    "146": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "10.000 işlem/yıl referans; net işlem başı 1972 maliyet ve donatım eksik; fiilî sağlık kapasitesi.",
+      "parameters": [
+        "abortion_incremental_cost_per_procedure"
+      ],
+      "cell": "Eylem denetimi!A144:J144"
+    },
+    "147": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "10 mn/yıl; hizmet alan, kullanım ve demografik etki ayrı; 15+ yıl işgücü gecikmesi.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A145:J145"
+    },
+    "148": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Kadın bordrosu, karşılaştırılabilir ücret açığı ve kapanan pay (%50 mevcut); kadın SSK üye payı %9 sadece vekil, ücret açığı bulunmadı.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "ssk_active_1972",
+        "female_ssk_share_1972"
+      ],
+      "cell": "Eylem denetimi!A146:J146"
+    },
+    "149": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "Eski SSK 12 hafta, günlük kazancın 2/3’ü, 120 prim günü; 4 hafta ilave, fiilî doğum kohortu ve kurum payı.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "ssk_active_1972",
+        "maternity_weeks_ssk_1972",
+        "maternity_replacement_ssk",
+        "maternity_min_contrib_days",
+        "female_ssk_share_1972"
+      ],
+      "cell": "Eylem denetimi!A147:J147"
+    },
+    "150": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A148:J148"
+    },
+    "151": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "16→24 hafta: 8 ek hafta; fiilî doğum kohortu, SSK 2/3 ve ayrı kamu/işveren rejimi.",
+      "parameters": [
+        "ssk_daily_gross_wage_1972",
+        "ssk_active_1972",
+        "maternity_weeks_ssk_1972",
+        "maternity_replacement_ssk",
+        "maternity_min_contrib_days",
+        "female_ssk_share_1972"
+      ],
+      "cell": "Eylem denetimi!A149:J149"
+    },
+    "152": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "10.000 üye; prim tarifesi, fiilî hak ödemesi ve Hazine açık payı; 116/122 ile çakışma yok.",
+      "parameters": [
+        "bagkur_members_aug1973",
+        "insurance_expansion_tranche"
+      ],
+      "cell": "Eylem denetimi!A150:J150"
+    },
+    "153": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "1.000 ilave katılımcı/yıl hedef, gerçekleşen işgücü ve yerleştirme.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A151:J151"
+    },
+    "154": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A152:J152"
+    },
+    "155": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "MEYAK fiilî kesinti/bordro ve fon varlığı; %10 yönlendirme mevcut. Kurulmamış fon için önce kuruluş şartı; yeni devlet eş katkısı ayrı.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A153:J153"
+    },
+    "156": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "İYAK %1 bordro kesintisi mevcut aday; kapsanan kayıtlı bordro ve tahsilat, kuruluş işletme gideri/sermaye kararı eksik.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A154:J154"
+    },
+    "157": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "İYAK mevcut fonu, fiilî yatırım ve getiriler; %10 yeniden tahsis, ikinci kesinti yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A155:J155"
+    },
+    "158": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "500 birlik; kapsanan kooperatif maliyet payı, çakışan 8/92/167.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A156:J156"
+    },
+    "159": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Mevcut toplam yatırım zarfı ve fiilî tahsis; yeni ödenek otomatik değil.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A157:J157"
+    },
+    "160": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "17,71 mn kuruluş ödeneği; ödenmiş sermaye, mevduat, reeskont ve işletme gideri ayrı; sermaye açığı hesaplanmalı.",
+      "parameters": [
+        "bank_capital_expansion_ref"
+      ],
+      "cell": "Eylem denetimi!A158:J158"
+    },
+    "161": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Devralınacak maden değerleme listesi, pay ve vade; 6,16 mn/14 maden referans, tüm sektör değil.",
+      "parameters": [
+        "mine_compensation_ref_14"
+      ],
+      "cell": "Eylem denetimi!A159:J159"
+    },
+    "162": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Petrol varlığı değerleme listesi, pay, tazminat vadesi ve net yeni kapasite; ulusal tek bedel yok.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A160:J160"
+    },
+    "163": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "Fiilî sendika/kooperatif/kamu sermayesi; 100 mn proje özsermaye vekili ve %20 kamu payı öneri; tarihsel holding bedeli değil.",
+      "parameters": [
+        "joint_venture_equity_ref_72",
+        "joint_venture_public_share"
+      ],
+      "cell": "Eylem denetimi!A161:J161"
+    },
+    "164": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "ilk gider, yıllık gider",
+      "requiredStateOrContract": "100 mn ek kredi kapasitesi; gerçek talep, mevduat/reeskont/sermaye ve vade; anapara gider değil.",
+      "parameters": [
+        "credit_tranche_72",
+        "bank_capital_expansion_ref"
+      ],
+      "cell": "Eylem denetimi!A162:J162"
+    },
+    "165": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "10 mn hibe ve net ek yatırım; proje kimliği 163/164.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A163:J163"
+    },
+    "166": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A164:J164"
+    },
+    "167": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "500 tüketim kooperatifi; kapsanan perakende harcaması ve aracılık marjı; 39/158 ile örtüşme.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A165:J165"
+    },
+    "168": {
+      "status": "Koşullu/boş mali hücre",
+      "blankCostFields": "yıllık gider",
+      "requiredStateOrContract": "100 mn kredi, %3 faiz farkı koşullu; gerçek çekiliş ve bakiye, vade.",
+      "parameters": [
+        "credit_tranche_72",
+        "credit_interest_subsidy"
+      ],
+      "cell": "Eylem denetimi!A166:J166"
+    },
+    "169": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "5 mn/yıl destek ve fiilen kapsanan Doğu tarla alanı; 12 ile aynı alanın payı netleştirilir.",
+      "parameters": [
+        "sown_field_area_1972_ha",
+        "cultivated_including_fallow_1972_ha"
+      ],
+      "cell": "Eylem denetimi!A167:J167"
+    },
+    "170": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A168:J168"
+    },
+    "171": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A169:J169"
+    },
+    "172": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A170:J170"
+    },
+    "173": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A171:J171"
+    },
+    "174": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A172:J172"
+    },
+    "175": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "50 yeni kadro; fiilî işe giriş ve işgücü, 1 mn donatım/1,58 mn ücret mevcut.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A173:J173"
+    },
+    "176": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A174:J174"
+    },
+    "177": {
+      "status": "Yardımcı durum/parametre",
+      "blankCostFields": null,
+      "requiredStateOrContract": "100 yeni kadro; gerçek net işe giriş.",
+      "parameters": [
+        "workforce_reference_1972"
+      ],
+      "cell": "Eylem denetimi!A175:J175"
+    },
+    "178": {
+      "status": "Mevcut kural",
+      "blankCostFields": null,
+      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet.",
+      "parameters": [],
+      "cell": "Eylem denetimi!A176:J176"
+    }
+  },
+  "declaredIncome1973": {
+    "year": 1973,
+    "unit": "thousand_nominal_TL_1973",
+    "rows": [
+      {
+        "lowerTl": 0,
+        "upperTl": 2500,
+        "incomeThousandTl": 78032,
+        "taxpayers": 60113,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 78032,
+        "formulas": {
+          "upperExcess": "=IF(A2>=1000000,MAX(0,C2-1000*D2),0)",
+          "firstBracket": "=IF(B2=2500,C2,2.5*D2)"
+        },
+        "cell": "Vergi 1973!A2:F2"
+      },
+      {
+        "lowerTl": 2500,
+        "upperTl": 5000,
+        "incomeThousandTl": 362517,
+        "taxpayers": 88782,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 221955.0,
+        "formulas": {
+          "upperExcess": "=IF(A3>=1000000,MAX(0,C3-1000*D3),0)",
+          "firstBracket": "=IF(B3=2500,C3,2.5*D3)"
+        },
+        "cell": "Vergi 1973!A3:F3"
+      },
+      {
+        "lowerTl": 5000,
+        "upperTl": 10000,
+        "incomeThousandTl": 1252132,
+        "taxpayers": 170609,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 426522.5,
+        "formulas": {
+          "upperExcess": "=IF(A4>=1000000,MAX(0,C4-1000*D4),0)",
+          "firstBracket": "=IF(B4=2500,C4,2.5*D4)"
+        },
+        "cell": "Vergi 1973!A4:F4"
+      },
+      {
+        "lowerTl": 10000,
+        "upperTl": 25000,
+        "incomeThousandTl": 2534601,
+        "taxpayers": 159145,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 397862.5,
+        "formulas": {
+          "upperExcess": "=IF(A5>=1000000,MAX(0,C5-1000*D5),0)",
+          "firstBracket": "=IF(B5=2500,C5,2.5*D5)"
+        },
+        "cell": "Vergi 1973!A5:F5"
+      },
+      {
+        "lowerTl": 25000,
+        "upperTl": 50000,
+        "incomeThousandTl": 2475648,
+        "taxpayers": 70082,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 175205.0,
+        "formulas": {
+          "upperExcess": "=IF(A6>=1000000,MAX(0,C6-1000*D6),0)",
+          "firstBracket": "=IF(B6=2500,C6,2.5*D6)"
+        },
+        "cell": "Vergi 1973!A6:F6"
+      },
+      {
+        "lowerTl": 50000,
+        "upperTl": 100000,
+        "incomeThousandTl": 2715068,
+        "taxpayers": 38019,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 95047.5,
+        "formulas": {
+          "upperExcess": "=IF(A7>=1000000,MAX(0,C7-1000*D7),0)",
+          "firstBracket": "=IF(B7=2500,C7,2.5*D7)"
+        },
+        "cell": "Vergi 1973!A7:F7"
+      },
+      {
+        "lowerTl": 100000,
+        "upperTl": 250000,
+        "incomeThousandTl": 3009748,
+        "taxpayers": 20359,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 50897.5,
+        "formulas": {
+          "upperExcess": "=IF(A8>=1000000,MAX(0,C8-1000*D8),0)",
+          "firstBracket": "=IF(B8=2500,C8,2.5*D8)"
+        },
+        "cell": "Vergi 1973!A8:F8"
+      },
+      {
+        "lowerTl": 250000,
+        "upperTl": 500000,
+        "incomeThousandTl": 1610162,
+        "taxpayers": 4745,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 11862.5,
+        "formulas": {
+          "upperExcess": "=IF(A9>=1000000,MAX(0,C9-1000*D9),0)",
+          "firstBracket": "=IF(B9=2500,C9,2.5*D9)"
+        },
+        "cell": "Vergi 1973!A9:F9"
+      },
+      {
+        "lowerTl": 500000,
+        "upperTl": 750000,
+        "incomeThousandTl": 718333,
+        "taxpayers": 1206,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 3015.0,
+        "formulas": {
+          "upperExcess": "=IF(A10>=1000000,MAX(0,C10-1000*D10),0)",
+          "firstBracket": "=IF(B10=2500,C10,2.5*D10)"
+        },
+        "cell": "Vergi 1973!A10:F10"
+      },
+      {
+        "lowerTl": 750000,
+        "upperTl": 1000000,
+        "incomeThousandTl": 403972,
+        "taxpayers": 473,
+        "upperExcessThousandTl": 0,
+        "firstBracketThousandTl": 1182.5,
+        "formulas": {
+          "upperExcess": "=IF(A11>=1000000,MAX(0,C11-1000*D11),0)",
+          "firstBracket": "=IF(B11=2500,C11,2.5*D11)"
+        },
+        "cell": "Vergi 1973!A11:F11"
+      },
+      {
+        "lowerTl": 1000000,
+        "upperTl": 1500000,
+        "incomeThousandTl": 493158,
+        "taxpayers": 407,
+        "upperExcessThousandTl": 86158,
+        "firstBracketThousandTl": 1017.5,
+        "formulas": {
+          "upperExcess": "=IF(A12>=1000000,MAX(0,C12-1000*D12),0)",
+          "firstBracket": "=IF(B12=2500,C12,2.5*D12)"
+        },
+        "cell": "Vergi 1973!A12:F12"
+      },
+      {
+        "lowerTl": 1500000,
+        "upperTl": 2000000,
+        "incomeThousandTl": 234921,
+        "taxpayers": 138,
+        "upperExcessThousandTl": 96921,
+        "firstBracketThousandTl": 345.0,
+        "formulas": {
+          "upperExcess": "=IF(A13>=1000000,MAX(0,C13-1000*D13),0)",
+          "firstBracket": "=IF(B13=2500,C13,2.5*D13)"
+        },
+        "cell": "Vergi 1973!A13:F13"
+      },
+      {
+        "lowerTl": 2000000,
+        "upperTl": 3000000,
+        "incomeThousandTl": 307991,
+        "taxpayers": 131,
+        "upperExcessThousandTl": 176991,
+        "firstBracketThousandTl": 327.5,
+        "formulas": {
+          "upperExcess": "=IF(A14>=1000000,MAX(0,C14-1000*D14),0)",
+          "firstBracket": "=IF(B14=2500,C14,2.5*D14)"
+        },
+        "cell": "Vergi 1973!A14:F14"
+      },
+      {
+        "lowerTl": 3000000,
+        "upperTl": 4000000,
+        "incomeThousandTl": 132517,
+        "taxpayers": 38,
+        "upperExcessThousandTl": 94517,
+        "firstBracketThousandTl": 95.0,
+        "formulas": {
+          "upperExcess": "=IF(A15>=1000000,MAX(0,C15-1000*D15),0)",
+          "firstBracket": "=IF(B15=2500,C15,2.5*D15)"
+        },
+        "cell": "Vergi 1973!A15:F15"
+      },
+      {
+        "lowerTl": 4000000,
+        "upperTl": 5000000,
+        "incomeThousandTl": 253551,
+        "taxpayers": 53,
+        "upperExcessThousandTl": 200551,
+        "firstBracketThousandTl": 132.5,
+        "formulas": {
+          "upperExcess": "=IF(A16>=1000000,MAX(0,C16-1000*D16),0)",
+          "firstBracket": "=IF(B16=2500,C16,2.5*D16)"
+        },
+        "cell": "Vergi 1973!A16:F16"
+      },
+      {
+        "lowerTl": 5000000,
+        "upperTl": null,
+        "incomeThousandTl": 123320,
+        "taxpayers": 10,
+        "upperExcessThousandTl": 113320,
+        "firstBracketThousandTl": 25.0,
+        "formulas": {
+          "upperExcess": "=IF(A17>=1000000,MAX(0,C17-1000*D17),0)",
+          "firstBracket": "=IF(B17=2500,C17,2.5*D17)"
+        },
+        "cell": "Vergi 1973!A17:F17"
+      }
+    ],
+    "totals": {
+      "incomeThousandTl": 16705671,
+      "taxpayers": 614310,
+      "upperExcessThousandTl": 768458,
+      "firstBracketThousandTl": 1463524.5
+    },
+    "printedSourceTaxpayers": 615311,
+    "taxpayerDiscrepancy": 1001,
+    "scope": "declared_net_income_proxy_excluding_wage_withholding"
+  },
+  "tariff1963": [
+    {
+      "lowerTl": 0,
+      "upperTl": 2500,
+      "rate": 0.1,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A2:C2"
+    },
+    {
+      "lowerTl": 2500,
+      "upperTl": 5000,
+      "rate": 0.15,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A3:C3"
+    },
+    {
+      "lowerTl": 5000,
+      "upperTl": 10000,
+      "rate": 0.2,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A4:C4"
+    },
+    {
+      "lowerTl": 10000,
+      "upperTl": 25000,
+      "rate": 0.25,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A5:C5"
+    },
+    {
+      "lowerTl": 25000,
+      "upperTl": 55000,
+      "rate": 0.35,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A6:C6"
+    },
+    {
+      "lowerTl": 55000,
+      "upperTl": 115000,
+      "rate": 0.45,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A7:C7"
+    },
+    {
+      "lowerTl": 115000,
+      "upperTl": 265000,
+      "rate": 0.55,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A8:C8"
+    },
+    {
+      "lowerTl": 265000,
+      "upperTl": 490000,
+      "rate": 0.6,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A9:C9"
+    },
+    {
+      "lowerTl": 490000,
+      "upperTl": 715000,
+      "rate": 0.65,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A10:C10"
+    },
+    {
+      "lowerTl": 715000,
+      "upperTl": 1000000,
+      "rate": 0.68,
+      "kind": "marginal",
+      "cell": "1963 Tarife!A11:C11"
+    },
+    {
+      "lowerTl": 1000000,
+      "upperTl": null,
+      "rate": 0.6,
+      "kind": "effective",
+      "cell": "1963 Tarife!A12:C12"
+    }
+  ],
+  "unknownParameters": [
+    "university_fee_annual_proxy_72",
+    "bank_capital_expansion_ref",
+    "abortion_incremental_cost_per_procedure",
+    "tax_wage_withholding_distribution"
+  ]
+}
