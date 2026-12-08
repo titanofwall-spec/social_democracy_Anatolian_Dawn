@@ -2001,22 +2001,6 @@
     "ministry": "defense"
   },
   {
-    "id": "policy-military_policy-increase_budget",
-    "scenes": [
-      "military_policy.increase_budget"
-    ],
-    "label": "Increase the army budget",
-    "row": 129,
-    "source": "Ordu bütçesini artırmak",
-    "parties": {
-      "AP": "green",
-      "DP": "green",
-      "MSP": "green",
-      "CGP": "green"
-    },
-    "ministry": "defense"
-  },
-  {
     "id": "list-98",
     "row": 130,
     "source": "Askerî harcamaları kapsamlı biçimde denetlemek",

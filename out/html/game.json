@@ -12949,10 +12949,6 @@
         },
         {
           "id": "@cancel_advisor_action"
-        },
-        {
-          "id": "@military_policy.increase_budget",
-          "title": "Increase the army budget."
         }
       ],
       "content": {
@@ -14680,8 +14676,7 @@
               {
                 "type": "insert",
                 "insert": 0
-              },
-              ""
+              }
             ]
           }
         ],
@@ -15007,14 +15002,11 @@
           },
           {
             "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Delegates from the MSP decry the achievements of this reform calling it \"murder\" and \"immoral\", damaging the stability of our coalition.",
-                "predicate": 1
-              },
-              ""
-            ]
+            "content": {
+              "type": "conditional",
+              "content": "Delegates from the MSP decry the achievements of this reform calling it \"murder\" and \"immoral\", damaging the stability of our coalition.",
+              "predicate": 1
+            }
           }
         ],
         "stateDependencies": [
@@ -22181,14 +22173,11 @@
           },
           {
             "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Delegates from the MSP decry the achievements of this reform calling it \"murder\" and \"immoral\", damaging the stability of our coalition.",
-                "predicate": 1
-              },
-              ""
-            ]
+            "content": {
+              "type": "conditional",
+              "content": "Delegates from the MSP decry the achievements of this reform calling it \"murder\" and \"immoral\", damaging the stability of our coalition.",
+              "predicate": 1
+            }
           }
         ],
         "stateDependencies": [
@@ -34609,7 +34598,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"libraries\")"
@@ -36153,7 +36142,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"halkekmek\")"
@@ -40319,7 +40308,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"roads\")"
@@ -40404,10 +40393,16 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Expand family planning"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Expand family planning"
+        },
+        {
+          "type": "paragraph",
+          "content": "Material and legal actions are not enough to achieve a healthy modern family structure in our still reforming society. With this in mind we will expand the actions of the existing Family Planning Institution that was founded by AP, which has so far mainly been focused on distribution of condoms and teaching the how to use them; we will seek to give support and education for birth control, what to do in aftermath of childbirth, and more effective teaching of usage of protection, among other topics to prevent the newer generations avoid unexpected responsibilities."
+        }
+      ]
     },
     "library.cabinet": {
       "id": "library.cabinet",
@@ -41965,10 +41960,16 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Campaign for women's employment"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Campaign for women's employment"
+        },
+        {
+          "type": "paragraph",
+          "content": "Women have the legal right to work, however the societal pressure and existing material conditions significantly hamper their chances in life, we will seek to help such women to not be shackled to only be household wives and have the same possibilities as our men!"
+        }
+      ]
     },
     "library.demographics": {
       "id": "library.demographics",
@@ -42889,10 +42890,20 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Reform the Civil Code"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Reform the Civil Code"
+        },
+        {
+          "type": "paragraph",
+          "content": "Our party has taken huge steps in social revolution and elevation of women in it with our first ever civil code and further reforms that had all happened under our founding father, we shall now take the next great step for the still repressed half of our society!"
+        },
+        {
+          "type": "paragraph",
+          "content": "With our new reform of the civil code, women now have the legal right to retain or switch to their original surname after marriage, women will no longer legally require the approval of their husbands to work, remove the line stating \"Man is the leader of the household\" from the civil code, inheritance becomes gender neutral and child custody will no longer automatically fall to the husband!"
+        }
+      ]
     },
     "womens_rights": {
       "id": "womens_rights",
@@ -42978,14 +42989,11 @@
           },
           {
             "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "However, women's rights reforms while we are in a coalition with the Islamists will incur significant coalition dissent! ",
-                "predicate": 0
-              },
-              ""
-            ]
+            "content": {
+              "type": "conditional",
+              "content": "However, women's rights reforms while we are in a coalition with the Islamists will incur significant coalition dissent!",
+              "predicate": 0
+            }
           }
         ],
         "stateDependencies": [
@@ -43669,7 +43677,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"connect\")"
@@ -45178,6 +45186,35 @@
         "type": "paragraph"
       }
     },
+    "military_policy": {
+      "id": "military_policy",
+      "type": "scene",
+      "title": "National Defense Ministry",
+      "newPage": true,
+      "isCard": true,
+      "tags": [
+        "govt_affairs",
+        "cabinet"
+      ],
+      "onArrival": [
+        {
+          "$code": "Q['military_policy_timer'] = (Q['military_policy_timer'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
+        }
+      ],
+      "viewIf": {
+        "$code": "return Q.CHP_in_government === 1 && (Q.defense_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"defense\"))) && Q.military_policy_timer <= 0;"
+      },
+      "cardImage": "img/portraits/Hasan_Esat_Isik.jpg",
+      "goTo": [
+        {
+          "id": "military_policy.menu"
+        }
+      ],
+      "content": {
+        "type": "heading",
+        "content": "National Defense Ministry"
+      }
+    },
     "municipalities.regularization": {
       "id": "municipalities.regularization",
       "subtitle": {
@@ -45195,7 +45232,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"regularization\")"
@@ -47114,62 +47151,6 @@
         "type": "paragraph"
       }
     },
-    "military_policy.increase_budget": {
-      "id": "military_policy.increase_budget",
-      "title": "Increase the army budget",
-      "newPage": true,
-      "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"military_policy.increase_budget\");"
-      },
-      "unavailableSubtitle": "This policy is not available yet.",
-      "onArrival": [
-        {
-          "$code": "AnatolianActionFinance.authorize(Q,\"military_policy.increase_budget\",this._financialActionToken);"
-        },
-        {
-          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,\"military_policy.increase_budget\",\"CHP\");"
-        }
-      ],
-      "options": [
-        {
-          "id": "@root",
-          "title": "Continue."
-        }
-      ],
-      "content": {
-        "type": "heading",
-        "content": "Increase the army budget"
-      }
-    },
-    "military_policy": {
-      "id": "military_policy",
-      "type": "scene",
-      "title": "National Defense Ministry",
-      "newPage": true,
-      "isCard": true,
-      "tags": [
-        "govt_affairs",
-        "cabinet"
-      ],
-      "onArrival": [
-        {
-          "$code": "Q['military_policy_timer'] = (Q['military_policy_timer'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
-        }
-      ],
-      "viewIf": {
-        "$code": "return Q.CHP_in_government === 1 && (Q.defense_minister_party === \"CHP\" || (typeof AnatolianCoalitions!==\"undefined\"&&AnatolianCoalitions.ministryAccess(Q,\"defense\"))) && Q.military_policy_timer <= 0;"
-      },
-      "cardImage": "img/portraits/Hasan_Esat_Isik.jpg",
-      "goTo": [
-        {
-          "id": "military_policy.menu"
-        }
-      ],
-      "content": {
-        "type": "heading",
-        "content": "National Defense Ministry"
-      }
-    },
     "municipalities.planning": {
       "id": "municipalities.planning",
       "subtitle": {
@@ -47187,7 +47168,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return Q.CHP_in_government && AnatolianMunicipalities.count(Q,\"regularization\") >= 4;"
+        "$code": "return (Q.CHP_in_government || AnatolianMunicipalities.reformed(Q)) && AnatolianMunicipalities.count(Q,\"regularization\") >= 4;"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"planning\")"
@@ -48173,7 +48154,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"transport\")"
@@ -48242,40 +48223,24 @@
                 "content": "Investigators find that several far-right groups have access to weapons and contacts beyond their public organizations. Reports refer to a Counter-Guerrilla network, but the chains of command remain concealed. ",
                 "predicate": 0
               },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+              " ",
               {
                 "type": "conditional",
                 "content": "The inquiry traces contacts to secret stay-behind preparations within the Cold War alliance. Similar networks abroad are associated with Operation Gladio. The ministry has identified connections, but does not yet know enough to intervene effectively. ",
                 "predicate": 1
               },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+              " ",
               {
                 "type": "conditional",
                 "content": "Records point towards Özel Harp Dairesi, the Special Warfare Department under the General Staff. Its official purpose is resistance against an occupation, but the investigation finds indications of domestic political activity outside proper civilian oversight. ",
                 "predicate": 2
               },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+              " ",
               {
                 "type": "conditional",
-                "content": "The government now understands the department’s hidden funding arrangements and the underground networks linked to it. The inquiry has gathered enough evidence to restrict clandestine support and impose civilian scrutiny. The department cannot be eliminated by a single decision, but its capacity can be weakened. ",
+                "content": "The government now understands the department’s hidden funding arrangements and the underground networks linked to it. The inquiry has gathered enough evidence to restrict clandestine support and impose civilian scrutiny. The department cannot be eliminated by a single decision, but its capacity can be weakened.",
                 "predicate": 3
-              },
-              ""
+              }
             ]
           }
         ],
@@ -49239,7 +49204,7 @@
         ]
       },
       "viewIf": {
-        "$code": "return ((Q['CHP_in_government'] || 0) == 1);"
+        "$code": "return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q);"
       },
       "chooseIf": {
         "$code": "return !AnatolianMunicipalities.reason(Q,\"industry\")"
@@ -51213,52 +51178,34 @@
         }
       ],
       "content": {
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Continuous raids and operations in the East have begun weakening the power of the local gangs! ",
-                "predicate": 0
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "The crime rates have been decreased significantly thanks to the determination of the security forces. ",
-                "predicate": 1
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "The region has largely been neutralized, with only isolated incidents remaining as remnants of past instability. ",
-                "predicate": 2
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "The region has been completely neutralized; the region at last enjoys lasting order and stability. Many are grateful to our party for ending the lawlessness which has persisted for centuries. ",
-                "predicate": 3
-              },
-              ""
-            ]
-          }
-        ],
+        "content": {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "conditional",
+              "content": "Continuous raids and operations in the East have begun weakening the power of the local gangs! ",
+              "predicate": 0
+            },
+            " ",
+            {
+              "type": "conditional",
+              "content": "The crime rates have been decreased significantly thanks to the determination of the security forces. ",
+              "predicate": 1
+            },
+            " ",
+            {
+              "type": "conditional",
+              "content": "The region has largely been neutralized, with only isolated incidents remaining as remnants of past instability. ",
+              "predicate": 2
+            },
+            " ",
+            {
+              "type": "conditional",
+              "content": "The region has been completely neutralized; the region at last enjoys lasting order and stability. Many are grateful to our party for ending the lawlessness which has persisted for centuries.",
+              "predicate": 3
+            }
+          ]
+        },
         "stateDependencies": [
           {
             "type": "predicate",
@@ -52147,6 +52094,14 @@
         {
           "id": "@police.ohal",
           "title": "Declare OHAL(state of emergency) to put an end to the street fighting."
+        },
+        {
+          "id": "@police.separatist_activity",
+          "title": "Investigate separatist activities."
+        },
+        {
+          "id": "@police.local_administration",
+          "title": "Municipal and provincial administration reform."
         },
         {
           "id": "@root",
@@ -54347,7 +54302,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"police.separatist_activity\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"police.separatist_activity\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"police.separatist_activity\",this._financialActionToken);"
@@ -54362,10 +54330,16 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Investigate separatist activities"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Investigate separatist activities"
+        },
+        {
+          "type": "paragraph",
+          "content": "We investigate the militant leaning members of Separatist organizations and do a number of crackdowns across their nascent holdouts. The separatist forces within our republic are weak and few in between, and while we cannot let them roam free, our actions subsequently grow the restlessness of existing non-militants."
+        }
+      ]
     },
     "shuffle_leadership.advisor_menu": {
       "id": "shuffle_leadership.advisor_menu",
@@ -54644,10 +54618,16 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Municipal and provincial administration reform"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Municipal and provincial administration reform"
+        },
+        {
+          "type": "paragraph",
+          "content": "A relatively small but necessary reform, we move the responsibilities of the provincial governors regarding local issues to provincial and district mayors. Through which the overall budget the municipalities receive to increase and make local leadership and development operate more independently."
+        }
+      ]
     },
     "police": {
       "id": "police",

@@ -70,7 +70,7 @@ Municipal buses, routes, depots and other forms of public transportation remain 
 
 @libraries
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"libraries");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"libraries") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"libraries"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"libraries"); !}
@@ -79,7 +79,7 @@ Build municipal libraries to support education, literacy and the consumption of 
 
 @halkekmek
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"halkekmek");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"halkekmek") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"halkekmek"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"halkekmek"); !}
@@ -88,7 +88,7 @@ Establish municipally operated bakeries under the Halk Ekmek programme to produc
 
 @roads
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"roads");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"roads") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"roads"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"roads"); !}
@@ -106,7 +106,7 @@ go-to: gecekondu
 
 @connect
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"connect");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"connect") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"connect"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"connect"); !}
@@ -115,7 +115,7 @@ Extend water, sewage, electricity and roads into informal districts over three r
 
 @regularization
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"regularization");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"regularization") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"regularization"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"regularization"); !}
@@ -124,7 +124,7 @@ Legalize viable homes and clear unsafe construction that cannot be integrated, p
 
 @planning
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"planning");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: {! return Q.CHP_in_government && AnatolianMunicipalities.count(Q,"regularization") >= 4; !}
+view-if: {! return (Q.CHP_in_government || AnatolianMunicipalities.reformed(Q)) && AnatolianMunicipalities.count(Q,"regularization") >= 4; !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"planning") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"planning"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"planning"); !}
@@ -133,7 +133,7 @@ Transform regularized districts through planned redevelopment into safer apartme
 
 @transport
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"transport");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"transport") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"transport"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"transport"); !}
@@ -142,7 +142,7 @@ Extend reliable transport and municipal services to connect residents with the w
 
 @industry
 subtitle: [+ {! var c=AnatolianMunicipalities.cost(Q,"industry");return c?c+" resource"+(c===1?"":"s"):""; !} +]
-view-if: CHP_in_government == 1
+view-if: {! return Q.CHP_in_government == 1 || AnatolianMunicipalities.reformed(Q); !}
 choose-if: {! return !AnatolianMunicipalities.reason(Q,"industry") !}
 unavailable-subtitle: [+ {! return AnatolianMunicipalities.reason(Q,"industry"); !} +]
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} {! AnatolianMunicipalities.apply(Q,"industry"); !}

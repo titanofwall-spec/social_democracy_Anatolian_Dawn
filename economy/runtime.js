@@ -187,6 +187,7 @@
     for (let month = model.lastMonth + 1; month <= target; month++) {
       const passive = passives.effects(model, month + 1);
       const money = actionFinance.monthly(Q, month, model.history.at(-1));
+      const postLabour = actionFinance.postLabourMonthly(Q,month,model.history.at(-1),baseline.initial.unemployment,settings);
       actionFinance.generateLabourObservations(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
       const labour = actionFinance.labourEconomics(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
       const year = 1972 + Math.floor(month / 12);
@@ -208,7 +209,7 @@
           taxProgressivity:Q.macro_tax_progressivity,
           revenueAction:number(Q.macro_revenue_action)+money.revenue,
           expenditureAction:number(Q.macro_expenditure_action)+money.expenditure+labour.expenditure,
-          governmentAction:labour.governmentAction,
+          governmentAction:labour.governmentAction+postLabour.governmentAction,
           laborOutputFraction:labour.outputFraction,
           financialAcquisitions:money.financialAcquisitions,
           // Old FX modifiers are percentage-point interventions in the nominal
@@ -226,6 +227,9 @@
             settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
             (tiger ? 3 : 0),
           publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier + labour.publicEmployment,
+          postLabourWorkforce: postLabour,
+          postLabourInvestment:postLabour.investmentAction,
+          investmentEfficiencyBonus:postLabour.efficiency,
           outputShock: number(Q.macro_output_shock),
           costShock: number(Q.macro_price_shock) +
             (number(Q.inflation_modifier) - number(Q.oil_inflation_effect) - (tiger ? 30 : 0)) / 12
@@ -233,6 +237,7 @@
       });
       row.ministryPassiveEffects = passive;
       row.actionPayments = money.rows;
+      row.postLabourWorkforce = postLabour;
       row.labourEconomicEffects = labour;
       model.history.push(row);
       recordOverview(model, [row]);

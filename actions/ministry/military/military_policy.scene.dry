@@ -22,7 +22,6 @@ The National Defense Ministry is the institution that enables cooperation betwee
 - @root: No change to military policy.
 - @easy_discard
 - @cancel_advisor_action
-- @increase_budget: Increase the army budget.
 
 @OYAK
 choose-if: true
@@ -96,13 +95,3 @@ The high command congratulates us for taking such a historic step.
 title: Return
 go-to: menu
 
-@increase_budget
-title: Increase the army budget
-new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("military_policy.increase_budget"); !}
-unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianActionFinance.authorize(Q,"military_policy.increase_budget",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"military_policy.increase_budget","CHP"); !}
-
-= Increase the army budget
-
-- @root: Continue.

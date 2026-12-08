@@ -93,6 +93,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.family_planning
 
 = Expand family planning
 
+Material and legal actions are not enough to achieve a healthy modern family structure in our still reforming society. With this in mind we will expand the actions of the existing Family Planning Institution that was founded by AP, which has so far mainly been focused on distribution of condoms and teaching the how to use them; we will seek to give support and education for birth control, what to do in aftermath of childbirth, and more effective teaching of usage of protection, among other topics to prevent the newer generations avoid unexpected responsibilities.
+
 - @root: Continue.
 
 @employment_campaign
@@ -104,6 +106,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.employment_camp
 
 = Campaign for women's employment
 
+Women have the legal right to work, however the societal pressure and existing material conditions significantly hamper their chances in life, we will seek to help such women to not be shackled to only be household wives and have the same possibilities as our men!
+
 - @root: Continue.
 
 @civil_code
@@ -114,5 +118,9 @@ unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavaila
 on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.civil_code",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"womens_rights.civil_code","CHP"); !}
 
 = Reform the Civil Code
+
+Our party has taken huge steps in social revolution and elevation of women in it with our first ever civil code and further reforms that had all happened under our founding father, we shall now take the next great step for the still repressed half of our society!
+
+With our new reform of the civil code, women now have the legal right to retain or switch to their original surname after marriage, women will no longer legally require the approval of their husbands to work, remove the line stating "Man is the leader of the household" from the civil code, inheritance becomes gender neutral and child custody will no longer automatically fall to the husband!
 
 - @root: Continue.

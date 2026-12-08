@@ -282,7 +282,7 @@
     const capacityGrowth = 0.60 + 0.32 * laborFactor * (effectiveInvestment <= 30 ? effectiveInvestment : 30 + 10 * (1 - Math.exp(-(effectiveInvestment - 30) / 10)));
     const potentialGdp = prev.potentialGdp * grow(capacityGrowth, 1);
     const creditCeiling = potentialGdp * Math.exp(-p.creditCapacityCoefficient * Math.max(0, -prev.creditAdequacy) / 100);
-    const desiredInvestment = savingsRate / 100 * prev.realGdp * clip(Math.exp(0.21509 * Math.min(0, prev.creditAdequacy / 100) - 0.00566 * (realLendingRate + 5)), 0.50, 1.25);
+    const desiredInvestment = savingsRate / 100 * prev.realGdp * clip(Math.exp(0.21509 * Math.min(0, prev.creditAdequacy / 100) - 0.00566 * (realLendingRate + 5)), 0.50, 1.25) + (inputs.postLabourInvestment ?? 0);
     const desiredGovernment = governmentBase * (1 + ((inputs.governmentBonus ?? 0) * Math.min(1, t / 24) + (inputs.governmentTargetBonus ?? 0)) / 100) + (inputs.governmentAction ?? 0);
     number('desiredGovernment', desiredGovernment, 0);
     const consumptionShare = prev.consumption / Math.max(epsY, prev.absorption);
@@ -351,7 +351,12 @@
     const realGdpGrowth = annualize(realGdp, prev.realGdp), realGdpGrowth12 = pct(realGdp, yearAgo.realGdp);
     const counterfactualGrowth = annualize(counterfactualGdp, prev.counterfactualGdp), counterfactualGrowth12 = pct(counterfactualGdp, yearAgo.counterfactualGdp);
     const stableEmploymentGrowth = 5.5 + 0.40 * (capacityGrowth - 5.5);
-    const unemploymentAt = g => clip(prev.unemployment + 0.25 / 12 * (stableEmploymentGrowth - g) - employment, 0, 100);
+    const unemploymentAt = g => {
+      const rate=clip(prev.unemployment + 0.25 / 12 * (stableEmploymentGrowth - g) - employment,0,100);
+      const w=inputs.postLabourWorkforce;
+      if(!w||!(w.previousForce>0))return rate;
+      return clip(100*(rate/100*w.previousForce+w.entrants-w.netJobs)/(w.previousForce+w.entrants),0,100);
+    };
     const unemployment = unemploymentAt(realGdpGrowth), counterfactualUnemployment = unemploymentAt(counterfactualGrowth);
     const unmetDemand = 100 * Math.max(0, (desiredOutput - potentialGdp) / potentialGdp), smoothedUnmetDemand = 0.65 * prev.smoothedUnmetDemand + 0.35 * unmetDemand;
     // 85: USD-weighted aggregate ratios. Do not convert prices a second time.

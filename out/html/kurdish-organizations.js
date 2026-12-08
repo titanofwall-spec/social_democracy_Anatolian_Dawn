@@ -96,7 +96,20 @@ let overlay=null,previousFocus=null;
 function closeOverlay(){if(!overlay)return;overlay.remove();overlay=null;document.body.classList.remove('kurdish-organizations-open');if(previousFocus?.isConnected)previousFocus.focus();previousFocus=null;}
 function openOverlay(mode,Q){if(!root.document)return;Q=Q||root.dendryUI?.dendryEngine?.state?.qualities;if(!Q)return;if(overlay)closeOverlay();previousFocus=document.activeElement;const model=snapshot(Q),counts=displayCounts(model);overlay=document.createElement('div');overlay.className='kurdish-organizations-backdrop';overlay.innerHTML='<section class="kurdish-organizations-dialog" role="dialog" aria-modal="true" aria-labelledby="kurdish-organizations-title"><div class="kurdish-organizations-header"><h2 id="kurdish-organizations-title">'+(mode==='paramilitary'?'Kurdish Paramilitaries':'KG / Political Support')+'</h2><button type="button" class="kurdish-organizations-close" aria-label="Close Kurdish organizations">×</button></div><div class="kurdish-organizations-scroll" tabindex="0" role="region" aria-label="Organization parameters">'+(groupRows(model,counts)||'<p>No active Kurdish political organizations.</p>')+'</div></section>';document.body.appendChild(overlay);document.body.classList.add('kurdish-organizations-open');overlay.querySelector('.kurdish-organizations-close').onclick=closeOverlay;overlay.addEventListener('click',event=>{if(event.target===overlay)closeOverlay();});overlay.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeOverlay();}else if(event.key==='Tab'){const focusable=Array.from(overlay.querySelectorAll('button,[tabindex="0"]')),first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});overlay.querySelector('.kurdish-organizations-close').focus();}
 if(root.document)document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kurdish-organizations]');if(trigger){event.preventDefault();openOverlay(trigger.dataset.kurdishOrganizations);}});
-const api={config,announcements,validate,calculate,snapshot,update,announcementDue,acknowledge,displayCounts,organizationHtml,paramilitaryHtml,openOverlay,closeOverlay};
+// AD_POST_LABOUR_V1: solve the original membership and armed-personnel equations jointly.
+function crackdownReady(Q){const m=snapshot(Q);return m.totalMembers>0&&m.totalArmed!==null&&m.totalArmed/m.totalMembers>=.03-1e-12;}
+function crackdown(Q){
+ if(!crackdownReady(Q))return false;
+ const input=inputs(Q),m=snapshot(Q),targetM=m.totalMembers*1.05,targetA=m.totalArmed*.70;
+ const records=Object.fromEntries(config.organizations.map(g=>[g.id,recordFor(Q,g,stamp(input.date))]));
+ const evalAt=(X,Z)=>calculate({...input,X,Z},{records,overrides:Q.kurdish_org_overrides});
+ // For each Z, solve X from the live allocation (including founding seeds).
+ function at(Z){let lo=0,hi=1;for(let i=0;i<60;i++){const x=(lo+hi)/2;if(evalAt(x,Z).totalMembers<targetM)lo=x;else hi=x;}const X=(lo+hi)/2;return {X,Z,model:evalAt(X,Z)};}
+ let lo=0,hi=1;for(let i=0;i<60;i++){const z=(lo+hi)/2;if(at(z).model.totalArmed<targetA)lo=z;else hi=z;}
+ const r=at((lo+hi)/2);Q.kurdish_issue_consciousness=r.X;Q.kurdish_issue_paramilitarism=r.Z;
+ update(Q);if(R.refreshVotes)R.refreshVotes(Q);return true;
+}
+const api={crackdownReady,crackdown,config,announcements,validate,calculate,snapshot,update,announcementDue,acknowledge,displayCounts,organizationHtml,paramilitaryHtml,openOverlay,closeOverlay};
 root.AnatolianKurdishOrganizations=api;if(R){R.kurdishOrganizations=api;R.kurdishGroups=config.organizations.map(g=>({id:g.id,name:g.name}));}
 if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

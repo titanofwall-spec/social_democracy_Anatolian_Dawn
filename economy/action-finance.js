@@ -178,9 +178,61 @@
       stateJobs:stateJobs(month),netJobs,observations,pending};
   }
 
+// AD_POST_LABOUR_V1: annual programme flows, no invented job placement rate.
+  function postLabourMonthly(Q,month,previous,initialUnemployment=6.8,settings={nominalScale:1.50098220161}){
+    const entries=ensure(Q).commitments,ref=supplementary.parameter('workforce_reference_1972')/(1-initialUnemployment/100);
+    const last=previous.postLabourWorkforce||{};let entrants=0,netJobs=0,governmentMillion=0,investmentMillion=0,efficiency=0;
+    const governmentShares={137:1,138:.4,147:1,153:1},investmentShares={131:1,134:1,138:.6};
+    // Deduplicate explicitly identified shared projects; unknown project identity is not invented.
+    const projects=new Map();
+    const structural={158:[.008,6,12],159:[.008,6,12],160:[.018,12,18],164:[.012,6,12],165:[.004,12,18],168:[.012,6,12]};
+    for(const e of entries){
+      if(e.action<127||e.action>168||month<e.start)continue;
+      const p=payments(e,month),amount=(p.initial||0)+(p.annual||0);
+      if(e.channel==='expenditure'){
+        governmentMillion+=amount*(governmentShares[e.action]||0);
+        const invest=amount*(investmentShares[e.action]||0);
+        if(invest&&e.input?.projectId){const key=String(e.input.projectId);projects.set(key,Math.max(projects.get(key)||0,invest));}else investmentMillion+=invest;
+      }
+      // Realized productive investment is an independent observation, not the face value of a loan or share purchase.
+      if([127,132,155,156,157,163,164,165,168].includes(e.action)&&Number.isFinite(e.input?.realizedInvestmentMillion1972Tl)){
+        const value=Math.max(0,e.input.realizedInvestmentMillion1972Tl)*(p.initial>0&&e.cost.initial>0?p.initial/e.cost.initial:month===e.start+e.schedule.lagMonths?1:0);
+        if(e.input.projectId){const key=String(e.input.projectId);projects.set(key,Math.max(projects.get(key)||0,value));}else investmentMillion+=value;
+      }
+      const st=structural[e.action];if(st){
+        const [coefficient,delay,rampMonths]=st,age=month-e.authorisedMonth-delay;
+        if(age>=0){const discipline=Number.isFinite(e.input?.discipline)?Math.max(0,Math.min(1,e.input.discipline)):1;
+          const prerequisite=e.action===159?(Q.cooperative_umbrella_established?1:0):1;
+          efficiency+=coefficient*ramp(age,rampMonths)*discipline*prerequisite;
+        }
+      }
+    }
+    investmentMillion+=[...projects.values()].reduce((a,b)=>a+b,0);
+    for(const e of entries){
+      if(![137,153].includes(e.action))continue;
+      const age=month-e.start-e.schedule.lagMonths;if(age<0)continue;
+      if(e.action===153){
+        const participation=Math.max(0,Math.min(2000,Number.isFinite(e.input?.annualParticipants)?e.input.annualParticipants:1000));
+        const jobs=Math.max(0,Math.min(participation,Number.isFinite(e.input?.annualNetJobs)?e.input.annualNetJobs:0));
+        const factor=ramp(age,e.schedule.rampMonths)/12;
+        entrants+=participation*factor;netJobs+=jobs*factor;
+      }else{
+        // 1,000 new police positions per recruitment, transfers are not net new employment.
+        const hires=Math.max(0,Math.min(1000,Number.isFinite(e.input?.netNewPolice)?e.input.netNewPolice:1000));
+        const prevFactor=age===0?0:ramp(age-1,e.schedule.rampMonths);
+        netJobs+=hires*(ramp(age,e.schedule.rampMonths)-prevFactor);
+      }
+    }
+    const previousForce=Number.isFinite(last.force)?last.force:ref;
+    const factor=12/(PRICE_1972*1000*settings.nominalScale);
+    return {previousForce,entrants,netJobs,force:previousForce+entrants,governmentAction:governmentMillion*factor,investmentAction:investmentMillion*factor,efficiency:Math.min(.2,efficiency)};
+  }
   function resolve(Q, action) {
     const input = Q.action_financial_inputs?.[action.number] || {};
     const cost = {...action.cost};
+    // Priority credit is a reallocation of credit, not a Treasury expense unless a subsidy is explicitly assumed.
+    if(action.number===144 && cost.annual===null)cost.annual=0;
+    if(action.number===168 && cost.annual===null && !own(input,'annual') && input.treasuryCoversSubsidy!==true)cost.annual=0;
     const needed = [];
     const channels = {7:'asset', 97:'loan', 132:'equity', 160:'equity', 161:'asset', 162:'asset', 163:'equity', 164:'loan'};
     let channel = input.channel || action.cost.research?.channel || channels[action.number] || 'expenditure';
@@ -396,6 +448,6 @@
       return run.call(this,actions);
     };
   }
-  const api={ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
+  const api={postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

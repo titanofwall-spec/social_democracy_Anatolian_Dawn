@@ -5,7 +5,7 @@ const cap=(v,limit)=>Math.max(0,Math.min(limit,Math.floor(n(v))));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function levels(Q){
   const adopted=n(Q.land_reform)===3,progress=cap(Q.koykent_progress,7),funding=cap(Q.yatirimm,3);
-  const land=cap(Q.landreform_done,6),formation=cap(Q.cooperative_done,3),umbrella=cap(Q.ps_umbrella_expansions,4),bank=cap(Q.ps_bank_funding,4);
+  const land=cap(Q.landreform_done,6),formation=cap(Q.cooperative_done,(Q.ps_cooperative_management||Q.government_policy_enacted?.['economic_democracy.cooperative_management']||Q.action_finance?.commitments?.some(e=>e.scene==='economic_democracy.cooperative_management'))?3:2),umbrella=cap(Q.ps_umbrella_expansions,4),bank=cap(Q.ps_bank_funding,4);
   return {
     'Köykent Programme':!adopted?'Not Adopted':progress>=7?'Implemented':'Adopted',
     'Rural Concentration':!adopted?'Not Available':progress>0?'Initiated':land<3?'Awaiting Three Completed Land Distributions':'Ready to Begin',

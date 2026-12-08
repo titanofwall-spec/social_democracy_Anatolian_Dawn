@@ -4190,9 +4190,7 @@
     },
     {
       "number": 129,
-      "scenes": [
-        "military_policy.increase_budget"
-      ],
+      "scenes": [],
       "ministry": "MSB",
       "name": "Ordu bütçesini artırmak",
       "plan": "Ortak",
@@ -4215,7 +4213,10 @@
         "qualification": "Ölçekli tasarım tahmini",
         "rule": "MSB 1972 komisyon ödeneği 8.124,42 mn TL × %5; yıllık ek ödenek, jandarma ve diğer askerî kalemler dahil değil.",
         "cell": "D127:I127"
-      }
+      },
+      "retiredScenes": [
+        "military_policy.increase_budget"
+      ]
     },
     {
       "number": 130,

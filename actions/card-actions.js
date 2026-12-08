@@ -605,72 +605,117 @@ const governmentPolicies=[
     "sets": {}
   },
   {
-    "id": "military_policy.increase_budget",
-    "label": "Increase the army budget",
-    "effects": null,
-    "support": {},
-    "sets": {}
-  },
-  {
     "id": "police.separatist_activity",
     "label": "Investigate separatist activities",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "police.local_administration",
     "label": "Municipal and provincial administration reform",
-    "effects": null,
+    "effects": {},
     "support": {},
-    "sets": {}
+    "sets": {
+      "municipal_administration_reformed": 1
+    }
   },
   {
     "id": "womens_rights.family_planning",
     "label": "Expand family planning",
-    "effects": null,
+    "effects": {
+      "democracystatus": 2,
+      "MHP_relation": -15,
+      "TIP_relation": 5,
+      "TBP_relation": 5,
+      "TKP_relation": 5,
+      "TSIP_relation": 5,
+      "TEP_relation": 5,
+      "SDP_relation": 5
+    },
     "support": {},
     "sets": {}
   },
   {
     "id": "womens_rights.employment_campaign",
     "label": "Campaign for women's employment",
-    "effects": null,
+    "effects": {
+      "democracystatus": 1,
+      "AP_relation": -2,
+      "DP_relation": -2,
+      "MSP_relation": -2,
+      "MHP_relation": -2,
+      "MP_relation": -2,
+      "CGP_relation": -2
+    },
     "support": {},
     "sets": {}
   },
   {
     "id": "womens_rights.civil_code",
     "label": "Reform the Civil Code",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "democracystatus": 8,
+      "AP_relation": -15,
+      "DP_relation": -15,
+      "MSP_relation": -15,
+      "MHP_relation": -15,
+      "MP_relation": -15,
+      "TIP_relation": 10,
+      "TBP_relation": 10,
+      "TKP_relation": 10,
+      "TSIP_relation": 10,
+      "TEP_relation": 10,
+      "SDP_relation": 10,
+      "CP_relation": 5
+    },
+    "support": {
+      "workers": 1,
+      "petty_bourgeoisie": 1,
+      "state_employees": 1,
+      "capitalists": 1,
+      "rural": 1,
+      "kurds": 1,
+      "alevis": 1
+    },
     "sets": {}
   },
   {
     "id": "economic_democracy.union_investment",
     "label": "Support productive investment by trade unions",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "disk_relation": 3
+    },
+    "support": {
+      "workers": 1
+    },
     "sets": {}
   },
   {
     "id": "economic_democracy.cooperative_management",
     "label": "Include cooperatives in the management of relevant public enterprises",
-    "effects": null,
-    "support": {},
-    "sets": {}
+    "effects": {},
+    "support": {
+      "rural": 4
+    },
+    "sets": {
+      "ps_cooperative_management": 1
+    }
   },
   {
     "id": "economic_democracy.consumer_cooperatives",
     "label": "Expand consumer cooperatives",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "workers": 1,
+      "petty_bourgeoisie": 2
+    },
     "sets": {}
   },
   {
     "id": "economic_democracy.priority_credit",
     "label": "Provide priority investment credit to the People's Sector",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   }
@@ -683,13 +728,16 @@ function labourPrerequisite(Q,id){
  if(id==='labor_affairs.civil_service_bargaining'&&!governmentPolicyEnacted(Q,'labor_affairs.civil_service_unions'))return 'We must first legalize civil-service unions.';
  return '';
 }
-function governmentPolicyReady(id,Q){return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!labourPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
-function governmentPolicyUnavailableText(Q,id){return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':labourPrerequisite(Q,id)||'This policy is not available yet.';}
+// AD_POST_LABOUR_V1
+function governmentPolicyReady(id,Q){if(id==='police.separatist_activity'&&Q&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return false;return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!labourPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
+function governmentPolicyUnavailableText(Q,id){if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return 'Armed personnel must constitute at least 3% of active Kurdish organization membership.';return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':labourPrerequisite(Q,id)||'This policy is not available yet.';}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
  if(party!=='CHP'||labourPrerequisite(Q,id))return false;
  const p=governmentPolicies.find(p=>p.id===id);if(!p||p.effects===null)return false;
  if(oneTimeGovernmentPolicies.has(id)&&Q.government_policy_enacted?.[id])return false;
+ if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdown(Q))return false;
+ if(id==='womens_rights.employment_campaign')Q.womens_employment_campaigns=root.AnatolianRules.number(Q.womens_employment_campaigns)+1;
  for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount;
  for(const [key,value]of Object.entries(p.sets))Q[key]=value;
  for(const [c,amount]of Object.entries(p.support))Q[c+'_chp']=root.AnatolianRules.number(Q[c+'_chp'])+amount;
