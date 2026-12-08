@@ -79,12 +79,15 @@
     const oilCrisisExpenditure=0.39230*oilBurden*prev.nominalGdp/12;
     const fiscalExpenditure=Math.max(0,fiscalBaseExpenditure+crisisExpenditure+expenditureAction);
     const fiscalBalance=fiscalRevenue-fiscalExpenditure,deficit=Math.max(0,-fiscalBalance);
-    const centralBankFinancing=f.monetizedShare*deficit;
+    const financialAcquisitions=number('financialAcquisitions',inputs.financialAcquisitions??0,0);
+    const cashFinancingNeed=Math.max(0,financialAcquisitions-fiscalBalance);
+    const centralBankFinancing=f.monetizedShare*cashFinancingNeed;
     return {directTaxRate,indirectTaxRate,importTaxRate,taxCollection,taxProgressivity,
       directTax,indirectTax,importTax,fiscalTaxRevenue,fiscalRevenue,fiscalBaseExpenditure,
       otherRevenue,revenueAction,activeExpenditureAction,fxCrisisExpenditure,oilCrisisExpenditure,
       passiveFiscalExpenditure,passiveGovernmentExpenditure,expenditureAction,crisisExpenditure,
-      fiscalExpenditure,fiscalBalance,deficit,centralBankFinancing,otherFinancing:deficit-centralBankFinancing,
+      fiscalExpenditure,fiscalBalance,deficit,financialAcquisitions,cashFinancingNeed,
+      centralBankFinancing,otherFinancing:cashFinancingNeed-centralBankFinancing,
       publicDeficitRatio:12*deficit/prev.nominalGdp,oilBurden};
   }
   // 51–60. Real quantities and USD bills are separate. Oil is within IZ.

@@ -9,7 +9,7 @@ if (Q.in_CHP_majority) this.achieve('majority_party');
 if (Q.CHP_in_government) this.achieve('in_government');
 if (Q.peoples_party) this.achieve('peoples_party');
 if (Q.constitutional_reform > 0) this.achieve('constitutional_reform');
-if (Q.economy_health >= 0 && Q.budget >= 0) this.achieve('economic_stability');
+if (Q.economy_health >= 0 && (Q.macro_model?.history?.at(-1)?.fiscalBalance ?? -Infinity) >= 0) this.achieve('economic_stability');
 if (Q.womens_rights >= 3) this.achieve('equality');
 if (Q.homosexual_rights >= 2) this.achieve('equal_rights');
 if (Q.land_reform >= 3) this.achieve('land_reform');
@@ -36,7 +36,7 @@ go-to: root if started = 1; root.start_menu_2 if started = 0
 
 [? if achievement_constitutional_reform : **Parliamentary Reform**, Pass a constitutional reform. ?]
 
-[? if achievement_economic_stability : **Economic Stability**, Finish with stable economic health and a nonnegative budget. ?]
+[? if achievement_economic_stability : **Economic Stability**, Finish with stable economic health and a nonnegative monetary budget balance. ?]
 
 [? if achievement_equality : **Equality**, Pass at least three reforms for women’s rights. ?]
 

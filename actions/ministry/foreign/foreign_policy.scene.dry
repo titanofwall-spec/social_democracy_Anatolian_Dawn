@@ -33,12 +33,12 @@ Turkey is a crucial member of the Western Alliance and of NATO. Our Western alli
 - @fp_menu: Return to the foreign policy menu.
 
 @improve_us
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} us_relation += 8.75
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.improve_us",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} us_relation += 8.75
 
 We improve our relations with the United States.
 
 @improve_west
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} west_relation += 8.75
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.improve_west",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} west_relation += 8.75
 
 We improve our relations with Western Europe.
 
@@ -46,14 +46,14 @@ We improve our relations with Western Europe.
 subtitle: Even though we will probably not see the end of our application process in the 1970s, the application may greatly benefit our nation in the decades to come.
 choose-if: economicreform == 1 and inflation < 20 and economic_growth > 4 and unemployed < 10 and west_relation >= 70 and (cyprus_problem == 2 or cyprus_problem == 4)
 unavailable-subtitle: We have not achieved the prerequisites for an application yet! The prerequisites we have to achieve are: a reform of the Turkish economy, decent economic figures, good relations with Western Europe, a peaceful end to the Cyprus problem.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} aet += 1; democracystatus += 3
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.aet",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} aet += 1; democracystatus += 3
 max-visits: 1
 
 We have officially applied to join the EEC! Though it will take many years before our application opens the door for our membership, this is a great step for the future of Turkish Democracy.
 
 @americanbase
 choose-if: cyprus_problem == 3
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} us_relation -= 0.1; {! AnatolianNationalCoalition.awardCyprusDemographics(Q,"american-bases",3); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.americanbase",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} us_relation -= 0.1; {! AnatolianNationalCoalition.awardCyprusDemographics(Q,"american-bases",3); !}
 max-visits: 1
 
 With the exception of the İncirlik base we closed down all the American bases in our country as a reaction to the arms embargo. Our people cherish this determination though our relations with the US have deteriorated even further.
@@ -74,19 +74,19 @@ Up until now our relations with the Eastern Bloc have been cold at best. However
 - @fp_menu: Return to the foreign policy menu.
 
 @improve_east
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} soviet_relation += 8.75
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.improve_east",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} soviet_relation += 8.75
 
 Even though we are on the other side of the Iron Curtain, the Soviet Union is our largest neighbor. We improve our relations with the Soviets.
 
 @friendship
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} friendshipp += 1; soviet_relation += 10; us_relation -= 10; west_relation -= 5; growth_modifier += 0.5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.friendship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} friendshipp += 1; soviet_relation += 10; us_relation -= 10; west_relation -= 5; growth_modifier += 0.5; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 0 and soviet_relation >= 35
 unavailable-subtitle: [? if friendshipp > 0 : We have already signed a treaty of friendship! ?] [? if soviet_relation < 40 : Our relationship with the USSR is not decent enough! ?]
 
 Despite our previous disagreements the Soviets have been willing to consider normalization. We have signed a treaty of 'Decent Neighborhood and Friendly Cooperation' with the Soviets which will facilitate diplomatic and economic ties between the two nations. If we intend to reconsider our current relationship with the USSR and move towards a positive direction we have to continue building up mutual cooperation. However, our reconciliation with the USSR has brought significant backlash from the US and Western Europe. We have to walk on a thin thread if Ecevit is not to become another Allende.
 
 @credits
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 2; us_relation -= 5; friendshipp += 1
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.credits",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  us_relation -= 5; friendshipp += 1
 choose-if: friendshipp == 1 and soviet_relation >= 50
 view-if: friendshipp != 2
 unavailable-subtitle: [? if friendshipp < 1 : We need to normalize our relations through a friendship treaty first! ?] [? if soviet_relation < 50 : Our relationship with the USSR is not decent enough! ?]
@@ -94,14 +94,14 @@ unavailable-subtitle: [? if friendshipp < 1 : We need to normalize our relations
 We borrow a long-term loan from the Soviet Union.
 
 @treaty
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} growth_modifier += 0.7; unemployment_modifier -= 0.5; inflation_modifier += 1.5; us_relation -= 5; treatyy += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.treaty",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} growth_modifier += 0.7; unemployment_modifier -= 0.5; inflation_modifier += 1.5; us_relation -= 5; treatyy += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 2 and soviet_relation >= 60 and treatyy == 0
 unavailable-subtitle: [? if treatyy == 1 : We have already signed a treaty of economic cooperation! ?] [? if friendshipp < 2 : We need to normalize our relations and increase economic cooperation by taking loans first! ?] [? if soviet_relation < 60 : Our relationship with the USSR is not decent enough! ?]
 
 A Turkish-Soviet economic cooperation treaty seals our efforts of reconciliation. Our economy will greatly benefit from this maneuver.
 
 @export
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} agricultural_consumption += 4; inflation_modifier += 0.5; rural_chp += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.export",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} agricultural_consumption += 4; inflation_modifier += 0.5; rural_chp += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 2
 unavailable-subtitle: [? if friendshipp < 2 : We need to normalize our relations and increase economic cooperation by taking loans first! ?]
 
@@ -109,7 +109,7 @@ We establish the corridors for our farmers and landowners to sell agricultural p
 
 @romanianoil
 choose-if: friendshipp >= 1
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 4; inflation_modifier -= 2; oil += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.romanianoil",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 4; inflation_modifier -= 2; oil += 1; {! AnatolianRules.refreshEconomy(Q); !}
 unavailable-subtitle: [? if friendshipp < 1 : We need to normalize our relations through a friendship treaty first! ?]
 max-visits: 1
 
@@ -128,7 +128,7 @@ The Middle East is currently roughly divided into two blocs, the Conservative Mo
 - @fp_menu: Return to the foreign policy menu.
 
 @arabrelation
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} middle_east_relation += 8.75
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.arabrelation",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} middle_east_relation += 8.75
 
 We improve relations with the Gulf Monarchies and the Pan Arabists.
 
@@ -137,7 +137,7 @@ subtitle: As a first step we can acquire loans for purchasing oil.
 choose-if: middle_east_relation >= 55
 view-if: panarabb == 0
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} panarabb += 1; budget += 2; inflation_modifier -= 1; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} panarabb += 1;  inflation_modifier -= 1; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
@@ -146,7 +146,7 @@ subtitle: We can help the Pan-Arabists bypass Western sanctions by acting as a t
 choose-if: middle_east_relation >= 55
 view-if: panarabb == 1
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} inflation_modifier -= 0.5; growth_modifier += 0.4; us_relation -= 5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} inflation_modifier -= 0.5; growth_modifier += 0.4; us_relation -= 5; {! AnatolianRules.refreshEconomy(Q); !}
 
 Acting as trade mediators boosts our growth and decreases inflation. However, our assisting of the sanction bypassing does not go unnoticed by the US.
 
@@ -155,7 +155,7 @@ subtitle: As a first step we can acquire loans for purchasing oil.
 choose-if: middle_east_relation >= 55
 view-if: monarchyy == 0
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} monarchyy += 1; budget += 1; inflation_modifier -= 0.5; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} monarchyy += 1;  inflation_modifier -= 0.5; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
@@ -164,7 +164,7 @@ subtitle: We can send workers to bring in foreign currency.
 choose-if: middle_east_relation >= 55
 view-if: monarchyy == 1
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.4; inflation_modifier -= 0.5; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.4; inflation_modifier -= 0.5; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Through a series of agreements on temporary working permits, many of our unemployed citizens go to work in the Gulf Monarchies.
 
@@ -172,6 +172,6 @@ Through a series of agreements on temporary working permits, many of our unemplo
 subtitle: Many in CHP and Turkey as a whole are sympathetic to the Palestinian cause.
 choose-if: fkoo == 0
 unavailable-subtitle: We have already formed official relations with the PLA!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} fkoo += 1; us_relation -= 10; west_relation -= 5; middle_east_relation += 10; rural_chp += 2; state_employees_chp += 2; workers_chp += 2; petty_bourgeoisie_chp += 2; alevis_chp += 2; MSP_relation += 5; coalition_dissent -= 1 if MSP_in_government == 1
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.fko",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} fkoo += 1; us_relation -= 10; west_relation -= 5; middle_east_relation += 10; rural_chp += 2; state_employees_chp += 2; workers_chp += 2; petty_bourgeoisie_chp += 2; alevis_chp += 2; MSP_relation += 5; coalition_dissent -= 1 if MSP_in_government == 1
 
 Even though we are not a player in the Israel-Palestine conflict, recognizing the PLA as a legitimate actor can grant us popularity, stronger relations with the Middle East and possible easing down of the tensions with the internal Islamists. [? if MSP_in_government == 1 : Erbakan supports this action as well which decreased coalition dissent. ?] Besides the pragmatic reasons, many on the left of our party are sympathetic to the Palestinian cause.

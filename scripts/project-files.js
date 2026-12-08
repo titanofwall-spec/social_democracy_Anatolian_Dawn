@@ -29,6 +29,12 @@ function copyBrowserFiles(root) {
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.copyFileSync(path.join(root, source), target);
     }
+    // Synchronous data bundle also works when the local game is opened as a file.
+    const financialData = [
+        ['AnatolianMinistryActionSource','ministry-action-source.json'],
+        ['AnatolianSupplementaryInputData','supplementary-inputs.json']
+    ].map(([global, file]) => 'globalThis.'+global+'='+fs.readFileSync(path.join(root,'economy/data',file),'utf8')+';').join('\n');
+    fs.writeFileSync(path.join(root,'out/html/economy-action-data.js'),financialData);
     require('./map-precompute.js').build(root);
     // Keep map geometry, ID registries and artwork in the same build.
     for(const name of ['cold-war-map.js','cold-war-modes.js','province-map.js','demographic-tooltips.js']){

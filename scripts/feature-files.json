@@ -106,6 +106,10 @@
     "features/rubicon/scenes/memorandum_campaign_blocked.scene.dry": "source/scenes/memorandum_campaign_blocked.scene.dry"
   },
   "browser": {
+    "economy/action-finance.js": "action-finance.js",
+    "economy/supplementary-inputs.js": "supplementary-inputs.js",
+    "economy/data/ministry-action-source.json": "data/ministry-action-source.json",
+    "economy/data/supplementary-inputs.json": "data/supplementary-inputs.json",
     "features/coalitions/coalitions.js": "coalitions.js",
     "features/maps/cold-war/cold-war-decorations.js": "cold-war-decorations.js",
     "features/maps/cold-war/cold-war-globe-mask.js": "cold-war-globe-mask.js",

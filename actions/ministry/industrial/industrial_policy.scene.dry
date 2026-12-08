@@ -25,38 +25,36 @@ The Trade Ministry sets trade strategy; the Industry Ministry develops industria
 - @small_industry_sites: Establish small industrial estates.
 
 @elektronik
-subtitle: -2 budget.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.elektronik","CHP"); !}
-choose-if: electronicc == 0 and budget >= 2
-unavailable-subtitle: [? if budget < 2 : We do not have enough budget! ?] [? if electronicc == 1 : We have already introduced this high-technology policy! ?]
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.elektronik",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.elektronik","CHP"); !}
+choose-if: electronicc == 0
+unavailable-subtitle:  [? if electronicc == 1 : We have already introduced this high-technology policy! ?]
 
 As another step of our economic reform we promote the production of tech products with wide margins of profit.
 
 @capacity
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 1; forex_pressure_drift -= 0.4; inflation_modifier -= 1; growth_modifier += 0.4; unemployment_modifier -= 0.8; capacityy += 1; industry_modifier += 3; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.capacity",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 1; forex_pressure_drift -= 0.4; inflation_modifier -= 1; growth_modifier += 0.4; unemployment_modifier -= 0.8; capacityy += 1; industry_modifier += 3; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: capacityy == 0
 unavailable-subtitle: We are already pushing our employment to the limit!
 
 We maximize employment in the state-run industries, pushing growth up and unemployment down.
 
 @kobi
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.3; growth_modifier += 0.4; inflation_modifier -= 1.2; forex_pressure -= 1.5; forex_pressure_drift -= 0.3; capitalists_chp -= 3; petty_bourgeoisie_chp += 3; industry_modifier += 3; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.kobi",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.3; growth_modifier += 0.4; inflation_modifier -= 1.2; forex_pressure -= 1.5; forex_pressure_drift -= 0.3; capitalists_chp -= 3; petty_bourgeoisie_chp += 3; industry_modifier += 3; {! AnatolianRules.refreshEconomy(Q); !}
 
 We utilize the state planning agency, DPT, to promote concentration of smaller businesses in industrial zones. As smaller businesses gather possible rivals to Turkish industrial giants begin to take shape.
 
 @demiryolu
-subtitle: -1 budget. Asphalt highways became the primary mode of transportation as the Turkish economy shifted towards free market policies in the 1950s. Promoting railroads can promote growth and accompany our industrial promotions.
-choose-if: demiryoluu == 0 and budget >= 1
-unavailable-subtitle: [? if demiryoluu == 1 : We have already financed expansion of the railroad lines! ?] [? if budget < 1 : We don't have enough budget! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.demiryolu","CHP"); !}
+subtitle: Asphalt highways became the primary mode of transportation as the Turkish economy shifted towards free market policies in the 1950s. Promoting railroads can promote growth and accompany our industrial promotions.
+choose-if: demiryoluu == 0
+unavailable-subtitle: [? if demiryoluu == 1 : We have already financed expansion of the railroad lines! ?] 
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.demiryolu",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.demiryolu","CHP"); !}
 
 Politics expresses itself in many forms, including even in the basic railroads and highways. While the state-guided economy of the CHP-led one-party era resulted in networks of railroads being built across the country, a switch towards car-centric infrastructure happened in the early 1950s under Adnan Menderes's tenure, where cars as the epitome of individualism and liberty gained preference over the 'collectivist/communist' trains. Now that we are beginning direct investments and planning again, railroad expansions can improve our industrialization efforts.
 
 @koykentindustry
-subtitle: -1 budget.
-choose-if: koykenttt == 0 and koykent_progress >= 2 and budget >= 1
-unavailable-subtitle: [? if koykenttt > 0 : We have already done this action! ?] [? if koykent_progress < 2 : We have to move on with Köykent formation with the agricultural ministry first! ?] [? if budget < 1 : We don't have enough budget! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; koykent_progress += 1; koykenttt += 1; petty_bourgeoisie_chp += 3; rural_chp += 3; growth_modifier += 2; industry_modifier += 8; agriculture_modifier += 2; unemployment_modifier -= 1; inflation_modifier -= 1; forex_pressure -= 2; forex_pressure_drift -= 0.7; {! AnatolianRules.refreshEconomy(Q); !}
+choose-if: koykenttt == 0 and koykent_progress >= 2
+unavailable-subtitle: [? if koykenttt > 0 : We have already done this action! ?] [? if koykent_progress < 2 : We have to move on with Köykent formation with the agricultural ministry first! ?] 
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.koykentindustry",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  koykent_progress += 1; koykenttt += 1; petty_bourgeoisie_chp += 3; rural_chp += 3; growth_modifier += 2; industry_modifier += 8; agriculture_modifier += 2; unemployment_modifier -= 1; inflation_modifier -= 1; forex_pressure -= 2; forex_pressure_drift -= 0.7; {! AnatolianRules.refreshEconomy(Q); !}
 
 We promote artisans and small shareholder workshops and factories in the Köykent settlements, promoting growth and lowering unemployment.
 
@@ -65,7 +63,7 @@ title: Modernize state-owned enterprises
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.modernize_kit"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.modernize_kit","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.modernize_kit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.modernize_kit","CHP"); !}
 
 = Modernize state-owned enterprises
 
@@ -76,7 +74,7 @@ title: Establish organized industrial zones
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.industrial_zones"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.industrial_zones","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.industrial_zones",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.industrial_zones","CHP"); !}
 
 = Establish organized industrial zones
 
@@ -87,7 +85,7 @@ title: Establish small industrial estates
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.small_industry_sites"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.small_industry_sites","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.small_industry_sites",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.small_industry_sites","CHP"); !}
 
 = Establish small industrial estates
 

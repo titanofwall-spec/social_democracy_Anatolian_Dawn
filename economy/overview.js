@@ -147,7 +147,8 @@ function financeTables(rows){
  };
  // Savings may exceed planned spending; the model floors total expenditure at zero.
  const floored=row&&financeBreakdown.expenditure.every(item=>Number.isFinite(row[item.key]))&&financeBreakdown.expenditure.reduce((sum,item)=>sum+row[item.key],0)<0;
- return '<article class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div>'+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</article>';
+ const financing=Number.isFinite(row?.financialAcquisitions)?'<table class="public-finance-table"><caption>Financing</caption><tbody><tr><th scope="row">Loans, equity and asset purchases</th><td>'+money(row.financialAcquisitions,-1)+'</td></tr><tr><th scope="row">Net financing required</th><td>'+money(row.cashFinancingNeed,-1)+'</td></tr></tbody></table>':'';
+ return '<article class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div>'+financing+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</article>';
 }
 function paymentTable(rows){
  const row=rows.at(-1);

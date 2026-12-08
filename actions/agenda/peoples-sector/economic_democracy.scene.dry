@@ -33,10 +33,10 @@ Drawing upon a reinterpretation of Republican Peopleism, and the broader humanis
 @found_hayat
 title: Found HAYAT
 new-page: true
-subtitle: -1 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"found_hayat"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"found_hayat"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"found_hayat"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.found_hayat",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"found_hayat"); !}
 
 = Found HAYAT
 
@@ -47,10 +47,10 @@ HAYAT is a planned institution aimed at undertaking large-scale production inves
 @establish_iyak
 title: Found İYAK
 new-page: true
-subtitle: -1 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"establish_iyak"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"establish_iyak"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"establish_iyak"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.establish_iyak",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"establish_iyak"); !}
 
 = Found İYAK
 
@@ -61,10 +61,10 @@ The planned Workers' Mutual Aid Institution (İYAK) will generate funds for deve
 @reform_iyak
 title: Reform İYAK
 new-page: true
-subtitle: No budget cost. Benefits develop gradually over 18 months.
+subtitle: Funding follows the monetary action schedule. Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"reform_iyak"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"reform_iyak"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"reform_iyak"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.reform_iyak",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"reform_iyak"); !}
 
 = Reform İYAK
 
@@ -75,10 +75,10 @@ Encourage İYAK to acquire shares in existing industrial firms, in addition to i
 @reform_meyak
 title: Reform MEYAK
 new-page: true
-subtitle: No budget cost. Benefits develop gradually over 18 months.
+subtitle: Funding follows the monetary action schedule. Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"reform_meyak"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"reform_meyak"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"reform_meyak"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.reform_meyak",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"reform_meyak"); !}
 
 = Reform MEYAK
 
@@ -89,10 +89,10 @@ Although MEYAK has collected a large sum from civil servants, the money has neit
 @establish_umbrella
 title: Establish Cooperative Umbrella Organizations
 new-page: true
-subtitle: -1 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"establish_umbrella"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"establish_umbrella"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"establish_umbrella"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.establish_umbrella",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"establish_umbrella"); !}
 
 = Establish Cooperative Umbrella Organizations
 
@@ -103,10 +103,10 @@ The cooperative umbrella organizations plan will transform fragmented village co
 @expand_umbrella
 title: Expand Cooperative Umbrella Organizations
 new-page: true
-subtitle: -1 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"expand_umbrella"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"expand_umbrella"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"expand_umbrella"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.expand_umbrella",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"expand_umbrella"); !}
 
 = Expand Cooperative Umbrella Organizations
 
@@ -145,10 +145,10 @@ The Cooperative Bank will give small producers access to credit without requirin
 @nationalize_mines
 title: Nationalize Mines
 new-page: true
-subtitle: -3 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"nationalize_mines"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"nationalize_mines"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"nationalize_mines"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.nationalize_mines",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"nationalize_mines"); !}
 
 = Nationalize Mines
 
@@ -157,10 +157,10 @@ on-arrival: {! AnatolianPeoplesSector.apply(Q,"nationalize_mines"); !}
 @nationalize_petrol
 title: Nationalize Petroleum
 new-page: true
-subtitle: -4 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"nationalize_petrol"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"nationalize_petrol"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"nationalize_petrol"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.nationalize_petrol",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"nationalize_petrol"); !}
 
 = Nationalize Petroleum
 
@@ -169,10 +169,10 @@ on-arrival: {! AnatolianPeoplesSector.apply(Q,"nationalize_petrol"); !}
 @integrate_sector
 title: Integrate the People's Sector
 new-page: true
-subtitle: No budget cost. Benefits develop gradually over 18 months.
+subtitle: Funding follows the monetary action schedule. Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"integrate_sector"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"integrate_sector"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"integrate_sector"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.integrate_sector",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"integrate_sector"); !}
 
 = Integrate the People's Sector
 
@@ -181,10 +181,10 @@ on-arrival: {! AnatolianPeoplesSector.apply(Q,"integrate_sector"); !}
 @fund_sector
 title: Allocate funds to People's Sector
 new-page: true
-subtitle: -1 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"fund_sector"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"fund_sector"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"fund_sector"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.fund_sector",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"fund_sector"); !}
 
 = Allocate funds to People's Sector
 
@@ -193,10 +193,10 @@ on-arrival: {! AnatolianPeoplesSector.apply(Q,"fund_sector"); !}
 @found_bank
 title: Found the Cooperative Bank
 new-page: true
-subtitle: -2 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"found_bank"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"found_bank"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"found_bank"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.found_bank",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"found_bank"); !}
 
 = Found the Cooperative Bank
 
@@ -205,10 +205,10 @@ on-arrival: {! AnatolianPeoplesSector.apply(Q,"found_bank"); !}
 @fund_bank
 title: Allocate funds to Cooperative Bank
 new-page: true
-subtitle: -2 budget. Benefits develop gradually over 18 months.
+subtitle: Benefits develop gradually over 18 months.
 choose-if: {! return !AnatolianPeoplesSector.reason(Q,"fund_bank"); !}
 unavailable-subtitle: [+ {! return AnatolianPeoplesSector.reason(Q,"fund_bank"); !} +]
-on-arrival: {! AnatolianPeoplesSector.apply(Q,"fund_bank"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.fund_bank",this._financialActionToken); !} {! AnatolianPeoplesSector.apply(Q,"fund_bank"); !}
 
 = Allocate funds to Cooperative Bank
 
@@ -259,7 +259,7 @@ title: Support productive investment by trade unions
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.union_investment"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.union_investment","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.union_investment",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.union_investment","CHP"); !}
 
 = Support productive investment by trade unions
 
@@ -270,7 +270,7 @@ title: Include cooperatives in the management of relevant public enterprises
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.cooperative_management"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.cooperative_management","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.cooperative_management",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.cooperative_management","CHP"); !}
 
 = Include cooperatives in the management of relevant public enterprises
 
@@ -281,7 +281,7 @@ title: Expand consumer cooperatives
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.consumer_cooperatives"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.consumer_cooperatives","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.consumer_cooperatives",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.consumer_cooperatives","CHP"); !}
 
 = Expand consumer cooperatives
 
@@ -292,7 +292,7 @@ title: Provide priority investment credit to the People's Sector
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_democracy.priority_credit"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.priority_credit","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_democracy.priority_credit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_democracy.priority_credit","CHP"); !}
 
 = Provide priority investment credit to the People's Sector
 

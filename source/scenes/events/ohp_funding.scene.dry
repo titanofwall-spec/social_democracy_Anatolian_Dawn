@@ -14,7 +14,7 @@ The American arms embargo has interrupted outside support for Özel Harp Dairesi
 [? if ohp_investigations < 4 : The request exposes the existence of an organization whose activities the government does not yet fully understand. Before taking effective action against its hidden networks, we must complete four investigations through Internal Security. ?]
 
 - @clamp: Refuse a blank cheque and clamp down on ÖHD.
-- @fund: Approve limited replacement funding (-1 budget).
+- @fund: Approve limited replacement funding (monetary funding).
 - @investigate: Defer funding and continue the investigation through Internal Security.
 
 @clamp
@@ -27,9 +27,8 @@ The government restricts hidden funding and places the department under closer c
 - @post_event: Continue.
 
 @fund
-choose-if: budget >= 1
-unavailable-subtitle: Requires 1 budget.
-on-arrival: budget -= 1
+choose-if: true
+on-arrival: {! AnatolianActionFinance.authorize(Q,"ohp_funding.fund",this._financialActionToken); !}
 
 Replacement funds keep the department functioning. Its existing strength is preserved, and further investigation remains available through Internal Security.
 

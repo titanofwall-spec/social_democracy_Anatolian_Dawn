@@ -8,6 +8,8 @@
   const { settings } = baseline;
   const passives = typeof module !== 'undefined' && module.exports
     ? require('./ministry-passives.js') : root.AnatolianMinistryPassives;
+  const actionFinance = typeof module !== 'undefined' && module.exports
+    ? require('./action-finance.js') : root.AnatolianActionFinance;
   const number = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
   const positive = (value, fallback) => value > 0 && Number.isFinite(value) ? value : fallback;
   const monthOf = Q => (Q.year - 1972) * 12 + Q.month - 1;
@@ -86,7 +88,7 @@
         realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population};
       for(const key of ['nominalGdp','fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
         'directTax','indirectTax','importTax','otherRevenue','revenueAction',
-        'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction',
+        'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction','financialAcquisitions','cashFinancingNeed',
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
         'exportsUsd','exchangeRate','importCover','exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
         'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue',
@@ -111,6 +113,7 @@
   }
 
   function ensure(Q) {
+    actionFinance.ensure(Q);
     const month = monthOf(Q);
     if (!Number.isInteger(month) || month < 0 || month >= 120 || !Q.started) return null;
     // Preserve played accounts while removing the retired test debt category.
@@ -172,6 +175,7 @@
     const target = monthOf(Q);
     for (let month = model.lastMonth + 1; month <= target; month++) {
       const passive = passives.effects(model, month + 1);
+      const money = actionFinance.monthly(Q, month, model.history.at(-1));
       const year = 1972 + Math.floor(month / 12);
       const tiger = year >= 1978 && year <= 1980 &&
         (number(Q.Tiger) >= 2 || Q['tiger_' + year + '_effect_applied']);
@@ -185,10 +189,12 @@
         initialRealCreditToPotential: model.initialRealCreditToPotential,
         inputs: passives.apply({
           ...sectors(Q),
-          directTaxRate:Q.macro_tax_direct, indirectTaxRate:Q.macro_tax_indirect,
-          importTaxRate:Q.macro_tax_import, taxCollection:Q.macro_tax_collection,
+          directTaxRate:money.tax.directTaxRate, indirectTaxRate:money.tax.indirectTaxRate,
+          importTaxRate:money.tax.importTaxRate, taxCollection:Q.macro_tax_collection,
           taxProgressivity:Q.macro_tax_progressivity,
-          revenueAction:number(Q.macro_revenue_action), expenditureAction:number(Q.macro_expenditure_action),
+          revenueAction:number(Q.macro_revenue_action)+money.revenue,
+          expenditureAction:number(Q.macro_expenditure_action)+money.expenditure,
+          financialAcquisitions:money.financialAcquisitions,
           // Old FX modifiers are percentage-point interventions in the nominal
           // exchange rate. Crisis severity itself is calculated from accounts.
           exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
@@ -210,6 +216,7 @@
         }, passive)
       });
       row.ministryPassiveEffects = passive;
+      row.actionPayments = money.rows;
       model.history.push(row);
       recordOverview(model, [row]);
       if (month % 12 === 11) {

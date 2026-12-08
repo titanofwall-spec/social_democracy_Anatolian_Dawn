@@ -32,41 +32,38 @@ As Ecevit says one of the most important features of Social Democracy is the sup
 - @free_university: Make higher education free.
 
 @curriculum
-subtitle: -2 budget. This will include changes in classroom sizes, the educational material used and objectives.
-choose-if: curriculumm == 0 and budget >= 2
-unavailable-subtitle: [? if curriculumm == 1 : We have already reformed our curriculum! ?] [? if budget < 2 : We don't have enough budget! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.curriculum","CHP"); !}
+subtitle: This will include changes in classroom sizes, the educational material used and objectives.
+choose-if: curriculumm == 0
+unavailable-subtitle: [? if curriculumm == 1 : We have already reformed our curriculum! ?] 
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.curriculum",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.curriculum","CHP"); !}
 
 Our schools have fallen behind the needs of the age, depriving our economy of the qualified workers it requires. We shall allow that no more by replacing rote instruction with research, practical training and creative work.
 
 @halkegitim
-subtitle: -1 budget.
-choose-if: halkegitimm == 0 and budget >= 1
-unavailable-subtitle: [? if halkegitimm == 1 : We have already created the Halk Eğitim centers! ?] [? if budget < 1 : We don't have enough budget! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.halkegitim","CHP"); !}
+choose-if: halkegitimm == 0
+unavailable-subtitle: [? if halkegitimm == 1 : We have already created the Halk Eğitim centers! ?] 
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.halkegitim",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.halkegitim","CHP"); !}
 
 Millions of citizens have been left without literacy, vocational training or access to culture after their school years. We shall allow that no more by establishing Adult Education Centres throughout the country.
 
 @student
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} TIP_relation += 5; workers_TIP += 2; alevis_TIP += 2; kurds_TIP += 2; petty_bourgeoisie_TIP += 1; workers_chp += 2; alevis_chp += 2; kurds_chp += 2; petty_bourgeoisie_chp += 2; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; studentt += 1
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.student",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} TIP_relation += 5; workers_TIP += 2; alevis_TIP += 2; kurds_TIP += 2; petty_bourgeoisie_TIP += 1; workers_chp += 2; alevis_chp += 2; kurds_chp += 2; petty_bourgeoisie_chp += 2; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; studentt += 1
 choose-if: studentt == 0
 unavailable-subtitle: We have already fostered student representation!
 
 Students have been excluded from decisions concerning their own education, while their demands for representation have too often been treated as a threat. We shall allow that no more by establishing elected student councils in every university.
 
 @teacher
-subtitle: -1 budget.
-choose-if: {! return Q.teacherr == 0 && (Q.MSP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.AP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.DP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && Q.budget >= 1; !}
-unavailable-subtitle: [? if budget < 1 : We don't have enough budget! ?] [? if teacherr == 1 : We have already increased political freedoms for our teachers! ?] [? if MSP_in_government == 1 or AP_in_government == 1 or DP_in_government == 1 : Our right-wing coalition partners prevent us from passing this reform! ?]
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 3; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; teacherr += 1; growth_modifier += 0.2; budget -= 1; {! AnatolianRules.refreshEconomy(Q); !}
+choose-if: {! return Q.teacherr == 0 && (Q.MSP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.AP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.DP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))); !}
+unavailable-subtitle:  [? if teacherr == 1 : We have already increased political freedoms for our teachers! ?] [? if MSP_in_government == 1 or AP_in_government == 1 or DP_in_government == 1 : Our right-wing coalition partners prevent us from passing this reform! ?]
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.teacher",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 3; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; teacherr += 1; growth_modifier += 0.2;  {! AnatolianRules.refreshEconomy(Q); !}
 
 Teachers have been subjected to political pressure, arbitrary punishment and the threat of exile. We shall allow that no more by protecting their freedom of expression and reviewing politically motivated penalties.
 
 @koykent
-subtitle: -1 budget.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 2; budget -= 1; growth_modifier += 1.5; agriculture_modifier += 3; industry_modifier += 2; unemployment_modifier -= 1; rural_chp += 4; AP_relation -= 5; DP_relation -= 5; CGP_relation -= 5; MSP_relation -= 5; koykent_progress += 1; koykentegitimm += 1; {! AnatolianRules.refreshEconomy(Q); !}
-choose-if: budget >= 1 and curriculumm > 0 and koykent_progress >= 2 and koykentegitimm == 0
-unavailable-subtitle: [? if budget < 1 : We don't have enough budget! ?] [? if curriculumm == 0 : We haven't reformed our curriculum yet! ?] [? if koykent_progress < 2 : We have to move on with Köykent formation first! ?] [? if koykentegitimm == 1 : We have already improved educational opportunities in the Köykents. ?]
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.koykent",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 2;  growth_modifier += 1.5; agriculture_modifier += 3; industry_modifier += 2; unemployment_modifier -= 1; rural_chp += 4; AP_relation -= 5; DP_relation -= 5; CGP_relation -= 5; MSP_relation -= 5; koykent_progress += 1; koykentegitimm += 1; {! AnatolianRules.refreshEconomy(Q); !}
+choose-if: curriculumm > 0 and koykent_progress >= 2 and koykentegitimm == 0
+unavailable-subtitle:  [? if curriculumm == 0 : We haven't reformed our curriculum yet! ?] [? if koykent_progress < 2 : We have to move on with Köykent formation first! ?] [? if koykentegitimm == 1 : We have already improved educational opportunities in the Köykents. ?]
 
 Village children have been deprived of secondary and vocational education, forcing many to leave their communities in order to study. We shall allow that no more by making the Köykents educational and cultural centres for the surrounding villages.
 
@@ -83,39 +80,32 @@ go-to: ed_menu
 - @norepeatable: Go back to the ministry menu.
 
 @scholarship
-subtitle: -1 budget.
-choose-if: budget >= 1
-unavailable-subtitle: We don't have enough budget!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; workers_chp += 4; state_employees_chp += 1; petty_bourgeoisie_chp += 1; alevis_chp += 1; kurds_chp += 1; rural_chp += 1; growth_modifier +=  0.2; {! AnatolianRules.refreshEconomy(Q); !}
+choose-if: true
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.scholarship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  workers_chp += 4; state_employees_chp += 1; petty_bourgeoisie_chp += 1; alevis_chp += 1; kurds_chp += 1; rural_chp += 1; growth_modifier +=  0.2; {! AnatolianRules.refreshEconomy(Q); !}
 
 Family income and place of birth have too often determined which children may continue their education. We shall allow that no more by expanding scholarships, free boarding places and student dormitories.
 
 @imamhatip
-subtitle: +1 budget.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget += 1; MSP_relation -= 10; imamhatipp += 1
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.imamhatip",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  MSP_relation -= 10; imamhatipp += 1
 choose-if: {! return Q.imamhatipp < 3 && (typeof AnatolianCoalitions !== "undefined" && AnatolianCoalitions.active(Q) ? !AnatolianCoalitions.reason(Q,"education_science.imamhatip") : Q.MSP_in_government != 1 && Q.AP_in_government != 1 && Q.DP_in_government != 1); !}
 unavailable-subtitle: [? if imamhatipp >= 3 : We have already cut their funding to oblivion! ?] [+ {! return Q.imamhatipp < 3 ? (typeof AnatolianCoalitions !== "undefined" && AnatolianCoalitions.active(Q) ? AnatolianCoalitions.reason(Q,"education_science.imamhatip") : "Our right-wing coalition partners will not let us cut funding for the religious schools!") : ""; !} +]
 
 Educational investment has been directed towards new İmam Hatip projects while general, technical and vocational schools remained neglected. We shall allow that no more by redirecting funds towards the genuine needs of national education.
 
 @TRT
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} state_employees_chp += 1; workers_chp += 1; petty_bourgeoisie_chp += 1
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.TRT",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} state_employees_chp += 1; workers_chp += 1; petty_bourgeoisie_chp += 1
 
 Radio and television have not been used sufficiently to bring education to isolated villages and districts. We shall allow that no more by expanding TRT broadcasts in literacy, agriculture, health, vocational training and school subjects.
 
 @art
-subtitle: -1 budget.
-choose-if: budget >= 1
-unavailable-subtitle: We don't have enough budget!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; workers_chp += 3; petty_bourgeoisie_chp += 1; state_employees_chp += 2; alevis_chp += 1
+choose-if: true
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.art",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  workers_chp += 3; petty_bourgeoisie_chp += 1; state_employees_chp += 2; alevis_chp += 1
 
 Arts and sports have remained privileges concentrated among the wealthy and in the great cities. We shall allow that no more by constructing public cultural and sporting facilities in schools, neighbourhoods and districts.
 
 @more
-subtitle: -1 budget.
-choose-if: budget >= 1
-unavailable-subtitle: We don't have enough budget!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} budget -= 1; workers_chp += 3; rural_chp += 2
+choose-if: true
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.more",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  workers_chp += 3; rural_chp += 2
 
 Many villages and underdeveloped regions still lack adequate schools. We shall allow that no more by beginning a national school-building campaign centred upon the most neglected areas.
 
@@ -127,7 +117,7 @@ title: Make higher education free
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("education_science.free_university"); !}
 unavailable-subtitle: This policy is not available yet.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.free_university","CHP"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.free_university",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"education_science.free_university","CHP"); !}
 
 = Make higher education free
 

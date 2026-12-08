@@ -5,7 +5,7 @@ const timerAliases={municipalities:'municipality',intrapartyinfluence:'intrapart
 const timerKey=id=>(timerAliases[id]||id)+'_timer';
 const navigation=(id,title='')=>/\.navigation_return_/.test(id)||/^Return$/i.test(String(title))||/^(root|main|easy_discard|cancel_advisor_action)$/.test(id)||/\.(root|no|none|back|return|back_to_main|decline|easy_discard|cancel_advisor_action)$/.test(id)||/^(?:Take no action|We will not take|We (?:either )?won.t|Choosing not|Do nothing|Return to|Back to)/i.test(String(title));
 function available(e,id,seen=new Set(),compile=e._cardCompile||e._compileChoices){if(seen.has(id)||navigation(id))return false;seen.add(id);const s=e.game.scenes[id];if(!s)return false;if(root.AnatolianCoalitions&&root.AnatolianCoalitions.reason(e.state.qualities,id))return false;if(id.includes('.')&&s.onArrival)return true;const children=(s.goTo||[]).filter(t=>t.id&&t.id.startsWith(id.split('.')[0]+'.')&&(!t.predicate||e._runPredicate(t.predicate)));if(children.length)return children.some(t=>available(e,t.id,new Set(seen),compile));if(s.options){const choices=compile.call(e,s)||[];return choices.some(c=>c.canChoose&&!navigation(c.id,c.title)&&available(e,c.id,new Set(seen),compile));}return !!s.onArrival;}
-function install(e){if(e._cardCompile)return;e._cardCompile=e._compileChoices;e._compileChoices=function(s){const choices=this._cardCompile(s)||[];/* RETURN_SAFETY_HAND_PRESERVATION_V1: Never mutate currentHands while rendering or returning to an is-hand scene. A drawn hand is player state. Deck offers still use available() to block exhausted cards. */if(!s.isDeck&&s.id!=='cabinet')return choices;return choices.filter(c=>!this.game.scenes[c.id]?.isCard||this.game.scenes[c.id]?.isPinnedCard||available(this,c.id));};const play=e.playCard;e.playCard=function(id){if(managed.includes(id)){const Q=this.state.qualities,hand=this.state.currentHands[this.state.sceneId]||[];const index=hand.findIndex(c=>c.id===id);Q.card_pending={id,origin:this.state.sceneId,card:hand[index],index,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}return play.call(this,id);};}
+function install(e){root.AnatolianActionFinance.install(e);if(e._cardCompile)return;e._cardCompile=e._compileChoices;e._compileChoices=function(s){const choices=this._cardCompile(s)||[];/* RETURN_SAFETY_HAND_PRESERVATION_V1: Never mutate currentHands while rendering or returning to an is-hand scene. A drawn hand is player state. Deck offers still use available() to block exhausted cards. */if(!s.isDeck&&s.id!=='cabinet')return choices;return choices.filter(c=>!this.game.scenes[c.id]?.isCard||this.game.scenes[c.id]?.isPinnedCard||available(this,c.id));};const play=e.playCard;e.playCard=function(id){if(managed.includes(id)){const Q=this.state.qualities,hand=this.state.currentHands[this.state.sceneId]||[];const index=hand.findIndex(c=>c.id===id);Q.card_pending={id,origin:this.state.sceneId,card:hand[index],index,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}return play.call(this,id);};}
 function begin(e,id){install(e);const Q=e.state.qualities;if(Q.card_pending?.id!==id)Q.card_pending={id,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}
 function back(e){const Q=e.state.qualities,p=Q.card_pending;if(!p)return;if(Q[timerKey(p.id)]!==undefined)Q[timerKey(p.id)]=p.timer;Q.month_actions=p.actions;if(p.card&&p.origin){const hand=e.state.currentHands[p.origin]||(e.state.currentHands[p.origin]=[]);if(!hand.some(c=>c.id===p.id))hand.splice(p.index??hand.length,0,p.card);}delete Q.card_pending;}
 function commit(Q){delete Q.card_pending;}
@@ -23,7 +23,6 @@ const governmentPolicies=[
     "flag": "electronicc",
     "label": "Electronics industry investment",
     "effects": {
-      "budget": -2,
       "growth_modifier": 1.5,
       "inflation_modifier": -1,
       "forex_pressure": -3,
@@ -40,7 +39,6 @@ const governmentPolicies=[
     "flag": "demiryoluu",
     "label": "Railway investment",
     "effects": {
-      "budget": -1,
       "growth_modifier": 1,
       "inflation_modifier": -2,
       "demiryoluu": 1,
@@ -56,7 +54,6 @@ const governmentPolicies=[
     "flag": "hashas_done",
     "label": "Legalized poppy cultivation",
     "effects": {
-      "budget": 1,
       "west_relation": -5
     },
     "support": {
@@ -74,8 +71,7 @@ const governmentPolicies=[
       "unemployment_modifier": -0.3,
       "growth_modifier": 0.3,
       "democracystatus": 3,
-      "curriculumm": 1,
-      "budget": -2
+      "curriculumm": 1
     },
     "support": {
       "rural": 1,
@@ -92,8 +88,7 @@ const governmentPolicies=[
     "label": "Adult education centres",
     "effects": {
       "halkegitimm": 1,
-      "growth_modifier": 0.2,
-      "budget": -1
+      "growth_modifier": 0.2
     },
     "support": {
       "rural": 1,

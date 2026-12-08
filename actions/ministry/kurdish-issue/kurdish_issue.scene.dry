@@ -27,7 +27,7 @@ title: Remove administrative and legal obstacles to Kurdish citizens forming and
 new-page: true
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"associations"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"associations"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"associations"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.associations",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"associations"); !}
 
 = Remove administrative and legal obstacles to Kurdish citizens forming and organizing Kurdish associations.
 
@@ -40,7 +40,7 @@ title: Lift restrictions on discussing the Kurdish Issue in the public sphere.
 new-page: true
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"public_discussion"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"public_discussion"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"public_discussion"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.public_discussion",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"public_discussion"); !}
 
 = Lift restrictions on discussing the Kurdish Issue in the public sphere.
 
@@ -51,10 +51,9 @@ Kurdish citizens and intellectuals have long faced unfair lawsuits and accusatio
 @publishing
 title: Grant legal permission for regulated Kurdish printing and publishing activities.
 new-page: true
-subtitle: -1 budget.
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"publishing"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"publishing"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"publishing"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.publishing",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"publishing"); !}
 
 = Grant legal permission for regulated Kurdish printing and publishing activities.
 
@@ -67,7 +66,7 @@ title: Ease restrictions on the right to hold meetings and demonstrations.
 new-page: true
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"meetings"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"meetings"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"meetings"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.meetings",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"meetings"); !}
 
 = Ease restrictions on the right to hold meetings and demonstrations.
 
@@ -78,10 +77,9 @@ Kurds have long been prevented from organizing public meetings and demonstration
 @oversight
 title: Strengthen protection and oversight against unlawful violence by public officials and security forces.
 new-page: true
-subtitle: -1 budget.
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"oversight"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"oversight"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"oversight"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.oversight",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"oversight"); !}
 
 = Strengthen protection and oversight against unlawful violence by public officials and security forces.
 
@@ -92,10 +90,9 @@ Unlawful violence and abuse by state security forces have persisted in the East 
 @agricultural_efforts
 title: Agricultural efforts
 new-page: true
-subtitle: -1 budget.
 choose-if: {! return !AnatolianSocialIssues.reason(Q,"agricultural_efforts"); !}
 unavailable-subtitle: [+ {! return AnatolianSocialIssues.reason(Q,"agricultural_efforts"); !} +]
-on-arrival: {! AnatolianSocialIssues.apply(Q,"agricultural_efforts"); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"kurdish_issue.agricultural_efforts",this._financialActionToken); !} {! AnatolianSocialIssues.apply(Q,"agricultural_efforts"); !}
 
 = Agricultural efforts
 

@@ -426,9 +426,6 @@ if (Q.prime_minister_party == 'I') {
     Q.army_in_government = 0;
 }
 
-Q.budget = 1;
-Q.yearly_budget = 0;
-
 // Proportion of different social groups - Turkish demographics circa 1972-1977
 Q.rural = 45; // Rural population
 Q.workers = 15; // Industrial workers
@@ -737,7 +734,6 @@ Q.cyprus_divided_timer = 0; // Timer for divided positive effects (60; months = 
 Q.nationalization_progress = 0;
 // socializations is part of the economic democracy card.
 Q.socializations = 0;
-Q.nationalize_budget = 4;
 // have there been any factory takeovers?
 Q.factory_takeovers = 0;
 // progress on the moderate economic plan
@@ -968,11 +964,11 @@ For more information on the politics and government of the Turkish Republic, see
 - @start_historical: Begin (historical mode)
 
 @start_easy
-on-arrival: difficulty = -1; resources = 4; dues = 3; police_strength = 50; TIP_relation = 40;AP_relation = 40; DP_relation = 40; budget = 5;
+on-arrival: difficulty = -1; resources = 4; dues = 3; police_strength = 50; TIP_relation = 40;AP_relation = 40; DP_relation = 40; 
 go-to: start_main
 
 @start_hard
-on-arrival: difficulty = 1; resources = 0; dues = 1; police_strength = 40; left_kemalists_dissent = 25; kemalist_marxists_dissent = 30; right_kemalists_dissent = 25; orthodox_kemalists_dissent = 25;AP_relation = 41; TIP_relation = 16; DP_relation = 31; budget = 3; grey_wolves_strength = 25; tit_strength = 0.8;
+on-arrival: difficulty = 1; resources = 0; dues = 1; police_strength = 40; left_kemalists_dissent = 25; kemalist_marxists_dissent = 30; right_kemalists_dissent = 25; orthodox_kemalists_dissent = 25;AP_relation = 41; TIP_relation = 16; DP_relation = 31;  grey_wolves_strength = 25; tit_strength = 0.8;
 go-to: start_main
 
 @start_historical
@@ -990,7 +986,6 @@ Q.orthodox_kemalists_dissent = 25;
 Q.AP_relation = 35;
 Q.TIP_relation = 35;
 Q.DP_relation = 30;
-Q.budget = 2;
 this.state.disableSaves = true;
 !}
 go-to: start_main

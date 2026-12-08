@@ -82,7 +82,7 @@
         pct('United States','us_relation'),pct('Western Europe','west_relation'),
         pct('Soviet Union','soviet_relation'),pct('Middle East','middle_east_relation')])]},
       {name:'Gameplay',sections:[
-        sec('Actions',[{label:'Budget',action:'budget',explanation:'Each click adds one budget point.'},
+        sec('Actions',[
           {label:'Remove All Cooldowns',action:'cooldowns',explanation:'Clears action cooldowns, not coup/event progress.'}]),
         sec('Game State',[
           ratio('TSK Relation','armed_forces_loyalty','Armed Forces loyalty and likelihood of a coup.'),
@@ -131,7 +131,6 @@
       state.temporary=state.temporary.filter(e=>e!==existing&&!matches.includes(e));
       state.temporary.push(effect);
     }
-    if (kind==='budget')q.budget=(Number(q.budget)||0)+1;
     if (kind==='cooldowns') Object.keys(q).filter(k=>k.endsWith('_timer')&&!nonCooldown.test(k)&&typeof q[k]==='number').forEach(k=>{q[k]=0;});
     recalculate(q);
     return true;
@@ -204,7 +203,7 @@
     wrap.appendChild(label);
     const right=el('div','sandbox-controls');
     if(item.action){
-      const button=el('button','tab_button',item.action==='budget'?'+1 Budget':item.action==='cooldowns'?'Remove Cooldowns':'+1% (10 Years)');
+      const button=el('button','tab_button',item.action==='cooldowns'?'Remove Cooldowns':'+1% (10 Years)');
       button.type='button';button.onclick=()=>{if(action(q,item.action))render();};right.appendChild(button);
     }else{
       const input=el('input','sandbox-number');input.type='number';input.step='any';
