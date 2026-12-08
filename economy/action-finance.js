@@ -79,16 +79,28 @@
   }
   function reason(Q,scene) { const q=quote(Q,scene); return q?.needed.length ? 'Funding details required: '+q.needed.join('; ')+'.' : ''; }
   const fmt = n => new Intl.NumberFormat('en',{maximumFractionDigits:3}).format(n);
+  // AD_ANNUAL_ACTION_PRICES_V1: January opening price level, held throughout the year.
+  // Actual settlement indexation remains monthly; commitments remain in 1972 TL.
+  function annualQuoteFactor(Q) {
+    const year=Number(Q?.year);
+    if(!Number.isInteger(year)||year<=1972)return 1;
+    const month=(year-1972)*12-1, model=Q.macro_model;
+    const row=model?.history?.find(r=>r.month===month&&Number.isFinite(r.cpi)&&r.cpi>0)||
+      model?.overviewHistory?.find(r=>r.month===month&&Number.isFinite(r.cpi)&&r.cpi>0);
+    // No drifting current-month substitute for a missing historical index.
+    return row ? row.cpi/PRICE_1972 : null;
+  }
+  const quoteFmt=n=>new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(n);
   function describe(Q,scene) {
     const q=quote(Q,scene); if (!q) return '';
     if (!q.cost) return reason(Q,scene);
+    const factor=annualQuoteFactor(Q);
     const bits=[];
-    if (q.cost.initial !== null && q.cost.initial !== 0) bits.push(fmt(Math.abs(q.cost.initial))+' million TL '+(q.cost.initial<0?'saving':q.channel==='expenditure'?'project cost':q.channel+' financing'));
-    if (q.cost.annual !== null && q.cost.annual !== 0) bits.push(fmt(Math.abs(q.cost.annual))+' million TL/year '+(q.cost.annual<0?'saving':'operating cost'));
-    if (q.cost.annualRevenueLoss) bits.push(fmt(q.cost.annualRevenueLoss)+' million TL/year revenue loss');
-    if (q.tax) bits.push('Tax receipts adjust with the tax base');
-    if (!bits.length && !q.needed.length) bits.push('No additional Treasury appropriation');
-    return bits.join('; ')+(bits.length?' (1972 prices; payments track inflation).':'');
+    if(factor===null&&[q.cost.initial,q.cost.annual,q.cost.annualRevenueLoss].some(v=>Number.isFinite(v)&&v!==0))return 'Annual price index unavailable.';
+    if (q.cost.initial !== null && q.cost.initial !== 0) bits.push(quoteFmt(Math.abs(q.cost.initial)*factor)+' million TL '+(q.cost.initial<0?'saving':q.channel==='expenditure'?'project cost':q.channel+' financing'));
+    if (q.cost.annual !== null && q.cost.annual !== 0) bits.push(quoteFmt(Math.abs(q.cost.annual)*factor)+' million TL/year '+(q.cost.annual<0?'saving':'operating cost'));
+    if (q.cost.annualRevenueLoss) bits.push(quoteFmt(q.cost.annualRevenueLoss*factor)+' million TL/year revenue loss');
+    return bits.join('. ')+(bits.length?'.':'');
   }
   function authorize(Q,scene,token) {
     const a=byScene.get(scene); if (!a) return null;
@@ -201,6 +213,6 @@
       return run.call(this,actions);
     };
   }
-  const api={ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,PRICE_1972};
+  const api={ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

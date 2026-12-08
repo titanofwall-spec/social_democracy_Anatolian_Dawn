@@ -95,7 +95,8 @@
       const saved={...archive.get(row.month),month:row.month,realGdpGrowth:row.realGdpGrowth,
         inflation:row.inflation,unemployment:row.unemployment,
         realGdpPerCapita:Number.isFinite(row.realGdpPerCapita) ? row.realGdpPerCapita : 1000 * row.realGdp / population};
-      for(const key of ['nominalGdp','fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
+      // AD_ANNUAL_ACTION_PRICES_V1: retain the opening price index for historical save compatibility.
+      for(const key of ['cpi','nominalGdp','fiscalRevenue','fiscalExpenditure','fiscalBalance','publicDeficitRatio','centralBankFinancing',
         'directTax','indirectTax','importTax','otherRevenue','revenueAction',
         'fiscalBaseExpenditure','fxCrisisExpenditure','oilCrisisExpenditure','activeExpenditureAction','financialAcquisitions','cashFinancingNeed',
         'passiveFiscalExpenditure','passiveGovernmentExpenditure',
