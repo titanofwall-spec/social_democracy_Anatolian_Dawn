@@ -249,10 +249,12 @@
     const expectedInflation = prev.nextExpectedInflation;
     if (expectedInflation <= -100) throw new RangeError('Expected inflation must exceed -100%.');
     const previousMoneyGrowth = pct(prev.moneySupply, lag(13).moneySupply);
-    const centralBankRate = inputs.centralBankRate ?? calculateCentralBankRate({ month, previous: prev, comparison: lag(13), previousMoneyGrowth, referenceUnemployment: p.referenceUnemployment });
+    // AD_ECONOMY_ACCESS_1972_V1: campaign adapter locks nominal TCMB policy until elections.
+    const tcmbPolicyLocked = inputs.tcmbPolicyLocked === true;
+    const centralBankRate = tcmbPolicyLocked ? prev.centralBankRate : (inputs.centralBankRate ?? calculateCentralBankRate({ month, previous: prev, comparison: lag(13), previousMoneyGrowth, referenceUnemployment: p.referenceUnemployment }));
     number('centralBankRate', centralBankRate, 0);
     const lendingSpread = inputs.lendingSpread ?? p.lendingSpread;
-    const lendingRate = calculateLendingRate({ previousLendingRate: prev.lendingRate, centralBankRate, lendingSpread, adjustment: p.lendingAdjustment });
+    const lendingRate = tcmbPolicyLocked ? prev.lendingRate : calculateLendingRate({ previousLendingRate: prev.lendingRate, centralBankRate, lendingSpread, adjustment: p.lendingAdjustment });
     const realLendingRate = 100 * ((1 + lendingRate / 100) / (1 + expectedInflation / 100) - 1);
     const circulationPressure = Math.min(18, Math.max(0, -realLendingRate));
     // 5–10. Public finance and last month's external liquidity.
@@ -269,7 +271,7 @@
       moneyPolicy: inputs.moneyPolicy ?? 0, annualGrowthLimit: inputs.moneyGrowthLimit, parameters: p });
     const moneySupply = inputs.moneySupply ?? monetary.moneySupply; positive('moneySupply', moneySupply);
     const moneyGrowth = pct(moneySupply, yearAgo.moneySupply);
-    const nominalCredit = clip(prev.nominalCredit * Math.pow(Math.max(1e-6, 1 + (moneyGrowth - 0.50 * (realLendingRate + 5) +
+    const nominalCredit = tcmbPolicyLocked ? prev.nominalCredit : clip(prev.nominalCredit * Math.pow(Math.max(1e-6, 1 + (moneyGrowth - 0.50 * (realLendingRate + 5) +
       (inputs.creditPolicy ?? 0)) / 100), 1 / 12) - 0.25 * centralBankFinancing, 0.05 * prev.moneySupply, 0.85 * moneySupply);
     // 14–32. Capacity uses realized investment and contemporaneous efficiency.
     const creditDemand = 0.10 * (prev.creditAdequacy - lag(13).creditAdequacy);

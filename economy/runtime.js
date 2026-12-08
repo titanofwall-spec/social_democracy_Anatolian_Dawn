@@ -15,6 +15,15 @@
   const monthOf = Q => (Q.year - 1972) * 12 + Q.month - 1;
   const decay = (value, negative, positive) => value * Math.pow(value < 0 ? negative : positive, 1 / 12);
 
+  // AD_ECONOMY_ACCESS_1972_V1
+  function economyScreenAvailable(Q) {
+    return !!Q?.started && (Number(Q.year) > 1972 || (Number(Q.year) === 1972 && Number(Q.month) >= 3));
+  }
+  function tcmbPolicyUnlocked(Q) {
+    // The first general-election scene unlocks policy immediately on arrival.
+    // n_elections is the existing completed-general-election counter for older saves.
+    return !!Q && (Q.tcmb_1973_election_fired === 1 || Number(Q.n_elections) > 0);
+  }
   function sectors(Q) {
     return {
       cooperativization: 1 + Math.min(3, Math.max(0, number(Q.cooperative_done))),
@@ -190,6 +199,7 @@
         initialRealCreditToPotential: model.initialRealCreditToPotential,
         inputs: passives.apply({
           ...sectors(Q),
+          tcmbPolicyLocked: !tcmbPolicyUnlocked(Q),
           directTaxRate:money.tax.directTaxRate, indirectTaxRate:money.tax.indirectTaxRate,
           importTaxRate:money.tax.importTaxRate, taxCollection:Q.macro_tax_collection,
           taxProgressivity:Q.macro_tax_progressivity,
@@ -331,7 +341,7 @@
       if (report?.complete) openings[current] = {...report.revised, month:current};
     } catch (error) { console.warn('Fiscal-year opening forecast unavailable:', error); }
   }
-  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports, fiscalYearForecast };
+  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports, fiscalYearForecast, economyScreenAvailable, tcmbPolicyUnlocked };
   root.AnatolianMacro = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

@@ -322,7 +322,8 @@ function render(){
 
 }
 function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.body.classList.remove('economic-overview-active');screen.remove();screen=null;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});priorFocus=null;}
-function open(){if(!root.document||!root.dendryUI?.dendryEngine?.state?.qualities)return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';screen.style.fontFamily=root.getComputedStyle(document.getElementById('content')||document.body).fontFamily;render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
+// AD_ECONOMY_ACCESS_1972_V1: direct launch is subject to the same rule as the sidebar.
+function open(){if(!root.document||!root.AnatolianMacro?.economyScreenAvailable?.(root.dendryUI?.dendryEngine?.state?.qualities))return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';screen.style.fontFamily=root.getComputedStyle(document.getElementById('content')||document.body).fontFamily;render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
 root.addEventListener?.('resize',()=>root.requestAnimationFrame(()=>root.requestAnimationFrame(fitDetailCharts)));
 root.AnatolianEconomicOverview={open,close,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor};
 })(globalThis);

@@ -1041,7 +1041,28 @@ function getPartyIdeology(party, Q) {
           section.open = saved === undefined ? true : saved;
       });
   }
+  // AD_ECONOMY_ACCESS_1972_V1
+  function economyTabAvailable() {
+      return !!window.AnatolianMacro?.economyScreenAvailable?.(window.dendryUI?.dendryEngine?.state?.qualities);
+  }
+  function syncEconomyTab() {
+      var button = document.getElementById('economy_tab');
+      if (!button) return;
+      var available = economyTabAvailable();
+      button.disabled = !available;
+      button.title = available ? '' : 'Available from March 1972, Week 1.';
+      if (!available && window.statusTab === 'status.economy') {
+          window.statusTab = 'status';
+          button.classList.remove('active');
+          var statusButtons = document.getElementById('stats_sidebar')?.getElementsByClassName('tab_button') || [];
+          for (var j = 0; j < statusButtons.length; j++) {
+              if ((statusButtons[j].getAttribute('onclick') || '').includes("'status',")) statusButtons[j].classList.add('active');
+          }
+          window._sidebarHTML = null;
+      }
+  }
   window.updateSidebar = function() {
+      syncEconomyTab();
       syncSidebarGame();
       var scene = dendryUI.game.scenes[window.statusTab];
       var baseStatus = dendryUI.game.scenes.status;
@@ -1131,6 +1152,7 @@ function getPartyIdeology(party, Q) {
   };
 
   window.changeTab = function(newTab, tabId) {
+      if ((tabId === 'economy_tab' || newTab === 'status.economy') && !economyTabAvailable()) { syncEconomyTab(); return; }
       if (tabId == 'poll_tab' && dendryUI.dendryEngine.state.qualities.historical_mode) {
           window.alert('Polls are not available in historical mode.');
           return;
@@ -1157,6 +1179,7 @@ function getPartyIdeology(party, Q) {
   };
 
   window.onDisplayContent = function() {
+      syncEconomyTab();
       if(typeof AnatolianCyprusPresentation!=="undefined")AnatolianCyprusPresentation.sync();
       // Title screens have no initialized simulation or portraits to display.
       if (window.dendryUI.dendryEngine.state.qualities.started) {
@@ -1223,6 +1246,7 @@ function getPartyIdeology(party, Q) {
   console.log("Modifying stats: see dendryUI.dendryEngine.state.qualities");
 
   window.onload = function() {
+    syncEconomyTab();
     window.dendryUI.loadSettings({show_portraits: true, animate: true});
     if (window.dendryUI.dark_mode) {
         document.body.classList.add('dark-mode');
