@@ -83,12 +83,12 @@ test('tax decisions change existing receipt equations rather than rewarding poin
 });
 
 test('null costs require actual funding; explicit observed zero is accepted; no phantom award',()=>{
- const Q=state();assert.match(finance.reason(Q,'economic_democracy.nationalize_petrol'),/Funding details required/);
- assert.throws(()=>finance.authorize(Q,'economic_democracy.nationalize_petrol'));
+ const Q=state();assert.match(finance.reason(Q,'education_science.free_university'),/Funding details required/);
+ assert.throws(()=>finance.authorize(Q,'education_science.free_university'));
  assert.equal(Q.action_finance.commitments.length,0);
- Q.action_financial_inputs={162:{initial:0,annual:0}};
- assert.equal(finance.reason(Q,'economic_democracy.nationalize_petrol'),'');
- near(finance.authorize(Q,'economic_democracy.nationalize_petrol').cost.initial,0);
+ Q.action_financial_inputs={59:{initial:0,annual:0,annualRevenueLoss:0}};
+ assert.equal(finance.reason(Q,'education_science.free_university'),'');
+ near(finance.authorize(Q,'education_science.free_university').cost.initial,0);
  assert.match(finance.reason(Q,'ohp_funding.fund'),/initial amount/);
 });
 
@@ -142,4 +142,18 @@ test('the real Dendry engine charges a selected action once, preserves returns a
   e.displaySceneContent();assert.equal(e.state.qualities.action_finance.commitments.length,1);
   e.goToScene('finance_test');assert.equal(e.state.qualities.action_finance.commitments.length,1);
  }finally{global.AnatolianRules=previousRules;global.AnatolianCardActions=previousCards;}
+});
+
+// Eylem_Maliyetleri_Arastirma.xlsx, 8 December 2026.
+test('all 19 researched actions have usable quoted enactment costs',()=>{
+ const Q=state();
+ const expected=[[10,0,69.99],[11,0,-69.99],[18,0,10],[21,50,0],[25,25,0],[27,15,0],[29,25,0],[39,70,0],[55,0,-2.59],[123,5,197.46],[135,70,0],[142,2,0],[143,44,528],[146,9.15,10],[156,0,0],[161,210,0],[162,179,0],[163,708.38,0],[164,20,0]];
+ for(const [number,initial,annual] of expected){const a=source.actions.find(a=>a.number===number);for(const scene of a.scenes){const q=finance.quote(Q,scene);assert.deepEqual(q.needed,[],scene);near(q.cost.initial,initial);near(q.cost.annual,annual);const e=finance.authorize(Q,scene);let total=0;for(let m=e.start;m<e.start+36;m++)total+=finance.payments(e,m).initial;near(total,initial);}}
+ assert.ok(source.actions.every(a=>Number.isFinite(a.cost.initial)));
+});
+test('research programme loss and OHAL continuation settle once with correct channels',()=>{
+ const q=state();const p=finance.authorize(q,'economic_policy.public_import_distribution');const prev=q.macro_model.history.at(-1),factor=prev.cpi/finance.PRICE_1972/1000;
+ let r=finance.monthly(q,p.start,prev);near(r.expenditure,7*factor);near(r.financialAcquisitions,70*factor);r=finance.monthly(q,p.start+1,prev);near(r.expenditure,0);near(r.financialAcquisitions,0);
+ const Q=state();Q.OHAL=1;const e=finance.authorize(Q,'police.ohal');const prior=Q.macro_model.history.at(-1),f=prior.cpi/finance.PRICE_1972/1000;
+ near(finance.monthly(Q,e.start,prior).expenditure,44*f);near(finance.monthly(Q,e.start+1,prior).expenditure,44*f);Q.OHAL=0;near(finance.monthly(Q,e.start+2,prior).expenditure,0);
 });

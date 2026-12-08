@@ -26,7 +26,7 @@
     const cost = {...action.cost};
     const needed = [];
     const channels = {7:'asset', 97:'loan', 132:'equity', 160:'equity', 161:'asset', 162:'asset', 163:'equity', 164:'loan'};
-    let channel = input.channel || channels[action.number] || 'expenditure';
+    let channel = input.channel || action.cost.research?.channel || channels[action.number] || 'expenditure';
     if (!['asset','loan','equity','expenditure'].includes(channel)) throw new Error('Unknown monetary channel: '+channel);
     const tax = [16,28,31,60,61,62,65,66,67,68,69,70,71,72,73].includes(action.number);
     for (const key of ['initial','annual','annualRevenueLoss']) {
@@ -57,7 +57,7 @@
     }
     // Null means unpriced/conditional, not free. Known components remain intact.
     for (const key of ['initial','annual','annualRevenueLoss']) if (cost[key] === null) needed.push(key+' amount or contract');
-    if ([97,127,132,160,164].includes(action.number) && !own(input,'channel')) needed.push('confirmed Treasury transaction type (grant, equity or loan)');
+    if ([97,127,132,160,164].includes(action.number) && !action.cost.research?.channel && !own(input,'channel')) needed.push('confirmed Treasury transaction type (grant, equity or loan)');
     if ([132,160].includes(action.number) && !own(input,'publicShare')) needed.push('actual Treasury share');
     if (own(input,'publicShare')) {
       if (!(input.publicShare >= 0 && input.publicShare <= 1)) throw new Error('Treasury share must be between 0 and 1.');
@@ -68,7 +68,7 @@
     if(action.number===18)schedule.durationMonths=supplementary.parameter('guarantee_contract_years')*12;
     // No invented multi-month project period when the source has none. An
     // unscheduled initial payment is due once, at the next unsettled month.
-    schedule.projectMonths = input.projectMonths ?? fiscal.durationMonths ?? 1;
+    schedule.projectMonths = input.projectMonths ?? action.cost.research?.projectMonths ?? fiscal.durationMonths ?? 1;
     if (!Number.isInteger(schedule.projectMonths) || schedule.projectMonths < 1) throw new Error('Project months must be a positive integer.');
     return {cost,channel,needed,schedule,input,tax};
   }
@@ -98,7 +98,11 @@
     const bits=[];
     if(factor===null&&[q.cost.initial,q.cost.annual,q.cost.annualRevenueLoss].some(v=>Number.isFinite(v)&&v!==0))return 'Annual price index unavailable.';
     if (q.cost.initial !== null && q.cost.initial !== 0) bits.push(quoteFmt(Math.abs(q.cost.initial)*factor)+' million TL '+(q.cost.initial<0?'saving':q.channel==='expenditure'?'project cost':q.channel+' financing'));
-    if (q.cost.annual !== null && q.cost.annual !== 0) bits.push(quoteFmt(Math.abs(q.cost.annual)*factor)+' million TL/year '+(q.cost.annual<0?'saving':'operating cost'));
+    if (q.cost.annual !== null && q.cost.annual !== 0) {
+      const monthly=q.cost.research?.monthlyContinuation;
+      bits.push(quoteFmt(Math.abs(q.cost.annual)*factor/(monthly?12:1))+' million TL/'+(monthly?'month':'year')+' '+(q.cost.annual<0?'saving':'operating cost')+(monthly?' after the first month':''));
+    }
+    if (q.cost.research?.programExpense) bits.push(quoteFmt(q.cost.research.programExpense*factor)+' million TL programme cost');
     if (q.cost.annualRevenueLoss) bits.push(quoteFmt(q.cost.annualRevenueLoss*factor)+' million TL/year revenue loss');
     return bits.join('. ')+(bits.length?'.':'');
   }
@@ -126,7 +130,7 @@
     for(let j=0;j<d;j++)denominator+=ramp(j,s.rampMonths);
     const initial=age<d?c.initial*ramp(age,s.rampMonths)/denominator:0;
     const operatingAfterBuild=[53,58,175].includes(entry.action);
-    const factor=operatingAfterBuild ? +(age>=d) : active?ramp(age,s.rampMonths):0;
+    const factor=c.research?.monthlyContinuation ? +(age>=d && active) : operatingAfterBuild ? +(age>=d) : active?ramp(age,s.rampMonths):0;
     return {initial,annual:c.annual/12*factor,revenueLoss:c.annualRevenueLoss/12*(active?ramp(age,s.rampMonths):0)};
   }
   function taxInputs(Q,month,previous) {
@@ -165,15 +169,23 @@
     const ledger=ensure(Q);
     if(ledger.settlements[month])return ledger.settlements[month];
     const tax=taxInputs(Q,month,previous), price=finite('previous price index',previous.cpi)/PRICE_1972/1000;
-    let expenditure=0,revenue=tax.revenueMillion1972Tl,financial=0;
+    let expenditure=0,revenue=tax.revenueMillion1972Tl,financial=0,ohalContinuing=0,ohalInitial=false;
     const rows=[];
     for(const e of ledger.commitments){
       const p=payments(e,month);
-      expenditure+=p.annual;
+      // One ongoing emergency appropriation, even if the player renews OHAL.
+      if(e.cost.research?.monthlyContinuation){
+        if(p.initial)ohalInitial=true;
+        if(Number(Q.OHAL)>0)ohalContinuing=Math.max(ohalContinuing,p.annual);
+      }else expenditure+=p.annual;
       revenue-=p.revenueLoss;
       if(e.channel==='expenditure')expenditure+=p.initial;else financial+=p.initial;
-      if(p.initial||p.annual||p.revenueLoss)rows.push({id:e.id,action:e.action,...p,channel:e.channel});
+      // The public import programme has one net operating loss, not an annual charge.
+      const programmeExpense=e.cost.research?.programExpense && month===e.start+e.schedule.lagMonths ? e.cost.research.programExpense : 0;
+      expenditure+=programmeExpense;
+      if(p.initial||p.annual||p.revenueLoss||programmeExpense)rows.push({id:e.id,action:e.action,...p,channel:e.channel,...(programmeExpense?{programmeExpense}:{})});
     }
+    if(!ohalInitial)expenditure+=ohalContinuing;
     // Financial asset acquisitions need financing but are not expenditure or GDP.
     const result={month,expenditure:expenditure*price,revenue:revenue*price,
       financialAcquisitions:financial*price,rows,tax};
