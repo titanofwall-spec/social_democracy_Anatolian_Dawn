@@ -144,224 +144,224 @@ const governmentPolicies=[
   {
     "id": "economic_policy.isi_consumer_protection",
     "label": "Selective import protection for consumer goods",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_fx_priority",
     "label": "Prioritize foreign exchange for capital goods and essential inputs",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_procurement",
     "label": "Long-term public procurement guarantees for domestic intermediate goods",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_target_sectors",
     "label": "Import-substitution target sectors and industrial licences",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_productivity",
     "label": "Audit costs and productivity in protected industry",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_vertical_integration",
     "label": "Vertically integrate intermediate-goods industries",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.isi_machinery",
     "label": "Develop domestic machinery and machine-tool production",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_sector_incentives",
     "label": "Sector incentives based on foreign exchange, employment and value added",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_export_credit",
     "label": "Export investment credit with employment guarantees",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_peoples_sector",
     "label": "Foreign-trade investment partnerships for the People's Sector",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_investment_agreements",
     "label": "Technology, capital and market investment agreements",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_transition",
     "label": "Gradual protection adjustment and workforce transition support",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_selective_substitution",
     "label": "Selective import substitution in export-ready sectors",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.dli_distribution",
     "label": "Income and ownership distribution in industrial transformation",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_incentives",
     "label": "Industrial-export incentive programme",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_input_exemption",
     "label": "Import exemptions for inputs used in export production",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_performance_credit",
     "label": "Credit and subsidies tied to export performance",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_exchange_rate",
     "label": "Maintain a competitive real exchange rate",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_markets",
     "label": "Mobilize sectors and orders in export markets",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_factories",
     "label": "New industrial plants serving foreign markets",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.eoi_investment_priority",
     "label": "Give exports priority in investment incentives",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.targeted_price_controls",
     "label": "Targeted price and cost inspections",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.anti_hoarding",
     "label": "Combat hoarding and monopolistic intermediaries",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.public_import_distribution",
     "label": "Import and distribute essential consumer goods through public bodies and cooperatives",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.essential_import_permits",
     "label": "Priority import permits for essential production inputs",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.exporter_support",
     "label": "Basic incentives for exporting producers",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.export_tax_rebates",
     "label": "Export tax rebates and easier letters of credit",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.interim_central_bank",
     "label": "Request an interim central-bank interest and credit-volume review",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.emergency_finance",
     "label": "Emergency external financing and short-term trade credit",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.emergency_import_limits",
     "label": "Emergency limits on consumer imports",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.exchange_payment_package",
     "label": "One-off exchange-rate adjustment and external payments package",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },
   {
     "id": "economic_policy.imf_stabilization",
     "label": "IMF stand-by and fiscal stabilization package",
-    "effects": null,
+    "effects": {},
     "support": {},
     "sets": {}
   },

@@ -1,0 +1,24 @@
+title: Choose an eco plan bro
+new-page: true
+tags: event
+priority: 2
+max-visits: 1
+view-if: {! return Q.CHP_in_government === 1 && !Q.trade_economic_plan; !}
+
+Choose an eco plan bro
+
+- @isi: ISI
+- @dli: DLI
+- @eoi: EOI
+
+@isi
+on-arrival: {! Q.trade_economic_plan="ISI"; !}
+go-to: root
+
+@dli
+on-arrival: {! Q.trade_economic_plan="DLI"; !}
+go-to: root
+
+@eoi
+on-arrival: {! Q.trade_economic_plan="EOI"; !}
+go-to: root

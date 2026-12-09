@@ -3,7 +3,7 @@
 const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const metrics=[
  {key:'realGdpGrowth',name:'GDP growth',unit:'%'},
- {key:'inflation',name:'Inflation',unit:'%'},
+ {key:'inflation',name:'Official inflation',unit:'%'},
  {key:'unemployment',name:'Unemployment',unit:'%'},
  {key:'realGdpPerCapita',name:'GDP per capita',unit:' TL'}
 ];
@@ -74,6 +74,12 @@ const bankingGroups=[
  ]},
  {title:'Credit',metrics:[
   {key:'nominalCredit',name:'Nominal bank credit',unit:' billion TL',decimals:3},
+  {key:'effectiveInflation',name:'Effective inflation',unit:'%'},
+  {key:'potentialInflation',name:'Potential inflation',unit:'%'},
+  {key:'bankDeposits',name:'Bank deposits',unit:' billion TL',decimals:3},
+  {key:'bankReserves',name:'Bank reserves',unit:' billion TL',decimals:3},
+  {key:'governmentDebt',name:'Domestic government debt',unit:' billion TL',decimals:3},
+  {key:'governmentArrears',name:'Government arrears',unit:' billion TL',decimals:3},
   {key:'realCredit',name:'Real bank credit',unit:' billion TL · 1971 prices',decimals:3}
  ]}
 ];

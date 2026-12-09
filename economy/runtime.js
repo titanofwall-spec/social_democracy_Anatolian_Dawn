@@ -48,7 +48,7 @@
       (legacy || month > 0) ? month : -1;
     for (let m = 0; m <= through; m++) {
       history.push(equations.calculateMonth({ month: m, history }));
-      if (history.length > 30) history.shift();
+      if (history.length > 84) history.shift();
     }
     const saved = legacy?.history?.at(-1) || (legacy ? {
       realGdp: legacy.y, potentialGdp: legacy.potential, cpi: legacy.price,
@@ -103,7 +103,7 @@
         'exportsUsd','exchangeRate','importCover','exportCash','importsUsd','cashTradeBalance','remittances','interestPaid',
         'longLoan','shortLoan','shortRenewal','principalPaid','otherExternalFlow','reserves','reserveChange','totalDebt','interestDue',
         'realGdp','investment','exports','imports','netExports','government','agriculturalProduction','industrialProduction','realizedInvestmentRate','domesticSavings',
-        'consumption','consumptionGrowth','centralBankRate','lendingRate','realLendingRate','moneySupply','moneyGrowth',
+        'consumption','consumptionGrowth','officialInflation','effectiveInflation','potentialInflation','fixedInvestment','governmentDebt','governmentArrears','governmentCash','bankDeposits','bankReserves','imfProgrammeDebt','centralBankRate','lendingRate','realLendingRate','moneySupply','moneyGrowth',
         'nominalCredit','realCredit','shortage','oilPrice','oilPaid','fxStress','principalDue','serviceDue','unpaidService']) {
         if(Number.isFinite(row[key]))saved[key]=row[key];
       }
@@ -164,6 +164,9 @@
   function publish(Q, model) {
     const row = model.history.at(-1);
     Q.inflation = row.inflation;
+    Q.official_inflation=row.officialInflation??row.inflation;
+    Q.effective_inflation=row.effectiveInflation??row.inflation;
+    Q.potential_inflation=row.potentialInflation??row.inflation;
     Q.economic_growth = row.realGdpGrowth;
     Q.unemployed = row.unemployment;
     Q.forex_pressure = model.lastPublishedFx = Math.min(100, Math.max(0, row.fx + model.pendingFx));
@@ -203,6 +206,11 @@
         initialRealCreditToPotential: model.initialRealCreditToPotential,
         inputs: passives.apply({
           ...sectors(Q),
+          // AD_R9_CONNECTED_V2
+          r9Actions:actionFinance.r9Actions(Q),r9Payments:money.rows,
+          r9TaxBase:{direct:money.tax.directTaxRate,indirect:money.tax.indirectTaxRate,import:money.tax.importTaxRate},
+          r9ExistingStructuralEfficiency:postLabour.efficiency,
+          r9ImfAgreement:Q.r9_imf_agreement,r9ImfReviewPassed:Q.r9_imf_reviews?.[month+1]===true,
           tcmbPolicyLocked: !tcmbPolicyUnlocked(Q),
           directTaxRate:money.tax.directTaxRate, indirectTaxRate:money.tax.indirectTaxRate,
           importTaxRate:money.tax.importTaxRate, taxCollection:Q.macro_tax_collection,
@@ -244,7 +252,7 @@
       if (month % 12 === 11) {
         model.lastCalendarYear = equations.calculateCalendarYear(model.history.slice(-12), model.history.slice(-24, -12));
       }
-      if (model.history.length > 30) model.history.shift();
+      if (model.history.length > 84) model.history.shift();
       model.initialRealCreditToPotential = row.initialRealCreditToPotential;
       model.lastMonth = month;
       model.lastEmploymentModifier = employmentModifier;

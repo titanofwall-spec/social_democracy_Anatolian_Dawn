@@ -11918,6 +11918,23 @@
       ],
       "countVisitsMax": 1
     },
+    "trade_economic_plan.isi": {
+      "id": "trade_economic_plan.isi",
+      "onArrival": [
+        {
+          "$code": "Q.trade_economic_plan=\"ISI\";"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "root"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
     "yomkippur1.yomkippur": {
       "id": "yomkippur1.yomkippur",
       "goTo": [
@@ -21594,6 +21611,23 @@
         ]
       }
     },
+    "trade_economic_plan.dli": {
+      "id": "trade_economic_plan.dli",
+      "onArrival": [
+        {
+          "$code": "Q.trade_economic_plan=\"DLI\";"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "root"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
     "agricultural_policy.koykent": {
       "id": "agricultural_policy.koykent",
       "chooseIf": {
@@ -21681,7 +21715,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['industry_modifier'] = (Q['industry_modifier'] || 0) + 5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.5;\nQ['west_relation'] = (Q['west_relation'] || 0) - 5;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 10;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.5;\nQ['speculativee'] = (Q['speculativee'] || 0) + 1;"
+          "$code": "Q['west_relation'] = (Q['west_relation'] || 0) - 5;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 10;\nQ['speculativee'] = (Q['speculativee'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -26301,6 +26335,56 @@
         "content": "Despite managing to gain MGP to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent.",
         "type": "paragraph"
       }
+    },
+    "trade_economic_plan.eoi": {
+      "id": "trade_economic_plan.eoi",
+      "onArrival": [
+        {
+          "$code": "Q.trade_economic_plan=\"EOI\";"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "root"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "trade_economic_plan": {
+      "id": "trade_economic_plan",
+      "type": "scene",
+      "title": "Choose an eco plan bro",
+      "newPage": true,
+      "tags": [
+        "event"
+      ],
+      "priority": 2,
+      "maxVisits": 1,
+      "viewIf": {
+        "$code": "return Q.CHP_in_government === 1 && !Q.trade_economic_plan;"
+      },
+      "options": [
+        {
+          "id": "@trade_economic_plan.isi",
+          "title": "ISI"
+        },
+        {
+          "id": "@trade_economic_plan.dli",
+          "title": "DLI"
+        },
+        {
+          "id": "@trade_economic_plan.eoi",
+          "title": "EOI"
+        }
+      ],
+      "content": {
+        "content": "Choose an eco plan bro",
+        "type": "paragraph"
+      },
+      "countVisitsMax": 1
     },
     "agricultural_policy.begin": {
       "id": "agricultural_policy.begin",
@@ -40025,9 +40109,22 @@
       "title": "Selective import protection for consumer goods",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_consumer_protection\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_consumer_protection\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.isi_consumer_protection\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_consumer_protection\",this._financialActionToken);"
@@ -41607,9 +41704,22 @@
       "title": "Prioritize foreign exchange for capital goods and essential inputs",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_fx_priority\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_fx_priority\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.isi_fx_priority\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_fx_priority\",this._financialActionToken);"
@@ -42585,9 +42695,9 @@
       "title": "Long-term public procurement guarantees for domestic intermediate goods",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_procurement\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_procurement\",Q) && AnatolianActionFinance.r9Has(Q,19);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": "Requires import-substitution target sectors and industrial licences.",
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_procurement\",this._financialActionToken);"
@@ -43376,9 +43486,22 @@
       "title": "Import-substitution target sectors and industrial licences",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_target_sectors\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_target_sectors\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.isi_target_sectors\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_target_sectors\",this._financialActionToken);"
@@ -44937,9 +45060,22 @@
       "title": "Audit costs and productivity in protected industry",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_productivity\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_productivity\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.isi_productivity\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_productivity\",this._financialActionToken);"
@@ -47000,9 +47136,9 @@
       "title": "Vertically integrate intermediate-goods industries",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_vertical_integration\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_vertical_integration\",Q) && AnatolianActionFinance.r9Has(Q,19);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": "Requires import-substitution target sectors and industrial licences.",
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_vertical_integration\",this._financialActionToken);"
@@ -47956,9 +48092,22 @@
       "title": "Develop domestic machinery and machine-tool production",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_machinery\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.isi_machinery\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.isi_machinery\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.isi_machinery\",this._financialActionToken);"
@@ -49068,9 +49217,22 @@
       "title": "Sector incentives based on foreign exchange, employment and value added",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_sector_incentives\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_sector_incentives\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_sector_incentives\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_sector_incentives\",this._financialActionToken);"
@@ -50009,9 +50171,22 @@
       "title": "Export investment credit with employment guarantees",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_export_credit\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_export_credit\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_export_credit\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_export_credit\",this._financialActionToken);"
@@ -50957,9 +51132,22 @@
       "title": "Foreign-trade investment partnerships for the People's Sector",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_peoples_sector\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_peoples_sector\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_peoples_sector\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_peoples_sector\",this._financialActionToken);"
@@ -51410,9 +51598,22 @@
       "title": "Technology, capital and market investment agreements",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_investment_agreements\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_investment_agreements\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_investment_agreements\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_investment_agreements\",this._financialActionToken);"
@@ -51845,9 +52046,22 @@
       "title": "Gradual protection adjustment and workforce transition support",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_transition\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_transition\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_transition\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_transition\",this._financialActionToken);"
@@ -52289,9 +52503,22 @@
       "title": "Selective import substitution in export-ready sectors",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_selective_substitution\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_selective_substitution\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_selective_substitution\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_selective_substitution\",this._financialActionToken);"
@@ -52793,9 +53020,22 @@
       "title": "Income and ownership distribution in industrial transformation",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_distribution\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.dli_distribution\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.dli_distribution\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.dli_distribution\",this._financialActionToken);"
@@ -53005,9 +53245,22 @@
       "title": "Industrial-export incentive programme",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_incentives\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_incentives\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_incentives\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_incentives\",this._financialActionToken);"
@@ -53520,9 +53773,22 @@
       "title": "Import exemptions for inputs used in export production",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_input_exemption\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_input_exemption\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_input_exemption\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_input_exemption\",this._financialActionToken);"
@@ -53776,9 +54042,22 @@
       "title": "Credit and subsidies tied to export performance",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_performance_credit\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_performance_credit\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_performance_credit\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_performance_credit\",this._financialActionToken);"
@@ -53945,9 +54224,22 @@
       "title": "Maintain a competitive real exchange rate",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_exchange_rate\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_exchange_rate\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_exchange_rate\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_exchange_rate\",this._financialActionToken);"
@@ -54096,9 +54388,22 @@
       "title": "Mobilize sectors and orders in export markets",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_markets\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_markets\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_markets\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_markets\",this._financialActionToken);"
@@ -54273,9 +54578,22 @@
       "title": "New industrial plants serving foreign markets",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_factories\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_factories\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_factories\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_factories\",this._financialActionToken);"
@@ -54561,9 +54879,22 @@
       "title": "Give exports priority in investment incentives",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_investment_priority\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_investment_priority\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.eoi_investment_priority\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.eoi_investment_priority\",this._financialActionToken);"
@@ -54780,9 +55111,22 @@
       "title": "Targeted price and cost inspections",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.targeted_price_controls\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.targeted_price_controls\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.targeted_price_controls\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.targeted_price_controls\",this._financialActionToken);"
@@ -54937,9 +55281,22 @@
       "title": "Combat hoarding and monopolistic intermediaries",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.anti_hoarding\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.anti_hoarding\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.anti_hoarding\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.anti_hoarding\",this._financialActionToken);"
@@ -55068,9 +55425,22 @@
       "title": "Import and distribute essential consumer goods through public bodies and cooperatives",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.public_import_distribution\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.public_import_distribution\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.public_import_distribution\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.public_import_distribution\",this._financialActionToken);"
@@ -55411,9 +55781,22 @@
       "title": "Priority import permits for essential production inputs",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.essential_import_permits\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.essential_import_permits\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.essential_import_permits\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.essential_import_permits\",this._financialActionToken);"
@@ -55526,9 +55909,22 @@
       "title": "Basic incentives for exporting producers",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.exporter_support\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.exporter_support\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.exporter_support\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.exporter_support\",this._financialActionToken);"
@@ -55649,9 +56045,22 @@
       "title": "Export tax rebates and easier letters of credit",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.export_tax_rebates\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.export_tax_rebates\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.export_tax_rebates\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.export_tax_rebates\",this._financialActionToken);"
@@ -55793,9 +56202,22 @@
       "title": "Request an interim central-bank interest and credit-volume review",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.interim_central_bank\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.interim_central_bank\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.interim_central_bank\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.interim_central_bank\",this._financialActionToken);"
@@ -55937,9 +56359,22 @@
       "title": "Emergency external financing and short-term trade credit",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.emergency_finance\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.emergency_finance\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.emergency_finance\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.emergency_finance\",this._financialActionToken);"
@@ -56081,9 +56516,22 @@
       "title": "Emergency limits on consumer imports",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.emergency_import_limits\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.emergency_import_limits\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.emergency_import_limits\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.emergency_import_limits\",this._financialActionToken);"
@@ -56284,9 +56732,22 @@
       "title": "One-off exchange-rate adjustment and external payments package",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.exchange_payment_package\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.exchange_payment_package\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.exchange_payment_package\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.exchange_payment_package\",this._financialActionToken);"
@@ -56404,9 +56865,22 @@
       "title": "IMF stand-by and fiscal stabilization package",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.imf_stabilization\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.imf_stabilization\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"economic_policy.imf_stabilization\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"economic_policy.imf_stabilization\",this._financialActionToken);"
@@ -70976,6 +71450,7 @@
       "cyprusintro": true,
       "kurdish_org_founding_1978": true,
       "ohp_funding": true,
+      "trade_economic_plan": true,
       "local_elections": true,
       "gezmis": true,
       "rubicon_dp_motion": true,

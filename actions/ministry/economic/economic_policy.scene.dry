@@ -25,7 +25,7 @@ Trade policy covers import substitution, industrial transformation and export de
 
 @speculative
 subtitle: Speculative loans are used by companies to buy each other's stocks which creates the façade of growth without any improvement in production.
-on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.speculative",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} industry_modifier += 5; growth_modifier += 0.5;  west_relation -= 5; us_relation -= 5; capitalists_chp -= 10; unemployment_modifier -= 0.5; speculativee += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.speculative",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} west_relation -= 5; us_relation -= 5; capitalists_chp -= 10; speculativee += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: {! return (Q.speculativee || 0) === 0 && (typeof AnatolianCoalitions === "undefined" || !AnatolianCoalitions.reason(Q,"economic_policy.speculative")); !}
 unavailable-subtitle: [? if speculativee == 1 : We have already implemented restrictions on speculative loans! ?] [+ {! return typeof AnatolianCoalitions === "undefined" ? "" : AnatolianCoalitions.reason(Q,"economic_policy.speculative"); !} +]
 
@@ -87,8 +87,8 @@ Our regulation of speculative loans has forced companies to divert funds towards
 @isi_consumer_protection
 title: Selective import protection for consumer goods
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_consumer_protection"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_consumer_protection",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.isi_consumer_protection"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_consumer_protection",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_consumer_protection","CHP"); !}
 
 = Selective import protection for consumer goods
@@ -98,8 +98,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_consumer_
 @isi_fx_priority
 title: Prioritize foreign exchange for capital goods and essential inputs
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_fx_priority"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_fx_priority",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.isi_fx_priority"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_fx_priority",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_fx_priority","CHP"); !}
 
 = Prioritize foreign exchange for capital goods and essential inputs
@@ -109,8 +109,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_fx_priori
 @isi_procurement
 title: Long-term public procurement guarantees for domestic intermediate goods
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_procurement"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_procurement",Q) && AnatolianActionFinance.r9Has(Q,19); !}
+unavailable-subtitle: Requires import-substitution target sectors and industrial licences.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_procurement",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_procurement","CHP"); !}
 
 = Long-term public procurement guarantees for domestic intermediate goods
@@ -120,8 +120,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_procureme
 @isi_target_sectors
 title: Import-substitution target sectors and industrial licences
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_target_sectors"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_target_sectors",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.isi_target_sectors"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_target_sectors",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_target_sectors","CHP"); !}
 
 = Import-substitution target sectors and industrial licences
@@ -131,8 +131,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_target_se
 @isi_productivity
 title: Audit costs and productivity in protected industry
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_productivity"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_productivity",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.isi_productivity"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_productivity",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_productivity","CHP"); !}
 
 = Audit costs and productivity in protected industry
@@ -142,8 +142,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_productiv
 @isi_vertical_integration
 title: Vertically integrate intermediate-goods industries
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_vertical_integration"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_vertical_integration",Q) && AnatolianActionFinance.r9Has(Q,19); !}
+unavailable-subtitle: Requires import-substitution target sectors and industrial licences.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_vertical_integration",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_vertical_integration","CHP"); !}
 
 = Vertically integrate intermediate-goods industries
@@ -153,8 +153,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_vertical_
 @isi_machinery
 title: Develop domestic machinery and machine-tool production
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_machinery"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.isi_machinery",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.isi_machinery"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_machinery",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.isi_machinery","CHP"); !}
 
 = Develop domestic machinery and machine-tool production
@@ -164,8 +164,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.isi_machinery
 @dli_sector_incentives
 title: Sector incentives based on foreign exchange, employment and value added
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_sector_incentives"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_sector_incentives",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_sector_incentives"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_sector_incentives",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_sector_incentives","CHP"); !}
 
 = Sector incentives based on foreign exchange, employment and value added
@@ -175,8 +175,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_sector_in
 @dli_export_credit
 title: Export investment credit with employment guarantees
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_export_credit"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_export_credit",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_export_credit"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_export_credit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_export_credit","CHP"); !}
 
 = Export investment credit with employment guarantees
@@ -186,8 +186,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_export_cr
 @dli_peoples_sector
 title: Foreign-trade investment partnerships for the People's Sector
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_peoples_sector"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_peoples_sector",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_peoples_sector"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_peoples_sector",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_peoples_sector","CHP"); !}
 
 = Foreign-trade investment partnerships for the People's Sector
@@ -197,8 +197,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_peoples_s
 @dli_investment_agreements
 title: Technology, capital and market investment agreements
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_investment_agreements"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_investment_agreements",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_investment_agreements"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_investment_agreements",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_investment_agreements","CHP"); !}
 
 = Technology, capital and market investment agreements
@@ -208,8 +208,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_investmen
 @dli_transition
 title: Gradual protection adjustment and workforce transition support
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_transition"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_transition",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_transition"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_transition",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_transition","CHP"); !}
 
 = Gradual protection adjustment and workforce transition support
@@ -219,8 +219,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_transitio
 @dli_selective_substitution
 title: Selective import substitution in export-ready sectors
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_selective_substitution"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_selective_substitution",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_selective_substitution"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_selective_substitution",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_selective_substitution","CHP"); !}
 
 = Selective import substitution in export-ready sectors
@@ -230,8 +230,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_selective
 @dli_distribution
 title: Income and ownership distribution in industrial transformation
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_distribution"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.dli_distribution",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.dli_distribution"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_distribution",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.dli_distribution","CHP"); !}
 
 = Income and ownership distribution in industrial transformation
@@ -241,8 +241,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.dli_distribut
 @eoi_incentives
 title: Industrial-export incentive programme
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_incentives"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_incentives",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_incentives"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_incentives",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_incentives","CHP"); !}
 
 = Industrial-export incentive programme
@@ -252,8 +252,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_incentive
 @eoi_input_exemption
 title: Import exemptions for inputs used in export production
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_input_exemption"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_input_exemption",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_input_exemption"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_input_exemption",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_input_exemption","CHP"); !}
 
 = Import exemptions for inputs used in export production
@@ -263,8 +263,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_input_exe
 @eoi_performance_credit
 title: Credit and subsidies tied to export performance
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_performance_credit"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_performance_credit",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_performance_credit"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_performance_credit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_performance_credit","CHP"); !}
 
 = Credit and subsidies tied to export performance
@@ -274,8 +274,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_performan
 @eoi_exchange_rate
 title: Maintain a competitive real exchange rate
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_exchange_rate"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_exchange_rate",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_exchange_rate"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_exchange_rate",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_exchange_rate","CHP"); !}
 
 = Maintain a competitive real exchange rate
@@ -285,8 +285,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_exchange_
 @eoi_markets
 title: Mobilize sectors and orders in export markets
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_markets"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_markets",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_markets"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_markets",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_markets","CHP"); !}
 
 = Mobilize sectors and orders in export markets
@@ -296,8 +296,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_markets",
 @eoi_factories
 title: New industrial plants serving foreign markets
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_factories"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_factories",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_factories"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_factories",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_factories","CHP"); !}
 
 = New industrial plants serving foreign markets
@@ -307,8 +307,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_factories
 @eoi_investment_priority
 title: Give exports priority in investment incentives
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_investment_priority"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_investment_priority",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_investment_priority"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_investment_priority",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_investment_priority","CHP"); !}
 
 = Give exports priority in investment incentives
@@ -318,8 +318,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_investmen
 @targeted_price_controls
 title: Targeted price and cost inspections
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.targeted_price_controls"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.targeted_price_controls",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.targeted_price_controls"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.targeted_price_controls",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.targeted_price_controls","CHP"); !}
 
 = Targeted price and cost inspections
@@ -329,8 +329,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.targeted_pric
 @anti_hoarding
 title: Combat hoarding and monopolistic intermediaries
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.anti_hoarding"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.anti_hoarding",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.anti_hoarding"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.anti_hoarding",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.anti_hoarding","CHP"); !}
 
 = Combat hoarding and monopolistic intermediaries
@@ -340,8 +340,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.anti_hoarding
 @public_import_distribution
 title: Import and distribute essential consumer goods through public bodies and cooperatives
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.public_import_distribution"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.public_import_distribution",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.public_import_distribution"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.public_import_distribution",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.public_import_distribution","CHP"); !}
 
 = Import and distribute essential consumer goods through public bodies and cooperatives
@@ -351,8 +351,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.public_import
 @essential_import_permits
 title: Priority import permits for essential production inputs
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.essential_import_permits"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.essential_import_permits",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.essential_import_permits"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.essential_import_permits",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.essential_import_permits","CHP"); !}
 
 = Priority import permits for essential production inputs
@@ -362,8 +362,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.essential_imp
 @exporter_support
 title: Basic incentives for exporting producers
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exporter_support"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exporter_support",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.exporter_support"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.exporter_support",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.exporter_support","CHP"); !}
 
 = Basic incentives for exporting producers
@@ -373,8 +373,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.exporter_supp
 @export_tax_rebates
 title: Export tax rebates and easier letters of credit
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.export_tax_rebates"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.export_tax_rebates",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.export_tax_rebates"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.export_tax_rebates",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.export_tax_rebates","CHP"); !}
 
 = Export tax rebates and easier letters of credit
@@ -384,8 +384,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.export_tax_re
 @interim_central_bank
 title: Request an interim central-bank interest and credit-volume review
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.interim_central_bank"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.interim_central_bank",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.interim_central_bank"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.interim_central_bank",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.interim_central_bank","CHP"); !}
 
 = Request an interim central-bank interest and credit-volume review
@@ -395,8 +395,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.interim_centr
 @emergency_finance
 title: Emergency external financing and short-term trade credit
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_finance"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_finance",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.emergency_finance"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.emergency_finance",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.emergency_finance","CHP"); !}
 
 = Emergency external financing and short-term trade credit
@@ -406,8 +406,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.emergency_fin
 @emergency_import_limits
 title: Emergency limits on consumer imports
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_import_limits"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.emergency_import_limits",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.emergency_import_limits"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.emergency_import_limits",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.emergency_import_limits","CHP"); !}
 
 = Emergency limits on consumer imports
@@ -417,8 +417,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.emergency_imp
 @exchange_payment_package
 title: One-off exchange-rate adjustment and external payments package
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exchange_payment_package"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.exchange_payment_package",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.exchange_payment_package"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.exchange_payment_package",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.exchange_payment_package","CHP"); !}
 
 = One-off exchange-rate adjustment and external payments package
@@ -428,8 +428,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.exchange_paym
 @imf_stabilization
 title: IMF stand-by and fiscal stabilization package
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.imf_stabilization"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.imf_stabilization",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.imf_stabilization"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.imf_stabilization",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.imf_stabilization","CHP"); !}
 
 = IMF stand-by and fiscal stabilization package

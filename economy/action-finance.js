@@ -227,9 +227,19 @@
     const factor=12/(PRICE_1972*1000*settings.nominalScale);
     return {previousForce,entrants,netJobs,force:previousForce+entrants,governmentAction:governmentMillion*factor,investmentAction:investmentMillion*factor,efficiency:Math.min(.2,efficiency)};
   }
+  // AD_R9_CONNECTED_V2: existing authorizations are the source of policy cohorts.
+  function r9Actions(Q) {
+    return ensure(Q).commitments.filter(e=>Number.isInteger(e.action)).map(e=>{
+      const spec=byNumber.get(e.action)?.timing?.structural||{};
+      return {id:e.id,row:e.action,at:e.start+1,lag:Math.max(0,(spec.lagMonths||0)-Math.max(0,e.start-e.authorisedMonth)),ramp:Math.max(1,spec.rampMonths||1),input:{...e.input},cost:e.cost,channel:e.channel,schedule:e.schedule};
+    });
+  }
+  function r9Has(Q,row){return ensure(Q).commitments.some(e=>e.action===row);}
+
   function resolve(Q, action) {
     const input = Q.action_financial_inputs?.[action.number] || {};
     const cost = {...action.cost};
+    if([24,26].includes(action.number)&&cost.annual===null&&!own(input,"annual"))cost.annual=0;
     // Priority credit is a reallocation of credit, not a Treasury expense unless a subsidy is explicitly assumed.
     if(action.number===144 && cost.annual===null)cost.annual=0;
     if(action.number===168 && cost.annual===null && !own(input,'annual') && input.treasuryCoversSubsidy!==true)cost.annual=0;
@@ -249,7 +259,7 @@
     if ([60,61,70].includes(action.number) && !own(input,'annualRevenueChange')) needed.push('actual annual tax-receipt change (million 1972 TL)');
     if([61,65,70].includes(action.number) && Q.action_finance?.commitments.some(e=>[61,65,70].includes(e.action)&&e.action!==action.number) && !input.netOfExistingTaxChanges) needed.push('tax-base overlap reconciliation with the existing upper-income policy');
     if (action.number === 62 && !Q.macro_model?.history?.length) needed.push('current customs and domestic tax bases');
-    if (action.number === 28 && !own(input,'importTaxRateChange')) needed.push('selective tariff equivalent');
+    // Conditional selective tariff equivalent: no unmeasured tariff imposed.
     if ([24,168].includes(action.number) && own(input,'outstandingCreditMillion1972Tl') && typeof input.treasuryCoversSubsidy === 'boolean') {
       // Loan principal is a financial asset, never ordinary expenditure.
       cost.annual = input.treasuryCoversSubsidy
@@ -274,10 +284,12 @@
     }
     const fiscal = action.timing.fiscal || {lagMonths:0,rampMonths:1,durationMonths:null};
     const schedule = {...fiscal};
+    if([32,41].includes(action.number))Object.assign(schedule,{lagMonths:1,rampMonths:1,durationMonths:12});
+    if([30,42].includes(action.number))Object.assign(schedule,{lagMonths:1,rampMonths:3,durationMonths:null});
     if(action.number===18)schedule.durationMonths=supplementary.parameter('guarantee_contract_years')*12;
     // No invented multi-month project period when the source has none. An
     // unscheduled initial payment is due once, at the next unsettled month.
-    schedule.projectMonths = input.projectMonths ?? action.cost.research?.projectMonths ?? fiscal.durationMonths ?? 1;
+    schedule.projectMonths = input.projectMonths ?? action.cost.research?.projectMonths ?? ([32,41].includes(action.number)?12:fiscal.durationMonths) ?? 1;
     if (!Number.isInteger(schedule.projectMonths) || schedule.projectMonths < 1) throw new Error('Project months must be a positive integer.');
     return {cost,channel,needed,schedule,input,tax};
   }
@@ -358,6 +370,7 @@
     for(const e of entries){
       const age=month-e.authorisedMonth-(byNumber.get(e.action)?.timing.structural?.lagMonths||0); if(age<0||month<e.start)continue;
       const f=ramp(age,byNumber.get(e.action)?.timing.structural?.rampMonths||1);
+      if([16,31,65,66,67,68,69,72,73].includes(e.action))continue;
       if([65,66].includes(e.action))direct+=.005*f;
       if(e.action===68)direct-=.005*f;
       if(e.action===67)indirect+=.005*f;
@@ -367,7 +380,7 @@
       if(e.action===71)imports+=.1*supplementary.parameter('luxury_import_share_ref')*f;
       if(e.action===72)imports+=.02*f;
       if(e.action===73)imports-=.02*f;
-      if(e.action===28)imports+=e.input.importTaxRateChange*f;
+      if(e.action===28)imports+=(e.input.importTaxRateChange??0)*f;
       if(e.action===62){
         const importBase=previous.exchangeRate*previous.importsUsd/1000;
         // Same monthly nominal tax base used by calculatePublicFinance.
@@ -394,8 +407,13 @@
     const tax=taxInputs(Q,month,previous), price=finite('previous price index',previous.cpi)/PRICE_1972/1000;
     let expenditure=0,revenue=tax.revenueMillion1972Tl,financial=0,ohalContinuing=0,ohalInitial=false;
     const rows=[];
+    let rebateRoom=Math.max(0,.05*(previous.exportsUsd??0)*(previous.exchangeRate??0)/1000/price);
     for(const e of ledger.commitments){
       const p=payments(e,month);
+      if([30,32,41].includes(e.action)){
+        p.initial=Math.min(p.initial,rebateRoom);rebateRoom-=p.initial;
+        p.annual=Math.min(p.annual,rebateRoom);rebateRoom-=p.annual;
+      }
       // One ongoing emergency appropriation, even if the player renews OHAL.
       if(e.cost.research?.monthlyContinuation){
         if(p.initial)ohalInitial=true;
@@ -448,6 +466,6 @@
       return run.call(this,actions);
     };
   }
-  const api={postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
+  const api={r9Actions,r9Has,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

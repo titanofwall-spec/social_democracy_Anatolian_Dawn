@@ -23,12 +23,12 @@
     government: 19.95799698131127, exports: 9.576725051229309, imports: 12.42163045029764,
     cpi: 1, moneySupply: 64.721, nominalCredit: 38.6, centralBankRate: 9, lendingRate: 11.5,
     expectedInflation: 24.437137500597984, inflation: 23.39645435051796,
-    realGdpGrowth: 9.544701652325372, realGdpGrowth12: 11.792673300141976,
-    consumptionGrowth: 11.200000000000077, unemployment: 6.8, capacityGrowth: 6.545480162538541,
+    realGdpGrowth: 8.582620648674343, realGdpGrowth12: 10.0410859893028,
+    consumptionGrowth: -0.42506298325966085, unemployment: 6.8, capacityGrowth: 6.545480162538541,
     exchangeRate: 14, reserves: 748, exportPrice: 0.09829186361883406, importPrice: 0.09829186361883406,
     exportsUsd: 78.44284605420857, exportCash: 67.89172322316355,
     desiredImportsUsd: 101.74543384535099,
-    importCover: 5.816849208430511, remittances: 39.25,
+    importCover: 5.816849208430511, remittances: 46.771,
     exportCapacityShare: 0.06776900024430885, nominalAgriculturalPrice: 1.03,
     debt: { L: 2280.2253174, S: 804.515, F: 67.448, A: 0 }
   });
@@ -43,27 +43,27 @@
   const fiscalSources = freeze({directTax1971:12.09, indirectTax1971:19.33,
     importTax1971:6.942, customs1971:1.989, resources1971:40.816,
     financingBonds1971:1.185, expenditure1971:47.345});
-  const fiscalNominalGdp = 1.50098220161 * initial.cpi * initial.realGdp;
+  const fiscalNominalGdp = 1.4980977345660083 * initial.cpi * initial.realGdp;
   const fiscalDefaults = freeze({
     nominalGdp0:fiscalNominalGdp,
-    directTaxRate:fiscalSources.directTax1971/fiscalNominalGdp,
-    indirectTaxRate:(fiscalSources.indirectTax1971-fiscalSources.importTax1971)/fiscalNominalGdp,
-    importTaxRate:fiscalSources.importTax1971/(12*initial.exchangeRate*initial.desiredImportsUsd/1000),
+    directTaxRate:0.07014384724573418,
+    indirectTaxRate:0.06809681770261798,
+    importTaxRate:0.3996125085461129,
     taxCollection:1, taxProgressivity:0,
     otherRevenueRate:(fiscalSources.resources1971-fiscalSources.financingBonds1971-fiscalSources.directTax1971-fiscalSources.indirectTax1971)/fiscalNominalGdp,
     customsShare:fiscalSources.customs1971/fiscalSources.importTax1971,
     directTaxLag:3, indirectTaxLag:1, directTaxElasticity:0.7277832,
     indirectTaxElasticity:0.502738147434147, monetizedShare:0.75,
-    initialExpenditure:fiscalSources.expenditure1971/12,
-    initialRevenue:(fiscalSources.resources1971-fiscalSources.financingBonds1971)/12
+    initialExpenditure:4.385482051346231,
+    initialRevenue:3.774914867978494
   });
   const defaults = freeze({
     initialFx: 0, referenceUnemployment: 8, marginalPropensityToConsume: 0.74,
     initialInvestmentEfficiency: 1, initialCreditAdequacy: 0,
     initialAgriculturalProduction: 1, initialIndustrialProduction: 1,
     lendingAdjustment: 0.5, lendingSpread: 2.5, investmentRate: 19.1,
-    nominalScale: 1.50098220161, moneyReference: 19.17536, fxLiquidity: 0.5,
-    creditCapacityCoefficient: 0.09614, expectationSpeed: 0.27632,
+    nominalScale: 1.4980977345660083, moneyReference: 19.17536, fxLiquidity: 0.5,
+    creditCapacityCoefficient: 0.11825914001795498, expectationSpeed: 0.27632,
     consumptionSpeed: 0.3838, consumptionInflation: 0.04302, moneyExpectation: 0.07238,
     governmentGrowth: 5, worldGrowth: 4.5, foreignPriceGrowth: 3,
     exportPriceGrowth: 3, importPriceGrowth: 3, oilPriceGrowth: 3,
@@ -85,7 +85,7 @@
     reserveFloor: 257.1839059936105,
     importCoverTarget: 3, importForecastLimit: 0.06, importPassThrough: 1.16138,
     importPriceWeight: 0.08616609131586751, oilPrice0: 2.9, oilBill1971: 121.6,
-    annualImports1971: 1170.9, epsilon: 1e-9, prehistoryMonths: 30,
+    annualImports1971: 1170.9, epsilon: 1e-9, prehistoryMonths: 84,
     prehistoryInvestmentShare: 21, prehistoryCreditGrowth: 14.21469996449285,
     prehistoryImportGrowth: 27, prehistoryMoneyGrowth: 28.391755440496745,
     population0: 36.91415256489034, populationGrowth: 2.4,
@@ -179,6 +179,7 @@
         importTaxRate:p.fiscal.importTaxRate, taxCollection:p.fiscal.taxCollection,
         taxProgressivity:p.fiscal.taxProgressivity,
         nominalGdp: p.nominalScale * cpi * realGdp });
+      if(offset===0)Object.assign(history.at(-1),{directTax:1.1797660786020023,indirectTax:1.1949125037776902,importTax:0.6082257456796363,moneyDemandLog:-0.02044850904954,officialInflation:23.396454350517935,effectiveInflation:23.396454350517935,potentialInflation:23.396454350517935 });
     }
     return history;
   }
