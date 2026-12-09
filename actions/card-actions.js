@@ -102,43 +102,66 @@ const governmentPolicies=[
   {
     "id": "agricultural_policy.raise_floor",
     "label": "Raise agricultural support prices",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": 2,
+      "DP_relation": 2
+    },
+    "support": {
+      "rural": 3
+    },
     "sets": {}
   },
   {
     "id": "agricultural_policy.lower_floor",
     "label": "Lower agricultural support prices",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": -3,
+      "DP_relation": -3
+    },
+    "support": {
+      "rural": -4
+    },
     "sets": {}
   },
   {
     "id": "agricultural_policy.input_subsidies",
     "label": "Subsidize fertilizer, seed and diesel",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": 2,
+      "DP_relation": 2
+    },
+    "support": {
+      "rural": 3
+    },
     "sets": {}
   },
   {
     "id": "agricultural_policy.irrigation",
     "label": "Expand agricultural irrigation investment",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "rural": 3
+    },
     "sets": {}
   },
   {
     "id": "agricultural_policy.mechanization",
     "label": "Support agricultural mechanization",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "rural": 2,
+      "capitalists": 1
+    },
     "sets": {}
   },
   {
     "id": "agricultural_policy.extension",
     "label": "Expand agricultural education and extension services",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "rural": 2,
+      "state_employees": 1
+    },
     "sets": {}
   },
   {
@@ -368,64 +391,120 @@ const governmentPolicies=[
   {
     "id": "education_science.free_university",
     "label": "Make higher education free",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "TIP_relation": 5,
+      "disk_relation": 3
+    },
+    "support": {
+      "workers": 3,
+      "petty_bourgeoisie": 3,
+      "state_employees": 2,
+      "rural": 2
+    },
     "sets": {}
   },
   {
     "id": "fiscal_policy.index_brackets",
     "label": "Adjust tax brackets for inflation",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "workers": 2,
+      "state_employees": 2,
+      "petty_bourgeoisie": 2
+    },
     "sets": {}
   },
   {
     "id": "fiscal_policy.top_bracket",
     "label": "Introduce a new upper income-tax bracket",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "disk_relation": 3,
+      "TIP_relation": 5,
+      "AP_relation": -5,
+      "DP_relation": -5
+    },
+    "support": {
+      "workers": 2,
+      "capitalists": -4
+    },
     "sets": {}
   },
   {
     "id": "fiscal_policy.domestic_tax_shift",
     "label": "Shift from customs duties to domestic taxes",
-    "effects": null,
-    "support": {},
+    "effects": {},
+    "support": {
+      "workers": -1,
+      "rural": -1,
+      "capitalists": 1
+    },
     "sets": {}
   },
   {
     "id": "fiscal_policy.raise_direct",
     "label": "Increase direct taxes",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": -2,
+      "DP_relation": -2
+    },
+    "support": {
+      "state_employees": -1,
+      "petty_bourgeoisie": -1,
+      "capitalists": -2
+    },
     "sets": {}
   },
   {
     "id": "fiscal_policy.lower_direct",
     "label": "Reduce direct taxes",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": 2,
+      "DP_relation": 2
+    },
+    "support": {
+      "state_employees": 1,
+      "petty_bourgeoisie": 1,
+      "capitalists": 2
+    },
     "sets": {}
   },
   {
     "id": "industrial_policy.modernize_kit",
     "label": "Modernize state-owned enterprises",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "disk_relation": 3
+    },
+    "support": {
+      "workers": 2,
+      "state_employees": 2
+    },
     "sets": {}
   },
   {
     "id": "industrial_policy.industrial_zones",
     "label": "Establish organized industrial zones",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": 3,
+      "DP_relation": 3
+    },
+    "support": {
+      "capitalists": 3,
+      "petty_bourgeoisie": 1,
+      "workers": 1
+    },
     "sets": {}
   },
   {
     "id": "industrial_policy.small_industry_sites",
     "label": "Establish small industrial estates",
-    "effects": null,
-    "support": {},
+    "effects": {
+      "AP_relation": 2,
+      "MSP_relation": 3
+    },
+    "support": {
+      "petty_bourgeoisie": 4,
+      "capitalists": 1
+    },
     "sets": {}
   },
   {
@@ -721,7 +800,7 @@ const governmentPolicies=[
   }
 ];
 // AD_POLICY_REPEATABILITY_V1: independent of authored policy effects and financial inputs.
-const oneTimeGovernmentPolicies=new Set(["labor_affairs.bag_kur","labor_affairs.employment_service","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
+const oneTimeGovernmentPolicies=new Set(["fiscal_policy.index_brackets","fiscal_policy.top_bracket","labor_affairs.bag_kur","labor_affairs.employment_service","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
 function governmentPolicyEnacted(Q,id){return !!Q&&(!!Q.government_policy_enacted?.[id]||!!Q.action_finance?.commitments?.some(e=>e.scene===id));}
 function labourPrerequisite(Q,id){
  if(id==='labor_affairs.civil_service_unions'&&!Q?.civil_service_constitution_amended)return 'We must first enact Constitutional Reform through the Justice Ministry.';
@@ -738,9 +817,17 @@ function applyGovernmentPolicy(Q,id,party='CHP'){
  if(oneTimeGovernmentPolicies.has(id)&&Q.government_policy_enacted?.[id])return false;
  if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdown(Q))return false;
  if(id==='womens_rights.employment_campaign')Q.womens_employment_campaigns=root.AnatolianRules.number(Q.womens_employment_campaigns)+1;
- for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount;
+ const m15Ids=new Set(["agricultural_policy.raise_floor", "agricultural_policy.lower_floor", "agricultural_policy.input_subsidies", "agricultural_policy.irrigation", "agricultural_policy.mechanization", "agricultural_policy.extension", "industrial_policy.modernize_kit", "industrial_policy.industrial_zones", "industrial_policy.small_industry_sites", "fiscal_policy.index_brackets", "fiscal_policy.top_bracket", "fiscal_policy.domestic_tax_shift", "fiscal_policy.raise_direct", "fiscal_policy.lower_direct", "education_science.free_university"]);let factor=1;
+ if(m15Ids.has(id)){
+   const entries=(Q.action_finance?.commitments||[]).filter(e=>e.scene===id),entry=entries.at(-1);
+   if(entry?.ministry15Politics)return false;
+   const diminishing=1/Math.max(1,entries.length),long=[13,14,15,95,96,97].includes(entry?.action),immediate=long?.5:1;
+   factor=diminishing*immediate;
+   if(entry)entry.ministry15Politics={paid:immediate,effects:Object.fromEntries(Object.entries(p.effects).map(([k,v])=>[k,v*diminishing])),support:Object.fromEntries(Object.entries(p.support).map(([k,v])=>[k,v*diminishing]))};
+ }
+ for(const [key,amount]of Object.entries(p.effects))Q[key]=root.AnatolianRules.number(Q[key])+amount*factor;
  for(const [key,value]of Object.entries(p.sets))Q[key]=value;
- for(const [c,amount]of Object.entries(p.support))Q[c+'_chp']=root.AnatolianRules.number(Q[c+'_chp'])+amount;
+ for(const [c,amount]of Object.entries(p.support))Q[c+'_chp']=root.AnatolianRules.number(Q[c+'_chp'])+amount*factor;
  root.AnatolianRules.refreshEconomy(Q);
  if(oneTimeGovernmentPolicies.has(id))(Q.government_policy_enacted||={})[id]=true;
  return true;

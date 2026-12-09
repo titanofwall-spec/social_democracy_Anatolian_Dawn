@@ -61,8 +61,8 @@ We promote artisans and small shareholder workshops and factories in the Köyken
 @modernize_kit
 title: Modernize state-owned enterprises
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.modernize_kit"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.modernize_kit",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"industrial_policy.modernize_kit"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.modernize_kit",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.modernize_kit","CHP"); !}
 
 = Modernize state-owned enterprises
@@ -72,8 +72,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.modernize_k
 @industrial_zones
 title: Establish organized industrial zones
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.industrial_zones"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.industrial_zones",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"industrial_policy.industrial_zones"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.industrial_zones",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.industrial_zones","CHP"); !}
 
 = Establish organized industrial zones
@@ -83,8 +83,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.industrial_
 @small_industry_sites
 title: Establish small industrial estates
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.small_industry_sites"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("industrial_policy.small_industry_sites",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"industrial_policy.small_industry_sites"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"industrial_policy.small_industry_sites",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"industrial_policy.small_industry_sites","CHP"); !}
 
 = Establish small industrial estates

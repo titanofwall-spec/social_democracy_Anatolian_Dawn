@@ -207,7 +207,7 @@
         inputs: passives.apply({
           ...sectors(Q),
           // AD_R9_CONNECTED_V2
-          r9Actions:actionFinance.r9Actions(Q),r9Payments:money.rows,
+          r9Actions:actionFinance.r9Actions(Q),r9Payments:money.rows,r9MinistryDirectTaxDelta:money.ministry15DirectTaxDelta,
           r9TaxBase:{direct:money.tax.directTaxRate,indirect:money.tax.indirectTaxRate,import:money.tax.importTaxRate},
           r9ExistingStructuralEfficiency:postLabour.efficiency,
           r9ImfAgreement:Q.r9_imf_agreement,r9ImfReviewPassed:Q.r9_imf_reviews?.[month+1]===true,
@@ -245,6 +245,8 @@
       });
       row.ministryPassiveEffects = passive;
       row.actionPayments = money.rows;
+      row.ministry15FinancialPending=money.ministry15Pending||[];
+      actionFinance.ministry15PoliticalProgress(Q,row);
       row.postLabourWorkforce = postLabour;
       row.labourEconomicEffects = labour;
       model.history.push(row);

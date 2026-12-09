@@ -141,8 +141,8 @@ Farmers are hurt by this policy, as cheap imported grain leads to ruin for some 
 @index_brackets
 title: Adjust tax brackets for inflation
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.index_brackets"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.index_brackets",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"fiscal_policy.index_brackets"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.index_brackets",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.index_brackets","CHP"); !}
 
 = Adjust tax brackets for inflation
@@ -152,8 +152,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.index_brackets"
 @top_bracket
 title: Introduce a new upper income-tax bracket
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.top_bracket"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.top_bracket",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"fiscal_policy.top_bracket"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.top_bracket",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.top_bracket","CHP"); !}
 
 = Introduce a new upper income-tax bracket
@@ -163,8 +163,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.top_bracket",th
 @domestic_tax_shift
 title: Shift from customs duties to domestic taxes
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.domestic_tax_shift"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.domestic_tax_shift",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"fiscal_policy.domestic_tax_shift"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.domestic_tax_shift",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.domestic_tax_shift","CHP"); !}
 
 = Shift from customs duties to domestic taxes
@@ -174,8 +174,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.domestic_tax_sh
 @raise_direct
 title: Increase direct taxes
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.raise_direct"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.raise_direct",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"fiscal_policy.raise_direct"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_direct",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.raise_direct","CHP"); !}
 
 = Increase direct taxes
@@ -185,8 +185,8 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_direct",t
 @lower_direct
 title: Reduce direct taxes
 new-page: true
-choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.lower_direct"); !}
-unavailable-subtitle: This policy is not available yet.
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("fiscal_policy.lower_direct",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"fiscal_policy.lower_direct"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.lower_direct",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"fiscal_policy.lower_direct","CHP"); !}
 
 = Reduce direct taxes

@@ -12704,8 +12704,7 @@
               {
                 "type": "insert",
                 "insert": 1
-              },
-              ""
+              }
             ]
           }
         ],
@@ -34522,9 +34521,22 @@
       "title": "Modernize state-owned enterprises",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.modernize_kit\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.modernize_kit\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"industrial_policy.modernize_kit\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"industrial_policy.modernize_kit\",this._financialActionToken);"
@@ -36098,9 +36110,22 @@
       "title": "Establish organized industrial zones",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.industrial_zones\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.industrial_zones\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"industrial_policy.industrial_zones\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"industrial_policy.industrial_zones\",this._financialActionToken);"
@@ -40204,9 +40229,22 @@
       "title": "Establish small industrial estates",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.small_industry_sites\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"industrial_policy.small_industry_sites\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"industrial_policy.small_industry_sites\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"industrial_policy.small_industry_sites\",this._financialActionToken);"
@@ -43420,7 +43458,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.raise_floor\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.raise_floor\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.raise_floor\",this._financialActionToken);"
@@ -43613,8 +43664,7 @@
               {
                 "type": "insert",
                 "insert": 0
-              },
-              ""
+              }
             ]
           }
         ],
@@ -44994,7 +45044,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.lower_floor\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.lower_floor\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.lower_floor\",this._financialActionToken);"
@@ -47070,7 +47133,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.input_subsidies\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.input_subsidies\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.input_subsidies\",this._financialActionToken);"
@@ -48026,7 +48102,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.irrigation\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.irrigation\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.irrigation\",this._financialActionToken);"
@@ -49175,7 +49264,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.mechanization\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.mechanization\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.mechanization\",this._financialActionToken);"
@@ -49269,9 +49371,22 @@
       "title": "Adjust tax brackets for inflation",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.index_brackets\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.index_brackets\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"fiscal_policy.index_brackets\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"fiscal_policy.index_brackets\",this._financialActionToken);"
@@ -50043,7 +50158,20 @@
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"agricultural_policy.extension\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"agricultural_policy.extension\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"agricultural_policy.extension\",this._financialActionToken);"
@@ -50114,10 +50242,9 @@
               },
               {
                 "type": "conditional",
-                "content": "Our party has adopted the Köykent programme, including land redistribution. ",
+                "content": "Our party has adopted the Köykent programme, including land redistribution.",
                 "predicate": 3
-              },
-              ""
+              }
             ]
           }
         ],
@@ -50290,9 +50417,22 @@
       "title": "Introduce a new upper income-tax bracket",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.top_bracket\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.top_bracket\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"fiscal_policy.top_bracket\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"fiscal_policy.top_bracket\",this._financialActionToken);"
@@ -51172,9 +51312,22 @@
       "title": "Shift from customs duties to domestic taxes",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.domestic_tax_shift\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.domestic_tax_shift\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"fiscal_policy.domestic_tax_shift\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"fiscal_policy.domestic_tax_shift\",this._financialActionToken);"
@@ -51638,9 +51791,22 @@
       "title": "Increase direct taxes",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.raise_direct\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.raise_direct\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"fiscal_policy.raise_direct\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"fiscal_policy.raise_direct\",this._financialActionToken);"
@@ -52086,9 +52252,22 @@
       "title": "Reduce direct taxes",
       "newPage": true,
       "chooseIf": {
-        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.lower_direct\");"
+        "$code": "return AnatolianCardActions.governmentPolicyReady(\"fiscal_policy.lower_direct\",Q);"
       },
-      "unavailableSubtitle": "This policy is not available yet.",
+      "unavailableSubtitle": {
+        "content": {
+          "type": "insert",
+          "insert": 0
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCardActions.governmentPolicyUnavailableText(Q,\"fiscal_policy.lower_direct\");"
+            }
+          }
+        ]
+      },
       "onArrival": [
         {
           "$code": "AnatolianActionFinance.authorize(Q,\"fiscal_policy.lower_direct\",this._financialActionToken);"
