@@ -23,13 +23,7 @@ const governmentPolicies=[
     "flag": "electronicc",
     "label": "Electronics industry investment",
     "effects": {
-      "growth_modifier": 1.5,
-      "inflation_modifier": -1,
-      "forex_pressure": -3,
-      "forex_pressure_drift": -0.8,
-      "unemployment_modifier": -0.5,
       "electronicc": 1,
-      "industry_modifier": 5
     },
     "support": {},
     "sets": {}
@@ -39,12 +33,7 @@ const governmentPolicies=[
     "flag": "demiryoluu",
     "label": "Railway investment",
     "effects": {
-      "growth_modifier": 1,
-      "inflation_modifier": -2,
       "demiryoluu": 1,
-      "industry_modifier": 5,
-      "forex_pressure": -2,
-      "forex_pressure_drift": -0.4
     },
     "support": {},
     "sets": {}
@@ -68,8 +57,6 @@ const governmentPolicies=[
     "flag": "curriculumm",
     "label": "Curriculum reform",
     "effects": {
-      "unemployment_modifier": -0.3,
-      "growth_modifier": 0.3,
       "democracystatus": 3,
       "curriculumm": 1
     },
@@ -88,7 +75,6 @@ const governmentPolicies=[
     "label": "Adult education centres",
     "effects": {
       "halkegitimm": 1,
-      "growth_modifier": 0.2
     },
     "support": {
       "rural": 1,

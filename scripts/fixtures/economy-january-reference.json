@@ -1,0 +1,53 @@
+{
+  "source": "SONNN_Son.md / supplied opening and January variable table; ENF08, named reference cabinet and source epsY",
+  "inputs": {
+    "savingsRate": 19.50672026422158,
+    "investmentEfficiencyBonus": 0.006693674,
+    "consumptionImportAdjustment": -0.02,
+    "investmentImportAdjustment": 0.023333333333333334,
+    "passiveFiscalContribution": -0.8181845306523411,
+    "passiveGovernmentBonus": 0.03561012931339631,
+    "moneyPolicy": -3.74999999999995,
+    "creditPolicy": 0.2931870040998498,
+    "exportCapacityPassive": 0.000004,
+    "longLoanBonus": 2.5168769359293712,
+    "publicEmployment": 0.00008333333333333333,
+    "fiscalContribution": -0.8181845306523411,
+    "governmentTargetBonus": 0.03561012931339631,
+    "finalPriorityDelta": -0.004333333333333333,
+    "tcmbPolicyLocked": true,
+    "outputShock": -0.05470909381595087
+  },
+  "expected": {
+    "realGdp": 142.02795661672292,
+    "potentialGdp": 142.10568008371686,
+    "nominalGdp": 218.06669474531142,
+    "fiscalExpenditure": 4.325538826297385,
+    "fiscalRevenue": 3.8043288641328408,
+    "fiscalBalance": -0.5212099621645443,
+    "reserves": 771.1342803265827,
+    "remittances": 40.415366257717515,
+    "moneySupply": 65.57196043687833,
+    "nominalCredit": 39.504085876809384,
+    "desiredConsumption": 100.63249903824384,
+    "desiredInvestment": 28.387376901757364,
+    "capacityGrowth": 6.931575777061829,
+    "cpi": 1.011370544726314,
+    "exports": 9.41221654287762,
+    "imports": 13.642982021679085,
+    "consumption": 98.6346852456177,
+    "fixedInvestment": 27.949485594774423,
+    "importsUsd": 112.52591360799497,
+    "government": 19.645987457113677,
+    "unemployment": 6.7967916482412605,
+    "exchangeRate": 14,
+    "directTax": 1.237469272317252,
+    "indirectTax": 1.201355824615166,
+    "importTax": 0.5692224727287459
+  },
+  "household": {
+    "income": 14.259162264996334,
+    "retained": 2.59641611072172,
+    "budget": 12.705959305793156
+  }
+}

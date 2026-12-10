@@ -56,12 +56,12 @@ Students have been excluded from decisions concerning their own education, while
 @teacher
 choose-if: {! return Q.teacherr == 0 && (Q.MSP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.AP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))) && (Q.DP_in_government == 0 || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"education_science.teacher"))); !}
 unavailable-subtitle:  [? if teacherr == 1 : We have already increased political freedoms for our teachers! ?] [? if MSP_in_government == 1 or AP_in_government == 1 or DP_in_government == 1 : Our right-wing coalition partners prevent us from passing this reform! ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.teacher",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 3; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; teacherr += 1; growth_modifier += 0.2;  {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.teacher",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 3; AP_relation -= 5; MSP_relation -= 5; DP_relation -= 5; teacherr += 1;   {! AnatolianRules.refreshEconomy(Q); !}
 
 Teachers have been subjected to political pressure, arbitrary punishment and the threat of exile. We shall allow that no more by protecting their freedom of expression and reviewing politically motivated penalties.
 
 @koykent
-on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.koykent",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 2;  growth_modifier += 1.5; agriculture_modifier += 3; industry_modifier += 2; unemployment_modifier -= 1; rural_chp += 4; AP_relation -= 5; DP_relation -= 5; CGP_relation -= 5; MSP_relation -= 5; koykent_progress += 1; koykentegitimm += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.koykent",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} democracystatus += 2;      rural_chp += 4; AP_relation -= 5; DP_relation -= 5; CGP_relation -= 5; MSP_relation -= 5; koykent_progress += 1; koykentegitimm += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: curriculumm > 0 and koykent_progress >= 2 and koykentegitimm == 0
 unavailable-subtitle:  [? if curriculumm == 0 : We haven't reformed our curriculum yet! ?] [? if koykent_progress < 2 : We have to move on with Köykent formation first! ?] [? if koykentegitimm == 1 : We have already improved educational opportunities in the Köykents. ?]
 
@@ -81,7 +81,7 @@ go-to: ed_menu
 
 @scholarship
 choose-if: true
-on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.scholarship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  workers_chp += 4; state_employees_chp += 1; petty_bourgeoisie_chp += 1; alevis_chp += 1; kurds_chp += 1; rural_chp += 1; growth_modifier +=  0.2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"education_science.scholarship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}  workers_chp += 4; state_employees_chp += 1; petty_bourgeoisie_chp += 1; alevis_chp += 1; kurds_chp += 1; rural_chp += 1;  {! AnatolianRules.refreshEconomy(Q); !}
 
 Family income and place of birth have too often determined which children may continue their education. We shall allow that no more by expanding scholarships, free boarding places and student dormitories.
 

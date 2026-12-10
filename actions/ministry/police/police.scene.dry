@@ -47,7 +47,7 @@ on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !}
 go-to: investigate_corruption_success if police_loyalty >= 0.5; investigate_corruption_failure if police_loyalty < 0.5
 
 @investigate_corruption_success
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} investigate_corruption += 1; workers_chp += 5*(1-dissent); inflation_modifier -= 0.1 if inflation > 3; inflation_modifier -= 0.2 if inflation >= 8; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} investigate_corruption += 1; workers_chp += 5*(1-dissent);   {! AnatolianRules.refreshEconomy(Q); !}
 
 Corruption in big business is rampant, of course. We have uncovered a number of scandals, and publicizing them brings new attention to the work of Interior Minister [+ interior_minister +], building up his popular appeal and that of the CHP.
 

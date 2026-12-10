@@ -79,7 +79,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.improve_east",
 Even though we are on the other side of the Iron Curtain, the Soviet Union is our largest neighbor. We improve our relations with the Soviets.
 
 @friendship
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.friendship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} friendshipp += 1; soviet_relation += 10; us_relation -= 10; west_relation -= 5; growth_modifier += 0.5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.friendship",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} friendshipp += 1; soviet_relation += 10; us_relation -= 10; west_relation -= 5;  {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 0 and soviet_relation >= 35
 unavailable-subtitle: [? if friendshipp > 0 : We have already signed a treaty of friendship! ?] [? if soviet_relation < 40 : Our relationship with the USSR is not decent enough! ?]
 
@@ -94,14 +94,14 @@ unavailable-subtitle: [? if friendshipp < 1 : We need to normalize our relations
 We borrow a long-term loan from the Soviet Union.
 
 @treaty
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.treaty",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} growth_modifier += 0.7; unemployment_modifier -= 0.5; inflation_modifier += 1.5; us_relation -= 5; treatyy += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.treaty",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}    us_relation -= 5; treatyy += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 2 and soviet_relation >= 60 and treatyy == 0
 unavailable-subtitle: [? if treatyy == 1 : We have already signed a treaty of economic cooperation! ?] [? if friendshipp < 2 : We need to normalize our relations and increase economic cooperation by taking loans first! ?] [? if soviet_relation < 60 : Our relationship with the USSR is not decent enough! ?]
 
 A Turkish-Soviet economic cooperation treaty seals our efforts of reconciliation. Our economy will greatly benefit from this maneuver.
 
 @export
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.export",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} agricultural_consumption += 4; inflation_modifier += 0.5; rural_chp += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.export",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   rural_chp += 1; {! AnatolianRules.refreshEconomy(Q); !}
 choose-if: friendshipp == 2
 unavailable-subtitle: [? if friendshipp < 2 : We need to normalize our relations and increase economic cooperation by taking loans first! ?]
 
@@ -109,7 +109,7 @@ We establish the corridors for our farmers and landowners to sell agricultural p
 
 @romanianoil
 choose-if: friendshipp >= 1
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.romanianoil",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} forex_pressure -= 4; inflation_modifier -= 2; oil += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.romanianoil",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   oil += 1; {! AnatolianRules.refreshEconomy(Q); !}
 unavailable-subtitle: [? if friendshipp < 1 : We need to normalize our relations through a friendship treaty first! ?]
 max-visits: 1
 
@@ -137,7 +137,7 @@ subtitle: As a first step we can acquire loans for purchasing oil.
 choose-if: middle_east_relation >= 55
 view-if: panarabb == 0
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} panarabb += 1;  inflation_modifier -= 1; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} panarabb += 1;    oil += 1;  {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
@@ -146,7 +146,7 @@ subtitle: We can help the Pan-Arabists bypass Western sanctions by acting as a t
 choose-if: middle_east_relation >= 55
 view-if: panarabb == 1
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Pan-Arabist nations first! ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} inflation_modifier -= 0.5; growth_modifier += 0.4; us_relation -= 5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.panarab2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   us_relation -= 5; {! AnatolianRules.refreshEconomy(Q); !}
 
 Acting as trade mediators boosts our growth and decreases inflation. However, our assisting of the sanction bypassing does not go unnoticed by the US.
 
@@ -155,7 +155,7 @@ subtitle: As a first step we can acquire loans for purchasing oil.
 choose-if: middle_east_relation >= 55
 view-if: monarchyy == 0
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} monarchyy += 1;  inflation_modifier -= 0.5; growth_modifier -= 0.4; oil += 1; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy1",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} monarchyy += 1;    oil += 1;  {! AnatolianRules.refreshEconomy(Q); !}
 
 Oil loans allow us to build resistance for any future turbulence in global petrol prices. The payments however will have a negative impact on our economic growth.
 
@@ -164,7 +164,7 @@ subtitle: We can send workers to bring in foreign currency.
 choose-if: middle_east_relation >= 55
 view-if: monarchyy == 1
 unavailable-subtitle: [? if middle_east_relation < 55 : We have to improve our relations with the Conservative Monarchies first! ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} unemployment_modifier -= 0.4; inflation_modifier -= 0.5; forex_pressure -= 2; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"foreign_policy.monarchy2",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}    {! AnatolianRules.refreshEconomy(Q); !}
 
 Through a series of agreements on temporary working permits, many of our unemployed citizens go to work in the Gulf Monarchies.
 

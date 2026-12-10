@@ -1730,9 +1730,7 @@
   },
   {
     "id": "policy-labor_affairs-lockout_conditions",
-    "scenes": [
-      "labor_affairs.lockout_conditions"
-    ],
+    "scenes": [],
     "label": "Tighten the conditions for lockouts",
     "row": 112,
     "source": "Lokavt şartlarını ağırlaştırmak",
@@ -1742,7 +1740,8 @@
       "MSP": "yellow",
       "CGP": "yellow"
     },
-    "ministry": "labor"
+    "ministry": "labor",
+    "retired": true
   },
   {
     "id": "list-86",
@@ -1954,9 +1953,7 @@
   },
   {
     "id": "policy-labor_affairs-hiring_subsidy",
-    "scenes": [
-      "labor_affairs.hiring_subsidy"
-    ],
+    "scenes": [],
     "label": "Subsidize new employment",
     "row": 126,
     "source": "Yeni istihdamı sübvanse et",
@@ -1966,7 +1963,8 @@
       "MSP": "green",
       "CGP": "green"
     },
-    "ministry": "labor"
+    "ministry": "labor",
+    "retired": true
   },
   {
     "id": "list-95",

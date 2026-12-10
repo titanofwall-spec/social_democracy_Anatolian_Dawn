@@ -7,6 +7,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const source = node ? require('./data/ministry-action-source.json') : root.AnatolianMinistryActionSource;
   const supplementary = node ? require('./supplementary-inputs.js') : root.AnatolianSupplementaryInputs;
+  const baseline = node ? require(/[/\\]out[/\\]html[/\\]/.test(module.filename)?'./economy-baseline.js':'./baseline.js') : root.AnatolianEconomyBaseline;
   const byNumber = new Map(source.actions.map(a => [a.number, a]));
   const byScene = new Map(source.actions.flatMap(a => a.scenes.map(s => [s, a])));
   // Historical discretionary funding is outside the 175 ministry-action rows.
@@ -129,14 +130,7 @@
     let governmentMillion=0,extraExpenditure=0,outputMillion=0,netJobs=stateJobs(month)-stateJobs(month-1);
     const observations=[],pending=[],seen=new Set(),inspectorGroups=new Map();
     // An explicitly shared cohort is counted once for both inspection programmes.
-    for(const e of entries){
-      if(!labourServices.has(e.action))continue;
-      const p=payments(e,month), amount=p.initial+p.annual;
-      if([111,114].includes(e.action)&&e.input?.inspectorCohortId){
-        const key=String(e.input.inspectorCohortId);inspectorGroups.set(key,Math.max(inspectorGroups.get(key)||0,amount));
-      }else governmentMillion+=amount;
-    }
-    governmentMillion+=[...inspectorGroups.values()].reduce((a,b)=>a+b,0);
+    // Programme purchases are allocated once in monthly(), from source gamma/iota shares.
     for(const e of entries){if(labourDeferred.has(e.action)&&e.start<=month&&e.cost.annual===null)pending.push({action:e.action,commitment:e.id,reason:'Actual contract or Treasury liability not yet specified'});}
     for(const event of (Array.isArray(Q.labor_economic_events)?Q.labor_economic_events:[])){
       if(!event||typeof event.id!=='string'||!event.id.trim()||seen.has(event.id))continue;
@@ -189,11 +183,7 @@
     for(const e of entries){
       if(e.action<127||e.action>168||month<e.start)continue;
       const p=payments(e,month),amount=(p.initial||0)+(p.annual||0);
-      if(e.channel==='expenditure'){
-        governmentMillion+=amount*(governmentShares[e.action]||0);
-        const invest=amount*(investmentShares[e.action]||0);
-        if(invest&&e.input?.projectId){const key=String(e.input.projectId);projects.set(key,Math.max(projects.get(key)||0,invest));}else investmentMillion+=invest;
-      }
+      // Nominal programme purchases already enter source real allocations in monthly().
       // Realized productive investment is an independent observation, not the face value of a loan or share purchase.
       if([127,132,155,156,157,163,164,165,168].includes(e.action)&&Number.isFinite(e.input?.realizedInvestmentMillion1972Tl)){
         const value=Math.max(0,e.input.realizedInvestmentMillion1972Tl)*(p.initial>0&&e.cost.initial>0?p.initial/e.cost.initial:month===e.start+e.schedule.lagMonths?1:0);
@@ -289,7 +279,7 @@ const Ministry15=(()=>{
     if(finite(state.costShare)&&state.costCoverageId!==undefined){const k=String(state.costCoverageId);kitShares[k]=Math.max(kitShares[k]??0,state.costShare*L);}else note('Observed non-overlapping modernized facility cost share required');}
    if(n===96){if(finite(x.newOperationalManufacturers)&&finite(x.realizedPrivateInvestmentMillion1972Tl)){state.manufacturers=pos(x.newOperationalManufacturers);if(state.manufacturers>0){const v=pos(x.realizedPrivateInvestmentMillion1972Tl);additionalPrivateInvestment+=pos(v-num(prev.privateInvestment));state.privateInvestment=Math.max(num(prev.privateInvestment),v);}}else if(state.manufacturers===undefined)note(conditional[n]);industrialZones[a.id]=state.manufacturers??null;}
    if(n===97){if(finite(x.newOperationalWorkplaces)&&finite(x.relocatedWorkplaces)){state.workplaces=cap(x.newOperationalWorkplaces-x.relocatedWorkplaces,302);}else if(state.workplaces===undefined)note(conditional[n]);sites[a.id]=state.workplaces??null;}
-   if([59,60,61].includes(n)&&fiscalFlow(a,month).pending)note(conditional[n]);
+   if([59,60,61].includes(n)&&!x.taxDeclaredProxy&&fiscalFlow(a,month).pending)note(conditional[n]);
    states[a.id]=state;
   }
   const wheat=actions.filter(a=>[10,11].includes(a.row)).reduce((s,a)=>s+num(states[a.id]?.yield),0);
@@ -308,7 +298,7 @@ const Ministry15=(()=>{
 
   function ministry15Input(Q,e){
     const add=Q.ministry15_outcomes?.[e.id]||{};
-    return {...e.input,...add,monthlyOutcomes:{...e.input?.monthlyOutcomes,...add.monthlyOutcomes}};
+    return {taxDeclaredProxy:[60,61].includes(e.action),...e.input,...add,monthlyOutcomes:{...e.input?.monthlyOutcomes,...add.monthlyOutcomes}};
   }
   function setMinistry15Outcome(Q,id,month,observation){
     if(!Number.isInteger(month)||month<0||month>119||month<=(Q.macro_model?.lastMonth??-1))throw Error('Observation must be for an unsettled campaign month (0=January 1972)');
@@ -317,9 +307,41 @@ const Ministry15=(()=>{
     const data=(Q.ministry15_outcomes||={})[id]||((Q.ministry15_outcomes)[id]={monthlyOutcomes:{}});
     data.monthlyOutcomes[month]={...data.monthlyOutcomes[month],...observation};
   }
-  function ministry15Fiscal(Q,month){
+  function setContractOutcome(Q,id,month,observation){
+    if(!Number.isInteger(month)||month<0||month>119||month<=(Q.macro_model?.lastMonth??-1))throw Error('Contract outcome must belong to an unsettled month');
+    if(!ensure(Q).commitments.some(e=>e.id===id))throw Error('Unknown commitment');
+    if(!observation||typeof observation!=='object'||Array.isArray(observation))throw Error('Expected contract observation');
+    const outcomes=Q.action_contract_outcomes||={};(outcomes[id]||={})[month]={...observation};
+  }
+  function declaredTaxMonthly(Q,month,previous){
+    if(!previous)return {direct:0,observations:[]};
+    const all=ensure(Q).commitments,entries=all.filter(e=>[60,61,70].includes(e.action)&&e.start<=month),auto=[];
+    for(const e of entries){const x={...ministry15Input(Q,e),...ministry15Input(Q,e).monthlyOutcomes?.[month]};
+      if(x.annualRevenueChange===undefined&&x.taxableUpperExcessMillion1972Tl===undefined&&x.taxIncomeGroups===undefined)auto.push(e);
+    }
+    if(!auto.length)return {direct:0,observations:[]};
+    const scale=supplementary.declaredTaxScaling(),priceReference=PRICE_1972*scale.cpi1973Over1972;
+    const incomeScale=previous.realGdp/(baseline.initial.realGdp*scale.realGdp1973Over1971)*previous.cpi/priceReference;
+    const indexed=auto.filter(e=>e.action===60).at(-1);
+    // The annual index is held until its next anniversary. Repeated choices do
+    // not multiply the same inflation factor a second time.
+    let thresholdScale=1;
+    if(indexed){const at=indexed.policyMonth??indexed.start,adjust=at+12*Math.floor((month-at)/12),h=Q.macro_model?.history?.find(r=>r.month===adjust-1);thresholdScale=(h?.cpi??previous.cpi)/baseline.initial.cpi;}
+    const level=e=>{const at=e.policyMonth??e.start,age=month-at-1;return age<0?0:ramp(age,3);};
+    const upper=Math.min(1,auto.filter(e=>[61,70].includes(e.action)).reduce((s,e)=>Math.max(s,level(e)),0));
+    const lower=Math.min(1,auto.filter(e=>e.action===70).reduce((s,e)=>Math.max(s,level(e)),0));
+    const speed=Math.max(.15,Math.min(1,previous.realGdp/previous.potentialGdp)*(.5+.5*(previous.allocation?.ratios?.IZ??1))*Math.max(.3,1-(previous.r9?.nonessentialCut??0)/Math.max(.001,previous.r9?.plannedExpenditure??previous.fiscalExpenditure)));
+    const existing=all.filter(e=>e.action===65&&e.start<=month).reduce((s,e)=>{const spec=byNumber.get(65).timing.structural,age=month-(e.policyMonth??e.start);return s+(age>=spec.lagMonths?Math.min(1,(previous.r9?.progress?.[e.id]??0)+speed/spec.rampMonths):0);},0)*.005;
+    const result=supplementary.declaredTaxChange({incomeScale,thresholdScale,upperRate:supplementary.parameter('upper_bracket_rate_increment')*upper,lowerCut:supplementary.parameter('lower_bracket_rate_cut')*lower,existingEffectiveIncrement:existing});
+    // Convert a current nominal annual amount to the ledger's monthly TL72;
+    // monthly() subsequently indexes it once into current nominal billion TL.
+    return {direct:result.annualNominalMillionTl/12*PRICE_1972/previous.cpi,observations:[{...result,incomeScale,thresholdScale,actions:auto.map(e=>e.action),additionalIndexSources:scale.sources}],autoIds:new Set(auto.map(e=>e.id))};
+  }
+  function ministry15Fiscal(Q,month,previous){
     const entries=ensure(Q).commitments.filter(e=>Ministry15.ids.includes(e.action)&&e.start<=month),pending=[],seen=new Set();let expense=0,revenue=0,direct=0;
+    const declared=declaredTaxMonthly(Q,month,previous);direct+=declared.direct;
     for(const e of entries){
+      if(declared.autoIds?.has(e.id))continue;
       const input=ministry15Input(Q,e),x={...input,...input.monthlyOutcomes?.[month]};
       // Each actual net TMO transaction is counted once. A net result already covering all enacted price changes belongs to one entry only.
       if([10,11].includes(e.action)&&x.transactionId!==undefined){const k=String(x.transactionId);if(seen.has(k))continue;seen.add(k);}
@@ -328,7 +350,7 @@ const Ministry15=(()=>{
       const f=Ministry15.fiscalFlow({...e,input},month);expense+=f.expense;if([60,61].includes(e.action))direct+=f.revenue;else revenue+=f.revenue;
       if(f.pending)pending.push({id:e.id,row:e.action,reason:Ministry15.pendingFor(e.action)});
     }
-    return {expense,revenue,direct,pending};
+    return {expense,revenue,direct,pending,taxObservations:declared.observations};
   }
   function ministry15PoliticalProgress(Q,row){
     const entries=ensure(Q).commitments;
@@ -348,7 +370,7 @@ const Ministry15=(()=>{
   function r9Actions(Q) {
     return ensure(Q).commitments.filter(e=>Number.isInteger(e.action)).map(e=>{
       const original=byNumber.get(e.action)?.timing?.structural;const d=Ministry15.delays[e.action];const spec=original||(d?{lagMonths:d[0],rampMonths:d[1]}:{});
-      return {id:e.id,row:e.action,at:e.start+1,lag:Math.max(0,(spec.lagMonths||0)-Math.max(0,e.start-e.authorisedMonth)),ramp:Math.max(1,spec.rampMonths||1),input:Ministry15.ids.includes(e.action)?ministry15Input(Q,e):{...e.input},cost:e.cost,channel:e.channel,schedule:e.schedule};
+      return {id:e.id,row:e.action,at:(e.policyMonth??e.authorisedMonth??e.start)+1,lag:spec.lagMonths||0,ramp:Math.max(1,spec.rampMonths||1),input:Ministry15.ids.includes(e.action)?ministry15Input(Q,e):{...e.input},cost:e.cost,channel:e.channel,schedule:e.schedule};
     });
   }
   function r9Has(Q,row){return ensure(Q).commitments.some(e=>e.action===row);}
@@ -356,6 +378,11 @@ const Ministry15=(()=>{
   function resolve(Q, action) {
     const input = {...(Q.action_financial_inputs?.[action.number] || {})};
     const cost = {...action.cost};
+    // The research amount is a commitment envelope. Until deliveries occur it
+    // is neither a Treasury loss nor a second gross government purchase.
+    if(action.number===18&&!own(input,'deliveredMarketValueMillion1972Tl')){
+      cost.annualCommitmentCeiling=cost.annual;cost.annual=0;input.procurementPending=true;
+    }
     // Only post known components; unknown costs are separately labelled pending.
     if([10,11].includes(action.number)){cost.initial=0;cost.annual=0;cost.annualRevenueLoss=0;delete input.annual;delete input.initial;delete input.annualRevenueLoss;}
     if(action.number===59){if(Number.isFinite(input.annualRevenueLoss)&&!Number.isFinite(input.annualTuitionReceiptsMillion1972Tl))input.annualTuitionReceiptsMillion1972Tl=input.annualRevenueLoss;cost.annual=0;cost.annualRevenueLoss=0;delete input.annualRevenueLoss;delete input.annual;}
@@ -377,8 +404,7 @@ const Ministry15=(()=>{
     if (tax && cost.annualRevenueLoss === null) cost.annualRevenueLoss = 0;
     // The new upper/progressive tariff needs the complete taxable distribution;
     // the 1973 declared-income reference is not a 1972 national tax base.
-    if (action.number===70 && !own(input,'annualRevenueChange')) needed.push('actual annual tax-receipt change (million 1972 TL)');
-    if([65,70].includes(action.number) && Q.action_finance?.commitments.some(e=>[61,65,70].includes(e.action)&&e.action!==action.number) && !input.netOfExistingTaxChanges) needed.push('tax-base overlap reconciliation with the existing upper-income policy');
+    if([65,70].includes(action.number) && own(input,'annualRevenueChange') && Q.action_finance?.commitments.some(e=>[61,65,70].includes(e.action)&&e.action!==action.number) && !input.netOfExistingTaxChanges) needed.push('tax-base overlap reconciliation with the existing upper-income policy');
     if (action.number === 62 && !Q.macro_model?.history?.length) needed.push('current customs and domestic tax bases');
     // Conditional selective tariff equivalent: no unmeasured tariff imposed.
     if ([24,168].includes(action.number) && own(input,'outstandingCreditMillion1972Tl') && typeof input.treasuryCoversSubsidy === 'boolean') {
@@ -447,7 +473,8 @@ const Ministry15=(()=>{
     if (q.cost.research?.programExpense) bits.push(quoteFmt(q.cost.research.programExpense*factor)+' million TL programme cost');
     if (q.cost.annualRevenueLoss) bits.push(quoteFmt(q.cost.annualRevenueLoss*factor)+' million TL/year revenue loss');
     if([10,11].includes(q.action.number))bits.push("69.99 million 1972 TL annual gross procurement reference, not net Treasury cost");
-    if(Ministry15.pendingFor(q.action.number))bits.push("Conditional: "+Ministry15.pendingFor(q.action.number)+"; unreported effects are pending, not estimated");
+    if(q.input?.procurementPending)bits.push('Procurement guarantee: up to '+fmt(q.cost.annualCommitmentCeiling)+' million 1972 TL/year committed; only delivered price premiums and realized losses are charged');
+    if(![60,61].includes(q.action.number)&&Ministry15.pendingFor(q.action.number))bits.push("Conditional: "+Ministry15.pendingFor(q.action.number)+"; unreported effects are pending, not estimated");
     return bits.join('. ')+(bits.length?'.':'');
   }
   function authorize(Q,scene,token) {
@@ -461,8 +488,9 @@ const Ministry15=(()=>{
     const q=resolve(Q,a); if (q.needed.length) throw new Error(reason(Q,scene));
     const model=Q.macro_model;
     const start=Math.max(monthOf(Q), (model?.lastMonth ?? monthOf(Q))+1);
-    q.schedule.lagMonths=Math.max(0,q.schedule.lagMonths-(start-monthOf(Q)));
-    const entry={id:ledger.nextId++,action:a.number,scene,name:a.name,start,
+    // One model enactment date, distinct from the UI authorization date. Never
+    // charge an already settled month or shorten a source delay to catch up.
+    const entry={id:ledger.nextId++,action:a.number,scene,name:a.name,start,policyMonth:start,
       cost:q.cost,channel:q.channel,schedule:q.schedule,input:{...q.input},
       sourceCell:a.cost.cell,authorisedMonth:monthOf(Q)};
     initializeLabourResult(entry);
@@ -504,7 +532,7 @@ const Ministry15=(()=>{
       if(e.action===72)imports+=.02*f;
       if(e.action===73)imports-=.02*f;
       if(e.action===28)imports+=(e.input.importTaxRateChange??0)*f;
-      if(e.action===70)revenue+=e.input.annualRevenueChange/12*f;
+      if(e.action===70&&Number.isFinite(e.input.annualRevenueChange))revenue+=e.input.annualRevenueChange/12*f;
     }
     return {directTaxRate:Math.max(0,direct),indirectTaxRate:Math.max(0,indirect),importTaxRate:Math.max(0,imports),revenueMillion1972Tl:revenue};
   }
@@ -521,32 +549,45 @@ const Ministry15=(()=>{
     const ledger=ensure(Q);
     if(ledger.settlements[month])return ledger.settlements[month];
     const tax=taxInputs(Q,month,previous), price=finite('previous price index',previous.cpi)/PRICE_1972/1000;
-    const m15= ministry15Fiscal(Q,month);
+    const m15= ministry15Fiscal(Q,month,previous);
     let expenditure=m15.expense,revenue=tax.revenueMillion1972Tl+m15.revenue,financial=0,ohalContinuing=0,ohalInitial=false;
     const rows=[];
     let rebateRoom=Math.max(0,.05*(previous.exportsUsd??0)*(previous.exchangeRate??0)/1000/price);
     for(const e of ledger.commitments){
       const p=payments(e,month);
+      if(e.action===18&&e.input.procurementPending&&month>=e.start+e.schedule.lagMonths){
+        const observation=Q.action_contract_outcomes?.[e.id]?.[month];
+        if(observation)p.annual=supplementary.procurementGuarantee(observation).additionalExpenditure/12;
+        else m15.pending.push({id:e.id,row:18,reason:'Actual annualized qualifying deliveries and unsold losses not reported; commitment envelope is not expenditure'});
+      }
       if([30,32,41].includes(e.action)){
         p.initial=Math.min(p.initial,rebateRoom);rebateRoom-=p.initial;
         p.annual=Math.min(p.annual,rebateRoom);rebateRoom-=p.annual;
       }
       // One ongoing emergency appropriation, even if the player renews OHAL.
+      let bookedAnnual=0;
       if(e.cost.research?.monthlyContinuation){
         if(p.initial)ohalInitial=true;
-        if(Number(Q.OHAL)>0)ohalContinuing=Math.max(ohalContinuing,p.annual);
-      }else expenditure+=inspectionAnnual(e,p.annual);
+        if(Number(Q.OHAL)>0){bookedAnnual=Math.max(0,p.annual-ohalContinuing);ohalContinuing=Math.max(ohalContinuing,p.annual);}
+      }else {bookedAnnual=inspectionAnnual(e,p.annual);expenditure+=bookedAnnual;}
       revenue-=p.revenueLoss;
       if(e.channel==='expenditure')expenditure+=p.initial;else financial+=p.initial;
       // The public import programme has one net operating loss, not an annual charge.
       const programmeExpense=e.cost.research?.programExpense && month===e.start+e.schedule.lagMonths ? e.cost.research.programExpense : 0;
       expenditure+=programmeExpense;
-      if(p.initial||p.annual||p.revenueLoss||programmeExpense)rows.push({id:e.id,action:e.action,...p,channel:e.channel,...(programmeExpense?{programmeExpense}:{})});
+      if(p.initial||bookedAnnual||p.revenueLoss||programmeExpense){
+        const a=byNumber.get(e.action),allocation=a.realAllocation||{},z=[53,58,175].includes(e.action)?1:0;
+        const ordinary=e.channel==='expenditure',F=ordinary?p.initial:0,A=ordinary?bookedAnnual:0;
+        rows.push({id:e.id,action:e.action,...p,annual:bookedAnnual,channel:e.channel,
+          government72:(allocation.government||0)*F+(z+(1-z)*(allocation.government||0))*A,
+          investment72:(allocation.investment||0)*(F+(1-z)*A),
+          ...(programmeExpense?{programmeExpense}:{})});
+      }
     }
     if(!ohalInitial)expenditure+=ohalContinuing;
     // Financial asset acquisitions need financing but are not expenditure or GDP.
     const result={month,expenditure:expenditure*price,revenue:revenue*price,
-      financialAcquisitions:financial*price,rows,tax,ministry15Pending:m15.pending,ministry15DirectTaxDelta:m15.direct*price};
+      financialAcquisitions:financial*price,rows,tax,taxObservations:m15.taxObservations,ministry15Pending:m15.pending,ministry15DirectTaxDelta:m15.direct*price};
     ledger.settlements[month]=result;
     return result;
   }
@@ -583,6 +624,6 @@ const Ministry15=(()=>{
       return run.call(this,actions);
     };
   }
-  const api={r9Actions,r9Has,setMinistry15Outcome,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
+  const api={r9Actions,r9Has,setMinistry15Outcome,setContractOutcome,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

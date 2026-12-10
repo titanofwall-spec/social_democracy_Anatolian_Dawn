@@ -49,7 +49,7 @@ const foreignCurrencyMetrics=[
  {key:'reserves',name:'Foreign currency reserves',unit:' billion USD',scale:.001,decimals:3},
  {key:'importCover',name:'Import cover',unit:' months',decimals:2}
 ];
-const governmentMetric={key:'government',name:'Government expenditure',unit:' billion TL · 1971 prices',decimals:3};
+const governmentMetric={key:'government',name:'Government expenditure',unit:' billion TL · 1968 prices',decimals:3};
 const importSupplyMetrics=[
  {key:'shortage',name:'Import shortage index',unit:'%',scale:100,decimals:1},
  {key:'oilPrice',name:'Oil price',unit:' USD/barrel',decimals:2,chartWidth:300},
@@ -182,7 +182,7 @@ function overviewStat(metric,row){
 }
 function overviewDashboard(rows,year){
  const row=rows.at(-1);
- const topline=[{key:'realGdp',name:'Real GDP',unit:' billion TL · 1971 prices',decimals:3},metrics[3],metrics[2]];
+ const topline=[{key:'realGdp',name:'Real GDP',unit:' billion TL · 1968 prices',decimals:3},metrics[3],metrics[2]];
  const highlights=[
   {title:'Public Finance',primary:{...publicFinanceMetrics[0],signed:true},details:[
    {key:'fiscalRevenue',name:'Revenue',unit:' billion TL/month',decimals:3},
@@ -196,7 +196,7 @@ function overviewDashboard(rows,year){
   ]},
   {title:'Production & Investment',primary:productionGroups[0].metrics[1],details:[
    productionGroups[0].metrics[0],
-   {key:'investment',name:'Investment',unit:' billion TL · 1971 prices',decimals:3}
+   {key:'investment',name:'Investment',unit:' billion TL · 1968 prices',decimals:3}
   ]},
   {title:'Money & Banking',primary:bankingGroups[0].metrics[0],details:[
    bankingGroups[0].metrics[1],
@@ -283,13 +283,13 @@ function bankingDashboard(rows,year,Q){
 function productionDashboard(rows,year){
  const row=rows.at(-1);
  const components=[
-  {key:'consumption',name:'Household consumption',unit:' billion TL · 1971 prices',decimals:3},
-  {key:'investment',name:'Investment',unit:' billion TL · 1971 prices',decimals:3},
-  {key:'government',name:'Government expenditure',unit:' billion TL · 1971 prices',decimals:3},
-  {key:'netExports',name:'Net exports',unit:' billion TL · 1971 prices',decimals:3,zeroLine:true}
+  {key:'consumption',name:'Household consumption',unit:' billion TL · 1968 prices',decimals:3},
+  {key:'investment',name:'Investment',unit:' billion TL · 1968 prices',decimals:3},
+  {key:'government',name:'Government expenditure',unit:' billion TL · 1968 prices',decimals:3},
+  {key:'netExports',name:'Net exports',unit:' billion TL · 1968 prices',decimals:3,zeroLine:true}
  ];
  const equation='<div class="economic-gdp-equation" aria-label="GDP equals household consumption plus investment plus government expenditure plus net exports"><div><strong>GDP</strong><span>'+format(row?.realGdp,3)+'</span></div><b>=</b>'+components.map((m,i)=>(i?'<b>+</b>':'')+'<div><strong>'+m.name+'</strong><span>'+format(row?.[m.key],3)+'</span></div>').join('')+'</div>';
- const gdp='<div class="economic-group economic-group-wide economic-gdp"><h2 class="economic-group-title">GDP</h2><p class="economic-gdp-unit">Annualized billion TL · 1971 prices</p>'+equation+'<div class="economic-gdp-headline">'+card({key:'realGdp',name:'Real GDP',unit:' billion TL · 1971 prices',decimals:3},rows,year)+'</div><div class="economic-group-cards economic-gdp-components">'+components.map(m=>card({...m,chartWidth:300},rows,year,m.key==='netExports'?'<p class="economic-gdp-trade">Exports: '+format(row?.exports,3)+'<br>Imports: '+format(row?.imports,3)+'</p>':'')).join('')+'</div></div>';
+ const gdp='<div class="economic-group economic-group-wide economic-gdp"><h2 class="economic-group-title">GDP</h2><p class="economic-gdp-unit">Annualized billion TL · 1968 prices</p>'+equation+'<div class="economic-gdp-headline">'+card({key:'realGdp',name:'Real GDP',unit:' billion TL · 1968 prices',decimals:3},rows,year)+'</div><div class="economic-group-cards economic-gdp-components">'+components.map(m=>card({...m,chartWidth:300},rows,year,m.key==='netExports'?'<p class="economic-gdp-trade">Exports: '+format(row?.exports,3)+'<br>Imports: '+format(row?.imports,3)+'</p>':'')).join('')+'</div></div>';
  return groupedDashboard(productionGroups,rows,year).replace('</section>',gdp+'</section>');
 }
 function crisisNotices(rows){

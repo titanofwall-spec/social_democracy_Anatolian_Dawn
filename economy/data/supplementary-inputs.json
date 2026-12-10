@@ -2393,7 +2393,28 @@
     },
     "printedSourceTaxpayers": 615311,
     "taxpayerDiscrepancy": 1001,
-    "scope": "declared_net_income_proxy_excluding_wage_withholding"
+    "scope": "declared_net_income_proxy_excluding_wage_withholding",
+    "scaling": {
+      "purpose": "Additional historical index anchors for the creator-approved declared-income proxy only; never an override of macro calibration.",
+      "cpi1973Over1972": 1.139381653067684,
+      "realGdp1973Over1971": 1.1092999686818628,
+      "sources": [
+        {
+          "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGTUR",
+          "series": "World Bank CPI annual inflation",
+          "year": 1973,
+          "value": 13.9381653067684
+        },
+        {
+          "url": "https://fred.stlouisfed.org/data/RGDPNATRA666NRUG",
+          "series": "PWT real GDP national prices",
+          "values": {
+            "1971": 284080.59375,
+            "1973": 315130.59375
+          }
+        }
+      ]
+    }
   },
   "tariff1963": [
     {

@@ -141,9 +141,33 @@
       usableAs1972OpeningState: false,
     };
   }
+  // Creator-approved proxy, restricted to declared returns. No wage withholding
+  // distribution is inferred. Group means use the supplied income/count totals.
+  function declaredTaxChange({incomeScale=1,thresholdScale=1,upperRate=0,lowerCut=0,existingEffectiveIncrement=0}) {
+    if(!(incomeScale>0&&thresholdScale>0))throw new RangeError('Tax index scales must be positive');
+    const tariff=data.tariff1963;
+    const tax=(income,scale)=>{
+      const final=tariff.at(-1);
+      if(final.kind==='effective'&&income>=final.lowerTl*scale)return income*final.rate;
+      return tariff.filter(b=>b.kind==='marginal').reduce((s,b)=>s+Math.max(0,Math.min(income,b.upperTl*scale)-b.lowerTl*scale)*b.rate,0);
+    };
+    let baseline=0,indexed=0,upper=0,lower=0,total=0;
+    for(const g of data.declaredIncome1973.rows){
+      const income=g.incomeThousandTl*1000*incomeScale,count=g.taxpayers,mean=count?income/count:0;
+      baseline+=count*tax(mean,1);indexed+=count*tax(mean,thresholdScale);total+=income;
+      upper+=Math.max(0,income-count*parameter('tax_top_threshold_1972')*thresholdScale);
+      lower+=Math.min(income,count*parameter('tax_lower_threshold_1972')*thresholdScale);
+    }
+    // 61/65/70 operate on the same declared base: the larger enacted upper
+    // policy is applied once, with the existing effective component netted out.
+    const existing=existingEffectiveIncrement*total,upperChange=Math.max(upperRate*upper,existing)-existing;
+    return {annualNominalMillionTl:(indexed-baseline+upperChange-lowerCut*lower)/1e6,
+      upperExcessMillionTl:upper/1e6,firstBracketMillionTl:lower/1e6,scope:data.declaredIncome1973.scope};
+  }
+  function declaredTaxScaling(){return clone(data.declaredIncome1973.scaling);}
   const api = { parameter, requirements, nominalBillionTl, irrigationServiceArea,
     amnestyFoodSavings, procurementGuarantee, jointVenture, bankCapitalGap,
-    hospitalProcedureCost, unemploymentInsurance, declaredTaxReference1973, MissingEconomicInput };
+    hospitalProcedureCost, unemploymentInsurance, declaredTaxReference1973,declaredTaxChange,declaredTaxScaling, MissingEconomicInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AnatolianSupplementaryInputs = api;
 })(globalThis);

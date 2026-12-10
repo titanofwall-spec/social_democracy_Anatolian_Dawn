@@ -25,16 +25,17 @@
     return !!Q && (Q.tcmb_1973_election_fired === 1 || Number(Q.n_elections) > 0);
   }
   function sectors(Q) {
+    // UI completion/prerequisite flags are not realized economic quantities.
+    // Ministry effects enter through their financial/physical cohorts. The
+    // named macro inputs remain available for separately modeled quantities.
     return {
-      cooperativization: 1 + Math.min(3, Math.max(0, number(Q.cooperative_done))),
-      cooperativeBank: Q.cooperative_bank_founded ? (number(Q.ps_bank_funding) >= 1 ? 4 : 2) : 1,
-      peoplesSectorIntegration: Q.peoples_sector_integrated ? 1 : 0,
-      cooperativeUnions: Q.cooperative_umbrella_established ? 1 : 0,
-      highTechPolicy: Q.electronicc ? 1 : 0,
-      koykentInvestment: number(Q.koykent_progress) +
-        number(Q.agriculture_modifier) * settings.agriculturalInvestmentPerModifier,
-      stateEnterpriseRestructuring: number(Q.onat_kit_restructuring) +
-        (number(Q.industry_modifier) - 3 * number(Q.onat_kit_restructuring)) * settings.industrialRestructuringPerModifier
+      cooperativization:number(Q.macro_cooperativization,1),
+      cooperativeBank:number(Q.macro_cooperative_bank,1),
+      peoplesSectorIntegration:number(Q.macro_peoples_sector_integration),
+      cooperativeUnions:number(Q.macro_cooperative_unions),
+      highTechPolicy:number(Q.macro_high_tech_policy),
+      koykentInvestment:number(Q.macro_koykent_investment),
+      stateEnterpriseRestructuring:number(Q.macro_state_enterprise_restructuring)
     };
   }
 
@@ -211,6 +212,8 @@
           r9TaxBase:{direct:money.tax.directTaxRate,indirect:money.tax.indirectTaxRate,import:money.tax.importTaxRate},
           r9ExistingStructuralEfficiency:postLabour.efficiency,
           r9ImfAgreement:Q.r9_imf_agreement,r9ImfReviewPassed:Q.r9_imf_reviews?.[month+1]===true,
+          r9ReformStartMonth:Number.isInteger(Q.r9_reform_start_month)?Q.r9_reform_start_month:
+            Q.r9_imf_agreement?.accepted===true?Q.r9_imf_agreement.reformStartMonth:undefined,
           tcmbPolicyLocked: !tcmbPolicyUnlocked(Q),
           directTaxRate:money.tax.directTaxRate, indirectTaxRate:money.tax.indirectTaxRate,
           importTaxRate:money.tax.importTaxRate, taxCollection:Q.macro_tax_collection,

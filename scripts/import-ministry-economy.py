@@ -9,7 +9,10 @@ import json
 from pathlib import Path
 import re
 
-import openpyxl
+try:
+    import openpyxl
+except ImportError:
+    import xlsx_source as openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -145,6 +148,9 @@ def build(downloads):
     effect_source, effects = source(downloads / "CHP_Bakanlık_Eylemleri_Etkileri.xlsx")
     cost_source, costs = source(downloads / "CHP_Eylem_Bedelleri_1972.xlsx")
     supplement = supplementary_source(downloads / "CHP_Ek_Ekonomik_Girdiler.xlsx", costs)
+    supplement["declaredIncome1973"]["scaling"] = json.loads((ROOT / "economy/data/tax-reference-scaling.json").read_text(encoding="utf-8"))
+    research = json.loads((ROOT / "economy/data/researched-action-costs.json").read_text(encoding="utf-8"))
+    retired = {112, 126, 129}
     mapping_text = (ROOT / "features/coalitions/data/coalition-actions.js").read_text(encoding="utf-8")
     mapping = json.loads(re.search(r"AnatolianCoalitionActions=(\[.*\]);", mapping_text, re.S).group(1))
     scenes = {item["row"]: item["scenes"] for item in mapping}
@@ -152,14 +158,14 @@ def build(downloads):
     for number in range(4, 179):
         erow, effect = effects[number]
         crow, cost = costs[number]
-        if effect[2] != cost[2] or not effect[9] or number not in scenes:
+        if effect[2] != cost[2] or not effect[9] or (number not in scenes and number not in retired):
             raise ValueError(f"Unmatched action {number}")
         for value in cost[4:7]:
             if value is not None and (type(value) not in (int, float) or value < 0):
                 raise ValueError(f"Invalid cost amount for action {number}: {value!r}")
         records.append({
             "number": number,
-            "scenes": scenes[number],
+            "scenes": [] if number in retired else scenes[number],
             "ministry": effect[1],
             "name": effect[2],
             "plan": effect[3],
@@ -181,9 +187,25 @@ def build(downloads):
                 "rule": cost[8], "cell": f"D{crow}:I{crow}",
             },
         })
+        record = records[-1]
+        allocation = {}
+        for key, term in (("investment", "I_real"), ("government", "G_real")):
+            match = re.search(r"\(" + term + r"\)\s*%(\d+)", effect[7] or "")
+            if match:
+                allocation[key] = int(match.group(1)) / 100
+        if len(allocation) == 2:
+            record["realAllocation"] = {**allocation, "sourceCell": record["effects"]["cell"]}
+        if number in retired:
+            record["availability"] = {"status": "retired", "reason": "Retained removal confirmed by creator on 2026-12-10"}
+            record["retiredScenes"] = [{112: "labor_affairs.lockout_conditions", 126: "labor_affairs.hiring_subsidy", 129: "military_policy.increase_budget"}[number]]
+        override = research["actions"].get(str(number))
+        if override:
+            original = {key: record["cost"][key] for key in ("initial", "annual", "annualRevenueLoss")}
+            record["cost"].update(override)
+            record["cost"]["workbookAmounts"] = original
     return {
         "schema": "ministry-action-specification/1",
-        "sources": {"effects": effect_source, "costs": cost_source, "supplementary": supplement["source"]},
+        "sources": {"effects": effect_source, "costs": cost_source, "supplementary": supplement["source"], "researchedCosts": research["source"]},
         "sourcePriority": ["standalone_effects_workbook", "standalone_costs_workbook", "218_equation_specification"],
         "planMultipliers": {"ISI": 1.0, "DLI": 1.0, "EOI": 1.0},
         "tradeCalibration": {"tariffPass": 0.80, "technologyDiffusion": 0.24},
@@ -191,6 +213,8 @@ def build(downloads):
             {"action": 34, "channel": "marketDevelopment", "timingSource": "I32", "lagMonths": 1, "rampMonths": 6},
             {"action": 48, "availability": "conditional", "automaticActivation": False,
              "source": "CHP_Ek_Ekonomik_Girdiler.xlsx / Kılavuz!B9 / Eylem denetimi!I46"},
+            {"date": "2026-12-10", "costs": "Use standalone costs and researched costs together, resolving conditional valuations with supplementary economic inputs.",
+             "taxScope": "Declared-income segment only; wage withholding unchanged", "retiredActions": [112, 126, 129]},
         ],
         "supplementaryInputsFile": "supplementary-inputs.json",
         "actions": records,

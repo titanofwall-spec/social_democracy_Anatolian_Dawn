@@ -73,7 +73,7 @@ Making the tax system more progressive is popular among our base, but it upsets 
 @raise_rich
 unavailable-subtitle: Tax rates are already too high.
 choose-if: upper_tax_rates <= 5
-on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_rich",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} upper_tax_rates += 1; capital_strike_progress += 1; capital_strike_progress += 1 if upper_tax_rates > 1; capital_strike_progress += 1 if upper_tax_rates > 3; capitalists_chp -= 4; coalition_dissent += 1 if in_grand_coalition; coalition_dissent += 1 if capital_strike_progress >= 5;   DP_relation -= 4; unemployment_modifier -= 0.5; finance_goal_completed += 1; inflation_modifier -= 0.6; growth_modifier -= 0.4; capitalists_chp -= 2 if upper_tax_rates > 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_rich",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} upper_tax_rates += 1; capital_strike_progress += 1; capital_strike_progress += 1 if upper_tax_rates > 1; capital_strike_progress += 1 if upper_tax_rates > 3; capitalists_chp -= 4; coalition_dissent += 1 if in_grand_coalition; coalition_dissent += 1 if capital_strike_progress >= 5;   DP_relation -= 4;  finance_goal_completed += 1;   capitalists_chp -= 2 if upper_tax_rates > 1; {! AnatolianRules.refreshEconomy(Q); !}
 
 Raising taxes on the rich is popular among our base, but it alienates the bourgeoisie. Increasing taxes also decreases economic demand, which may lead to more unemployment.
 
@@ -82,7 +82,7 @@ Raising taxes on the rich is popular among our base, but it alienates the bourge
 title: Increase domestic indirect taxes.
 unavailable-subtitle: Tax rates are already too high.
 choose-if: lower_tax_rates <= 5
-on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_poor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   workers_chp -= 4; rural_chp -= 3; state_employees_chp -= 3; petty_bourgeoisie_chp -= 3; lower_tax_rates += 1; workers_chp -= 5 if lower_tax_rates >= 2; inflation_modifier -= 0.5; growth_modifier -= 0.3; unemployment_modifier += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_poor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   workers_chp -= 4; rural_chp -= 3; state_employees_chp -= 3; petty_bourgeoisie_chp -= 3; lower_tax_rates += 1; workers_chp -= 5 if lower_tax_rates >= 2;    {! AnatolianRules.refreshEconomy(Q); !}
 
 We have raised taxes for the poor and working class. This hurts our support among the workers.
 
@@ -91,7 +91,7 @@ We have raised taxes for the poor and working class. This hurts our support amon
 title: Reduce domestic indirect taxes.
 unavailable-subtitle: [? if lower_tax_rates < -5: Tax rates are already too low. ?]
 choose-if: lower_tax_rates >= -5
-on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.cut_poor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   lower_tax_rates -= 1; workers_chp += 5*(1-dissent); rural_chp += 3*(1-dissent); state_employees_chp += 3*(1-dissent); petty_bourgeoisie_chp += 3*(1-dissent); unemployment_modifier -= 0.7 if unemployed >= 5; inflation_modifier += 0.6; growth_modifier += 0.4; finance_goal_completed += 1; left_kemalists_dissent -= 3; kemalist_marxists_dissent -= 3;; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.cut_poor",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !}   lower_tax_rates -= 1; workers_chp += 5*(1-dissent); rural_chp += 3*(1-dissent); state_employees_chp += 3*(1-dissent); petty_bourgeoisie_chp += 3*(1-dissent);    finance_goal_completed += 1; left_kemalists_dissent -= 3; kemalist_marxists_dissent -= 3;; {! AnatolianRules.refreshEconomy(Q); !}
 
 Our tax cuts disproportionately benefit the poor and working class.
 
@@ -123,7 +123,7 @@ We raise tariffs on luxury products.
 title: Raise tariffs on imports.
 subtitle: Other countries will retaliate by increasing tariffs of their own. [? if tariffs > 5 : Further increases in tariffs will not raise revenue, as we have already nearly reached econonmic autarky. ?]
 choose-if: tariffs <= 5
-on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_tariffs",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} tariffs += 1; inflation_modifier += 3 if inflation > 0; inflation_modifier += 0.5 if inflation <= 0; unemployment_modifier += 1.5;  workers_chp -= 5; rural_chp += 4*(1-dissent); state_employees_chp -= 5; petty_bourgeoisie_chp += 4*(1 - dissent); CGP_relation -= 5; DP_relation -= 5; AP_relation -= 5; west_relation -= 5; us_relation -= 5; peoples_party_support += 1; growth_modifier -= 1; capital_strike_progress += 1 if tariffs >= 3; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.raise_tariffs",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} tariffs += 1;     workers_chp -= 5; rural_chp += 4*(1-dissent); state_employees_chp -= 5; petty_bourgeoisie_chp += 4*(1 - dissent); CGP_relation -= 5; DP_relation -= 5; AP_relation -= 5; west_relation -= 5; us_relation -= 5; peoples_party_support += 1;  capital_strike_progress += 1 if tariffs >= 3; {! AnatolianRules.refreshEconomy(Q); !}
 
 Raising tariffs makes our local industries more profitable which results in higher growth and lower unemployment.
 
@@ -132,7 +132,7 @@ title: Lower tariffs on imports.
 choose-if: tariffs > -5
 subtitle: [? if tariffs <= -5 : There are no tariffs left to cut. ?]
 unavailable-subtitle:  [? if tariffs <= -5 : There are no tariffs left to cut. ?]
-on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.lower_tariffs",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} tariffs -= 1;  inflation_modifier -= 2; workers_chp += 4*(1-dissent); state_employees_chp += 4*(1-dissent); rural_chp -= 4; petty_bourgeoisie_chp -= 3; west_relation += 5; us_relation += 5; east_relation += 1; growth_modifier -= 0.5; unemployment_modifier += 0.5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"fiscal_policy.lower_tariffs",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} tariffs -= 1;   workers_chp += 4*(1-dissent); state_employees_chp += 4*(1-dissent); rural_chp -= 4; petty_bourgeoisie_chp -= 3; west_relation += 5; us_relation += 5; east_relation += 1;   {! AnatolianRules.refreshEconomy(Q); !}
 
 Lowering tariffs hurts our local industries which depend on state privileges.
 

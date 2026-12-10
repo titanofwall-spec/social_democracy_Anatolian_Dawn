@@ -21857,7 +21857,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['forex_pressure'] = (Q['forex_pressure'] || 0) - 1;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.8;\nQ['capacityy'] = (Q['capacityy'] || 0) + 1;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 3;"
+          "$code": "Q['capacityy'] = (Q['capacityy'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -26438,7 +26438,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 3;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.5;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;"
+          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 3;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;"
         },
         {
           "$code": "AnatolianNationalCoalition.reform(Q,\"koykent\",Q.koykent_progress);"
@@ -26622,7 +26622,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.3;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1.2;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 1.5;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.3;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 3;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 3;"
+          "$code": "Q['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 3;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -29289,7 +29289,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 6;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 2.5;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 6;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 4;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1.2;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 3;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 1;\nQ['spreadd'] = (Q['spreadd'] || 0) + 1;"
+          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 6;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['spreadd'] = (Q['spreadd'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -31482,7 +31482,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 2;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 1.5;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 3;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.8;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.6;\nQ['yatirimm'] = (Q['yatirimm'] || 0) + 1;"
+          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 2;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['yatirimm'] = (Q['yatirimm'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -31718,7 +31718,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['koykenttt'] = (Q['koykenttt'] || 0) + 1;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 3;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 3;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 2;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 8;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.7;"
+          "$code": "Q['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['koykenttt'] = (Q['koykenttt'] || 0) + 1;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 3;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 3;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -31964,7 +31964,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['MKE'] = (Q['MKE'] || 0) + 1;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) + 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 2;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 3;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.4;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 4;"
+          "$code": "Q['MKE'] = (Q['MKE'] || 0) + 1;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) + 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 2;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -32034,7 +32034,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['investigate_corruption'] = (Q['investigate_corruption'] || 0) + 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (5 * (1 - (Q['dissent'] || 0)));\n if (((Q['inflation'] || 0) > 3) ) { Q['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.1; } \n if (((Q['inflation'] || 0) >= 8) ) { Q['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.2; }"
+          "$code": "Q['investigate_corruption'] = (Q['investigate_corruption'] || 0) + 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (5 * (1 - (Q['dissent'] || 0)));"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -34461,7 +34461,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['democracystatus'] = (Q['democracystatus'] || 0) + 3;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['teacherr'] = (Q['teacherr'] || 0) + 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.2;"
+          "$code": "Q['democracystatus'] = (Q['democracystatus'] || 0) + 3;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['teacherr'] = (Q['teacherr'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -34666,7 +34666,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['MKE'] = (Q['MKE'] || 0) + 1;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) + 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 2;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.4;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['army_land_strength'] = (Q['army_land_strength'] || 0) + 0.05;\nQ['army_naval_strength'] = (Q['army_naval_strength'] || 0) + 0.05;\nQ['army_aerial_strength'] = (Q['army_aerial_strength'] || 0) + 0.05;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 4;"
+          "$code": "Q['MKE'] = (Q['MKE'] || 0) + 1;\nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) + 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 2;\nQ['army_land_strength'] = (Q['army_land_strength'] || 0) + 0.05;\nQ['army_naval_strength'] = (Q['army_naval_strength'] || 0) + 0.05;\nQ['army_aerial_strength'] = (Q['army_aerial_strength'] || 0) + 0.05;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -35958,7 +35958,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['democracystatus'] = (Q['democracystatus'] || 0) + 2;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 1.5;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 3;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 2;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 4;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['koykentegitimm'] = (Q['koykentegitimm'] || 0) + 1;"
+          "$code": "Q['democracystatus'] = (Q['democracystatus'] || 0) + 2;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 4;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['MSP_relation'] = (Q['MSP_relation'] || 0) - 5;\nQ['koykent_progress'] = (Q['koykent_progress'] || 0) + 1;\nQ['koykentegitimm'] = (Q['koykentegitimm'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -40085,7 +40085,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.3;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 1.5;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.4;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 3;\nQ['cooperative_done'] = (Q['cooperative_done'] || 0) + 1;\nQ['cooperative_progress'] = (Q['cooperative_done'] || 0);"
+          "$code": "Q['rural_chp'] = (Q['rural_chp'] || 0) + 3;\nQ['cooperative_done'] = (Q['cooperative_done'] || 0) + 1;\nQ['cooperative_progress'] = (Q['cooperative_done'] || 0);"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -40195,7 +40195,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['upper_tax_rates'] = (Q['upper_tax_rates'] || 0) + 1;\nQ['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1;\n if (((Q['upper_tax_rates'] || 0) > 1) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; } \n if (((Q['upper_tax_rates'] || 0) > 3) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; } \nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 4;\n if ((((Q['in_grand_coalition'] || 0)) !== 0) ) { Q['coalition_dissent'] = (Q['coalition_dissent'] || 0) + 1; } \n if (((Q['capital_strike_progress'] || 0) >= 5) ) { Q['coalition_dissent'] = (Q['coalition_dissent'] || 0) + 1; } \nQ['DP_relation'] = (Q['DP_relation'] || 0) - 4;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.5;\nQ['finance_goal_completed'] = (Q['finance_goal_completed'] || 0) + 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.6;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.4;\n if (((Q['upper_tax_rates'] || 0) > 1) ) { Q['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 2; }"
+          "$code": "Q['upper_tax_rates'] = (Q['upper_tax_rates'] || 0) + 1;\nQ['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1;\n if (((Q['upper_tax_rates'] || 0) > 1) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; } \n if (((Q['upper_tax_rates'] || 0) > 3) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; } \nQ['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 4;\n if ((((Q['in_grand_coalition'] || 0)) !== 0) ) { Q['coalition_dissent'] = (Q['coalition_dissent'] || 0) + 1; } \n if (((Q['capital_strike_progress'] || 0) >= 5) ) { Q['coalition_dissent'] = (Q['coalition_dissent'] || 0) + 1; } \nQ['DP_relation'] = (Q['DP_relation'] || 0) - 4;\nQ['finance_goal_completed'] = (Q['finance_goal_completed'] || 0) + 1;\n if (((Q['upper_tax_rates'] || 0) > 1) ) { Q['capitalists_chp'] = (Q['capitalists_chp'] || 0) - 2; }"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -41685,7 +41685,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['kurds_chp'] = (Q['kurds_chp'] || 0) + 3;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) + 2;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 1;\nQ['forex_pressure_drift'] = (Q['forex_pressure_drift'] || 0) - 0.3;\nQ['agriculture_modifier'] = (Q['agriculture_modifier'] || 0) + 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.3;\nQ['east_agri_done'] = (Q['east_agri_done'] || 0) + 1;"
+          "$code": "Q['kurds_chp'] = (Q['kurds_chp'] || 0) + 3;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) + 2;\nQ['east_agri_done'] = (Q['east_agri_done'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -41825,7 +41825,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) - 4;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 3;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;\nQ['lower_tax_rates'] = (Q['lower_tax_rates'] || 0) + 1;\n if (((Q['lower_tax_rates'] || 0) >= 2) ) { Q['workers_chp'] = (Q['workers_chp'] || 0) - 5; } \nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.3;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 1;"
+          "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) - 4;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 3;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 3;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;\nQ['lower_tax_rates'] = (Q['lower_tax_rates'] || 0) + 1;\n if (((Q['lower_tax_rates'] || 0) >= 2) ) { Q['workers_chp'] = (Q['workers_chp'] || 0) - 5; }"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -41846,7 +41846,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['friendshipp'] = (Q['friendshipp'] || 0) + 1;\nQ['soviet_relation'] = (Q['soviet_relation'] || 0) + 10;\nQ['us_relation'] = (Q['us_relation'] || 0) - 10;\nQ['west_relation'] = (Q['west_relation'] || 0) - 5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.5;"
+          "$code": "Q['friendshipp'] = (Q['friendshipp'] || 0) + 1;\nQ['soviet_relation'] = (Q['soviet_relation'] || 0) + 10;\nQ['us_relation'] = (Q['us_relation'] || 0) - 10;\nQ['west_relation'] = (Q['west_relation'] || 0) - 5;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -42768,7 +42768,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) + 4;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + 1;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 1;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) + 1;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.2;"
+          "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) + 4;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + 1;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + 1;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) + 1;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) + 1;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -42808,7 +42808,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['lower_tax_rates'] = (Q['lower_tax_rates'] || 0) - 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (5 * (1 - (Q['dissent'] || 0)));\nQ['rural_chp'] = (Q['rural_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\n if (((Q['unemployed'] || 0) >= 5) ) { Q['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.7; } \nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.6;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['finance_goal_completed'] = (Q['finance_goal_completed'] || 0) + 1;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) - 3;\nQ['kemalist_marxists_dissent'] = (Q['kemalist_marxists_dissent'] || 0) - 3;"
+          "$code": "Q['lower_tax_rates'] = (Q['lower_tax_rates'] || 0) - 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (5 * (1 - (Q['dissent'] || 0)));\nQ['rural_chp'] = (Q['rural_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + (3 * (1 - (Q['dissent'] || 0)));\nQ['finance_goal_completed'] = (Q['finance_goal_completed'] || 0) + 1;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) - 3;\nQ['kemalist_marxists_dissent'] = (Q['kemalist_marxists_dissent'] || 0) - 3;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -42946,7 +42946,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.5;\nQ['army_land_strength'] = (Q['army_land_strength'] || 0) + 0.1;\nQ['army_naval_strength'] = (Q['army_naval_strength'] || 0) + 0.1;\nQ['army_aerial_strength'] = (Q['army_aerial_strength'] || 0) + 0.1;\nQ['industry_modifier'] = (Q['industry_modifier'] || 0) + 4;"
+          "$code": "Q['army_land_strength'] = (Q['army_land_strength'] || 0) + 0.1;\nQ['army_naval_strength'] = (Q['army_naval_strength'] || 0) + 0.1;\nQ['army_aerial_strength'] = (Q['army_aerial_strength'] || 0) + 0.1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -43689,7 +43689,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.7;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.5;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 1.5;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['treatyy'] = (Q['treatyy'] || 0) + 1;"
+          "$code": "Q['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['treatyy'] = (Q['treatyy'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -45208,7 +45208,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['agricultural_consumption'] = (Q['agricultural_consumption'] || 0) + 4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + 1;"
+          "$code": "Q['rural_chp'] = (Q['rural_chp'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -47287,7 +47287,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['tariffs'] = (Q['tariffs'] || 0) + 1;\n if (((Q['inflation'] || 0) > 0) ) { Q['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 3; } \n if (((Q['inflation'] || 0) <= 0) ) { Q['inflation_modifier'] = (Q['inflation_modifier'] || 0) + 0.5; } \nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 1.5;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 5;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 5;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['west_relation'] = (Q['west_relation'] || 0) - 5;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['peoples_party_support'] = (Q['peoples_party_support'] || 0) + 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 1;\n if (((Q['tariffs'] || 0) >= 3) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; }"
+          "$code": "Q['tariffs'] = (Q['tariffs'] || 0) + 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 5;\nQ['rural_chp'] = (Q['rural_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 5;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) - 5;\nQ['DP_relation'] = (Q['DP_relation'] || 0) - 5;\nQ['AP_relation'] = (Q['AP_relation'] || 0) - 5;\nQ['west_relation'] = (Q['west_relation'] || 0) - 5;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;\nQ['peoples_party_support'] = (Q['peoples_party_support'] || 0) + 1;\n if (((Q['tariffs'] || 0) >= 3) ) { Q['capital_strike_progress'] = (Q['capital_strike_progress'] || 0) + 1; }"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -47311,7 +47311,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['forex_pressure'] = (Q['forex_pressure'] || 0) - 4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 2;\nQ['oil'] = (Q['oil'] || 0) + 1;"
+          "$code": "Q['oil'] = (Q['oil'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -48281,7 +48281,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['tariffs'] = (Q['tariffs'] || 0) - 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 2;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 4;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;\nQ['west_relation'] = (Q['west_relation'] || 0) + 5;\nQ['us_relation'] = (Q['us_relation'] || 0) + 5;\nQ['east_relation'] = (Q['east_relation'] || 0) + 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.5;\nQ['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) + 0.5;"
+          "$code": "Q['tariffs'] = (Q['tariffs'] || 0) - 1;\nQ['workers_chp'] = (Q['workers_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) + (4 * (1 - (Q['dissent'] || 0)));\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 4;\nQ['petty_bourgeoisie_chp'] = (Q['petty_bourgeoisie_chp'] || 0) - 3;\nQ['west_relation'] = (Q['west_relation'] || 0) + 5;\nQ['us_relation'] = (Q['us_relation'] || 0) + 5;\nQ['east_relation'] = (Q['east_relation'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -50484,7 +50484,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['panarabb'] = (Q['panarabb'] || 0) + 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 1;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.4;\nQ['oil'] = (Q['oil'] || 0) + 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;"
+          "$code": "Q['panarabb'] = (Q['panarabb'] || 0) + 1;\nQ['oil'] = (Q['oil'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -51379,7 +51379,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) + 0.4;\nQ['us_relation'] = (Q['us_relation'] || 0) - 5;"
+          "$code": "Q['us_relation'] = (Q['us_relation'] || 0) - 5;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -51858,7 +51858,7 @@
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
         },
         {
-          "$code": "Q['monarchyy'] = (Q['monarchyy'] || 0) + 1;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['growth_modifier'] = (Q['growth_modifier'] || 0) - 0.4;\nQ['oil'] = (Q['oil'] || 0) + 1;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;"
+          "$code": "Q['monarchyy'] = (Q['monarchyy'] || 0) + 1;\nQ['oil'] = (Q['oil'] || 0) + 1;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"
@@ -52352,9 +52352,6 @@
         },
         {
           "$code": "AnatolianCardActions.commitAdvisor(Q);"
-        },
-        {
-          "$code": "Q['unemployment_modifier'] = (Q['unemployment_modifier'] || 0) - 0.4;\nQ['inflation_modifier'] = (Q['inflation_modifier'] || 0) - 0.5;\nQ['forex_pressure'] = (Q['forex_pressure'] || 0) - 2;"
         },
         {
           "$code": "AnatolianRules.refreshEconomy(Q);"

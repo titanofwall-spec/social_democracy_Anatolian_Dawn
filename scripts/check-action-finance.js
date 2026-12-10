@@ -28,7 +28,7 @@ test('save migration drops points without changing actual monetary accounts or r
 test('project payment weights total the exact source envelope, once; annual programme stops',()=>{
  const Q=state(),e=finance.authorize(Q,'agricultural_policy.irrigation');let total=0;
  for(let m=0;m<50;m++)total+=finance.payments(e,m).initial;
- near(total,100);near(finance.payments(e,0).initial,0);assert.ok(finance.payments(e,1).initial>0);
+ near(total,100);near(finance.payments(e,0).initial,0);assert.ok(finance.payments(e,e.policyMonth+e.schedule.lagMonths).initial>0);
  const subsidy=finance.authorize(Q,'agricultural_policy.mechanization');let grant=0;
  for(let m=0;m<50;m++)grant+=finance.payments(subsidy,m).initial;
  near(grant,64);near(finance.payments(subsidy,30).initial,0);
@@ -62,7 +62,7 @@ test('financial asset acquisition needs financing without becoming expenditure o
  a.month=b.month=2;macro.step(a);macro.step(b);
  const row=a.macro_model.history.at(-1),plain=b.macro_model.history.at(-1);
  assert.ok(row.financialAcquisitions>0);near(row.fiscalExpenditure,plain.fiscalExpenditure);
- near(row.fiscalBalance,plain.fiscalBalance);near(row.investment,plain.investment);
+ near(row.fiscalBalance,plain.fiscalBalance);assert.ok(row.actionPayments.every(p=>p.investment72===0&&p.government72===0));
  near(row.cashFinancingNeed-plain.cashFinancingNeed,row.financialAcquisitions);
 });
 
@@ -82,13 +82,11 @@ test('tax decisions change existing receipt equations rather than rewarding poin
  near(row.revenueAction,plain.revenueAction);assert.ok(!('budget' in a));
 });
 
-test('null costs require actual funding; explicit observed zero is accepted; no phantom award',()=>{
- const Q=state();assert.match(finance.reason(Q,'education_science.free_university'),/Funding details required/);
- assert.throws(()=>finance.authorize(Q,'education_science.free_university'));
- assert.equal(Q.action_finance.commitments.length,0);
- Q.action_financial_inputs={59:{initial:0,annual:0,annualRevenueLoss:0}};
- assert.equal(finance.reason(Q,'education_science.free_university'),'');
- near(finance.authorize(Q,'education_science.free_university').cost.initial,0);
+test('tuition abolition can be enacted; actual receipt loss stays pending until observed',()=>{
+ const Q=state();assert.equal(finance.reason(Q,'education_science.free_university'),'');
+ const e=finance.authorize(Q,'education_science.free_university');near(e.cost.initial,0);
+ const m=finance.monthly(Q,8,Q.macro_model.history.at(-1));near(m.revenue,0);
+ assert.ok(m.ministry15Pending.some(p=>p.row===59));
  assert.match(finance.reason(Q,'ohp_funding.fund'),/initial amount/);
 });
 
@@ -148,7 +146,7 @@ test('the real Dendry engine charges a selected action once, preserves returns a
 test('all 19 researched actions have usable quoted enactment costs',()=>{
  const Q=state();
  const expected=[[10,0,69.99],[11,0,-69.99],[18,0,10],[21,50,0],[25,25,0],[27,15,0],[29,25,0],[39,70,0],[55,0,-2.59],[123,5,197.46],[135,70,0],[142,2,0],[143,44,528],[146,9.15,10],[156,0,0],[161,210,0],[162,179,0],[163,708.38,0],[164,20,0]];
- for(const [number,initial,annual] of expected){const a=source.actions.find(a=>a.number===number);for(const scene of a.scenes){const q=finance.quote(Q,scene);assert.deepEqual(q.needed,[],scene);near(q.cost.initial,initial);near(q.cost.annual,annual);const e=finance.authorize(Q,scene);let total=0;for(let m=e.start;m<e.start+36;m++)total+=finance.payments(e,m).initial;near(total,initial);}}
+ for(const [number,initial,annual] of expected){const a=source.actions.find(a=>a.number===number);for(const scene of a.scenes){const q=finance.quote(Q,scene);assert.deepEqual(q.needed,[],scene);near(q.cost.initial,initial);near(q.cost.annual,[10,11,18].includes(number)?0:annual);if(number===18)near(q.cost.annualCommitmentCeiling,10);const e=finance.authorize(Q,scene);let total=0;for(let m=e.start;m<e.start+36;m++)total+=finance.payments(e,m).initial;near(total,initial);}}
  assert.ok(source.actions.every(a=>Number.isFinite(a.cost.initial)));
 });
 test('research programme loss and OHAL continuation settle once with correct channels',()=>{
