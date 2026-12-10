@@ -48,7 +48,7 @@
     const through = Number.isInteger(legacy?.lastMonth) ? legacy.lastMonth :
       (legacy || month > 0) ? month : -1;
     for (let m = 0; m <= through; m++) {
-      history.push(equations.calculateMonth({ month: m, history }));
+      history.push(equations.calculateMonth({ month: m, history, inputs:{r9ActiveCrises:baseline.externalCrisesFor(m).map(s=>s.id)} }));
       if (history.length > 84) history.shift();
     }
     const saved = legacy?.history?.at(-1) || (legacy ? {
@@ -149,6 +149,12 @@
       Q.macro_model.version = 5;
     }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
+    if(Q.macro_model.crisisMetadataVersion!==1){
+      for(const rows of [Q.macro_model.history,Q.macro_model.overviewHistory])for(const row of rows||[]){
+        if(Number.isInteger(row.month)&&row.month>=0)row.activeCrises=baseline.externalCrisesFor(row.month).map(s=>s.id);
+      }
+      Q.macro_model.crisisMetadataVersion=1;
+    }
     recordOverview(Q.macro_model, Q.macro_model.overviewHistoryVersion===10 ? Q.macro_model.history.slice(-1) : Q.macro_model.history);
     passives.observe(Q, Q.macro_model);
     return Q.macro_model;
@@ -209,6 +215,9 @@
           ...sectors(Q),
           // AD_R9_CONNECTED_V2
           r9Actions:actionFinance.r9Actions(Q),r9Payments:money.rows,r9MinistryDirectTaxDelta:money.ministry15DirectTaxDelta,
+          // Presentation metadata only. ENF08 already owns the numerical shock
+          // series; never apply the old event multipliers a second time.
+          r9ActiveCrises:baseline.externalCrisesFor(month).map(s=>s.id),
           r9TaxBase:{direct:money.tax.directTaxRate,indirect:money.tax.indirectTaxRate,import:money.tax.importTaxRate},
           r9ExistingStructuralEfficiency:postLabour.efficiency,
           r9ImfAgreement:Q.r9_imf_agreement,r9ImfReviewPassed:Q.r9_imf_reviews?.[month+1]===true,

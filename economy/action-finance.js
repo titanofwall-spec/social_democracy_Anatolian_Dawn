@@ -298,7 +298,10 @@ const Ministry15=(()=>{
 
   function ministry15Input(Q,e){
     const add=Q.ministry15_outcomes?.[e.id]||{};
-    return {taxDeclaredProxy:[60,61].includes(e.action),...e.input,...add,monthlyOutcomes:{...e.input?.monthlyOutcomes,...add.monthlyOutcomes}};
+    const monthly={...e.input?.monthlyOutcomes};
+    for(const [month,x]of Object.entries(add.monthlyOutcomes||{}))monthly[month]={...monthly[month],...x};
+    for(const [month,x]of Object.entries(Q.action_contract_outcomes?.[e.id]||{}))monthly[month]={...monthly[month],...x};
+    return {taxDeclaredProxy:[60,61].includes(e.action),...e.input,...add,monthlyOutcomes:monthly};
   }
   function setMinistry15Outcome(Q,id,month,observation){
     if(!Number.isInteger(month)||month<0||month>119||month<=(Q.macro_model?.lastMonth??-1))throw Error('Observation must be for an unsettled campaign month (0=January 1972)');
@@ -306,13 +309,53 @@ const Ministry15=(()=>{
     const e=ensure(Q).commitments.find(x=>x.id===id&&Ministry15.ids.includes(x.action));if(!e)throw Error('Unknown ministry commitment');
     const data=(Q.ministry15_outcomes||={})[id]||((Q.ministry15_outcomes)[id]={monthlyOutcomes:{}});
     data.monthlyOutcomes[month]={...data.monthlyOutcomes[month],...observation};
+    delete ensure(Q).settlements[month];
   }
   function setContractOutcome(Q,id,month,observation){
     if(!Number.isInteger(month)||month<0||month>119||month<=(Q.macro_model?.lastMonth??-1))throw Error('Contract outcome must belong to an unsettled month');
-    if(!ensure(Q).commitments.some(e=>e.id===id))throw Error('Unknown commitment');
+    const entry=ensure(Q).commitments.find(e=>e.id===id);if(!entry)throw Error('Unknown commitment');
+    if(month<entry.start)throw Error('A project cannot report an outcome before it starts');
     if(!observation||typeof observation!=='object'||Array.isArray(observation))throw Error('Expected contract observation');
-    const outcomes=Q.action_contract_outcomes||={};(outcomes[id]||={})[month]={...observation};
+    for(const [key,value]of Object.entries(observation)){
+      const field=projectFields(entry.action).find(f=>f.key===key);
+      if(!field)throw Error('Unknown project field: '+key);
+      if(field.type==='boolean'){if(typeof value!=='boolean')throw Error(field.label+' must be yes or no');}
+      else if(field.type==='text'){if(typeof value!=='string'||!value.trim()||value.length>120)throw Error(field.label+' requires a short identifier');}
+      else if(!Number.isFinite(value)||(!field.signed&&value<0)||(field.max!==undefined&&value>field.max)||(field.integer&&!Number.isInteger(value)))throw Error('Invalid '+field.label.toLowerCase());
+    }
+    const input=ministry15Input(Q,entry),combined={...input,...input.monthlyOutcomes?.[month],...observation};
+    if(projectFields(entry.action).some(f=>!own(combined,f.key)))throw Error('Complete each project field; enter zero explicitly where the actual amount is zero');
+    if([10,11].includes(entry.action)&&!(combined.initialSupportPriceTlPerKg>0))throw Error('Initial support price must be positive');
+    if(entry.action===13&&combined.newIrrigatedHectares+combined.rehabilitatedHectares>16100000)throw Error('Irrigation coverage exceeds the documented field area');
+    if(entry.action===97&&(combined.relocatedWorkplaces>combined.newOperationalWorkplaces||combined.newOperationalWorkplaces-combined.relocatedWorkplaces>302))throw Error('Net new workplaces must be between 0 and 302');
+    const outcomes=Q.action_contract_outcomes||={};(outcomes[id]||={})[month]={...outcomes[id][month],...observation};
+    delete ensure(Q).settlements[month];
   }
+  // These are observed quantities requested by the existing source equations,
+  // not new completion rates or substitutes for the project's funding envelope.
+  function projectFields(action){
+    const n=(key,label,extra={})=>({key,label,...extra}),text=(key,label)=>n(key,label,{type:'text'}),yes=(key,label)=>n(key,label,{type:'boolean'});
+    const fields={
+      10:[n('coveredWheatTonnes','Procurement-covered wheat (tonnes/year)',{max:12000000}),n('initialSupportPriceTlPerKg','Initial support price (1972 TL/kg)'),n('netTmoTreasuryChangeMillion1972Tl','Net Treasury cost change (million 1972 TL this month)',{signed:true}),text('transactionId','Net transaction identifier')],
+      12:[n('coveredHectares','Unique serviced field area (hectares)',{max:16100000}),text('coverageId','Field-area identifier')],
+      13:[n('newIrrigatedHectares','Completed new irrigation (hectares)',{max:16100000}),n('rehabilitatedHectares','Completed rehabilitation (hectares)',{max:16100000}),n('completedInvestmentMillion1972Tl','Cumulative completed investment (million 1972 TL)'),text('coverageId','Irrigation-area identifier')],
+      14:[n('cumulativeDeliveredTractors','Cumulative tractors delivered',{max:5000,integer:true}),n('importedMachineryShare','Imported machinery share (0–1)',{max:1})],
+      15:[n('coveredHectares','Unique extension service area (hectares)',{max:16100000}),text('coverageId','Extension-area identifier')],
+      18:[n('deliveredMarketValueMillion1972Tl','Qualifying deliveries (million 1972 TL/year)'),n('publicDemandMillion1972Tl','Existing public demand (million 1972 TL/year)'),n('realisedUnsoldLossMillion1972Tl','Realized unsold-goods loss (million 1972 TL/year)')],
+      23:[n('netNewInvestmentMillion1972Tl','Net new investment (million 1972 TL this month)'),n('netForeignCapitalUsd','Net foreign capital received (million USD this month)',{signed:true}),n('importedEquipmentAndLicenceUsd','Imported equipment and licences (million USD this month)'),n('netJobs','Net new jobs (people this month)',{signed:true,integer:true})],
+      27:[n('netJobs','Eligible layoffs / reemployment, net new jobs (people this month)',{signed:true,integer:true})],
+      29:[n('coveredFactorIncomeMillion1972Tl','Covered factor income (million 1972 TL this month)')],
+      39:[n('distributionSalesMillion1972Tl','Actual distribution sales (million 1972 TL this month)'),n('intermediaryMarginMillion1972Tl','Actual intermediary margin (million 1972 TL this month)')],
+      59:[n('annualTuitionReceiptsMillion1972Tl','National annual tuition receipts forgone (million 1972 TL/year)')],
+      95:[n('coveredProductionCostShare','Modernized share of production costs (0–1)',{max:1}),yes('distinctCostSavings','Savings exclude productivity gains counted elsewhere'),text('coverageId','Distinct facility-cost identifier')],
+      96:[n('newOperationalManufacturers','New manufacturers actually operating',{integer:true}),n('realizedPrivateInvestmentMillion1972Tl','Cumulative realized private investment (million 1972 TL)')],
+      97:[n('newOperationalWorkplaces','Workplaces actually operating',{integer:true}),n('relocatedWorkplaces','Previously operating workplaces relocated',{integer:true})]
+    };
+    if(action===11)return fields[10];
+    if([24,25,26].includes(action))return fields[23];
+    return fields[action]||[];
+  }
+  function projectEntries(Q){return ensure(Q).commitments.filter(e=>projectFields(e.action).length).map(e=>({...e,fields:projectFields(e.action)}));}
   function declaredTaxMonthly(Q,month,previous){
     if(!previous)return {direct:0,observations:[]};
     const all=ensure(Q).commitments,entries=all.filter(e=>[60,61,70].includes(e.action)&&e.start<=month),auto=[];
@@ -370,7 +413,7 @@ const Ministry15=(()=>{
   function r9Actions(Q) {
     return ensure(Q).commitments.filter(e=>Number.isInteger(e.action)).map(e=>{
       const original=byNumber.get(e.action)?.timing?.structural;const d=Ministry15.delays[e.action];const spec=original||(d?{lagMonths:d[0],rampMonths:d[1]}:{});
-      return {id:e.id,row:e.action,at:(e.policyMonth??e.authorisedMonth??e.start)+1,lag:spec.lagMonths||0,ramp:Math.max(1,spec.rampMonths||1),input:Ministry15.ids.includes(e.action)?ministry15Input(Q,e):{...e.input},cost:e.cost,channel:e.channel,schedule:e.schedule};
+      return {id:e.id,row:e.action,at:(e.policyMonth??e.authorisedMonth??e.start)+1,lag:spec.lagMonths||0,ramp:Math.max(1,spec.rampMonths||1),input:ministry15Input(Q,e),cost:e.cost,channel:e.channel,schedule:e.schedule};
     });
   }
   function r9Has(Q,row){return ensure(Q).commitments.some(e=>e.action===row);}
@@ -557,7 +600,7 @@ const Ministry15=(()=>{
       const p=payments(e,month);
       if(e.action===18&&e.input.procurementPending&&month>=e.start+e.schedule.lagMonths&&month<e.start+e.schedule.lagMonths+e.schedule.durationMonths){
         const observation=Q.action_contract_outcomes?.[e.id]?.[month];
-        if(observation)p.annual=supplementary.procurementGuarantee(observation).additionalExpenditure/12;
+        if(observation&&['deliveredMarketValueMillion1972Tl','publicDemandMillion1972Tl','realisedUnsoldLossMillion1972Tl'].every(k=>Number.isFinite(observation[k])))p.annual=supplementary.procurementGuarantee(observation).additionalExpenditure/12;
         else m15.pending.push({id:e.id,row:18,reason:'Actual annualized qualifying deliveries and unsold losses not reported; commitment envelope is not expenditure'});
       }
       if([30,32,41].includes(e.action)){
@@ -624,6 +667,6 @@ const Ministry15=(()=>{
       return run.call(this,actions);
     };
   }
-  const api={r9Actions,r9Has,setMinistry15Outcome,setContractOutcome,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
+  const api={r9Actions,r9Has,setMinistry15Outcome,setContractOutcome,projectFields,projectEntries,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

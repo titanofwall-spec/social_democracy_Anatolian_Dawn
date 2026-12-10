@@ -292,10 +292,46 @@ function productionDashboard(rows,year){
  const gdp='<div class="economic-group economic-group-wide economic-gdp"><h2 class="economic-group-title">GDP</h2><p class="economic-gdp-unit">Annualized billion TL · 1968 prices</p>'+equation+'<div class="economic-gdp-headline">'+card({key:'realGdp',name:'Real GDP',unit:' billion TL · 1968 prices',decimals:3},rows,year)+'</div><div class="economic-group-cards economic-gdp-components">'+components.map(m=>card({...m,chartWidth:300},rows,year,m.key==='netExports'?'<p class="economic-gdp-trade">Exports: '+format(row?.exports,3)+'<br>Imports: '+format(row?.imports,3)+'</p>':'')).join('')+'</div></div>';
  return groupedDashboard(productionGroups,rows,year).replace('</section>',gdp+'</section>');
 }
+const projectEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function projectPanel(Q){
+ const finance=root.AnatolianActionFinance,entries=finance.projectEntries(Q);if(!entries.length)return '';
+ const last=Q.macro_model?.history?.at(-1),pending=[...(last?.r9?.pending||[]),...(last?.ministry15FinancialPending||[])];
+ const names={10:'Raise agricultural support prices',11:'Lower agricultural support prices',12:'Agricultural input support',13:'Irrigation',14:'Tractor deliveries',15:'Agricultural extension',18:'Procurement guarantee',23:'Export-sector incentives',24:'Export investment credit',25:'Trade investment partnership',26:'Technology and investment agreements',27:'Employment guarantees',29:'Income redistribution coverage',39:'Public import distribution',59:'University tuition',95:'State enterprise modernization',96:'Industrial zones',97:'Small industry sites'};
+ const date=m=>(1972+Math.floor(m/12))+'-'+String(m%12+1).padStart(2,'0');
+ return '<section class="economic-projects"><h2>Projects &amp; contracts</h2><p>Report completed work and actual receipts or deliveries. A funding commitment alone does not complete a project. Reports affect future monthly calculations; settled accounts stay unchanged.</p>'+entries.map(e=>{
+  const month=Math.max(e.start,(Q.macro_model?.lastMonth??-1)+1,(Q.year-1972)*12+Q.month-1);
+  const reasons=[...new Set(pending.filter(p=>p.id!==undefined?p.id===e.id:p.row===e.action).map(p=>p.reason))];
+  const reports=Q.action_contract_outcomes?.[e.id]||{},saved=Object.keys(reports).sort((a,b)=>Number(a)-Number(b));
+  return '<details data-project="'+e.id+'"><summary>'+projectEscape(names[e.action]||e.name)+' · Project '+e.id+'</summary><p>Public funding: '+projectEscape(e.channel==='expenditure'?'ordinary expenditure':e.channel==='loan'?'loan (financial asset)':e.channel==='equity'?'equity acquisition':'asset acquisition')+'.</p>'+(reasons.length?'<p class="economic-project-status">Awaiting reported results: '+projectEscape(reasons.join('; '))+'</p>':'')+(saved.length?'<p>Reports saved for '+saved.map(m=>date(Number(m))).join(', ')+'.</p>':'')+(month>119?'<p>No unsettled campaign months remain.</p>':'<form data-project-form="'+e.id+'"><label>Reporting month<input type="month" name="reportMonth" min="'+date(month)+'" max="1981-12" value="'+date(month)+'" required></label><p class="economic-project-help">Cash flows apply to this month only. Cumulative figures describe work completed by this month. Use the same area or facility identifier for overlapping coverage. Enter 0 for an observed zero.</p><div class="economic-project-fields">'+e.fields.map(f=>'<label>'+projectEscape(f.label)+(f.type==='boolean'?'<select name="'+f.key+'" required><option value="">Select…</option><option value="true">Yes</option><option value="false">No</option></select>':'<input name="'+f.key+'" '+(f.type==='text'?'type="text" maxlength="120"':'type="number" step="'+(f.integer?'1':'any')+'" '+(!f.signed?'min="0" ':'')+(f.max!==undefined?'max="'+f.max+'" ':''))+'required>')+'</label>').join('')+'</div><button type="submit">Save project report</button><p class="economic-project-message" role="status" aria-live="polite"></p></form>')+'</details>';
+ }).join('')+'</section>';
+}
+function bindProjectForms(Q){
+ for(const form of screen.querySelectorAll('[data-project-form]')){
+  const entry=root.AnatolianActionFinance.projectEntries(Q).find(e=>e.id===Number(form.dataset.projectForm));
+  const month=()=>{const [y,m]=form.elements.reportMonth.value.split('-').map(Number);return (y-1972)*12+m-1;};
+  const fill=()=>{
+   const m=month(),legacy=Q.ministry15_outcomes?.[entry.id]||{};
+   const x={...entry.input,...legacy,...entry.input?.monthlyOutcomes?.[m],...legacy.monthlyOutcomes?.[m],...Q.action_contract_outcomes?.[entry.id]?.[m]};
+   for(const field of entry.fields)form.elements[field.key].value=x[field.key]===undefined?'':String(x[field.key]);
+  };
+  form.elements.reportMonth.onchange=fill;fill();
+  form.onsubmit=event=>{
+   event.preventDefault();const message=form.querySelector('.economic-project-message');
+   try{
+    if(!form.reportValidity())return;
+    const observation={};for(const f of entry.fields){const value=form.elements[f.key].value;observation[f.key]=f.type==='boolean'?value==='true':f.type==='text'?value.trim():Number(value);}
+    root.AnatolianActionFinance.setContractOutcome(Q,entry.id,month(),observation);
+    message.textContent='Report saved. It will be used when that month is calculated.';
+   }catch(error){message.textContent=error.message;}
+  };
+ }
+}
 function crisisNotices(rows){
  const row=rows.at(-1);if(!row)return '';
  const baseline=root.AnatolianEconomyBaseline;
- const active=baseline.externalCrisesFor(row.month).filter(shock=>!Array.isArray(row.activeCrises)||row.activeCrises.includes(shock.id));
+ // Older saves published [] because the game adapter omitted crisis metadata.
+ // Deriving labels here repairs their display without replaying any shock.
+ const active=baseline.externalCrisesFor(row.month);
  if(!active.length)return '';
  const icon=kind=>kind==='oil'?'<img src="img/petrol.jpg" alt="">':kind==='agriculture'?'<img class="economic-crisis-farm" src="img/coalition-rural.png" alt="">':kind==='currency'?'<span aria-hidden="true">$</span>':kind==='rates'?'<span aria-hidden="true">%</span>':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30"/></svg>';
  return '<section class="economic-crises" aria-label="Active economic crises"><h2>Active economic crises</h2><div class="economic-crisis-list">'+active.map(shock=>'<article class="economic-crisis" data-crisis="'+shock.id+'"><div class="economic-crisis-icon">'+icon(shock.kind)+'</div><div><h3>'+shock.name+'</h3><p>'+shock.description+'</p><small>'+(shock.operation==='add_once'?'':'Since ')+months[shock.month%12]+' '+(1972+Math.floor(shock.month/12))+'</small></div></article>').join('')+'</div></section>';
@@ -331,6 +367,7 @@ function render(){
  const section=sections[selectedSection];
  screen.innerHTML='<section class="economic-window game-window'+(selectedSection==='finance'?' economic-finance-window':'')+'" aria-labelledby="economic-title"><nav class="economic-tabs tab_container" aria-label="Economy tabs">'+Object.entries(sections).map(([id,item])=>'<button class="tab_button'+(id===selectedSection?' active':'')+'" '+(id===selectedSection?'aria-current="page" ':'')+'type="button" data-economic-section="'+id+'">'+item.title+'</button>').join('')+'</nav><header class="economic-heading"><h1 id="economic-title">'+section.title+'</h1></header>'+(['finance','overview'].includes(selectedSection)?fiscalYearPanel(Q):'')+(selectedSection==='finance'?financeDashboard(rows,year):selectedSection==='foreign'?foreignDashboard(rows,year,all):selectedSection==='production'?productionDashboard(rows,year):selectedSection==='banking'?bankingDashboard(rows,year,Q):overviewDashboard(rows,year))+(selectedSection==='overview'?crisisNotices(all):'')+'</section>';
  if(screen.isConnected)root.AnatolianScreens.refresh?.();
+ if(selectedSection==='production'){screen.querySelector('.economic-window').insertAdjacentHTML('beforeend',projectPanel(Q));bindProjectForms(Q);}
  root.requestAnimationFrame(fitDetailCharts);
  for(const button of screen.querySelectorAll('[data-economic-section]'))button.onclick=()=>{
   if(selectedSection===button.dataset.economicSection)return;
@@ -343,5 +380,5 @@ function close(){if(!screen)return;root.AnatolianScreens.close(screen);document.
 // AD_ECONOMY_ACCESS_1972_V1: direct launch is subject to the same rule as the sidebar.
 function open(){if(!root.document||!root.AnatolianMacro?.economyScreenAvailable?.(root.dendryUI?.dendryEngine?.state?.qualities))return;if(screen)close();priorFocus=document.activeElement;selectedSection='overview';screen=document.createElement('div');screen.id='economic-overview-screen';screen.style.fontFamily=root.getComputedStyle(document.getElementById('content')||document.body).fontFamily;render();root.AnatolianScreens.open(screen,close);document.body.classList.add('economic-overview-active');root.AnatolianScreens.focus();}
 root.addEventListener?.('resize',()=>root.requestAnimationFrame(()=>root.requestAnimationFrame(fitDetailCharts)));
-root.AnatolianEconomicOverview={open,close,sidebarBudgetBalance,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor};
+root.AnatolianEconomicOverview={open,close,sidebarBudgetBalance,records,metrics,publicFinanceMetrics,financeBreakdown,externalPayments,foreignTradeMetrics,foreignCurrencyMetrics,financeMinisterFor,projectPanel,crisisNotices};
 })(globalThis);
