@@ -206,8 +206,14 @@ const closures=(()=>{
  }
  const fiscalWeights={current:22.172/47.345,investment:7.894/47.345,transfer:17.279/47.345};
  function fiscalGroups(f,previous={}){ // 186: cuts are nonexecution, not new arrears
+  // Older saves retained aggregate arrears only. Preserve the unidentified
+  // balance without inventing personnel, transfer or supplier claims.
+  previous={...previous};
+  const unidentified=pos((f.previousArrears||0)-sum(Object.values(previous).map(x=>x.arrears||0)));
+  if(unidentified>0)previous.unclassified={arrears:(previous.unclassified?.arrears||0)+unidentified};
   const primary=pos(f.planned-f.cut),weights={supplier:fiscalWeights.current*.5+fiscalWeights.investment,personnel:fiscalWeights.current*.5,transfer:fiscalWeights.transfer};
   const due={...Object.fromEntries(Object.entries(weights).map(([k,w])=>[k,primary*w])),interest:f.interest};
+  if(previous.unclassified)due.unclassified=0;
   const cash=pos(f.expenditure-f.settle),interestPaid=Math.min(due.interest,cash),factor=primary?Math.min(1,pos(cash-interestPaid)/primary):0;
   const totalOld=sum(Object.values(previous).map(x=>x.arrears||0)),out={};
   for(const k of Object.keys(due)){const old=previous[k]?.arrears||0,paid=k==='interest'?interestPaid:due[k]*factor,settled=totalOld?f.settle*old/totalOld:0,unpaid=pos(due[k]-paid);out[k]={due:due[k],paid,settled,unpaid,arrears:pos(old+unpaid-settled)};}
@@ -365,7 +371,7 @@ function calculate({month,history,inputs={},p}){
  const unit=policy.unitCost({rawPrivateULC:privateWage,wage:privateWage,labourProductivity:prev.realGdp/O.Y/(Math.pow(1.024,(t-1)/12)*Math.max(.01,1-prev.unemployment/100)/(1-O.u/100)),scale:learning.scale,inputPrice,previousDemandPrice:o.demandPrice});
  const incomeParts=h=>{const price=num(h.r9?.effective,h.cpi),factor=12/(K*price),g=h.r9?.fiscalGroups;return {remit:factor*h.remittances*h.exchangeRate/1000,revenue:factor*h.fiscalRevenue,delay:g?factor*(S.r7k6_personnel_hh*(g.personnel.unpaid-g.personnel.settled)+S.r7k4_transfer*(g.transfer.unpaid-g.transfer.settled)):0};};
  const initialIncome=o.initialIncome||incomeParts(history.find(h=>h.month===-1)||history[0]),incomeAnchorAdjustment=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity)*mean(Array.from({length:12},(_,i)=>{const h=lag(i+1),v=incomeParts(h);return S.incomeAnchorRemit*(v.remit-initialIncome.remit*h.realGdp/O.Y)-S.incomeAnchorRevenue*(v.revenue-initialIncome.revenue*h.realGdp/O.Y)-v.delay;}));
- const fiscalGroups=closures.fiscalGroups({...fiscal,planned:plannedExpenditure+num(inputs.financialAcquisitions)},o.fiscalGroups);
+ const fiscalGroups=closures.fiscalGroups({...fiscal,previousArrears:o.arrears,planned:plannedExpenditure+num(inputs.financialAcquisitions)},o.fiscalGroups);
  const cutReal=12*fiscal.cut/(K*previousPrice),desiredGovernment=pos(desiredGovernmentPlan-cutReal*closures.fiscalWeights.current),investmentBeforeSupplier=pos(desiredInvestmentPlan-cutReal*closures.fiscalWeights.investment);
  const privateShare=1-S.r7k4_public_share-S.r7k2_hh_housing,netCredit=pos(nominalCredit-prev.nominalCredit),wcCreditTarget=S.r7b_share*O.C/O.Y*(nominalCredit-prev.nominalCredit),wcCapacity=pos(moneySupply-o.tagged),wcAllocated=wcCreditTarget<0?Math.max(-o.operatingCash,wcCreditTarget):Math.min(wcCreditTarget,pos(wcCapacity-o.operatingCash)),wcFunds=Math.min(wcCapacity,pos(o.operatingCash+wcAllocated)),householdCreditReserve=pos(netCredit-pos(wcAllocated))*S.r7k2_hh_loan_share;
  const supplier=closures.supplierBridge({opening:num(o.supplierBridge),receivables:fiscalGroups.supplier.arrears,settled:fiscalGroups.supplier.settled,priorReceivables:num(o.fiscalGroups?.supplier?.arrears),unpaid:fiscalGroups.supplier.unpaid,creditRoom:pos(netCredit-pos(wcAllocated)-householdCreditReserve)*(1-S.r7k4_retained_credit),creditStock:pos(nominalCredit-o.hhDebt-householdCreditReserve),privateCapex:K*previousPrice*investmentBeforeSupplier/12*privateShare});

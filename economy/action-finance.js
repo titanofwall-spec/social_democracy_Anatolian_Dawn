@@ -555,7 +555,7 @@ const Ministry15=(()=>{
     let rebateRoom=Math.max(0,.05*(previous.exportsUsd??0)*(previous.exchangeRate??0)/1000/price);
     for(const e of ledger.commitments){
       const p=payments(e,month);
-      if(e.action===18&&e.input.procurementPending&&month>=e.start+e.schedule.lagMonths){
+      if(e.action===18&&e.input.procurementPending&&month>=e.start+e.schedule.lagMonths&&month<e.start+e.schedule.lagMonths+e.schedule.durationMonths){
         const observation=Q.action_contract_outcomes?.[e.id]?.[month];
         if(observation)p.annual=supplementary.procurementGuarantee(observation).additionalExpenditure/12;
         else m15.pending.push({id:e.id,row:18,reason:'Actual annualized qualifying deliveries and unsold losses not reported; commitment envelope is not expenditure'});
