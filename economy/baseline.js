@@ -72,7 +72,9 @@
     exportCapacityElasticity: 0.5, exportFxElasticity: 0.5, worldElasticity: 1,
     exportLag: 12, maxExportCapacityShare: 0.1355380004886177,
     importScale: 1.11534, finalElasticity: 0.5, intermediateElasticity: 0.3,
-    essentialDependence: { C: 0.11, I: 0.175, G: 0.06, EX: 0.175 },
+    // Active ENF08 import-dependence coefficients (Referans.json / D.defaults).
+    // The former values belonged to the archived pre-calibration settings.
+    essentialDependence: { C: 0.2169882765940835, I: 0.4345260524679235, G: 0.08415471866888326, EX: 0.4012383390987159 },
     flexibleDependence: { C: 0.5, I: 0.65, G: 0.3, EX: 0.75 },
     allocationWeights: { CZ: 0.65, CF: 0.25, K: 0.75, IZ: 1, IF: 0.65 },
     longLoan: 24.5, shortLoan: 25, longNeed: 0.08, shortNeed: 0.15,

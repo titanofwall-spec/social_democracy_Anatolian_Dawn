@@ -788,17 +788,18 @@ const governmentPolicies=[
 // AD_POLICY_REPEATABILITY_V1: independent of authored policy effects and financial inputs.
 const oneTimeGovernmentPolicies=new Set(["fiscal_policy.index_brackets","fiscal_policy.top_bracket","labor_affairs.bag_kur","labor_affairs.employment_service","labor_affairs.general_strike","labor_affairs.civil_service_unions","labor_affairs.civil_service_bargaining","labor_affairs.unemployment_insurance","labor_affairs.agricultural_labor_law","education_science.free_university","judiciary.election_reform","judiciary.repeal_articles","police.local_administration","economic_democracy.cooperative_management","womens_rights.civil_code"]);
 function governmentPolicyEnacted(Q,id){return !!Q&&(!!Q.government_policy_enacted?.[id]||!!Q.action_finance?.commitments?.some(e=>e.scene===id));}
-function labourPrerequisite(Q,id){
+function governmentPolicyPrerequisite(Q,id){
+ if((id==='economic_policy.isi_procurement'||id==='economic_policy.isi_vertical_integration')&&!governmentPolicyEnacted(Q,'economic_policy.isi_target_sectors'))return 'We must first establish the import-substitution target sectors and industrial licences.';
  if(id==='labor_affairs.civil_service_unions'&&!Q?.civil_service_constitution_amended)return 'We must first enact Constitutional Reform through the Justice Ministry.';
  if(id==='labor_affairs.civil_service_bargaining'&&!governmentPolicyEnacted(Q,'labor_affairs.civil_service_unions'))return 'We must first legalize civil-service unions.';
  return '';
 }
 // AD_POST_LABOUR_V1
-function governmentPolicyReady(id,Q){if(id==='police.separatist_activity'&&Q&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return false;return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!labourPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
-function governmentPolicyUnavailableText(Q,id){if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return 'Armed personnel must constitute at least 3% of active Kurdish organization membership.';return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':labourPrerequisite(Q,id)||'This policy is not available yet.';}
+function governmentPolicyReady(id,Q){if(id==='police.separatist_activity'&&Q&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return false;return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!governmentPolicyPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
+function governmentPolicyUnavailableText(Q,id){if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return 'Armed personnel must constitute at least 3% of active Kurdish organization membership.';return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':governmentPolicyPrerequisite(Q,id)||'This policy is not available yet.';}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
- if(party!=='CHP'||labourPrerequisite(Q,id))return false;
+ if(party!=='CHP'||governmentPolicyPrerequisite(Q,id))return false;
  const p=governmentPolicies.find(p=>p.id===id);if(!p||p.effects===null)return false;
  if(oneTimeGovernmentPolicies.has(id)&&Q.government_policy_enacted?.[id])return false;
  if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdown(Q))return false;

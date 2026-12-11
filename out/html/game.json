@@ -54230,6 +54230,7 @@
     "economic_policy.eoi_exchange_rate": {
       "id": "economic_policy.eoi_exchange_rate",
       "title": "Maintain a competitive real exchange rate",
+      "subtitle": "Permanent programme. Repeating it increases the ongoing exchange-rate adjustment.",
       "newPage": true,
       "chooseIf": {
         "$code": "return AnatolianCardActions.governmentPolicyReady(\"economic_policy.eoi_exchange_rate\",Q);"
@@ -54262,10 +54263,16 @@
           "title": "Continue."
         }
       ],
-      "content": {
-        "type": "heading",
-        "content": "Maintain a competitive real exchange rate"
-      }
+      "content": [
+        {
+          "type": "heading",
+          "content": "Maintain a competitive real exchange rate"
+        },
+        {
+          "type": "paragraph",
+          "content": "The programme remains in force after adoption. Each additional activation increases the ongoing exchange-rate adjustment."
+        }
+      ]
     },
     "police.ban_tkpml": {
       "id": "police.ban_tkpml",

@@ -273,12 +273,15 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_performan
 
 @eoi_exchange_rate
 title: Maintain a competitive real exchange rate
+subtitle: Permanent programme. Repeating it increases the ongoing exchange-rate adjustment.
 new-page: true
 choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.eoi_exchange_rate",Q); !}
 unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.eoi_exchange_rate"); !} +]
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_exchange_rate",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_exchange_rate","CHP"); !}
 
 = Maintain a competitive real exchange rate
+
+The programme remains in force after adoption. Each additional activation increases the ongoing exchange-rate adjustment.
 
 - @root: Continue.
 
