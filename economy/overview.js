@@ -25,7 +25,8 @@ const financeBreakdown={
   {key:'oilCrisisExpenditure',name:'Oil-price shock costs'},
   {key:'activeExpenditureAction',name:'Action expenditure / savings'},
   {key:'passiveFiscalExpenditure',name:'Passive fiscal costs / savings'},
-  {key:'passiveGovernmentExpenditure',name:'Passive public-consumption costs / savings'}
+  {key:'passiveGovernmentExpenditure',name:'Passive government-expenditure costs / savings'},
+  {key:'cashPaymentAdjustment',name:'Interest and cash-payment adjustments'}
  ]
 };
 const externalPayments=[
@@ -100,6 +101,11 @@ function records(Q){
   rows.set(r.month,{...rows.get(r.month),...r,arrears:r.debt?.A??r.arrears,budgetBalanceRatio:Number.isFinite(r.fiscalBalance)&&r.nominalGdp>0?12*r.fiscalBalance/r.nominalGdp:Number.isFinite(r.publicDeficitRatio)&&r.fiscalBalance<=0?-r.publicDeficitRatio:undefined,realGdpPerCapita:Number.isFinite(r.realGdpPerCapita)?r.realGdpPerCapita:1000*r.realGdp/population});
  }
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
+ for(const r of rows.values()){
+  const planned=financeBreakdown.expenditure.filter(item=>item.key!=='cashPaymentAdjustment');
+  if(Number.isFinite(r.fiscalExpenditure)&&planned.every(item=>Number.isFinite(r[item.key])))
+   r.cashPaymentAdjustment=r.fiscalExpenditure-planned.reduce((sum,item)=>sum+r[item.key],0);
+ }
  return [...rows.values()].filter(r=>r.month<=through).sort((a,b)=>a.month-b.month);
 }
 let toneRows=[];
@@ -152,7 +158,8 @@ function financeTables(rows){
   return '<table class="public-finance-table"><caption>'+title+'</caption><tbody>'+financeBreakdown[kind].map(item=>'<tr data-finance-key="'+item.key+'"><th scope="row">'+item.name+'</th><td>'+money(row?.[item.key],direction)+'</td></tr>').join('')+'</tbody><tfoot><tr data-finance-key="'+totalKey+'"><th scope="row">Total '+kind+'</th><td>'+money(row?.[totalKey],direction)+'</td></tr></tfoot></table>';
  };
  // Savings may exceed planned spending; the model floors total expenditure at zero.
- const floored=row&&financeBreakdown.expenditure.every(item=>Number.isFinite(row[item.key]))&&financeBreakdown.expenditure.reduce((sum,item)=>sum+row[item.key],0)<0;
+ const plannedItems=financeBreakdown.expenditure.filter(item=>item.key!=='cashPaymentAdjustment');
+ const floored=row&&plannedItems.every(item=>Number.isFinite(row[item.key]))&&plannedItems.reduce((sum,item)=>sum+row[item.key],0)<0;
  const financing=Number.isFinite(row?.financialAcquisitions)?'<table class="public-finance-table"><caption>Financing</caption><tbody><tr><th scope="row">Loans, equity and asset purchases</th><td>'+money(row.financialAcquisitions,-1)+'</td></tr><tr><th scope="row">Net financing required</th><td>'+money(row.cashFinancingNeed,-1)+'</td></tr></tbody></table>':'';
  return '<article class="public-finance-accounts" aria-label="Revenue and expenditure breakdown"><p class="public-finance-units">Billion TL per month</p><div class="public-finance-columns">'+table('revenue','Revenue','fiscalRevenue')+table('expenditure','Expenditure','fiscalExpenditure')+'</div>'+financing+(floored?'<p>Total expenditure has a minimum of zero after savings.</p>':'')+'</article>';
 }

@@ -21,7 +21,7 @@
 
 
     /** @typedef {Record<string, any>} GameState */
-    /** @typedef {{year?:number,oil_inflation_effect?:number,tiger_1978_effect_applied?:boolean,tiger_1979_effect_applied?:boolean,tiger_1980_effect_applied?:boolean,inflation_modifier?:number,inflation?:number,growth_modifier?:number,economic_growth?:number,unemployment_modifier?:number,unemployed?:number,industry_modifier?:number,industrial_production_index?:number,agriculture_modifier?:number,agricultural_production_index?:number,forex_pressure?:number,agricultural_consumption?:number,agricultural_product_prices?:number}} EconomyState */
+    /** @typedef {{year?:number,inflation?:number,economic_growth?:number,unemployed?:number,industrial_production_index?:number,agricultural_production_index?:number,forex_pressure?:number,agricultural_product_prices?:number}} EconomyState */
     /** @param {unknown} value @param {number} [fallback] */
     function number(value, fallback) {
         return typeof value === 'number' && Number.isFinite(value) ? value : (fallback === undefined ? 0 : fallback);
@@ -233,12 +233,6 @@
         return true;
     }
 
-    /** @param {GameState} Q */
-    function applyOilEmbargo(Q) {
-        if (Q.oil_crisis_effect_applied || !(Q.year > 1973 || (Q.year === 1973 && Q.month >= 11))) return;
-        Q.oil_crisis_effect_applied = 1;
-        if (Q.year <= 1976) Q.inflation_modifier = number(Q.inflation_modifier) + 8;
-    }
     /** @param {GameState} Q @param {string} party */
     function partyAvailable(Q,party){if(party==='MP')return number(Q.year,1972)<1975||(number(Q.year)===1975&&number(Q.month,1)<2);return socialistMembers.indexOf(party)>=0?!!Q.socialist_left_formed:party==='KI'?!!(Q.kurdish_independents_unlocked||Q.Amnesty):true;}
     /** @param {GameState} Q */
@@ -510,7 +504,7 @@
     }
     root.AnatolianRules = {partyFlag: partyFlag, number: number, clamp: clamp, migrateStateAliases: migrateStateAliases, agriculturalPriceStatus: agriculturalPriceStatus, interiorPolicyStatuses: interiorPolicyStatuses, refreshEconomy: refreshEconomy, factionModel: factionModel,
         refreshFactions: refreshFactions, adjustFactionStrength: adjustFactionStrength, resetCabinet: resetCabinet,
-        partyDisplayAvailable:partyDisplayAvailable,orderPartySeats:orderPartySeats,partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,applyOilEmbargo:applyOilEmbargo,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
+        partyDisplayAvailable:partyDisplayAvailable,orderPartySeats:orderPartySeats,partyDisplayOrder:partyDisplayOrder,compareParties:compareParties,orderedParties:orderedParties,mpFactor:mpFactor,mpVotes:mpVotes,dhondt:dhondt,exitRubicon:exitRubicon,partyAvailable:partyAvailable,consciousShares:consciousShares,updatePartyAvailability:updatePartyAvailability,otherPollParties:otherPollParties,othersPollHtml:othersPollHtml,partyVoteRows:partyVoteRows,projectedPollsHtml:projectedPollsHtml,socialistPollHtml:socialistPollHtml,kurdishParamilitaryHtml:kurdishParamilitaryHtml,ensureKurdishIssue:ensureKurdishIssue,kurdishModel:kurdishModel,demographicShares:demographicShares,kurdishIssueHtml:kurdishIssueHtml,kurdishGroups:kurdishGroups,consciousPartyShares:consciousPartyShares,extraPartyRows:extraPartyRows,extraPartyData:extraPartyData,demographicPollHtml:demographicPollHtml,ensureSecurity:ensureSecurity,securityAction:securityAction,investigateUnderground:investigateUnderground,ohpClampAvailable:ohpClampAvailable,clampOHP:clampOHP,scaleFarRightGrowth:scaleFarRightGrowth,ohpFundingReady:ohpFundingReady,projectVotes: projectVotes, refreshVotes: refreshVotes, refreshPolls: refreshPolls, refreshPartyNames: refreshPartyNames};
     if (typeof module !== 'undefined' && module.exports) { module.exports = root.AnatolianRules; require('./' + 'macro-economy.js'); require('./' + 'data/province-data.js'); require('./' + 'provinces.js'); require('./' + 'national-coalition.js'); require('./' + 'senate.js'); require('./' + 'peoples-sector.js'); require('./' + 'social-issues.js'); require('./' + 'municipalities.js'); require('./' + 'card-actions.js'); }
 }(typeof globalThis !== 'undefined' ? globalThis : window));
 

@@ -13,7 +13,19 @@
   const number = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
   const positive = (value, fallback) => value > 0 && Number.isFinite(value) ? value : fallback;
   const monthOf = Q => (Q.year - 1972) * 12 + Q.month - 1;
-  const decay = (value, negative, positive) => value * Math.pow(value < 0 ? negative : positive, 1 / 12);
+  // Retired point/indicator-era interventions have no calibrated conversion
+  // into the R9 accounts. Remove them on load as well as from authored scenes.
+  const retiredModifiers = ['inflation_modifier','growth_modifier','unemployment_modifier',
+    'industry_modifier','agriculture_modifier','industrial_change','agricultural_change',
+    'agricultural_consumption_change','forex_pressure_drift','forex_pressure_delayed_reduction',
+    'oil_inflation_effect','oil_effect_applied','oil_crisis_effect_applied','tiger_1978_effect_applied',
+    'tiger_1979_effect_applied','tiger_1980_effect_applied',
+    'macro_m2_level','macro_m2_growth','macro_requested_loan',
+    'macro_export_capacity_action','macro_exchange_rate_change'];
+  function retireLegacyModifiers(Q) {
+    for (const key of retiredModifiers) delete Q[key];
+    if (Q.macro_model) for (const key of ['pendingFx','lastPublishedFx','lastEmploymentModifier']) delete Q.macro_model[key];
+  }
 
   // AD_ECONOMY_ACCESS_1972_V1
   function economyScreenAvailable(Q) {
@@ -79,8 +91,6 @@
     return {
       version: 5, lastMonth: through, history,
       initialMoneySupply: baseline.initial.moneySupply,
-      lastPublishedFx: number(Q.forex_pressure, last.fx), pendingFx: 0,
-      lastEmploymentModifier: legacy ? number(Q.unemployment_modifier) : 0,
       initialRealCreditToPotential: baseline.initial.nominalCredit / baseline.initial.potentialGdp,
       ...(legacy ? { legacyModel: legacy } : {})
     };
@@ -125,29 +135,14 @@
 
   function ensure(Q) {
     actionFinance.ensure(Q);
+    retireLegacyModifiers(Q);
     const month = monthOf(Q);
     if (!Number.isInteger(month) || month < 0 || month >= 120 || !Q.started) return null;
-    // Preserve played accounts while removing the retired test debt category.
-    if (Q.macro_model?.version === 4) {
-      for (const row of Q.macro_model.history) {
-        for (const key of Object.keys(row)) {
-          if (/dcm|guarantee|^externalMoney$|^externalCredit$/i.test(key)) delete row[key];
-        }
-        for (const key of ['debt', 'maturity', 'interest']) {
-          if (row[key]) row[key] = Object.fromEntries(['L', 'S', 'F', 'A']
-            .filter(kind => Object.hasOwn(row[key], kind)).map(kind => [kind, row[key][kind]]));
-        }
-        row.totalDebt = Object.values(row.debt).reduce((a, b) => a + b, 0);
-        if (row.maturity && row.interest && row.fxIncome > 0) {
-          const serviceDue = [...Object.values(row.maturity), ...Object.values(row.interest)]
-            .reduce((a, b) => a + b, 0);
-          row.structuralServiceRatio = 12 * Math.max(0, serviceDue - 0.95 * row.maturity.S) /
-            Math.max(1, row.fxIncome);
-        }
-        row.modelVersion = 5;
-      }
+    // A stale version label must not delete DCM, guarantees or recorded debt.
+    // Full R9 accounts can be retained; genuinely older engines use initialize's
+    // existing reconstruction path instead of masquerading as R9 histories.
+    if (Q.macro_model?.version === 4 && Q.macro_model.history?.at(-1)?.r9)
       Q.macro_model.version = 5;
-    }
     if (Q.macro_model?.version !== 5) Q.macro_model = initialize(Q, month);
     if(Q.macro_model.crisisMetadataVersion!==1){
       for(const rows of [Q.macro_model.history,Q.macro_model.overviewHistory])for(const row of rows||[]){
@@ -160,14 +155,6 @@
     return Q.macro_model;
   }
 
-  // Existing choices and historical effects write their FX change here. Keep
-  // the published indicator monthly, while retaining the queued change.
-  function captureFx(Q, model) {
-    const value = number(Q.forex_pressure, model.lastPublishedFx);
-    model.pendingFx += value - model.lastPublishedFx;
-    model.lastPublishedFx = value;
-  }
-
   function publish(Q, model) {
     const row = model.history.at(-1);
     Q.inflation = row.inflation;
@@ -176,7 +163,8 @@
     Q.potential_inflation=row.potentialInflation??row.inflation;
     Q.economic_growth = row.realGdpGrowth;
     Q.unemployed = row.unemployment;
-    Q.forex_pressure = model.lastPublishedFx = Math.min(100, Math.max(0, row.fx + model.pendingFx));
+    // This is an account-derived indicator, never a nominal exchange-rate order.
+    Q.forex_pressure = Math.min(100, Math.max(0, row.fx));
     Q.external_financing_crisis = row.unpaidService > 0 ? 1 : 0;
     Q.external_debt_service_gap = number(row.unpaidService) / 1000;
     Q.external_reserves = row.reserves / 1000;
@@ -191,7 +179,6 @@
   function step(Q, forecasting = false) {
     const model = ensure(Q);
     if (!model) return null;
-    captureFx(Q, model);
     const previousMonth = model.lastMonth;
     const target = monthOf(Q);
     for (let month = model.lastMonth + 1; month <= target; month++) {
@@ -200,13 +187,8 @@
       const postLabour = actionFinance.postLabourMonthly(Q,month,model.history.at(-1),baseline.initial.unemployment,settings);
       actionFinance.generateLabourObservations(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
       const labour = actionFinance.labourEconomics(Q,month,model.history.at(-1),settings,baseline.initial.unemployment);
-      const year = 1972 + Math.floor(month / 12);
-      const tiger = year >= 1978 && year <= 1980 &&
-        (number(Q.Tiger) >= 2 || Q['tiger_' + year + '_effect_applied']);
-      const employmentModifier = number(Q.unemployment_modifier);
       // Policy amounts remain authored with the choices. Translate their units
       // here once, before handing the inputs to Onat's monthly equations.
-      const policyFxDrift = settings.fxPolicyDriftMultiplier * (number(Q.forex_pressure_drift, 2) - 2) / 12;
       const row = equations.calculateMonth({
         month,
         history: model.history,
@@ -232,27 +214,17 @@
           governmentAction:labour.governmentAction+postLabour.governmentAction,
           laborOutputFraction:labour.outputFraction,
           financialAcquisitions:money.financialAcquisitions,
-          // Old FX modifiers are percentage-point interventions in the nominal
-          // exchange rate. Crisis severity itself is calculated from accounts.
-          exchangeRateChange: Math.max(-0.95, (policyFxDrift + model.pendingFx -
-            number(Q.forex_pressure_delayed_reduction) / 12) / 100 + number(Q.macro_exchange_rate_change)),
-          longLoanBonus: 1000 * number(Q.macro_requested_loan),
-          exportCapacityAction: number(Q.macro_export_capacity_action),
           lendingSpread: settings.lendingSpread,
-          // Monthly equations derive M2 and rates; retain explicit policy limits and one-off M2 levels.
-          moneySupply: positive(Q.macro_m2_level),
-          moneyGrowthLimit: Number.isFinite(Q.macro_m2_growth) ? Q.macro_m2_growth : undefined,
+          // Credit, money, export capacity and lending follow the documented
+          // policies and contracts, without the retired free-amount shortcuts.
           savingsRate: number(Q.macro_savings_rate, settings.investmentRate),
-          fiscalContribution: number(Q.macro_fiscal_impulse, number(Q.growth_modifier)) +
-            settings.agriculturalDemandPerConsumptionPoint * (number(Q.agricultural_consumption, 100) - 100) +
-            (tiger ? 3 : 0),
-          publicEmployment: number(Q.macro_public_employment) + model.lastEmploymentModifier - employmentModifier + labour.publicEmployment,
+          fiscalContribution: number(Q.macro_fiscal_impulse),
+          publicEmployment: number(Q.macro_public_employment) + labour.publicEmployment,
           postLabourWorkforce: postLabour,
           postLabourInvestment:postLabour.investmentAction,
           investmentEfficiencyBonus:postLabour.efficiency,
           outputShock: number(Q.macro_output_shock),
-          costShock: number(Q.macro_price_shock) +
-            (number(Q.inflation_modifier) - number(Q.oil_inflation_effect) - (tiger ? 30 : 0)) / 12
+          costShock: number(Q.macro_price_shock)
         }, passive)
       });
       row.ministryPassiveEffects = passive;
@@ -269,22 +241,9 @@
       if (model.history.length > 84) model.history.shift();
       model.initialRealCreditToPotential = row.initialRealCreditToPotential;
       model.lastMonth = month;
-      model.lastEmploymentModifier = employmentModifier;
       Q.last_economy_month = Q.year * 12 + Q.month;
-      model.pendingFx = 0;
-      if (month > 0) {
-        Q.forex_pressure_delayed_reduction = 0;
-        const sanctions = Q.cyprus_economic_sanctions_active ? -0.5 : 0;
-        Q.inflation_modifier = decay(number(Q.inflation_modifier), 0.5, 0.9);
-        Q.growth_modifier = sanctions + decay(number(Q.growth_modifier) - sanctions, 0.95, 0.8);
-        Q.unemployment_modifier = decay(employmentModifier, 0.7, 0.9);
-      }
       delete Q.macro_revenue_action;
       delete Q.macro_expenditure_action;
-      delete Q.macro_m2_level;
-      delete Q.macro_requested_loan;
-      delete Q.macro_export_capacity_action;
-      delete Q.macro_exchange_rate_change;
     }
     publish(Q, model);
     if (!forecasting) captureFiscalOpening(Q, model, previousMonth);
@@ -296,24 +255,11 @@
     if (!model) return false;
     if (model.lastMonth < 0) step(Q);
     else {
-      captureFx(Q, model);
       publish(Q, model);
     }
     return true;
   }
 
-  function requestLoan(Q, amount = 0.2) {
-    if (!ensure(Q)) return;
-    Q.macro_requested_loan = number(Q.macro_requested_loan) + Math.max(0, number(amount, 0.2));
-  }
-  function promoteExports(Q, amount = 0.01) {
-    Q.macro_export_capacity_action = number(Q.macro_export_capacity_action) + amount;
-  }
-  function transitionExports(Q) {
-    const second = number(Q.Tiger) > 0;
-    promoteExports(Q, second ? 0.06 : 0.04);
-    Q.macro_exchange_rate_change = (1 + number(Q.macro_exchange_rate_change)) * (second ? 1.4 : 1.3) - 1;
-  }
   // AD_FISCAL_YEAR_FORECAST_V1: only the forecast copy advances time.
   function fiscalYearForecast(Q) {
     const current = monthOf(Q);
@@ -337,7 +283,7 @@
       const lastBeforeStep = model.lastMonth;
       step(copy, true);
       for (const row of model.history) if (row.month > lastBeforeStep) forecast.set(row.month, row);
-    } else captureFx(copy, model);
+    }
     for (let m = Math.max(current + 1, model.lastMonth + 1); m <= Math.min(end, 119); m++) {
       copy.year = 1972 + Math.floor(m / 12);
       copy.month = m % 12 + 1;
@@ -374,7 +320,7 @@
       if (report?.complete) openings[current] = {...report.revised, month:current};
     } catch (error) { console.warn('Fiscal-year opening forecast unavailable:', error); }
   }
-  const api = { ensure, step, headlines, requestLoan, promoteExports, transitionExports, fiscalYearForecast, economyScreenAvailable, tcmbPolicyUnlocked };
+  const api = { ensure, step, headlines, fiscalYearForecast, economyScreenAvailable, tcmbPolicyUnlocked };
   root.AnatolianMacro = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

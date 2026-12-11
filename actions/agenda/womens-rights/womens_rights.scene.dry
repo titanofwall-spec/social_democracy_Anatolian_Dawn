@@ -49,7 +49,7 @@ Offering abortions on demand across the nation gives women control over their ow
 @labor
 choose-if: {! return (Q.labor_minister_party === "CHP" || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"womens_rights.labor"))); !}
 unavailable-subtitle: We need the Labour Ministry for this action!
-on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.labor",this._financialActionToken); !} {! Q.social_equal_pay=1; Q.social_female_workforce=1; !} women_reform += 0.2; growth_modifier -= 0.2; inflation_modifier += 0.2; workers_chp += 4; state_employees_chp += 4; petty_bourgeoisie_chp -= 1; capitalists_chp -= 5; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.labor",this._financialActionToken); !} {! Q.social_equal_pay=1; Q.social_female_workforce=1; !} women_reform += 0.2; workers_chp += 4; state_employees_chp += 4; petty_bourgeoisie_chp -= 1; capitalists_chp -= 5; {! AnatolianRules.refreshEconomy(Q); !}
 
 Even though men and women may be putting in the same labour and contributing the same amount of revenue to a company, women are often paid less due to societal prejudices. Even though equal pay for equal work won't be achieved in one step, we have to continue our efforts.
 
@@ -57,7 +57,7 @@ Even though men and women may be putting in the same labour and contributing the
 choose-if: {! return (Q.labor_minister_party === "CHP" || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"womens_rights.maternity"))); !}
 unavailable-subtitle: [? if labor_minister_party != "CHP" : We need the Labour Ministry for this action!?]  
 view-if: maternityy == 0
-on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.maternity",this._financialActionToken); !} women_reform += 0.2; growth_modifier -= 0.1; workers_chp += 3; state_employees_chp += 3; petty_bourgeoisie_chp -= 1;  maternityy += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.maternity",this._financialActionToken); !} women_reform += 0.2; workers_chp += 3; state_employees_chp += 3; petty_bourgeoisie_chp -= 1;  maternityy += 1; {! AnatolianRules.refreshEconomy(Q); !}
 
 A maternity leave of 16 weeks is given to working women, 8 prenatal and 8 postnatal. Thanks to this reform now women do not have to depend on the mercy of their predominantly male employers to manage their familial affairs. However, we can further increase the duration of the leave if we concentrate our efforts.
 
@@ -73,7 +73,7 @@ We work on extending the maternity leave from 16 weeks to 24 weeks in cooperatio
 choose-if: {! return (Q.labor_minister_party === "CHP" || (typeof AnatolianCoalitions!=="undefined"&&AnatolianCoalitions.powerAccess(Q,"womens_rights.maternity2"))) && Q.maternityy == 2; !}
 unavailable-subtitle: [? if labor_minister_party != "CHP" : We need the Labour Ministry for this action!?] [? if maternity != 2 : We have already established an extended maternity leave of 24 weeks!?]  
 view-if: maternityy >= 2
-on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.maternity2",this._financialActionToken); !} women_reform += 0.4; growth_modifier -= 0.1; workers_chp += 3; state_employees_chp += 3; petty_bourgeoisie_chp -= 1;  maternityy += 1; {! AnatolianRules.refreshEconomy(Q); !}
+on-arrival: {! AnatolianActionFinance.authorize(Q,"womens_rights.maternity2",this._financialActionToken); !} women_reform += 0.4; workers_chp += 3; state_employees_chp += 3; petty_bourgeoisie_chp -= 1;  maternityy += 1; {! AnatolianRules.refreshEconomy(Q); !}
 
 We extend the maternity leave to 24 weeks, securing a lengthy period which women can dedicate to their newborn children and household without financial pressure from the greedy employers.
 

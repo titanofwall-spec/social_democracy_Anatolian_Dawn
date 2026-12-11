@@ -51,8 +51,7 @@ var recalcProductionAndHeadlineValues = function() { AnatolianRules.refreshEcono
 
 // Existing saves retain the persistent penalty only for economic sanctions actually imposed.
 if(Q.cyprus_embargo_applied && (Q.cyprus_atilla2_started||Q.cyprus_atilla2_complete) && !["Return to the 1960 Constitutional Order","Güneş Plan","Denktaş Plan"].includes(Q.cyprus_final_result) && (Q.cyprus_poppy_penalty || Q.hashas_done===1 || Q.cyprus_delayed_ceasefire))Q.cyprus_economic_sanctions_active=1;
-// The Arab oil embargo is an external shock, not a later historical inflation target.
-AnatolianRules.applyOilEmbargo(Q);
+// External oil prices and their consequences belong to the monthly ENF08 inputs.
 // 1. update dates
 if (turnAdvanced) {
     Q.time += 1;
@@ -83,7 +82,6 @@ if (turnAdvanced) {
         }
     }
 
-    AnatolianRules.applyOilEmbargo(Q);
     // Whole months tick at the month boundary. Any remaining half month ends at midmonth.
     var newMonth = Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1);
     var midMonth = Q.week == 2 && (!Q.rubicon_mode || Q.rubicon_week == 3);
@@ -297,18 +295,7 @@ if (Q.week === 1 && (!Q.rubicon_mode || Q.rubicon_week === 1)) {
         Q.science_bonus = 6;
     }
     console.log(Q.science_bonus);
-    // this is kinda messy but basically more science -> higher levels of baseline growth
-    if (Q.science_bonus >= 1) {
-        if (Q.return_to_normalcy && Q.economic_growth < Q.science_bonus + 3) {
-            Q.growth_modifier += 0.1;
-        }
-        if (Q.return_to_normalcy && Q.economic_growth < Q.science_bonus) {
-            Q.growth_modifier += 0.1;
-        }
-        if (Q.economic_growth < Q.science_bonus - 3) {
-            Q.growth_modifier += 0.1;
-        }
-    }
+    // Economic education/research effects are settled by their documented action cohorts.
     AnatolianRules.refreshEconomy(Q);
     // accumulated economic growth/decline
     // Maybe there should be differences for positive/negative growth?
@@ -596,14 +583,7 @@ if (turnAdvanced && Q.land_distribution_pending_stage > 0 &&
     if (finishedLandStage === (Number(Q.landreform_done)||0)+1 && finishedLandStage <= 6) {
         Q.landreform_done = finishedLandStage;
         Q.land_reform_progress = Math.max(Number(Q.land_reform_progress)||0, finishedLandStage);
-        Q.unemployment_modifier -= 0.5;
-        Q.growth_modifier += 1.5;
-        // Each completed stage enlarges productive supply and lowers import dependence.
-        // Pay these effects at completion, never at the beginning of construction.
-        Q.agriculture_modifier = AnatolianRules.number(Q.agriculture_modifier) + 6;
-        Q.inflation_modifier = AnatolianRules.number(Q.inflation_modifier) - 0.8;
-        Q.forex_pressure = Math.max(0,AnatolianRules.number(Q.forex_pressure)-2);
-        Q.forex_pressure_drift = AnatolianRules.number(Q.forex_pressure_drift)-0.6;
+        // Physical and financial effects use the existing action ledger only.
         Q.rural_chp += 4;
         Q.AP_relation -= 5;
         Q.DP_relation -= 5;
@@ -616,13 +596,6 @@ if (turnAdvanced && Q.land_distribution_pending_stage > 0 &&
 }
 
 // ONE-TIME POLICY EFFECTS - Applied once when thresholds are reached
-
-// Oil effects (applied once)
-if (Q.oil >= 1 && !Q.oil_effect_applied) {
-    // Preserve the original once-only threshold benefit across baseline refreshes.
-    Q.oil_inflation_effect = 7.5 * Math.min(Q.oil, 4);
-    Q.oil_effect_applied = true;
-}
 
 // Land reform effects (applied once)
 if (Q.land_reform_progress >= 3 && !Q.land_reform_effect_applied) {
@@ -646,17 +619,6 @@ if (!Q.labour_rights_reform) {
     if (labour_reforms_count >= 3) {
         Q.labour_rights_reform = 1;
     }
-}
-
-// Tiger economic reform effects (year-specific, applied once per year)
-if (Q.Tiger >= 2 && Q.year == 1978 && !Q.tiger_1978_effect_applied) {
-    Q.tiger_1978_effect_applied = true;
-}
-if (Q.Tiger >= 2 && Q.year == 1979 && !Q.tiger_1979_effect_applied) {
-    Q.tiger_1979_effect_applied = true;
-}
-if (Q.Tiger >= 2 && Q.year == 1980 && !Q.tiger_1980_effect_applied) {
-    Q.tiger_1980_effect_applied = true;
 }
 
 // ─────────────────────────────────────────────────────────────────────────

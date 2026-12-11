@@ -284,6 +284,31 @@ const baseSpending={C:O.C,I:O.I,G:O.G,EX:O.EX};
 // Active ENF08 agricultural events only (Dış_Şoklar.xlsx, Olaylar).
 const agriculturalShocks=[{"t":1,"value":-2.4024032048076953,"operation":"add_once"},{"t":2,"value":-2.4024032048076953,"operation":"add_once"},{"t":3,"value":-2.4024032048076953,"operation":"add_once"},{"t":4,"value":-2.4024032048076953,"operation":"add_once"},{"t":5,"value":-2.4024032048076953,"operation":"add_once"},{"t":6,"value":-2.4024032048076953,"operation":"add_once"},{"t":7,"value":-2.4024032048076953,"operation":"add_once"},{"t":8,"value":-2.4024032048076953,"operation":"add_once"},{"t":9,"value":-2.4024032048076953,"operation":"add_once"},{"t":10,"value":-2.4024032048076953,"operation":"add_once"},{"t":11,"value":-2.4024032048076953,"operation":"add_once"},{"t":12,"value":-2.4024032048076953,"operation":"add_once"},{"t":13,"value":-120.86157073179697,"operation":"add_once"},{"t":14,"value":-120.86157073179697,"operation":"add_once"},{"t":15,"value":-120.86157073179697,"operation":"add_once"},{"t":16,"value":-120.86157073179697,"operation":"add_once"},{"t":17,"value":-120.86157073179697,"operation":"add_once"},{"t":18,"value":-120.86157073179697,"operation":"add_once"},{"t":19,"value":-120.86157073179697,"operation":"add_once"},{"t":20,"value":-120.86157073179697,"operation":"add_once"},{"t":21,"value":-120.86157073179697,"operation":"add_once"},{"t":22,"value":-120.86157073179697,"operation":"add_once"},{"t":23,"value":-120.86157073179697,"operation":"add_once"},{"t":24,"value":-120.86157073179697,"operation":"add_once"},{"t":25,"value":-40.793212280307245,"operation":"add_once"},{"t":26,"value":-40.793212280307245,"operation":"add_once"},{"t":27,"value":-40.793212280307245,"operation":"add_once"},{"t":28,"value":-40.793212280307245,"operation":"add_once"},{"t":29,"value":-40.793212280307245,"operation":"add_once"},{"t":30,"value":-40.793212280307245,"operation":"add_once"},{"t":31,"value":-40.793212280307245,"operation":"add_once"},{"t":32,"value":-40.793212280307245,"operation":"add_once"},{"t":33,"value":-40.793212280307245,"operation":"add_once"},{"t":34,"value":-40.793212280307245,"operation":"add_once"},{"t":35,"value":-40.793212280307245,"operation":"add_once"},{"t":36,"value":-40.793212280307245,"operation":"add_once"}];
 function agricultureShock(t){return agriculturalShocks.filter(e=>e.t===t).reduce((v,e)=>v+e.value,0);}
+// R5 contracts: one of the twelve equal-weight cohorts renews each month.
+// An older save has aggregate wages only; seed its missing cohorts at that
+// recorded level rather than resetting wages or replaying old contracts.
+function contractWages(previous,t,price,productivity,reform){
+ const months=S.r5_wage_months,eta=reform?S.r5b_reform_wage_eta:S.r5_wage_eta;
+ const renew=(key,level)=>{
+  const old=previous[key],contracts=Array.isArray(old)&&old.length===months?[...old]:Array(months).fill(Math.log(num(previous[level],1)));
+  const i=(t-1)%months,target=eta*Math.log(price)+Math.log(productivity);
+  contracts[i]=Math.max(contracts[i],target);
+  return {contracts,wage:mean(contracts.map(Math.exp))};
+ };
+ const privateContract=renew('privateWageContracts','privateWage'),publicContract=renew('publicWageContracts','publicWage');
+ return {privateWage:privateContract.wage,publicWage:publicContract.wage,privateWageContracts:privateContract.contracts,publicWageContracts:publicContract.contracts};
+}
+// Equation 26's distribution term uses the documented difference between
+// wage and non-wage propensities, not a second GDP growth bonus.
+function distributionAdjustment(history){
+ return mean(history.slice(-S.disposableWindow).map(h=>{
+  const share=S.r7a_wage_share,price=num(h.gdpDeflator,h.cpi);
+  const employed=Math.pow(1.024,(h.month+1)/12)*Math.max(.01,1-h.unemployment/100)/(1-O.u/100);
+  const wage=num(h.r9?.privateWage,price*(h.realGdp/O.Y)/employed),factor=h.realGdp*(1-O.ti);
+  const wageIncome=clamp(share*O.Y*(1-O.ti)*wage/price*employed,0,factor);
+  return S.r7a_wage_spread*(wageIncome-share*factor);
+ }));
+}
 function rawCoefficients(p){return map(sectors,k=>({aIntermediate:p.importCoefficients[k].intermediate[0],bIntermediate:p.importCoefficients[k].intermediate[1],aFinal:p.importCoefficients[k].final[0],bFinal:p.importCoefficients[k].final[1]}));}
 function starting(p,prev){const raw=rawCoefficients(p),ref=policy.importReferences({YpotPrev:O.pot,Y0:O.Y,importPrice0:p.initial.importPrice,importScale0:period(0).importScale,baseSpending,raw});
  const openingStocks=map(sectors,j=>({oil:raw[j].aIntermediate*ref.oil*period(0).importScale*baseSpending[j],non:raw[j].aIntermediate*(1-ref.oil)*period(0).importScale*baseSpending[j]}));
@@ -332,7 +357,12 @@ function calculate({month,history,inputs={},p}){
  const previousPrice=prev.cpi,td=taxCollection*directTaxRate*O.YN/12*(t<=3?1:lag(3).nominalGdp/O.YN),ti=indirectTaxRate*prev.nominalGdp/12,tm=importTaxRate*prev.exchangeRate*prev.importsUsd/1000,other=externalProfile.otherRevenueRate*prev.nominalGdp/12;
  const revenue=td+ti+tm+other+num(inputs.revenueAction),baseExpense=prev.fiscalBaseExpenditure*(prev.cpi/prior.cpi)*grow(5),oilBurden=12*prev.exchangeRate*prev.oilPaid*Math.max(0,1-prev.oilNormal/prev.oilPrice)/(1000*prev.nominalGdp);
  const governmentBase=prev.governmentBase*grow(5),passiveFiscal=.005*num(inputs.passiveFiscalContribution)*prev.nominalGdp/12,passiveGovernment=K*previousPrice*governmentBase*num(inputs.passiveGovernmentBonus)/1200,fxExpense=.05103*prev.fxStress*prev.nominalGdp/12,oilExpense=.39230*oilBurden*prev.nominalGdp/12;
- const plannedExpenditure=pos(baseExpense+fxExpense+oilExpense+num(inputs.expenditureAction)+passiveFiscal+passiveGovernment),advanceCeiling=num(inputs.r9AdvanceCeiling,Math.max(0,S.advanceLimit*12*plannedExpenditure)),fiscal=accounts.fiscalMonth({plannedExpenditure:plannedExpenditure+num(inputs.financialAcquisitions),revenue,previousBondDebt:o.bondDebt,previousGovernmentCash:o.governmentCash,previousCBStock:o.cbStock,advanceCeiling,cbShare:S.cbShare,previousMoney:prev.moneySupply,bondOfferRate:S.bondOfferRate,previousArrears:o.arrears,normalRegime:true});
+ // The ordinary fiscal-year appropriation sets the advance ceiling in March.
+ // Crisis costs, action spending and monthly inflation do not reopen it.
+ const fiscalYearStart=month>=2?2+12*Math.floor((month-2)/12):-1;
+ const fiscalOpening=history.find(h=>h.month===fiscalYearStart);
+ const inheritedCeiling=num(o.advanceCeiling,S.advanceLimit*12*num(fiscalOpening?.fiscalBaseExpenditure,O.expense_base));
+ const plannedExpenditure=pos(baseExpense+fxExpense+oilExpense+num(inputs.expenditureAction)+passiveFiscal+passiveGovernment),advanceCeiling=num(inputs.r9AdvanceCeiling,Math.max(0,month%12===2?S.advanceLimit*12*baseExpense:inheritedCeiling)),fiscal=accounts.fiscalMonth({plannedExpenditure:plannedExpenditure+num(inputs.financialAcquisitions),revenue,previousBondDebt:o.bondDebt,previousGovernmentCash:o.governmentCash,previousCBStock:o.cbStock,advanceCeiling,cbShare:S.cbShare,previousMoney:prev.moneySupply,bondOfferRate:S.bondOfferRate,previousArrears:o.arrears,normalRegime:!reformActive});
  const rebate=policy.exportRebate({budget72:rebateBudget,previousPrice,previousExchangeRate:prev.exchangeRate,previousExportsUsd:prev.exportsUsd,primaryCashExpenditure:pos(fiscal.expenditure-fiscal.interest),plannedExpenditure:Math.max(eps,plannedExpenditure)});
  // 181–184: public enterprises and wheat stocks use realized operating cash.
  const pForeign=num(o.foreignPrice,1),foreignPrice=pForeign*grow(shock.foreign_price_growth_pct),worldIncomeRatio=o.worldIncomeRatio*grow(shock.world_growth_pct),nonOil=o.nonOil*grow(shock.import_price_growth_pct),oilIndex=shock.oil_price_proxy_usd/2.9,oilPrice=2.9*oilIndex,oilNormal=2.9*Math.pow(1.03,t/12),exportPrice=prev.exportPrice*grow(shock.export_price_growth_pct),oilIntensity=o.oilIntensity*grow(pp.oilIntensity);
@@ -341,7 +371,12 @@ function calculate({month,history,inputs={},p}){
  const exchangeRate=(inputs.exchangeRate??prev.exchangeRate*Math.exp(fxOrd+direct.fxLog))*(1+num(inputs.exchangeRateChange)),rOwn=100*exchangeRate/14*nonOil*tariff.factor/prev.cpi;
  const quantityGap=pos(mean(Array.from({length:3},(_,i)=>{const h=lag(i+1);const a=num(h.allocation?.totalAllocated,num(h.allocation?.finalBudget)+num(h.allocation?.intermediateBudget));return a>0?Math.log(Math.max(1,h.desiredImportsUsd/a))/.47+Math.log(h.exchangeRate/exchangeRate):0;})));
  const shadow=Math.max(0,Math.log(p.fxTarget/(100*exchangeRate/14*foreignPrice/previousPrice)),quantityGap),procRate=exchangeRate*(1+.5*(Math.exp(.3682308380695907*shadow)-1)),oilWeight=p.oilBill1971/p.annualImports1971,inputPrice=tariff.factor*((1-oilWeight)*procRate/14*nonOil+oilWeight*exchangeRate/14*oilIndex),finalPrice=tariff.factor*procRate/14*nonOil;
- const kitCost=ministry15.kitCostFactor*(.35*o.publicWage+.15*tariff.factor*((1-oilWeight)*exchangeRate/14*nonOil+oilWeight*exchangeRate/14*oilIndex)+.50*previousPrice),kitPrice=(t-1)%S.r5b_see_review===0?o.kitPrice*Math.pow(kitCost/num(o.kitReviewCost,1),reformActive?1:S.r3_follow):o.kitPrice;
+ const labourProductivity=prev.realGdp/O.Y/(Math.pow(1.024,(t-1)/12)*Math.max(.01,1-prev.unemployment/100)/(1-O.u/100));
+ const wages=contractWages(o,t,prevEffective,labourProductivity,reformActive),{privateWage,publicWage}=wages;
+ const kitCost=ministry15.kitCostFactor*(.35*publicWage/labourProductivity+.15*tariff.factor*((1-oilWeight)*exchangeRate/14*nonOil+oilWeight*exchangeRate/14*oilIndex)+.50*previousPrice);
+ // The active administered-price rule reviews quarterly and closes the cost
+ // level gap. r5b_see_review is an unused parameter from the older price branch.
+ const kitFollow=reformActive?1:S.r3_follow,kitReview=(t-1)%3===0,kitPrice=kitReview?Math.exp((1-kitFollow)*Math.log(o.kitPrice)+kitFollow*Math.log(kitCost)):o.kitPrice;
  const seeCost=((34.4-2.061376)/1.20-(.812+2.159+.003605))/12*kitCost*prev.realGdp/O.Y,seeReceipts=(34.4-2.061376)/1.20/12*kitPrice*prev.realGdp/O.Y;
  const publicAccess=clamp(num(inputs.r9PublicCreditAccess,S.r3_access),0,1),seeTransfer=S.r3_transfer*pos(fiscal.expenditure-fiscal.settle-fiscal.interest),seeLimit=S.r3_see_credit_months*seeCost*publicAccess;
  const seeScale=seeCost>seeReceipts?clamp((o.seeCash+seeTransfer+pos(seeLimit-o.seeDebt))/(seeCost-seeReceipts),0,1):1;
@@ -356,7 +391,10 @@ function calculate({month,history,inputs={},p}){
  const calendarStart=12*Math.floor(month/12),at=m=>history.find(h=>h.month===m)||history[0],annualMean=end=>mean(Array.from({length:12},(_,i)=>at(end-i).nominalGdp)),fxSeries=offset=>Array.from({length:12},(_,i)=>lag(i+1+offset).exportCash+lag(i+1+offset).remittances);
  const signal=accounts.creditSignal({yearMeanNominalGDP:annualMean(calendarStart-1),priorYearMeanNominalGDP:annualMean(calendarStart-13),previousExchangeRate:prev.exchangeRate,fxLast12:fxSeries(0),fxPrior12:fxSeries(12)}),dcmNetLag=num(o.dcmNet),imfNetLag=num(o.imfNet),back=accounts.moneyBacking({t,previousExchangeRate:prev.exchangeRate,reserveChangeLag:prev.reserves-prior.reserves,dcmNetLag,imfNetLag,governmentBondDraw:fiscal.bondDraw,governmentCashChange:fiscal.governmentCash-o.governmentCash,centralBankNet:fiscal.cbNet,publicCreditChange}),baseFunding=fiscal.cbNet+publicCreditChange+back.FX+.5*prev.exchangeRate*dcmNetLag/1000;
  const ceiling=accounts.creditCeiling({previousCredit:prev.nominalCredit,previousMoney:prev.moneySupply,previousBankReserve:o.bankReserve,previousRediscount:o.rediscount,previousDeposits:o.deposits,baseFunding,nonCreditBacking:back.N,rediscountCollateral:S.r7k8_refi_cap});
- const credit=policy.sterilize({privateCreditSignal:signal>0?signal*num(inputs.r9MoneyReference,S.moneyRef)/S.moneyRef:signal,previousCredit:prev.nominalCredit,policyAdjustment:direct.creditAdjustment+num(inputs.creditPolicy)+num(inputs.moneyPolicy)+creditRateAdjustment,bankBondFinancing:back.bank,FX:back.FX,previousEffectiveInflation:prevPi,L44:level(44),previousDCMCredit:o.dcmCredit,deltaDCM:0,creditCeiling:ceiling.limit});
+ // DCM on-lending repays at its historical TL book value; it is not a fresh
+ // foreign-exchange valuation gain or an independent money injection.
+ const dcmCreditChange=dcmNetLag>=0?S.r6a_dcm_onlend*prev.exchangeRate*dcmNetLag/1000:-o.dcmCredit*Math.min(1,-dcmNetLag/Math.max(eps,t>=2?lag(2).debt.D:O.debt_D));
+ const credit=policy.sterilize({privateCreditSignal:signal>0?signal*num(inputs.r9MoneyReference,S.moneyRef)/S.moneyRef:signal,previousCredit:prev.nominalCredit,policyAdjustment:direct.creditAdjustment+num(inputs.creditPolicy)+num(inputs.moneyPolicy)+creditRateAdjustment,bankBondFinancing:back.bank,FX:back.FX,previousEffectiveInflation:prevPi,L44:level(44),previousDCMCredit:o.dcmCredit,deltaDCM:dcmCreditChange,creditCeiling:ceiling.limit});
  const nominalCredit=credit.credit,monetary=accounts.closeMoney({previousMoney:prev.moneySupply,previousCredit:prev.nominalCredit,credit:nominalCredit,nonCreditBacking:back.N,previousDeposits:o.deposits,previousBankReserve:o.bankReserve,previousRediscount:o.rediscount,baseFunding,rediscountLimit:ceiling.ref}),moneySupply=monetary.money,moneyGrowth=rate(moneySupply,yearAgo.moneySupply);
  const savingsRate=clamp(num(inputs.savingsRate,19.1),0,100),laborFactor=clamp(1-.08*pos(mean(Array.from({length:12},(_,i)=>lag(13+i).unemployment))-8)/100,.90,1),investmentEfficiency=1+.02*(num(inputs.cooperativization,1)-1)+.02*(num(inputs.cooperativeBank,1)-1)+.04*num(inputs.peoplesSectorIntegration)+T.efficiency+learning.H+num(inputs.investmentEfficiencyBonus)-num(inputs.r9ExistingStructuralEfficiency),effectiveInvestment=mean(Array.from({length:12},(_,i)=>{const h=lag(12+i);return 100*num(h.fixedInvestment,h.investment)*h.investmentEfficiency*num(h.r9?.capitalService,1)/h.potentialGdp;}));
  const capacityBase=.60+.32*laborFactor*(effectiveInvestment<=30?effectiveInvestment:30+10*(1-Math.exp(-(effectiveInvestment-30)/10)))+p.sectorShares.agri*num(inputs.agriculturalProductivity),capacityGrowth=100*((1+capacityBase/100)*Math.exp(12*learning.diffusion)-1),potentialGdp=prev.potentialGdp*grow(capacityGrowth),creditCeiling=potentialGdp*Math.exp(-.118259140018*pos(-prev.creditAdequacy)/100);
@@ -367,15 +405,15 @@ function calculate({month,history,inputs={},p}){
  for(const e of actions){const x=observed(e);if([23,24,25,26].includes(e.row)){newInvestment+=pos(num(x.netNewInvestmentMillion1972Tl))*realFactor;foreignFlow+=num(x.netForeignCapitalUsd)-pos(num(x.importedEquipmentAndLicenceUsd));netJobs+=num(x.netJobs);if(!Object.keys(x).length)pending.push({row:e.row,reason:'Actual incremental investment/credit and capital transactions not reported'});}if(e.row===27){netJobs+=num(x.netJobs);if(!Object.keys(x).length)pending.push({row:27,reason:'Eligible layoffs and reemployment not reported'});}if(e.row===29){redistribution+=pos(num(x.coveredFactorIncomeMillion1972Tl))*.05*.25*realFactor;if(!Object.keys(x).length)pending.push({row:29,reason:'Covered factor income not reported'});}if(e.row===39){publicCoverage+=.05*clamp((t-e.at)/3,0,1);if(!Object.keys(x).length)pending.push({row:39,reason:'Actual distribution sales and intermediary margin not reported'});}if(e.row===42){const c=clamp(num(e.input?.exportReceivableCoverage),0,1);collection+=.1*c*(1-collection)*clamp((t-e.at)/3,0,1);}}
  const desiredInvestmentPlan=baseInvestment+investmentAction+newInvestment+reinv.I,desiredGovernmentPlan=governmentBase*(1+(num(inputs.governmentBonus)+num(inputs.governmentTargetBonus))/100)+governmentAction;
  // 142: public expenditure cuts map into the public consumption and fixed investment orders.
- const wageGrowth=clamp(prevPi,-50,200),privateWage=o.privateWage*(t%12===0?grow(wageGrowth)**12:1),publicWage=o.publicWage*(t%12===0?grow(wageGrowth)**12:1);
- const unit=policy.unitCost({rawPrivateULC:privateWage,wage:privateWage,labourProductivity:prev.realGdp/O.Y/(Math.pow(1.024,(t-1)/12)*Math.max(.01,1-prev.unemployment/100)/(1-O.u/100)),scale:learning.scale,inputPrice,previousDemandPrice:o.demandPrice});
+ const unit=policy.unitCost({rawPrivateULC:privateWage/labourProductivity,wage:privateWage,labourProductivity,scale:learning.scale,inputPrice,previousDemandPrice:o.demandPrice});
  const incomeParts=h=>{const price=num(h.r9?.effective,h.cpi),factor=12/(K*price),g=h.r9?.fiscalGroups;return {remit:factor*h.remittances*h.exchangeRate/1000,revenue:factor*h.fiscalRevenue,delay:g?factor*(S.r7k6_personnel_hh*(g.personnel.unpaid-g.personnel.settled)+S.r7k4_transfer*(g.transfer.unpaid-g.transfer.settled)):0};};
  const initialIncome=o.initialIncome||incomeParts(history.find(h=>h.month===-1)||history[0]),incomeAnchorAdjustment=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity)*mean(Array.from({length:12},(_,i)=>{const h=lag(i+1),v=incomeParts(h);return S.incomeAnchorRemit*(v.remit-initialIncome.remit*h.realGdp/O.Y)-S.incomeAnchorRevenue*(v.revenue-initialIncome.revenue*h.realGdp/O.Y)-v.delay;}));
  const fiscalGroups=closures.fiscalGroups({...fiscal,previousArrears:o.arrears,planned:plannedExpenditure+num(inputs.financialAcquisitions)},o.fiscalGroups);
  const cutReal=12*fiscal.cut/(K*previousPrice),desiredGovernment=pos(desiredGovernmentPlan-cutReal*closures.fiscalWeights.current),investmentBeforeSupplier=pos(desiredInvestmentPlan-cutReal*closures.fiscalWeights.investment);
+ const householdDistributionAdjustment=distributionAdjustment(history);
  const privateShare=1-S.r7k4_public_share-S.r7k2_hh_housing,netCredit=pos(nominalCredit-prev.nominalCredit),wcCreditTarget=S.r7b_share*O.C/O.Y*(nominalCredit-prev.nominalCredit),wcCapacity=pos(moneySupply-o.tagged),wcAllocated=wcCreditTarget<0?Math.max(-o.operatingCash,wcCreditTarget):Math.min(wcCreditTarget,pos(wcCapacity-o.operatingCash)),wcFunds=Math.min(wcCapacity,pos(o.operatingCash+wcAllocated)),householdCreditReserve=pos(netCredit-pos(wcAllocated))*S.r7k2_hh_loan_share;
  const supplier=closures.supplierBridge({opening:num(o.supplierBridge),receivables:fiscalGroups.supplier.arrears,settled:fiscalGroups.supplier.settled,priorReceivables:num(o.fiscalGroups?.supplier?.arrears),unpaid:fiscalGroups.supplier.unpaid,creditRoom:pos(netCredit-pos(wcAllocated)-householdCreditReserve)*(1-S.r7k4_retained_credit),creditStock:pos(nominalCredit-o.hhDebt-householdCreditReserve),privateCapex:K*previousPrice*investmentBeforeSupplier/12*privateShare});
- const supplierCut=12*supplier.cashCut/(K*previousPrice),desiredInvestment=pos(investmentBeforeSupplier-supplierCut),mpc=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity),consumptionShare=prev.consumption/Math.max(eps,prev.absorption),creditDemand=.10*(prev.creditAdequacy-lag(13).creditAdequacy),targetConsumptionGrowth=5.5+.45*mpc/Math.max(consumptionShare,.05)*(.65899*growth3+.34101*prev.realGdpGrowth12-5.5)-.04302*pos(prevPi-12)-.1*(realLendingRate-3)-.25*(savingsRate-yearAgo.savingsRate)-1.5*Math.pow(prev.fxStress/(1+prev.fxStress),2),baselineConsumptionGrowth=.61620*prev.consumptionGrowth+.38380*targetConsumptionGrowth,deflationEffect=-.5*pos(-prevPi),consumptionGrowth=baselineConsumptionGrowth+(mpc*num(inputs.fiscalContribution)+.20010*creditDemand+deflationEffect+.35*(capacityGrowth-5.5))/Math.max(consumptionShare,.05),desiredConsumption=prev.desiredConsumption*Math.pow(Math.max(1e-6,1+consumptionGrowth/100),1/12)*Math.pow(Math.max(eps,.74693*prev.potentialGdp*mean(Array.from({length:12},(_,i)=>lag(i+1).realGdp/lag(i+1).potentialGdp))+redistribution+incomeAnchorAdjustment)/prev.desiredConsumption,.05778);
+ const supplierCut=12*supplier.cashCut/(K*previousPrice),desiredInvestment=pos(investmentBeforeSupplier-supplierCut),mpc=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity),consumptionShare=prev.consumption/Math.max(eps,prev.absorption),creditDemand=.10*(prev.creditAdequacy-lag(13).creditAdequacy),targetConsumptionGrowth=5.5+.45*mpc/Math.max(consumptionShare,.05)*(.65899*growth3+.34101*prev.realGdpGrowth12-5.5)-.04302*pos(prevPi-12)-.1*(realLendingRate-3)-.25*(savingsRate-yearAgo.savingsRate)-1.5*Math.pow(prev.fxStress/(1+prev.fxStress),2),baselineConsumptionGrowth=.61620*prev.consumptionGrowth+.38380*targetConsumptionGrowth,deflationEffect=-.5*pos(-prevPi),consumptionGrowth=baselineConsumptionGrowth+(mpc*num(inputs.fiscalContribution)+.20010*creditDemand+deflationEffect+.35*(capacityGrowth-5.5))/Math.max(consumptionShare,.05),desiredConsumption=prev.desiredConsumption*Math.pow(Math.max(1e-6,1+consumptionGrowth/100),1/12)*Math.pow(Math.max(eps,.74693*prev.potentialGdp*mean(Array.from({length:12},(_,i)=>lag(i+1).realGdp/lag(i+1).potentialGdp))+redistribution+incomeAnchorAdjustment+householdDistributionAdjustment)/prev.desiredConsumption,.05778);
  const consumerTarget=.5*desiredConsumption/12,finishedOpen=sum(Object.values(o.finished)),consumerOrder=12*Math.min(creditCeiling*publicProductionFactor/12,Math.max(eps,desiredConsumption/12-pos(finishedOpen-consumerTarget)/3)),wcRequired=K*unit.price*.30*consumerOrder/12,consumerFunded=.7*consumerOrder+Math.min(.3*consumerOrder,12*wcFunds/(K*unit.price));
  const exportCapacityShare=clamp(prev.exportCapacityShare+structural.exportCapacityIncrement+num(inputs.exportCapacityAction)+num(inputs.exportCapacityPassive)-num(inputs.exportCapacityDecay),0,p.maxExportCapacityShare+pos(prev.exportCapacityShare-O.xi)),exportCapacity=exportCapacityShare*O.Y*Math.pow(potentialGdp/O.Y,pp.alphaEX),desiredExports=Math.min(exportCapacity,O.EX*Math.pow(worldIncomeRatio,pp.etaWorld)*Math.pow(tariff.exportRate/100*(1+rebate.effective),pp.epsEX)*structural.worldDemand*Math.max(0,num(inputs.worldDemand,1)));
  const desired={C:consumerFunded,I:desiredInvestment,G:desiredGovernment,EX:desiredExports},passiveSubstitution=Math.max(.97,o.subidx*Math.pow(Math.max(.0001,1-num(inputs.importSubstitution)*clamp(100*num(lag(12).fixedInvestment,lag(12).investment)/(19.1*lag(12).realGdp),0,1)*(1-.75*prev.fxStress)*clamp(lag(12).realGdp/lag(12).potentialGdp,0,1)),1/12));
@@ -387,9 +425,10 @@ function calculate({month,history,inputs={},p}){
  const plan=ext.debtPlan({t,debt,tradeCohorts:o.trade,parameters:pp,imfPrincipal:imf.legacyPrincipal+imf.programmePrincipal,imfInterest:imf.interest,imfDraw:imf.newDraw,fxReceiptsLast12:fxIncome,previousStress:prev.fxStress,previousStructuralRatio:prev.structuralServiceRatio,desiredImportsUsd,exportCash,remittances,otherExternal:otherExternalFlow,longLoanBonus:num(inputs.longLoanBonus),previousCover:Number.isFinite(prev.importCover)?prev.importCover:1e9,essentialImportUsd:im.demand.IZ,previousReserves:prev.reserves,approvedTradeOffers});
  const weights={...p.allocationWeights,...inputs.allocationWeights,IZ:direct.weightIZ,IF:direct.weightIF};for(const k of ['CZ','CF','K'])weights[k]*=Math.max(.1,1+num(inputs.finalPriorityDelta));
  const allocation=ext.allocate(im.demand,weights,plan.routine,sum(plan.offers.map(x=>x.limit)),plan.cash);allocation.finalBudget=allocation.allocated.CZ+allocation.allocated.CF+allocation.allocated.K;allocation.intermediateBudget=allocation.allocated.IZ+allocation.allocated.IF;allocation.finalRatio=allocation.finalBudget/Math.max(eps,im.demand.CZ+im.demand.CF+im.demand.K);allocation.intermediateRatio=allocation.intermediateBudget/Math.max(eps,im.demand.IZ+im.demand.IF);
- const production=ext.production({orders:desired,imports:im,allocation,stocks:o.stocks,initialStocks:o.initialStocks,essentialDependence:p.essentialDependence,flexibleDependence:p.flexibleDependence,epsilonY:p.epsilon*O.Y,creditCapacity:creditCeiling,potentialGDP:potentialGdp,previousReadiness:o.readiness,outputShock:num(inputs.outputShock),publicProductionFactor:publicProductionFactor*Math.max(eps,1+num(inputs.laborOutputFraction)),initialGDP:O.Y,oilPrice:b.importPrice*oilIndex,nonOilPrice:b.importPrice*nonOil});
+ const outputShock=num(inputs.outputShock)+p.sectorShares.agri*agshock/12;
+ const production=ext.production({orders:desired,imports:im,allocation,stocks:o.stocks,initialStocks:o.initialStocks,essentialDependence:p.essentialDependence,flexibleDependence:p.flexibleDependence,epsilonY:p.epsilon*O.Y,creditCapacity:creditCeiling,potentialGDP:potentialGdp,previousReadiness:o.readiness,outputShock,publicProductionFactor:publicProductionFactor*Math.max(eps,1+num(inputs.laborOutputFraction)),initialGDP:O.Y,oilPrice:b.importPrice*oilIndex,nonOilPrice:b.importPrice*nonOil});
  const external=ext.debtClose({plan,importsUsd:production.importsUsd,emergencyBuffer:allocation.emergency}),realGdp=production.GDP,imports=production.importsReal,exports=production.actual.EX,government=production.actual.G,fixedInvestment=production.actual.I,importsUsd=production.importsUsd,reserves=external.reserves;
- const desiredOutput=sum(Object.values(desired))-im.desiredImports,counterfactualGdp=Math.min(desiredOutput,potentialGdp*Math.exp(num(inputs.outputShock)/100)),stableEmploymentGrowth=5.5+.4*(capacityGrowth-5.5),employment=num(inputs.publicEmployment)+100*netJobs/Math.max(1,13.81e6*Math.pow(1.024,(t-24)/12)),unemploymentAt=(y,old)=>{let u=clamp(prev.unemployment+.25*(100/12*Math.log1p(stableEmploymentGrowth/100)-100*Math.log(y/old))-employment,0,100);const w=inputs.postLabourWorkforce;if(w?.previousForce>0)u=clamp(100*(u/100*w.previousForce+w.entrants-w.netJobs)/(w.previousForce+w.entrants),0,100);return u;},unemployment=unemploymentAt(realGdp,prev.realGdp),counterfactualUnemployment=unemploymentAt(counterfactualGdp,prev.counterfactualGdp),realGdpGrowth=annual(realGdp,prev.realGdp),realGdpGrowth12=rate(realGdp,yearAgo.realGdp),counterfactualGrowth=annual(counterfactualGdp,prev.counterfactualGdp),counterfactualGrowth12=rate(counterfactualGdp,yearAgo.counterfactualGdp),unmetDemand=100*pos((desiredOutput-potentialGdp)/potentialGdp),smoothedUnmetDemand=.65*prev.smoothedUnmetDemand+.35*unmetDemand;
+ const desiredOutput=sum(Object.values(desired))-im.desiredImports,counterfactualGdp=Math.min(desiredOutput,potentialGdp*Math.exp(outputShock/100)),stableEmploymentGrowth=5.5+.4*(capacityGrowth-5.5),employment=num(inputs.publicEmployment)+100*netJobs/Math.max(1,13.81e6*Math.pow(1.024,(t-24)/12)),unemploymentAt=(y,old)=>{let u=clamp(prev.unemployment+.25*(100/12*Math.log1p(stableEmploymentGrowth/100)-100*Math.log(y/old))-employment,0,100);const w=inputs.postLabourWorkforce;if(w?.previousForce>0)u=clamp(100*(u/100*w.previousForce+w.entrants-w.netJobs)/(w.previousForce+w.entrants),0,100);return u;},unemployment=unemploymentAt(realGdp,prev.realGdp),counterfactualUnemployment=unemploymentAt(counterfactualGdp,prev.counterfactualGdp),realGdpGrowth=annual(realGdp,prev.realGdp),realGdpGrowth12=rate(realGdp,yearAgo.realGdp),counterfactualGrowth=annual(counterfactualGdp,prev.counterfactualGdp),counterfactualGrowth12=rate(counterfactualGdp,yearAgo.counterfactualGdp),unmetDemand=100*pos((desiredOutput-potentialGdp)/potentialGdp),smoothedUnmetDemand=.65*prev.smoothedUnmetDemand+.35*unmetDemand;
  const importForecastGrowth=clamp(Math.log(Math.max(eps,desiredImportsUsd)/Math.max(eps,yearAgo.desiredImportsUsd))/12,-p.importForecastLimit,p.importForecastLimit),importForecast=Array.from({length:12},(_,i)=>desiredImportsUsd*Math.exp(i*importForecastGrowth)),importCover=desiredImportsUsd>0?reserves/mean(importForecast):Infinity,coverStress=clamp(1-importCover/p.importCoverTarget,0,1),shortStress=desiredImportsUsd>0?clamp(1-allocation.totalAllocated/desiredImportsUsd,0,1):0,fx=100*Math.max(coverStress,shortStress,plan.unpaid/Math.max(eps,plan.service)),averageSectorFx=(fx+sum(Array.from({length:11},(_,i)=>lag(i+1).fx)))/12,effectiveFx=Math.max(fx,.75*mean(Array.from({length:6},(_,i)=>lag(i+1).fx))),fxSeverity=clamp(effectiveFx/100,0,1),fxStress=fxSeverity>=prev.fxStress?fxSeverity:prev.fxStress+.10*(fxSeverity-prev.fxStress);
  const logDeposit=h=>Math.log(1+num(h.r9?.depositRate,9)/100)-Math.log(1+Math.max(-90,num(h.effectiveInflation,h.inflation))/100),almon= sum([.030,.215,.274,.245,.165,.071].map((w,i)=>w*mean(Array.from({length:12},(_,j)=>logDeposit(lag(1+i*12+j)))))),mdCrisis=.83684*o.mdCrisis-.16316*.214*fxStress,moneyDemandLog=mdCrisis+O.md+1.418*(almon-o.refAlmon),logGrowth=.30662*Math.log(Math.max(.05,1+realGdpGrowth12/100))+.69338*Math.log(Math.max(.05,1+capacityGrowth/100)),monetaryRaw=12*Math.log(moneySupply/prev.moneySupply)-logGrowth-.035*(1-fxStress)-12*(moneyDemandLog-num(prev.moneyDemandLog,O.md)),monetaryInflation=mean([monetaryRaw,...Array.from({length:Math.min(2,month)},(_,i)=>num(lag(i+1).r9?.monetaryRaw,monetaryRaw))]),rawLogInflation=.54261*Math.log1p(Math.max(-90,expectedInflation)/100)+.45739*monetaryInflation+.001*clamp(8-counterfactualUnemployment,-8,8)+.0015*Math.min(50,smoothedUnmetDemand)+.0000833*circulationPressure,logInflation=clamp(rawLogInflation,Math.log(.4),Math.log(4));
  const qsum=(f)=>sum(sectors.map(f)),qFinal=qsum(j=>sum(['CZ','CF','K'].map(h=>im.cells[j].q[h]))),qInter=qsum(j=>im.cells[j].q.IZ+im.cells[j].q.IF),rhoFinal=qFinal>0?qsum(j=>sum(['CZ','CF','K'].map(h=>im.cells[j].q[h]*allocation.ratios[h])))/qFinal:1,rhoInter=qInter>0?qsum(j=>im.cells[j].q.IZ*production.access[j]+im.cells[j].q.IF*allocation.ratios.IF)/qInter:1,shortageTarget=clamp(.7*(1-rhoInter)+.3*(1-rhoFinal),0,1),shortage=.75*prev.shortage+.25*shortageTarget,shortagePriceShock=.20195*(shortage-prev.shortage)+.15498*shortage/12;
@@ -427,7 +466,7 @@ function calculate({month,history,inputs={},p}){
  const structuralServiceRatio=(12*(external.debt.L/pp.longMonths+.05*pos(external.debt.S-external.tradeStock)/pp.shortMonths+.10*external.debt.D/pp.dcmMonths)+external.forwardTradePrincipal+imf.forwardPrincipal12+12*sum(['L','S','D','F','A'].map((k,i)=>external.debt[k]*(Math.pow(1+[pp.rateLong,pp.rateShort,pp.rateDCM,pp.rateIMF,pp.rateArrear][i],1/12)-1))))/Math.max(1,fxIncome);
  const gdpResidual=realGdp-consumption-investment-government-exports+imports,moneyResidual=moneySupply-prev.moneySupply-(nominalCredit-prev.nominalCredit)-back.N,fiscalResidual=fiscal.governmentCash-o.governmentCash-revenue-fiscal.cbNet-fiscal.bondDraw+fiscal.expenditure;
  if(![realGdp,consumption,potentialGdp,moneySupply,nominalCredit,cpi,nominalGdp].every(x=>Number.isFinite(x)&&x>0)||[gdpResidual,moneyResidual,fiscalResidual,external.debtResidual,external.reserveResidual].some(x=>!Number.isFinite(x)||Math.abs(x)>1e-6))throw Error('R9 monthly accounting failure at '+month+': '+JSON.stringify({gdpResidual,moneyResidual,fiscalResidual,realGdp,consumption,potentialGdp,moneySupply,nominalCredit,cpi,nominalGdp}));
- const r9={...o,...R,...structural,agshock,baseInvestCredit,wcAllocated,wcFunds,wcSpend,wcReceipts,initialIncome,incomeAnchorAdjustment,fiscalGroups,supplierBridge:supplier.stock,supplier,hhClaims:hh.claims,hhInterestArrears:hh.interestArrears,hhTimeDeposit:hh.timeDeposit,household:{...hh,...hhIncome,incomeDue:hhPlan.incomeDue,budget,freeOpening:hhPlan.liquid-hhPlan.tag,draw:hhPlan.draw,realIncome:12*hh.paid/(K*market.effective),realSaving:12*(hh.paid-spend-hh.interest)/(K*market.effective)},wheatBought,wheatSold,wheatBookSold,wheatLimit,wheatUnfinanced:wheat.unfinanced,see,kitReviewCost:(t-1)%S.r5b_see_review===0?kitCost:num(o.kitReviewCost,1),reformAge,reformActive,businessRate,businessRealRate,creditRateAdjustment,ministry15,H:learning.H,diffusionIndex:learning.diffusionIndex,capitalService,tariffFactor:tariff.factor,exportTariffFactor:tariff.exportFactor,ownImportRate:100*exchangeRate/14*nonOil*tariff.factor/basePrice,exInputUsd,worldIncomeRatio,foreignPrice,nonOil,oilIndex,oilIntensity,subidx:passiveSubstitution,deposits:monetary.deposits,bankReserve:monetary.reserve,rediscount:monetary.rediscount,bondDebt:fiscal.bondDebt,governmentCash:fiscal.governmentCash,cbStock:fiscal.cbStock,arrears:fiscal.arrears,plannedExpenditure,nonessentialCut:fiscal.nonessentialCut,stocks:production.stocks,readiness:production.ready,trade:external.trade,imfCohorts:imf.cohorts,imfLegacy:imf.legacyStock,imfNet:external.debt.F-debt.F,dcmLegacy:external.debt.D,dcmNet:external.debt.D-debt.D,seeDebt,seeCash,wheatDebt,wheatCash,wheatStock,wheatBook,hhLiquid,hhDebt,hhHousing:hhHousingStock,hhArrears,tagged,retained,retentionNeed,otherUnallocated,operatingCash,finished:market.finished,coverage,ceiling:market.ceiling,official:market.official,effective:market.effective,potential:counterMarket.official,basePrice,demandPrice,privateWage,privateULC:unit.privateULC,publicWage,kitPrice,mdCrisis,depositRate,monetaryRaw,privateChange,kitChange,inputPrice,finalPrice,direct,targets:T,learning,rebate,reinvestment:reinvClose,market:{legalQty:market.legalQty,blackQty:market.blackQty,blackRevenue:market.blackRevenue,unspent:market.unspent},pending,publicCoverage:Math.min(.10,publicCoverage),speed,moneyResidual,fiscalResidual,sterilization:credit.actual};
+ const r9={...o,...R,...structural,...wages,advanceCeiling,dcmCredit:Math.min(nominalCredit,pos(o.dcmCredit+dcmCreditChange)),dcmCreditChange,householdDistributionAdjustment,agshock,baseInvestCredit,wcAllocated,wcFunds,wcSpend,wcReceipts,initialIncome,incomeAnchorAdjustment,fiscalGroups,supplierBridge:supplier.stock,supplier,hhClaims:hh.claims,hhInterestArrears:hh.interestArrears,hhTimeDeposit:hh.timeDeposit,household:{...hh,...hhIncome,incomeDue:hhPlan.incomeDue,budget,freeOpening:hhPlan.liquid-hhPlan.tag,draw:hhPlan.draw,realIncome:12*hh.paid/(K*market.effective),realSaving:12*(hh.paid-spend-hh.interest)/(K*market.effective)},wheatBought,wheatSold,wheatBookSold,wheatLimit,wheatUnfinanced:wheat.unfinanced,see,kitReviewCost:kitReview?kitCost:num(o.kitReviewCost,1),reformAge,reformActive,businessRate,businessRealRate,creditRateAdjustment,ministry15,H:learning.H,diffusionIndex:learning.diffusionIndex,capitalService,tariffFactor:tariff.factor,exportTariffFactor:tariff.exportFactor,ownImportRate:100*exchangeRate/14*nonOil*tariff.factor/basePrice,exInputUsd,worldIncomeRatio,foreignPrice,nonOil,oilIndex,oilIntensity,subidx:passiveSubstitution,deposits:monetary.deposits,bankReserve:monetary.reserve,rediscount:monetary.rediscount,bondDebt:fiscal.bondDebt,governmentCash:fiscal.governmentCash,cbStock:fiscal.cbStock,arrears:fiscal.arrears,plannedExpenditure,nonessentialCut:fiscal.nonessentialCut,stocks:production.stocks,readiness:production.ready,trade:external.trade,imfCohorts:imf.cohorts,imfLegacy:imf.legacyStock,imfNet:external.debt.F-debt.F,dcmLegacy:external.debt.D,dcmNet:external.debt.D-debt.D,seeDebt,seeCash,wheatDebt,wheatCash,wheatStock,wheatBook,hhLiquid,hhDebt,hhHousing:hhHousingStock,hhArrears,tagged,retained,retentionNeed,otherUnallocated,operatingCash,finished:market.finished,coverage,ceiling:market.ceiling,official:market.official,effective:market.effective,potential:counterMarket.official,basePrice,demandPrice,privateWage,privateULC:unit.privateULC,publicWage,kitPrice,mdCrisis,depositRate,monetaryRaw,privateChange,kitChange,inputPrice,finalPrice,direct,targets:T,learning,rebate,reinvestment:reinvClose,market:{legalQty:market.legalQty,blackQty:market.blackQty,blackRevenue:market.blackRevenue,unspent:market.unspent},pending,publicCoverage:Math.min(.10,publicCoverage),speed,moneyResidual,fiscalResidual,sterilization:credit.actual};
  // Preserve the public API used by ledgers, demographic systems and annual forecasts.
  return {month,t,modelVersion:5,r9,gdpDeflator:market.gdpDeflator,governmentDebt:fiscal.bondDebt+fiscal.cbStock,governmentArrears:fiscal.arrears,governmentCash:fiscal.governmentCash,bankDeposits:monetary.deposits,bankReserves:monetary.reserve,imfProgrammeDebt:imf.programmeStock,activeCrises:inputs.r9ActiveCrises||[],realGdp,potentialGdp,cpi,nominalGdp,officialInflation,effectiveInflation,potentialInflation, inflation,expectedInflation,nextExpectedInflation,realGdpGrowth,realGdpGrowth12,counterfactualGdp,counterfactualGrowth,counterfactualGrowth12,capacityGrowth,creditDemand,creditCeiling,outputCeiling:creditCeiling,stableEmploymentGrowth,unemployment,counterfactualUnemployment,savingsRate,investmentEfficiency,effectiveInvestment,averageUnemployment:mean(Array.from({length:12},(_,i)=>lag(13+i).unemployment)),laborFactor,cooperativization:num(inputs.cooperativization,1),cooperativeBank:num(inputs.cooperativeBank,1),peoplesSectorIntegration:num(inputs.peoplesSectorIntegration),koykentInvestment:num(inputs.koykentInvestment),cooperativeUnions:num(inputs.cooperativeUnions),highTechPolicy:num(inputs.highTechPolicy),stateEnterpriseRestructuring:num(inputs.stateEnterpriseRestructuring),exportCapacityAction:num(inputs.exportCapacityAction),centralBankRate,lendingRate,lendingSpread,realLendingRate,circulationPressure,moneySupply,moneyGrowth,privateMoneyGrowth:moneyGrowth,moneySupplyGrowthRate:moneyGrowth,nominalCredit,realCredit,creditAdequacy,initialRealCreditToPotential:O.B/O.Y,fxLiquidity:back.FX,centralBankFinancing:fiscal.cbNet,otherFinancing:fiscal.bondDraw,publicDeficitRatio:12*pos(fiscal.expenditure-num(inputs.financialAcquisitions)-revenue)/prev.nominalGdp,deficit:pos(fiscal.expenditure-num(inputs.financialAcquisitions)-revenue), directTaxRate,indirectTaxRate,importTaxRate,taxCollection,taxProgressivity:num(inputs.taxProgressivity),directTax:td,indirectTax:ti,importTax:tm,otherRevenue:other,fiscalTaxRevenue:td+ti+tm,fiscalRevenue:revenue,fiscalExpenditure:fiscal.expenditure-num(inputs.financialAcquisitions),fiscalBalance:revenue-fiscal.expenditure+num(inputs.financialAcquisitions),fiscalBaseExpenditure:baseExpense,revenueAction:num(inputs.revenueAction),activeExpenditureAction:num(inputs.expenditureAction),expenditureAction:num(inputs.expenditureAction)+passiveFiscal+passiveGovernment,fxCrisisExpenditure:fxExpense,oilCrisisExpenditure:oilExpense,passiveFiscalExpenditure:passiveFiscal,passiveGovernmentExpenditure:passiveGovernment,financialAcquisitions:num(inputs.financialAcquisitions),cashFinancingNeed:fiscal.need,oilBurden,desiredConsumption,desiredInvestment,desiredGovernment,governmentBase,desiredAbsorption:desiredConsumption+desiredInvestment+desiredGovernment,consumptionShare,targetConsumptionGrowth,baselineConsumptionGrowth,consumptionGrowth,deflationEffect,fiscalContribution:num(inputs.fiscalContribution),demandGrowth:annual(desiredConsumption+desiredInvestment+desiredGovernment,prev.absorption),desiredOutput,desiredExports,exchangeRate,realExchangeRate,foreignPrice,exportCapacityShare,exportCapacity,exportPrice,exportsUsd,exportCash,baseRemittances:remittanceBase,remittances,remitGrowth:annual(remittances,prev.remittances),fxIncome,debt:external.debt,totalDebt:external.totalDebt,maturity:plan.m,interest:plan.interest,principalDue:sum(Object.values(plan.m)),interestDue:external.interestDue,serviceDue:plan.service,creditRisk:plan.risk,shortRenewal:plan.rollS,shortLoan:plan.shortCash+external.draw,longLoan:plan.longLoan,newLoans:external.newLoans,otherExternalFlow,reservesPre:plan.pre,unpaidService:plan.unpaid,arrearsPaid:plan.arrearsPaid,principalPaid:external.principal,interestPaid:external.interestPaid,servicePaid:plan.paid,serviceRatio:12*pos(plan.service-plan.rollS-plan.rollD)/Math.max(1,fxIncome),structuralServiceRatio,importBudget:allocation.budget,paymentDelay:plan.unpaid>0,debtResidual:external.debtResidual,importDemand:im,allocation,desiredImports:im.desiredImports,desiredImportsUsd,domesticValueAdded:production.V,adjustedValueAdded:production.adj,productionRatio:production.lambda,consumption,investment,fixedInvestment,government,exports,imports,netExports:exports-imports,absorption:consumption+investment+government,realizedInvestmentRate:100*investment/realGdp,domesticSavings:realGdp-consumption-government,unmetDemand,smoothedUnmetDemand,importsUsd,reserves,importForecastGrowth,cashTradeBalance:exportCash-importsUsd,reserveChange:reserves-prev.reserves,importForecast,importCover,coverStress,shortStress,fx,averageSectorFx,effectiveFx,fxSeverity,fxStress,moneyDemandTarget:mdCrisis,moneyDemandLog,monetization:3.5*(1-fxStress),logGrowth,monetaryInflation,shortageTarget,shortage,shortagePriceShock,rawLogInflation,logInflation,inflationTrend:100*Math.expm1(logInflation),unboundedInflationTrend:100*Math.expm1(rawLogInflation),importCostChange,fxPriceShock,oilPrice,oilNormal,oilPaid:production.oilPaid,importPriceIndex:100*((1-oilWeight)*nonOil+oilWeight*oilIndex),agriculturalProduction,industrialProduction,nominalAgriculturalPrice,realAgriculturalPrice:nominalAgriculturalPrice/market.effective,sectorOutput,population,realGdpPerCapita:1000*realGdp/population,gdpResidual,reserveResidual:external.reserveResidual};
 }
@@ -455,201 +494,8 @@ return globalThis.AnatolianR9Month;})();
     : root.AnatolianEconomyBaseline;
   if (!baseline) throw new Error('Load economy-baseline.js before economy-equations.js.');
   const { initial, defaults, importCoefficients, settingsFor, createInitialHistory } = baseline;
-  // 1–4. The first growth term in #1 uses twelve-month, not annualized growth.
-  function calculateCentralBankRate({ month, previous: prev, comparison, previousMoneyGrowth, referenceUnemployment = defaults.referenceUnemployment }) {
-    if (month % 12 !== 3) return prev.centralBankRate;
-    const pi = prev.inflation, q = prev.fxStress;
-    const change = 0.20 * (pi - (comparison.inflation + prev.expectedInflation) / 2) +
-      0.06 * (pi - prev.centralBankRate) + 0.10 * (previousMoneyGrowth - prev.realGdpGrowth12 - pi) +
-      0.08 * (prev.realGdpGrowth - 5.5) - 0.15 * (prev.unemployment - referenceUnemployment) + 0.25 * q / (1 + q);
-    return Math.max(0, prev.centralBankRate + clip(change, -Math.max(0.5, 0.05 * Math.max(0, pi)), Math.max(1, 0.20 * Math.max(0, pi))));
-  }
-  function calculateLendingRate({ previousLendingRate, centralBankRate, lendingSpread = defaults.lendingSpread, adjustment = defaults.lendingAdjustment }) {
-    return clip((1 - adjustment) * previousLendingRate + adjustment * (centralBankRate + lendingSpread), centralBankRate, 2 * centralBankRate);
-  }
-  // 5. Private growth driver differs from observed M2 growth (6–8).
-  function calculateMoneySupply({ previousMoneySupply, previousPrivateMoneyGrowth = defaults.moneyReference, previousGdpGrowth12,
-    expectedInflation, realLendingRate, centralBankFinancing = 0, fxLiquidity = 0,
-    moneyPolicy = 0, annualGrowthLimit = Infinity, parameters = {} }) {
-    const p = { ...defaults, ...parameters };
-    positive('previousMoneySupply', previousMoneySupply);
-    const driver = clip(p.moneyReference + 0.25 * (previousPrivateMoneyGrowth - p.moneyReference) +
-      0.35 * (previousGdpGrowth12 - 6.6) + p.moneyExpectation * (expectedInflation - 15) - 0.35 * (realLendingRate + 5) + moneyPolicy, -35, 150);
-    if (annualGrowthLimit !== Infinity) number('annualGrowthLimit', annualGrowthLimit, -35);
-    const privateMoneyGrowth = Math.min(driver, annualGrowthLimit);
-    const moneySupply = Math.max(0.01, previousMoneySupply * grow(privateMoneyGrowth, 1) + 1.17860 * centralBankFinancing + fxLiquidity);
-    positive('moneySupply', moneySupply);
-    return { moneySupply, privateMoneyGrowth, moneySupplyGrowthRate: privateMoneyGrowth };
-  }
-  // 134–137 and revised 5. No domestic debt stock or automatic surplus contraction.
-  function calculatePublicFinance({previous:prev,directTaxBase,indirectTaxBase,governmentBase,inputs={},parameters={}}) {
-    const p=settingsFor(parameters),f=p.fiscal;
-    const directTaxRate=inputs.directTaxRate??prev.directTaxRate??f.directTaxRate;
-    const indirectTaxRate=inputs.indirectTaxRate??prev.indirectTaxRate??f.indirectTaxRate;
-    const importTaxRate=inputs.importTaxRate??prev.importTaxRate??f.importTaxRate;
-    const taxCollection=inputs.taxCollection??prev.taxCollection??f.taxCollection;
-    const taxProgressivity=inputs.taxProgressivity??prev.taxProgressivity??f.taxProgressivity;
-    for(const [key,value]of Object.entries({directTaxRate,indirectTaxRate,importTaxRate,taxCollection}))number(key,value,0);
-    number('taxProgressivity',taxProgressivity,-1,1);
-    const directTax=taxCollection*directTaxRate*f.nominalGdp0/12*Math.pow(directTaxBase/f.nominalGdp0,f.directTaxElasticity);
-    const indirectTax=indirectTaxRate*f.nominalGdp0/12*Math.pow(indirectTaxBase/f.nominalGdp0,f.indirectTaxElasticity);
-    const importTax=importTaxRate*prev.exchangeRate*prev.importsUsd/1000;
-    const fiscalTaxRevenue=directTax+indirectTax+importTax;
-    const otherRevenue=f.otherRevenueRate*prev.nominalGdp/12,revenueAction=inputs.revenueAction??0;
-    const fiscalRevenue=fiscalTaxRevenue+otherRevenue+revenueAction;
-    const fiscalBaseExpenditure=(prev.fiscalBaseExpenditure??f.initialExpenditure)*grow(Math.max(-99,prev.inflation),1);
-    const oilBurden=12*prev.exchangeRate*prev.oilPaid*Math.max(0,1-prev.oilNormal/prev.oilPrice)/(1000*prev.nominalGdp);
-    const passiveFiscalExpenditure=0.005*(inputs.passiveFiscalContribution??0)*prev.nominalGdp/12;
-    const passiveGovernmentExpenditure=p.nominalScale*prev.cpi*governmentBase*(inputs.passiveGovernmentBonus??0)/1200;
-    const activeExpenditureAction=inputs.expenditureAction??0;
-    const expenditureAction=activeExpenditureAction+passiveFiscalExpenditure+passiveGovernmentExpenditure;
-    const crisisExpenditure=(0.05103*prev.fxStress+0.39230*oilBurden)*prev.nominalGdp/12;
-    const fxCrisisExpenditure=0.05103*prev.fxStress*prev.nominalGdp/12;
-    const oilCrisisExpenditure=0.39230*oilBurden*prev.nominalGdp/12;
-    const fiscalExpenditure=Math.max(0,fiscalBaseExpenditure+crisisExpenditure+expenditureAction);
-    const fiscalBalance=fiscalRevenue-fiscalExpenditure,deficit=Math.max(0,-fiscalBalance);
-    const financialAcquisitions=number('financialAcquisitions',inputs.financialAcquisitions??0,0);
-    const cashFinancingNeed=Math.max(0,financialAcquisitions-fiscalBalance);
-    const centralBankFinancing=f.monetizedShare*cashFinancingNeed;
-    return {directTaxRate,indirectTaxRate,importTaxRate,taxCollection,taxProgressivity,
-      directTax,indirectTax,importTax,fiscalTaxRevenue,fiscalRevenue,fiscalBaseExpenditure,
-      otherRevenue,revenueAction,activeExpenditureAction,fxCrisisExpenditure,oilCrisisExpenditure,
-      passiveFiscalExpenditure,passiveGovernmentExpenditure,expenditureAction,crisisExpenditure,
-      fiscalExpenditure,fiscalBalance,deficit,financialAcquisitions,cashFinancingNeed,
-      centralBankFinancing,otherFinancing:cashFinancingNeed-centralBankFinancing,
-      publicDeficitRatio:12*deficit/prev.nominalGdp,oilBurden};
-  }
-  // 51–60. Real quantities and USD bills are separate. Oil is within IZ.
-  function importDemand(desired, realExchangeRate, t, inputs, p) {
-    positive('realExchangeRate', realExchangeRate);
-    const nonOil = grow(p.importPriceGrowth, t) * (inputs.nonOilPriceScale ?? 1), oilNormal = p.oilPrice0 * grow(p.oilPriceGrowth, t);
-    const oilPrice = oilNormal * (inputs.oilPriceScale ?? 1) * (1 + (inputs.oilShock ?? 0)); positive('oilPrice', oilPrice);
-    const demand = record(groups, () => 0), cells = {};
-    const baseSpending = { C: p.initial.consumption, I: p.initial.investment, G: p.initial.government, EX: p.initial.exports };
-    const baseIZ = sum(spending.map(j => p.importCoefficients[j].intermediate[0] * baseSpending[j]));
-    const oilShare = baseIZ > 0 ? Math.min(1, p.oilBill1971 / (1000 * p.initial.importPrice * baseIZ)) : 0;
-    const oilIntensity = grow(p.oilIntensityGrowth, t);
-    for (const j of spending) {
-      const raw = {}; let forcedSum = 0, flexibleSum = 0;
-      for (const k of ['final', 'intermediate']) {
-        const [originalForced, baseFlexible] = p.importCoefficients[j][k];
-        // Flexible-share changes are proportional; compulsory requirements stay intact.
-        const change = k === 'intermediate' ? -(inputs.importSubstitution ?? 0) :
-          j === 'C' ? (inputs.consumptionImportAdjustment ?? 0) :
-          j === 'I' ? (inputs.investmentImportAdjustment ?? 0) : 0;
-        const flexible = baseFlexible * Math.max(0, 1 + change);
-        const forced = originalForced * (k === 'intermediate' ? 1 + oilShare * (oilIntensity - 1) : 1);
-        const adjusted = flexible * Math.pow(realExchangeRate / 100, -(k === 'final' ? p.finalElasticity : p.intermediateElasticity));
-        raw[k] = { forced, adjusted }; forcedSum += forced; flexibleSum += adjusted;
-      }
-      const flexibleScale = Math.min(1, (1 - p.epsilon - forcedSum) / Math.max(p.epsilon, flexibleSum));
-      const baseSum = forcedSum + flexibleSum * flexibleScale;
-      const scale = Math.min(p.importScale, (1 - p.epsilon) / Math.max(p.epsilon, baseSum));
-      const quantities = record(groups, () => 0), coefficients = {};
-      for (const k of ['final', 'intermediate']) {
-        const { forced, adjusted } = raw[k], base = forced + adjusted * flexibleScale;
-        const effective = base * scale, quantity = effective * desired[j];
-        const compulsory = base > 0 ? quantity * forced / base : 0, flexible = quantity - compulsory;
-        coefficients[k] = { forced, raw: forced + adjusted, base, effective };
-        if (k === 'intermediate') { quantities.IZ += compulsory; quantities.IF += flexible; }
-        else if (j === 'I') quantities.K += quantity;
-        else { quantities.CZ += compulsory; quantities.CF += flexible; }
-      }
-      cells[j] = { quantities, coefficients };
-    }
-    // Split the workbook's base oil bill across compulsory intermediate cells
-    // proportionally, capped at each cell's real requirement (#55, #60, #98).
-    let oilUsd = 0;
-    for (const j of spending) {
-      const cell = cells[j];
-      cell.oilReal = cell.quantities.IZ * oilShare * oilIntensity / (1 + oilShare * (oilIntensity - 1));
-      cell.usd = record(groups, h => 1000 / 12 * p.initial.importPrice * (h === 'IZ' ?
-        (cell.quantities[h] - cell.oilReal) * nonOil + cell.oilReal * oilPrice / p.oilPrice0 : cell.quantities[h] * nonOil));
-      oilUsd += 1000 / 12 * p.initial.importPrice * cell.oilReal * oilPrice / p.oilPrice0;
-      for (const h of groups) demand[h] += cell.usd[h];
-    }
-    return { cells, demand, desiredImportsUsd: sum(Object.values(demand)),
-      desiredImports: sum(spending.map(j => sum(Object.values(cells[j].quantities)))), oilPrice, oilNormal, oilUsd, nonOil,
-      importPriceIndex: 100 * ((1 - p.oilBill1971 / p.annualImports1971) * nonOil + p.oilBill1971 / p.annualImports1971 * oilPrice / p.oilPrice0) };
-  }
-  // 61–63. Weighted water filling.
-  function allocateImports(demand, budget, weights = defaults.allocationWeights) {
-    number('import budget', budget, 0);
-    groups.forEach(h => { number('demand.' + h, demand[h], 0); positive('weight.' + h, weights[h]); });
-    const target = Math.min(budget, sum(groups.map(h => demand[h]))); let root = 0;
-    if (target > 0) {
-      let lo = 0, hi = 1 / Math.min(...groups.map(h => weights[h]));
-      for (let i = 0; i < 80; i++) {
-        const mid = (lo + hi) / 2;
-        if (sum(groups.map(h => demand[h] * Math.min(1, weights[h] * mid))) < target) lo = mid; else hi = mid;
-      }
-      root = target === sum(groups.map(h => demand[h])) ? hi : lo;
-    }
-    const allocated = record(groups, h => demand[h] * Math.min(1, weights[h] * root));
-    const ratios = record(groups, h => demand[h] > 0 ? allocated[h] / demand[h] : 1);
-    const finalDemand = demand.CZ + demand.CF + demand.K, intermediateDemand = demand.IZ + demand.IF;
-    const finalBudget = allocated.CZ + allocated.CF + allocated.K, intermediateBudget = allocated.IZ + allocated.IF;
-    return { allocated, ratios, root, finalBudget, intermediateBudget,
-      finalRatio: finalDemand > 0 ? finalBudget / finalDemand : 1,
-      intermediateRatio: intermediateDemand > 0 ? intermediateBudget / intermediateDemand : 1 };
-  }
-  // 41–50, 133. Unpaid maturity moves to A; unpaid interest is capitalized once.
-  function calculateExternalDebt({ previous: prev, fxIncome, desiredImportsUsd, exportCash, remittances,
-    exchangeRate, inputs = {}, parameters = {} }) {
-    const p = settingsFor(parameters), old = prev.debt;
-    const maturity = record(debtKinds, d => Math.min(old[d], old[d] / p.maturities[d]));
-    const interest = record([...debtKinds, 'A'], d => old[d] * (Math.pow(1 + p.debtRates[d], 1 / 12) - 1));
-    const principalDue = sum(Object.values(maturity)), interestDue = sum(Object.values(interest));
-    const serviceDue = principalDue + interestDue, income = Math.max(1, fxIncome);
-    const creditRisk = Math.exp(-p.riskFx * prev.fxStress - p.riskService * Math.max(0, prev.structuralServiceRatio - p.normalServiceRatio) -
-      p.riskArrears * old.A / income - p.riskStock * Math.max(0, prev.totalDebt / income - p.normalDebtRatio));
-    const shortRenewal = maturity.S * p.shortRoll * Math.pow(creditRisk, p.shortRiskPower);
-    const otherExternalFlow = inputs.otherExternalFlow ?? 0;
-    number('otherExternalFlow', otherExternalFlow);
-    const financingGap = Math.max(0, desiredImportsUsd + serviceDue - shortRenewal - exportCash - remittances - otherExternalFlow);
-    const creditSupplyScale = Math.pow(income / p.creditBaseFx, p.creditGrowth);
-    const longReference = p.longLoan + (inputs.longLoanBonus ?? 0);
-    const longDemand = longReference + p.longNeed * financingGap;
-    const longSupply = longReference * creditSupplyScale * Math.pow(creditRisk, p.longRiskPower);
-    const longLoan = Math.min(Math.max(0, longDemand), Math.max(0, longSupply));
-    // JSON serializes an infinite cover as null; zero import need still means
-    // infinite cover when resuming such a save.
-    const previousCover = prev.desiredImportsUsd === 0 ? Infinity : prev.importCover;
-    const shortDemand = p.shortLoan * clip(p.shortReserveTarget / Math.max(0.01, previousCover), p.shortReserveFloor, 1) + p.shortNeed * financingGap;
-    const shortSupply = p.shortLoan * creditSupplyScale * Math.pow(creditRisk, p.shortRiskPower), shortLoan = Math.min(shortDemand, shortSupply);
-    const newLoans = longLoan + shortLoan + shortRenewal;
-    const reservesPre = prev.reserves + exportCash + remittances + otherExternalFlow + newLoans;
-    const servicePaid0 = Math.min(reservesPre, serviceDue), paymentRatio = serviceDue > 0 ? servicePaid0 / serviceDue : 1;
-    const unpaidService = serviceDue - servicePaid0, reserveFloor = inputs.reserveFloor ?? p.reserveFloor;
-    number('reserveFloor', reserveFloor, 0);
-    const arrearsPaid = Math.min(old.A + unpaidService, Math.max(0, reservesPre - servicePaid0 - reserveFloor - desiredImportsUsd));
-    const principalPaid = paymentRatio * principalDue + arrearsPaid, interestPaid = paymentRatio * interestDue;
-    const servicePaid = principalPaid + interestPaid;
-    const debt = { L: old.L - maturity.L + longLoan, S: old.S - maturity.S + shortRenewal + shortLoan,
-      F: old.F - maturity.F, A: old.A + unpaidService - arrearsPaid };
-    const totalDebt = sum(Object.values(debt));
-    return { debt, totalDebt, maturity, interest, principalDue, interestDue, serviceDue, creditRisk,
-      shortRenewal, financingGap, creditSupplyScale, longDemand, longSupply,
-      longLoan, shortDemand, shortSupply, shortLoan, newLoans, otherExternalFlow, reservesPre, servicePaid0, paymentRatio,
-      unpaidService, arrearsPaid, principalPaid, interestPaid, servicePaid,
-      serviceRatio: 12 * Math.max(0, serviceDue - shortRenewal) / income,
-      structuralServiceRatio: 12 * Math.max(0, serviceDue - 0.95 * maturity.S) / income,
-      importBudget: Math.max(0, reservesPre - servicePaid - reserveFloor), paymentDelay: unpaidService > 0,
-      debtResidual: totalDebt - prev.totalDebt - newLoans + principalPaid - (1 - paymentRatio) * interestDue };
-  }
-  function validateHistory(history, month) {
-    if (!Array.isArray(history) || history.length < 24) throw new RangeError('At least 24 preceding monthly rows are required.');
-    history.forEach((row, i) => {
-      if (row.month !== month - history.length + i) throw new RangeError('History must be consecutive and end at month - 1.');
-      for (const key of ['realGdp', 'potentialGdp', 'cpi', 'moneySupply', 'nominalCredit', 'exchangeRate', 'desiredConsumption',
-        'governmentBase', 'absorption', 'counterfactualGdp', 'agriculturalProduction', 'industrialProduction', 'nominalAgriculturalPrice']) positive('history.' + key, row[key]);
-      for (const key of ['investment', 'government', 'consumption', 'reserves', 'exportsUsd', 'exportCash', 'remittances',
-        'desiredImportsUsd', 'totalDebt', 'oilPaid', 'baseRemittances', 'exportCapacityShare']) number('history.' + key, row[key], 0);
-      for (const key of ['realGdpGrowth', 'realGdpGrowth12', 'consumptionGrowth', 'inflation', 'expectedInflation', 'nextExpectedInflation',
-        'creditAdequacy', 'moneyDemandLog', 'privateMoneyGrowth', 'structuralServiceRatio', 'shortage', 'smoothedUnmetDemand']) number('history.' + key, row[key]);
-      for (const d of [...debtKinds, 'A']) number('history.debt.' + d, row.debt?.[d], 0);
-    });
-  }
+  // R9 is the sole monthly engine; the retired parallel fiscal, credit and
+  // import calculators must not provide alternative public entry points.
   function calculateMonth({ month, history, inputs = {}, initialRealCreditToPotential, parameters = {} }) {
     if (!Number.isInteger(month) || month < 0) throw new RangeError('month must be a nonnegative campaign month.');
     return R9.calculate({month,history,inputs,p:settingsFor(parameters)});
@@ -678,8 +524,7 @@ return globalThis.AnatolianR9Month;})();
       realLendingRate: avg(currentYear, 'realLendingRate'), moneyGrowth: pct(december.moneySupply, previousYear[11].moneySupply),
       nominalCredit: december.nominalCredit, reserves: december.reserves, totalDebt: december.totalDebt };
   }
-  const economy = Object.freeze({ closures:R9.closures, defaults, initial, importCoefficients, createInitialHistory, calculateCentralBankRate,
-    calculateLendingRate, calculateMoneySupply, calculatePublicFinance, allocateImports, calculateExternalDebt, calculateMonth, calculateCalendarYear });
+  const economy = Object.freeze({ closures:R9.closures, defaults, initial, importCoefficients, createInitialHistory, calculateMonth, calculateCalendarYear });
   if (typeof module !== 'undefined' && module.exports) module.exports = economy;
   else root.AnatolianEconomy = economy;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
