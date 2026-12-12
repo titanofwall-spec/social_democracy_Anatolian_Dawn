@@ -4,8 +4,45 @@ const managed=['economic_democracy','religious_affairs_directorate','kurdish_iss
 const timerAliases={municipalities:'municipality',intrapartyinfluence:'intraparty',remnantsofinonu:'remnants_of_inonu',komunizmlemucadeledernegi:'kmd',union_relations:'union',shuffle_leadership_pinned:'shuffle_leadership'};
 const timerKey=id=>(timerAliases[id]||id)+'_timer';
 const navigation=(id,title='')=>/\.navigation_return_/.test(id)||/^Return$/i.test(String(title))||/^(root|main|easy_discard|cancel_advisor_action)$/.test(id)||/\.(root|no|none|back|return|back_to_main|decline|easy_discard|cancel_advisor_action)$/.test(id)||/^(?:Take no action|We will not take|We (?:either )?won.t|Choosing not|Do nothing|Return to|Back to)/i.test(String(title));
+const advisorContexts=new WeakMap();
+function advisorEffect(Q,amount){return amount*(advisorContexts.get(Q)||1);}
+// Scale quantitative political effects, not costs, cooldowns, appointments,
+// enactment flags or menu navigation. Faction gains scale at their input below.
+const advisorQuantities=new Set(['inonu_approval','democracystatus','nationalism','socialism','pacifism','chp_law','disk_turkis_conflict','public_works_support','coup_timer']);
+const advisorQuantity=key=>advisorQuantities.has(key)||/_(?:relation|dissent|chp)$/.test(key);
+function installAdvisorEffects(e){
+ if(e._advisorEffectsInstalled)return;e._advisorEffectsInstalled=true;
+ const run=e._runActions;
+ e._runActions=function(actions){
+  const Q=this.state.qualities,scene=this.game.scenes[this.state.sceneId],parent=this.game.scenes[scene?.id.split('.')[0]],pending=Q.advisor_pending;
+  const direct=scene?.id.includes('.')&&parent?.tags?.includes('advisor');
+  const delegated=pending&&(scene?.id===pending.id||scene?.id.startsWith(pending.id+'.'));
+  if(!Q.rubicon_mode||actions!==scene?.onArrival||(!direct&&!delegated)||advisorContexts.has(Q)||navigation(scene.id,scene.title))return run.call(this,actions);
+  const provinces=root.AnatolianProvinces;
+  if(provinces?.active(Q))provinces.sync(Q);
+  const preferences=provinces?.active(Q)?Object.fromEntries(Object.entries(Q.province_pools).map(([id,pool])=>[id,Object.fromEntries(Object.entries(pool.preferences).map(([group,values])=>[group,{...values}]))])):null;
+  const before=Object.fromEntries(Object.entries(Q).filter(([key,value])=>advisorQuantity(key)&&Number.isFinite(value))),resources=Q.resources;
+  advisorContexts.set(Q,.5);
+  try{
+   const result=run.call(this,actions);
+   // Some shared actions synchronize voters inside their own scripts. Blend
+   // their actual provincial changes once, preserving every donor and total.
+   if(preferences){
+    provinces.sync(Q);
+    for(const [id,groups]of Object.entries(preferences))for(const [group,values]of Object.entries(groups))for(const [party,value]of Object.entries(values)){
+     const current=Q.province_pools[id].preferences[group];current[party]=value+(current[party]-value)*.5;
+    }
+    delete Q.province_aggregate_mirror;provinces.sync(Q);
+   }
+   for(const [key,value]of Object.entries(before))if(Number.isFinite(Q[key])&&!(preferences&&key.endsWith('_chp')))Q[key]=value+(Q[key]-value)*.5;
+   if(Number.isFinite(resources)&&Q.resources>resources)Q.resources=resources+(Q.resources-resources)*.5;
+   root.AnatolianRules.refreshFactions(Q);
+   return result;
+  }finally{advisorContexts.delete(Q);}
+ };
+}
 function available(e,id,seen=new Set(),compile=e._cardCompile||e._compileChoices){if(seen.has(id)||navigation(id))return false;seen.add(id);const s=e.game.scenes[id];if(!s)return false;if(root.AnatolianCoalitions&&root.AnatolianCoalitions.reason(e.state.qualities,id))return false;if(id.includes('.')&&s.onArrival)return true;const children=(s.goTo||[]).filter(t=>t.id&&t.id.startsWith(id.split('.')[0]+'.')&&(!t.predicate||e._runPredicate(t.predicate)));if(children.length)return children.some(t=>available(e,t.id,new Set(seen),compile));if(s.options){const choices=compile.call(e,s)||[];return choices.some(c=>c.canChoose&&!navigation(c.id,c.title)&&available(e,c.id,new Set(seen),compile));}return !!s.onArrival;}
-function install(e){root.AnatolianActionFinance.install(e);if(e._cardCompile)return;e._cardCompile=e._compileChoices;e._compileChoices=function(s){const choices=this._cardCompile(s)||[];/* RETURN_SAFETY_HAND_PRESERVATION_V1: Never mutate currentHands while rendering or returning to an is-hand scene. A drawn hand is player state. Deck offers still use available() to block exhausted cards. */if(!s.isDeck&&s.id!=='cabinet')return choices;return choices.filter(c=>!this.game.scenes[c.id]?.isCard||this.game.scenes[c.id]?.isPinnedCard||available(this,c.id));};const play=e.playCard;e.playCard=function(id){if(managed.includes(id)){const Q=this.state.qualities,hand=this.state.currentHands[this.state.sceneId]||[];const index=hand.findIndex(c=>c.id===id);Q.card_pending={id,origin:this.state.sceneId,card:hand[index],index,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}return play.call(this,id);};}
+function install(e){root.AnatolianActionFinance.install(e);installAdvisorEffects(e);if(e._cardCompile)return;e._cardCompile=e._compileChoices;e._compileChoices=function(s){const choices=this._cardCompile(s)||[];/* RETURN_SAFETY_HAND_PRESERVATION_V1: Never mutate currentHands while rendering or returning to an is-hand scene. A drawn hand is player state. Deck offers still use available() to block exhausted cards. */if(!s.isDeck&&s.id!=='cabinet')return choices;return choices.filter(c=>!this.game.scenes[c.id]?.isCard||this.game.scenes[c.id]?.isPinnedCard||available(this,c.id));};const play=e.playCard;e.playCard=function(id){if(managed.includes(id)){const Q=this.state.qualities,hand=this.state.currentHands[this.state.sceneId]||[];const index=hand.findIndex(c=>c.id===id);Q.card_pending={id,origin:this.state.sceneId,card:hand[index],index,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}return play.call(this,id);};}
 function begin(e,id){install(e);const Q=e.state.qualities;if(Q.card_pending?.id!==id)Q.card_pending={id,timer:Q[timerKey(id)]||0,actions:Q.month_actions||0};}
 function back(e){const Q=e.state.qualities,p=Q.card_pending;if(!p)return;if(Q[timerKey(p.id)]!==undefined)Q[timerKey(p.id)]=p.timer;Q.month_actions=p.actions;if(p.card&&p.origin){const hand=e.state.currentHands[p.origin]||(e.state.currentHands[p.origin]=[]);if(!hand.some(c=>c.id===p.id))hand.splice(p.index??hand.length,0,p.card);}delete Q.card_pending;}
 function commit(Q){delete Q.card_pending;}
@@ -833,5 +870,5 @@ function applyGovernmentPolicy(Q,id,party='CHP'){
  if(oneTimeGovernmentPolicies.has(id))(Q.government_policy_enacted||={})[id]=true;
  return true;
 }
-const api={governmentPolicies,governmentPolicyReady,governmentPolicyUnavailableText,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
+const api={governmentPolicies,governmentPolicyReady,governmentPolicyUnavailableText,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,advisorEffect,installAdvisorEffects,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

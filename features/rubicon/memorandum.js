@@ -82,9 +82,33 @@
   }
   function originalLaw(Q,blocked){once(Q,'originalLaw',m=>{m.originalLaw=blocked?'blocked':'passed';});}
   function erimPassed(Q){once(Q,'erimMotion',m=>{m.erimMotionPassed=true;m.apAuthority='weakened';approval(Q,-8);Q.inonu_relation=number(Q.inonu_relation)-8;});}
+  function erimFailed(Q){once(Q,'erimNegotiationFailed',()=>{Q.rubicon_interpellation=3;approval(Q,-5);Q.inonu_relation=number(Q.inonu_relation)-5;});}
+  function applyCongressTransfers(Q){
+    if(!Q.rubicon_mode||Q.year!==1972||!Q.congress_upcoming)return;
+    // Called only after fresh faction apportionment: these are congress votes,
+    // never persistent faction-strength gains or additional admitted delegates.
+    function transfer(deltas){
+      let moved=0;
+      for(const [faction,delta]of Object.entries(deltas))if(delta<0){
+        const key=faction+'_congress_seats',loss=Math.min(number(Q[key]),-delta);
+        Q[key]-=loss;moved+=loss;
+      }
+      const gains=Object.entries(deltas).filter(([,delta])=>delta>0),total=gains.reduce((sum,[,delta])=>sum+delta,0);
+      let remaining=moved;
+      gains.forEach(([faction,delta],i)=>{const gain=i===gains.length-1?remaining:Math.round(moved*delta/total);Q[faction+'_congress_seats']+=gain;remaining-=gain;});
+    }
+    const m=state(Q),deltas=C.congressTransfers;
+    if(m.erimMotionPassed)transfer(deltas.interpellationSuccess);
+    else if(Q.rubicon_interpellation===3||Q.rubicon_interpellation===2)transfer(deltas.interpellationFailure);
+    if(Q.rubicon_delegate_shift===1)transfer(deltas.walkoutContinue);
+    else if(Q.rubicon_delegate_shift===-1)transfer(deltas.walkoutEnd);
+  }
   function countCongress(Q){
     once(Q,'congressCount',m=>{
       m.congressVotes={ecevit:Math.max(0,number(Q.candidate_1_seats)-(m.originalLaw==='passed'?C.excludedDelegates:0)),opposition:number(Q.candidate_2_seats),excluded:m.originalLaw==='passed'?C.excludedDelegates:0};
+      // May 7 confidence ballot: shift support, never admit extra delegates.
+      const transfer=Math.min(m.congressVotes.opposition,C.confidenceEcevitTransfer);
+      m.congressVotes.ecevit+=transfer;m.congressVotes.opposition-=transfer;m.congressVotes.confidenceTransfer=transfer;
       Q.ecevitVictory=m.congressVotes.ecevit>m.congressVotes.opposition;
       m.congress=Q.ecevitVictory?'victory':'defeat';Q.congress_upcoming=0;
       if(!Q.ecevitVictory)root.AnatolianRules.adjustFactionStrength(Q,'ok',10);
@@ -189,6 +213,6 @@
   });}
   function update(Q,visits){const m=migrate(Q,visits);if(Q.year===1972&&m.joinedMelen&&m.cabinetEstablished&&m.inonuMember&&Q.prime_minister==='Ferit Melen'&&!Q.CHP_in_government)depart(Q,'early-withdrawal');}
   function mark(Q,key){once(Q,key,()=>{});}
-  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,erimPassed,countCongress,speakerVote,speakerGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
+  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,erimPassed,erimFailed,applyCongressTransfers,countCongress,speakerVote,speakerGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
   if(typeof module!=='undefined')module.exports=root.AnatolianMemorandum;
 })(globalThis);

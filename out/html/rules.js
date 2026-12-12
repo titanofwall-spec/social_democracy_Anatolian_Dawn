@@ -159,6 +159,7 @@
     /** Legacy faction gains are percentage points of party strength. Preserve quarter proportions.
      * @param {GameState} Q @param {string} faction @param {number} points */
     function adjustFactionStrength(Q, faction, points) {
+        points = root.AnatolianCardActions?.advisorEffect?.(Q, points) ?? points;
         var model = factionModel(Q);
         if (!model.active[faction] || model.total <= 0) return;
         var current = model.averages[faction];

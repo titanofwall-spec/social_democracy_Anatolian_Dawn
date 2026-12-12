@@ -14,6 +14,16 @@
     smallCpVoteShare: 0.005,
     smallCpDeputies: 38,
     smallCpSenators: 16,
+    congressTransfers: {
+      interpellationFailure: {lk: -5, km: 2, ok: 3, rk: 0},
+      interpellationSuccess: {lk: 15, km: 5, ok: -15, rk: -5},
+      walkoutContinue: {lk: 14, km: 7, ok: -14, rk: -7},
+      walkoutEnd: {lk: -8, km: -4, ok: 8, rk: 4}
+    },
+    ecevitRallyStrength: 0.25,
+    // The two ballots are separate. The historical no-rally chair path is
+    // 674/526 (within 670–680); this transfer makes its confidence vote 700/500.
+    confidenceEcevitTransfer: 26,
     taluCooperation: {leftDissent: null, socialistDissent: null},
     developmentPlan: {dpSupportPoints: null},
     novemberStay: {chpSupportPoints: null, leftDissent: null, socialistDissent: null},

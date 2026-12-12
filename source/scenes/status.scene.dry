@@ -637,13 +637,8 @@ if (seat_diff !== 0) {
     }
 }
 
-// Apply the extraordinary congress delegate transfer after normal apportionment.
-if (Q.rubicon_mode && Q.year === 1972 && Q.congress_upcoming && Q.rubicon_delegate_shift) {
-    Q.lk_congress_seats += 14 * Q.rubicon_delegate_shift;
-    Q.km_congress_seats += 7 * Q.rubicon_delegate_shift;
-    Q.ok_congress_seats -= 14 * Q.rubicon_delegate_shift;
-    Q.rk_congress_seats -= 7 * Q.rubicon_delegate_shift;
-}
+// Congress-only, zero-sum event transfers are reapplied to fresh apportionment.
+AnatolianMemorandum.applyCongressTransfers(Q);
 
 // Calculate candidate seats
 Q.candidate_1_seats = 0;
