@@ -1,5 +1,5 @@
 title: Right-wing Kemalist delegates join CGP.
-view-if: {! var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.strongCpScheduled && !m.strongCpFormed; !}
+view-if: {! var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.cpScheduled && !m.cpFormed; !}
 max-visits: 1
 tags: event
 new-page: true

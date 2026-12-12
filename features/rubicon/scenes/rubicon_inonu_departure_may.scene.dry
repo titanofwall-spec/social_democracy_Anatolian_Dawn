@@ -11,5 +11,7 @@ With both his position as General Chairman and now his influence over party poli
 
 And herein lies something even more worrying. Rather than retire from politics following his departure from our party, the old Pasha may yet continue to play a key role. Both Kemal Satır and other opposition figures within our party may look to İnönü to provide them with a figure around whom they can rally their opposition to our leadership outside the CHP. Whilst we have succeeded in ending our party’s support for the military-backed governments, we may soon recognise just how much we have sacrificed in doing so…
 
+[? if {! return AnatolianMemorandum.state(Q).cpRoute === "independent-senator"; !} : İnönü has nevertheless decided against joining a rival party. He intends to continue his political life in the Senate instead. Satır and his allies will have to build their new organisation without his membership. ?]
+
 - @post_event: It is a shame that it had to come to this...
 

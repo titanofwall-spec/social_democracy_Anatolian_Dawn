@@ -3,16 +3,38 @@ new-page: true
 max-visits: 1
 tags: event
 priority: 100
-view-if: {! return AnatolianMemorandum.due(Q,"strongCp"); !}
+view-if: {! return AnatolianMemorandum.due(Q,"cpFormation"); !}
 on-arrival: {! AnatolianMemorandum.formCp(Q); !}
 
 = The Republican Party
 
-Having left the Republican People's Party, İsmet İnönü has joined the Republican Party (CP) headed by Kemal Satır. Initially a small, largely insignificant body of opposition figures from inside our own party, this group has grown substantially since the arrival of the old Pasha. Building upon İnönü's legacy and using his considerable influence over older Republican voters together with his extensive connections in our party, the CP has obtained a degree of power which Satır could not achieve on his own.
+[? if inonu_party = "CP" : Having left the Republican People's Party, İsmet İnönü has joined the Republican Party (CP) headed by Kemal Satır. Initially a small, largely insignificant body of opposition figures from inside our own party, this group has grown substantially since the arrival of the old Pasha. Building upon İnönü's legacy and using his considerable influence over older Republican voters together with his extensive connections in our party, the CP has obtained a degree of power which Satır could not achieve on his own. ?]
 
-Because of İnönü's defection, we have experienced substantial losses. Not only have we lost more than half our parliamentary delegation – with 82 deputies and 20 senators moving to join the Republicans – but a major part of our long-standing electorate (those who traditionally linked backing for the CHP with backing for İnönü) is beginning to follow them across to this newly revitalised party. For the first time in the history of our multi-party democracy, we now confront another party which can justifiably claim both a connection to and continuity with our own political past.
+[? if inonu_party = "CP" : Because of İnönü's defection, we have experienced substantial losses. Not only have we lost more than half our parliamentary delegation – with 82 deputies and 20 senators moving to join the Republicans – but a major part of our long-standing electorate (those who traditionally linked backing for the CHP with backing for İnönü) is beginning to follow them across to this newly revitalised party. For the first time in the history of our multi-party democracy, we now confront another party which can justifiably claim both a connection to and continuity with our own political past. ?]
 
-Whilst we now effectively hold uncontested control over the CHP as a result of losing so many of our Right-Wing Kemalists and Centrist Kemalists to the Republican Party, the cost has been substantial. How can we exert control over our party when we have lost more than half of it? Now we need to re-establish our own political strength and successfully combat this completely new opposition – persuading the public that it is we (and not those who have left) who embody the future of Atatürk’s party.
+[? if inonu_party = "CP" : Whilst we now effectively hold uncontested control over the CHP as a result of losing so many of our Right-Wing Kemalists and Centrist Kemalists to the Republican Party, the cost has been substantial. How can we exert control over our party when we have lost more than half of it? Now we need to re-establish our own political strength and successfully combat this completely new opposition – persuading the public that it is we (and not those who have left) who embody the future of Atatürk’s party. ?]
 
-- @post_event: We have inherited the party, but at what cost?
+[? if inonu_party != "CP" : The Republican Party (CP) has emerged from the opposition to Ecevit within the CHP. İnönü, however, has decided not to join it. Having left our party following our refusal to enter Melen's government, the old Pasha has instead chosen to continue his political life in the Senate, independently of the new party. ?]
+
+[? if inonu_party != "CP" : The split has taken 38 deputies and 16 senators from the CHP into CP. Without İnönü's personal backing, however, its parliamentary presence has not translated into a comparable following among the electorate: the party begins with 0.5% support. ?]
+
+[? if inonu_party != "CP" : Kemal Satır's new party must now find a political direction and a leader who can give it a future beyond its origins in our internal disputes. ?]
+
+- @finish: We have inherited the party, but at what cost?
+- @erim: Nihat Erim takes the leadership of CP.
+
+@finish
+view-if: {! return AnatolianMemorandum.state(Q).cpRoute === "inonu"; !}
+go-to: post_event
+
+@erim
+view-if: {! return AnatolianMemorandum.state(Q).cpRoute === "independent-senator"; !}
+on-arrival: {! AnatolianMemorandum.erimLeadsCp(Q); !}
+face-image: img/Nihaterim.png
+
+= A New Leader for CP
+
+Following the party's formation, Nihat Erim has taken over the leadership of CP. İnönü remains outside the party and continues his political life in the Senate. The Republicans will pursue their own course under Erim, without the old Pasha's membership or endorsement.
+
+- @post_event: A new opponent takes shape.
 

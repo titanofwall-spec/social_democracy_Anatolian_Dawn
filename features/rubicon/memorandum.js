@@ -4,8 +4,24 @@
   const C=root.AnatolianMemorandumConfig||(typeof require==='function'?require('./memorandum-config.js'):null);
   const number=v=>Number.isFinite(Number(v))?Number(v):0;
   const copy=v=>JSON.parse(JSON.stringify(v));
+  function resolveCpRoute(m){
+    // Entering Melen's cabinet rules out İnönü joining CP permanently. The
+    // approval threshold distinguishes the two refusal outcomes only.
+    const refusal=!m.joinedMelen&&m.departureReason==='refused-melen';
+    m.cpRoute=refusal?(m.approvalAtResignation<C.refusalCpApprovalThreshold?'inonu':'independent-senator'):'none';
+    m.strongCpScheduled=m.cpRoute==='inonu';m.smallCpScheduled=m.cpRoute==='independent-senator';
+    m.cpScheduled=m.strongCpScheduled||m.smallCpScheduled;
+  }
   function state(Q){
-    if(!Q.memorandum)Q.memorandum={version:1,done:{},originalLaw:'pending',inonuMember:true,pendingEffects:[],ordinaryCohort:{deputies:0,party:'IND',senators:0}};
+    if(!Q.memorandum)Q.memorandum={version:2,done:{},originalLaw:'pending',inonuMember:true,pendingEffects:[],ordinaryCohort:{deputies:0,party:'IND',senators:0}};
+    const m=Q.memorandum;
+    if(m.version<2){
+      // Correct pending branches in existing saves without replaying completed
+      // parliamentary transfers or retroactively changing election history.
+      if(m.strongCpFormed){m.cpFormed=true;m.cpRoute='inonu';}
+      else resolveCpRoute(m);
+      m.version=2;
+    }
     return Q.memorandum;
   }
   function migrate(Q,visits){
@@ -56,7 +72,8 @@
       case 'planCrisis':return after(Q,10,4)&&participating(Q)&&!m.done.planCrisis;
       case 'participation':return after(Q,11,1)&&participating(Q)&&m.done.planCrisis&&!m.done.participation;
       case 'apAftermath':return after(Q,11,3)&&m.novemberWithdrawal&&!m.done.apAftermath;
-      case 'strongCp':return after(Q,12,1)&&m.strongCpScheduled&&!m.strongCpFormed;
+      case 'cpFormation':
+      case 'strongCp':return after(Q,12,1)&&!m.joinedMelen&&m.cpScheduled&&!m.cpFormed;
       default:return false;
     }
   }
@@ -97,7 +114,7 @@
   function resolveAp(Q){once(Q,'apCongress',m=>{m.apCongress=apAlternative(Q)?'alternative':'historical';m.apAuthority=apAlternative(Q)?'lost':m.erimMotionPassed?'weakened':'intact';});}
   function depart(Q,reason){once(Q,'inonuDeparture',m=>{
     m.inonuMember=false;m.departureReason=reason;m.approvalAtResignation=number(Q.inonu_approval);Q.inonu_party='IND';
-    m.strongCpScheduled=!m.joinedMelen||m.approvalAtResignation<C.strongCpApprovalThreshold;
+    resolveCpRoute(m);
     if(Q.inonu_advisor)Q.n_advisors=Math.max(0,number(Q.n_advisors)-1);Q.inonu_advisor=0;
   });}
   function withdraw(Q){const m=state(Q);Q.CHP_in_government=0;Q.I_in_government=1;for(const key of Object.keys(Q))if(/_minister_party$/.test(key)&&Q[key]==='CHP')Q[key]='I';m.novemberWithdrawal=Q.month===11;}
@@ -107,39 +124,44 @@
     Q.chp_seats-=32;Q.IND_seats=number(Q.IND_seats)+32;m.ordinaryCohort={deputies:32,party:'IND',senators:0};
   });}
   function mergeOrdinary(Q){once(Q,'ordinaryMerger',m=>{
-    if(m.strongCpScheduled||m.strongCpFormed)throw Error('A strong CP merger has not been approved.');
+    if(m.cpScheduled||m.cpFormed)throw Error('A merger for this alternative CP has not been approved.');
     const cohort=m.ordinaryCohort,count=cohort.deputies;if(number(Q[cohort.party+'_seats'])<count)throw Error('Ordinary split seats are missing.');
     Q[cohort.party+'_seats']-=count;Q.CGP_seats=number(Q.CGP_seats)+count;cohort.party='CGP';Q.CGP_formed=1;
     Q.state_employees_chp-=4;Q.state_employees_CGP+=4;Q.petty_bourgeoisie_chp-=2;Q.petty_bourgeoisie_CGP+=2;root.AnatolianRules.refreshPartyNames(Q);
   });}
   function formCp(Q){
-    const m=state(Q);if(m.strongCpFormed)return;if(!m.strongCpScheduled||m.inonuMember)throw Error('Strong CP requires İnönü’s departure and the latched December branch.');
+    const m=state(Q);if(m.cpFormed)return;if(m.joinedMelen||!m.cpScheduled||m.inonuMember)throw Error('CP formation requires refusal of Melen and the latched December branch.');
+    const withInonu=m.cpRoute==='inonu',deputies=withInonu?C.strongCpDeputies:C.smallCpDeputies,senators=withInonu?C.strongCpSenators:C.smallCpSenators,targetShare=withInonu?C.strongCpVoteShare:C.smallCpVoteShare;
     const backup=copy(Q);
     try{
       const P=root.AnatolianProvinces,S=root.AnatolianSenate;S.ensure(Q);P.ensure(Q);
-      const cohort=m.ordinaryCohort,prior=number(cohort.deputies),needed=C.strongCpDeputies-prior,priorSenators=number(cohort.senators),senatorsNeeded=C.strongCpSenators-priorSenators;
+      const cohort=m.ordinaryCohort,prior=number(cohort.deputies),needed=deputies-prior,priorSenators=number(cohort.senators),senatorsNeeded=senators-priorSenators;
       const senateBefore=S.totals(Q),seatKeys=[...new Set([...(Q.parties||[]),cohort.party,'CP'])],assemblyBefore=seatKeys.reduce((n,p)=>n+number(Q[p+'_seats']),0);
-      if(needed<0||senatorsNeeded<0||number(Q.chp_seats)<needed||number(Q[cohort.party+'_seats'])<prior||number(senateBefore.chp)<senatorsNeeded||number(senateBefore[cohort.party])<priorSenators)throw Error('The recorded CHP/ordinary-split cohort cannot supply 82 deputies and 20 senators.');
-      Q.CP_formed=1;Q.inonu_party='CP';Q.CP_party_leader='Kemal Satır';Q.CP_name='CP';Q.CP_full_name='Republican Party';if(!Q.parties.includes('CP'))Q.parties.push('CP');
+      if(needed<0||senatorsNeeded<0||number(Q.chp_seats)<needed||number(Q[cohort.party+'_seats'])<prior||number(senateBefore.chp)<senatorsNeeded||number(senateBefore[cohort.party])<priorSenators)throw Error('The recorded CHP/ordinary-split cohort cannot supply '+deputies+' deputies and '+senators+' senators.');
+      Q.CP_formed=1;Q.inonu_party=withInonu?'CP':'IND';Q.CP_party_leader='Kemal Satır';Q.CP_name='CP';Q.CP_full_name='Republican Party';if(!Q.parties.includes('CP'))Q.parties.push('CP');
       const original=copy(Q.province_pools),coalition=copy(Q.national_coalition||null);
       function setShare(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const moved=number(v.chp)*f;Q.province_pools[id].preferences[c]={...v,chp:number(v.chp)-moved,CP:number(v.CP)+moved};}delete Q.province_aggregate_mirror;P.sync(Q);}
       setShare(0);const initial=P.pollingTotals(Q).fractions.CP||0;setShare(1);const maximum=P.pollingTotals(Q).fractions.CP||0;
-      if(initial>C.strongCpVoteShare+1e-7||maximum<C.strongCpVoteShare)throw Error('CHP support cannot fund CP’s approved 6.5% share.');
-      let lo=0,hi=1;for(let i=0;i<40;i++){const mid=(lo+hi)/2;setShare(mid);if(P.pollingTotals(Q).fractions.CP<C.strongCpVoteShare)lo=mid;else hi=mid;}
+      if(initial>targetShare+1e-7||maximum<targetShare)throw Error('CHP support cannot fund CP’s approved '+(targetShare*100)+'% share.');
+      let lo=0,hi=1;for(let i=0;i<40;i++){const mid=(lo+hi)/2;setShare(mid);if(P.pollingTotals(Q).fractions.CP<targetShare)lo=mid;else hi=mid;}
       setShare((lo+hi)/2);if(coalition)Q.national_coalition=coalition;
-      Q.chp_seats-=needed;if(prior)Q[cohort.party+'_seats']-=prior;Q.CP_seats=number(Q.CP_seats)+C.strongCpDeputies;
+      Q.chp_seats-=needed;if(prior)Q[cohort.party+'_seats']-=prior;Q.CP_seats=number(Q.CP_seats)+deputies;
       function transferSenators(from,count){let remaining=count;for(const seats of Object.values(Q.senate_state.provinces)){const moved=Math.min(number(seats[from]),remaining);seats[from]=number(seats[from])-moved;seats.CP=number(seats.CP)+moved;remaining-=moved;}if(remaining)throw Error('Recorded senators are missing.');}
       if(priorSenators&&cohort.party!=='CP')transferSenators(cohort.party,priorSenators);
       transferSenators('chp',senatorsNeeded);
       const assemblyAfter=seatKeys.reduce((n,p)=>n+number(Q[p+'_seats']),0);
       if(Object.values(S.totals(Q)).reduce((a,b)=>a+b,0)!==Object.values(senateBefore).reduce((a,b)=>a+b,0)||assemblyAfter!==assemblyBefore)throw Error('CP transfer must conserve both chambers.');
-      m.strongCpFormed=true;m.inonuJoinedCp=true;m.cpTransfer={deputies:C.strongCpDeputies,senators:C.strongCpSenators,priorDeputies:prior,priorSenators,targetShare:C.strongCpVoteShare,actualShare:P.pollingTotals(Q).fractions.CP,baseline:{assemblyChp:backup.chp_seats,assemblyChpBeforeOrdinarySplit:number(backup.chp_seats)+prior,senate:senateBefore,cpVoteShare:initial}};
+      m.cpFormed=true;m.strongCpFormed=withInonu;m.inonuJoinedCp=withInonu;m.inonuIndependentSenator=!withInonu;m.cpTransfer={deputies,senators,priorDeputies:prior,priorSenators,targetShare,actualShare:P.pollingTotals(Q).fractions.CP,baseline:{assemblyChp:backup.chp_seats,assemblyChpBeforeOrdinarySplit:number(backup.chp_seats)+prior,senate:senateBefore,cpVoteShare:initial}};
       if(Q.satir_advisor){Q.satir_advisor=0;Q.n_advisors=Math.max(0,number(Q.n_advisors)-1);}
-      configured(Q,'strongCp',C.strongCp);root.AnatolianRules.refreshPartyNames(Q);root.AnatolianRules.refreshVotes(Q);
+      if(withInonu)configured(Q,'strongCp',C.strongCp);root.AnatolianRules.refreshPartyNames(Q);root.AnatolianRules.refreshVotes(Q);
     }catch(error){for(const key of Object.keys(Q))delete Q[key];Object.assign(Q,backup);throw error;}
   }
+  function erimLeadsCp(Q){once(Q,'erimLeadsCp',m=>{
+    if(!m.cpFormed||m.cpRoute!=='independent-senator')throw Error('Erim leads only the CP formed without İnönü.');
+    Q.CP_party_leader='Nihat Erim';root.AnatolianRules.refreshPartyNames(Q);
+  });}
   function update(Q,visits){const m=migrate(Q,visits);if(Q.year===1972&&m.joinedMelen&&m.cabinetEstablished&&m.inonuMember&&Q.prime_minister==='Ferit Melen'&&!Q.CHP_in_government)depart(Q,'early-withdrawal');}
   function mark(Q,key){once(Q,key,()=>{});}
-  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,erimPassed,countCongress,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,depart,participation,ordinarySplit,mergeOrdinary,formCp,update};
+  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,erimPassed,countCongress,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
   if(typeof module!=='undefined')module.exports=root.AnatolianMemorandum;
 })(globalThis);

@@ -2631,7 +2631,7 @@
       "type": "scene",
       "title": "Right-wing Kemalist delegates join CGP.",
       "viewIf": {
-        "$code": "var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.strongCpScheduled && !m.strongCpFormed;"
+        "$code": "var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.cpScheduled && !m.cpFormed;"
       },
       "maxVisits": 1,
       "tags": [
@@ -10690,24 +10690,42 @@
           "title": "It is a shame that it had to come to this..."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Departure of the Old Pasha"
-        },
-        {
-          "type": "paragraph",
-          "content": "Our decision not to join the new Melen government has provoked strong criticism from İsmet İnönü, who has argued that we should continue to support military-backed governments – in order to sustain both parliament and some of our remaining constitutional rights. Our decision therefore represents, in İnönü’s view, a break with the line he has followed since the March 12 Memorandum, even at the expense of his own position as party leader."
-        },
-        {
-          "type": "paragraph",
-          "content": "With both his position as General Chairman and now his influence over party policy regarding the Memorandum lost, İnönü has notified us of his decision to quit the Republican People’s Party. The man who supported Atatürk during the creation of our Republic and who for 34 years headed our party – guiding us successfully through our transition to a multi-party system – is no longer a party member."
-        },
-        {
-          "type": "paragraph",
-          "content": "And herein lies something even more worrying. Rather than retire from politics following his departure from our party, the old Pasha may yet continue to play a key role. Both Kemal Satır and other opposition figures within our party may look to İnönü to provide them with a figure around whom they can rally their opposition to our leadership outside the CHP. Whilst we have succeeded in ending our party’s support for the military-backed governments, we may soon recognise just how much we have sacrificed in doing so…"
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Departure of the Old Pasha"
+          },
+          {
+            "type": "paragraph",
+            "content": "Our decision not to join the new Melen government has provoked strong criticism from İsmet İnönü, who has argued that we should continue to support military-backed governments – in order to sustain both parliament and some of our remaining constitutional rights. Our decision therefore represents, in İnönü’s view, a break with the line he has followed since the March 12 Memorandum, even at the expense of his own position as party leader."
+          },
+          {
+            "type": "paragraph",
+            "content": "With both his position as General Chairman and now his influence over party policy regarding the Memorandum lost, İnönü has notified us of his decision to quit the Republican People’s Party. The man who supported Atatürk during the creation of our Republic and who for 34 years headed our party – guiding us successfully through our transition to a multi-party system – is no longer a party member."
+          },
+          {
+            "type": "paragraph",
+            "content": "And herein lies something even more worrying. Rather than retire from politics following his departure from our party, the old Pasha may yet continue to play a key role. Both Kemal Satır and other opposition figures within our party may look to İnönü to provide them with a figure around whom they can rally their opposition to our leadership outside the CHP. Whilst we have succeeded in ending our party’s support for the military-backed governments, we may soon recognise just how much we have sacrificed in doing so…"
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": ": İnönü has nevertheless decided against joining a rival party. He intends to continue his political life in the Senate instead. Satır and his allies will have to build their new organisation without his membership.",
+              "predicate": 0
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianMemorandum.state(Q).cpRoute === \"independent-senator\";"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_inonu_preparations.object": {
@@ -11387,49 +11405,20 @@
       ],
       "countVisitsMax": 1
     },
-    "rubicon_republican_party": {
-      "id": "rubicon_republican_party",
-      "type": "scene",
-      "title": "The Republican Party",
-      "newPage": true,
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "priority": 100,
+    "rubicon_republican_party.finish": {
+      "id": "rubicon_republican_party.finish",
       "viewIf": {
-        "$code": "return AnatolianMemorandum.due(Q,\"strongCp\");"
+        "$code": "return AnatolianMemorandum.state(Q).cpRoute === \"inonu\";"
       },
-      "onArrival": [
+      "goTo": [
         {
-          "$code": "AnatolianMemorandum.formCp(Q);"
+          "id": "post_event"
         }
       ],
-      "options": [
-        {
-          "id": "@post_event",
-          "title": "We have inherited the party, but at what cost?"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Republican Party"
-        },
-        {
-          "type": "paragraph",
-          "content": "Having left the Republican People's Party, İsmet İnönü has joined the Republican Party (CP) headed by Kemal Satır. Initially a small, largely insignificant body of opposition figures from inside our own party, this group has grown substantially since the arrival of the old Pasha. Building upon İnönü's legacy and using his considerable influence over older Republican voters together with his extensive connections in our party, the CP has obtained a degree of power which Satır could not achieve on his own."
-        },
-        {
-          "type": "paragraph",
-          "content": "Because of İnönü's defection, we have experienced substantial losses. Not only have we lost more than half our parliamentary delegation – with 82 deputies and 20 senators moving to join the Republicans – but a major part of our long-standing electorate (those who traditionally linked backing for the CHP with backing for İnönü) is beginning to follow them across to this newly revitalised party. For the first time in the history of our multi-party democracy, we now confront another party which can justifiably claim both a connection to and continuity with our own political past."
-        },
-        {
-          "type": "paragraph",
-          "content": "Whilst we now effectively hold uncontested control over the CHP as a result of losing so many of our Right-Wing Kemalists and Centrist Kemalists to the Republican Party, the cost has been substantial. How can we exert control over our party when we have lost more than half of it? Now we need to re-establish our own political strength and successfully combat this completely new opposition – persuading the public that it is we (and not those who have left) who embody the future of Atatürk’s party."
-        }
-      ],
-      "countVisitsMax": 1
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
     },
     "rubicon_senate_approves_executions.hijacking": {
       "id": "rubicon_senate_approves_executions.hijacking",
@@ -21559,6 +21548,173 @@
           "content": "With the Extraordinary Congress now concluded and the circumstances which had prompted such urgency surrounding the bill no longer existing, interest in pushing this bill through parliament seems to have waned. And whilst we could work with the government to achieve its passage, showing that our opposition to the original bill was not opposition to changing the law itself, it may equally well be that this bill quietly falls by the wayside without our involvement, amidst a plethora of other issues currently before parliament."
         }
       ],
+      "countVisitsMax": 1
+    },
+    "rubicon_republican_party.erim": {
+      "id": "rubicon_republican_party.erim",
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.state(Q).cpRoute === \"independent-senator\";"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.erimLeadsCp(Q);"
+        }
+      ],
+      "faceImage": "img/Nihaterim.png",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "A new opponent takes shape."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "A New Leader for CP"
+        },
+        {
+          "type": "paragraph",
+          "content": "Following the party's formation, Nihat Erim has taken over the leadership of CP. İnönü remains outside the party and continues his political life in the Senate. The Republicans will pursue their own course under Erim, without the old Pasha's membership or endorsement."
+        }
+      ]
+    },
+    "rubicon_republican_party": {
+      "id": "rubicon_republican_party",
+      "type": "scene",
+      "title": "The Republican Party",
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 100,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"cpFormation\");"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.formCp(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@rubicon_republican_party.finish",
+          "title": "We have inherited the party, but at what cost?"
+        },
+        {
+          "id": "@rubicon_republican_party.erim",
+          "title": "Nihat Erim takes the leadership of CP."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Republican Party"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Having left the Republican People's Party, İsmet İnönü has joined the Republican Party (CP) headed by Kemal Satır. Initially a small, largely insignificant body of opposition figures from inside our own party, this group has grown substantially since the arrival of the old Pasha. Building upon İnönü's legacy and using his considerable influence over older Republican voters together with his extensive connections in our party, the CP has obtained a degree of power which Satır could not achieve on his own. ",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Because of İnönü's defection, we have experienced substantial losses. Not only have we lost more than half our parliamentary delegation – with 82 deputies and 20 senators moving to join the Republicans – but a major part of our long-standing electorate (those who traditionally linked backing for the CHP with backing for İnönü) is beginning to follow them across to this newly revitalised party. For the first time in the history of our multi-party democracy, we now confront another party which can justifiably claim both a connection to and continuity with our own political past. ",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Whilst we now effectively hold uncontested control over the CHP as a result of losing so many of our Right-Wing Kemalists and Centrist Kemalists to the Republican Party, the cost has been substantial. How can we exert control over our party when we have lost more than half of it? Now we need to re-establish our own political strength and successfully combat this completely new opposition – persuading the public that it is we (and not those who have left) who embody the future of Atatürk’s party. ",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "The Republican Party (CP) has emerged from the opposition to Ecevit within the CHP. İnönü, however, has decided not to join it. Having left our party following our refusal to enter Melen's government, the old Pasha has instead chosen to continue his political life in the Senate, independently of the new party. ",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "The split has taken 38 deputies and 16 senators from the CHP into CP. Without İnönü's personal backing, however, its parliamentary presence has not translated into a comparable following among the electorate: the party begins with 0.5% support. ",
+                "predicate": 4
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": "Kemal Satır's new party must now find a political direction and a leader who can give it a future beyond its origins in our internal disputes.",
+              "predicate": 5
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] == \"CP\");"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] == \"CP\");"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] == \"CP\");"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] != \"CP\");"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] != \"CP\");"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['inonu_party'] != \"CP\");"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_senate_approves_executions.executions": {
@@ -71667,7 +71823,6 @@
       "rubicon_parties_law_passes": true,
       "rubicon_reprieve_ends": true,
       "rubicon_reprieve_from_the_gallows": true,
-      "rubicon_republican_party": true,
       "rubicon_sunay": true,
       "rubicon_talu_action": true,
       "rubicon_three_death_sentences": true,
@@ -71690,6 +71845,7 @@
       "rubicon_inonu_walkout": true,
       "rubicon_participation": true,
       "rubicon_parties_law": true,
+      "rubicon_republican_party": true,
       "rubicon_senate_approves_executions": true,
       "rubicon_talu_motion": true,
       "senate_election": true,
