@@ -1,12 +1,31 @@
-title: The Political Parties Law
-view-if: rubicon_mode and year = 1972 and month = 5 and rubicon_week = 4
+title: Melen's Political Parties Law
+new-page: true
 max-visits: 1
 tags: event
-priority: 99
-new-page: true
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"revisedLaw"); !}
 
-= The Political Parties Law
+= Melen's Political Parties Law
 
-May 30: Political Parties Law decision.
+Following the establishment of the Melen government, further changes have been made to the bill to amend the Political Parties Law. Those provisions which had previously threatened to revoke the voting rights of around 160 of our delegates ahead of the Extraordinary Congress are no longer included. Whilst there are still some restrictions placed on political parties, the present version of the bill is far from being the restrictive legislation which we vigorously opposed earlier this month.
+
+With the Extraordinary Congress now concluded and the circumstances which had prompted such urgency surrounding the bill no longer existing, interest in pushing this bill through parliament seems to have waned. And whilst we could work with the government to achieve its passage, showing that our opposition to the original bill was not opposition to changing the law itself, it may equally well be that this bill quietly falls by the wayside without our involvement, amidst a plethora of other issues currently before parliament.
+
+- @pursue: Actively pursue the passage of the law.
+- @abandon: Let the political current decide its fate.
+
+@pursue
+choose-if: resources >= 2
+unavailable-subtitle: Requires 2 resources.
+on-arrival: {! AnatolianMemorandum.pursueLaw(Q,true); !}
+
+Our deputies have worked closely with the government to promote the passage of a revised version of the Political Parties Law through parliament. Whilst this bill does not hold the same political importance as it once did, our readiness to work with the government (on issues where we agree) has been much appreciated by İnönü. He perceives this as a welcome change from our former wholly rigid approach to dealing with the military-backed governments.
+
+- @post_event: Continue...
+
+@abandon
+on-arrival: {! AnatolianMemorandum.pursueLaw(Q,false); !}
+
+As neither we nor other political actors have much incentive to push through the amended Political Parties Law, the bill has slowly fallen off the parliamentary radar. And as parliament continues to debate other bills, it looks set to join a large collection of bills which remain unresolved from the period of the Memorandum.
 
 - @post_event: Continue...

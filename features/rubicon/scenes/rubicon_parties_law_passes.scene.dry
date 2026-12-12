@@ -1,0 +1,14 @@
+title: Melen's Political Parties Law Passes
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"lawPassage"); !}
+on-arrival: {! AnatolianMemorandum.enactLaw(Q); !}
+
+= Melen's Political Parties Law Passes
+
+Having spent much of the past month and a half seeking support for the revised Political Parties Law in parliament the bill was passed by the National Assembly on July 13th. Initially proposed by the Erim government to control political parties, after various changes, the legislation now protects party self governance. Although the short term advantages arising from these changes may seem modest, we will have to wait and see how they affect the functioning of other parties...
+
+- @post_event: Our efforts have borne fruit.
+

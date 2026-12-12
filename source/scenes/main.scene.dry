@@ -22,6 +22,8 @@ this.ui.setBg(this.state.bg);
 !}
 max-cards: 4
 
+[? if year = 1972 and month = 4 and rubicon_week = 4 : {!<aside class="memorandum-news" role="note"><p>The proposed amendments to the Political Parties Law by the Erim government have emerged from the parliamentary commission. Among other provisions, the bill seeks to restrict the influence of auxiliary party organizations, stripping their members of automatic delegate status at party congresses. Its passage could significantly alter the balance of power within the CHP ahead of the upcoming congress in disadvantage to us.</p></aside>!} ?]
+
 #Here, the main deck will be displayed. Clicking on the deck draws a card into your hand. Clicking on a card activates that card.
 
 

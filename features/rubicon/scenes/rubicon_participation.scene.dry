@@ -1,0 +1,30 @@
+title: The Future of Our Participation in Government
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"participation"); !}
+
+= The Future of Our Participation in Government
+
+President Cevdet Sunay attempted to help find a solution to the present deadlock between our party and the government. Unfortunately, no solution was forthcoming. Our Party Council (which met following the President’s meeting) has decided that Melen’s response to our party did not satisfactorily address our concerns. Generally, they are now in favour of removing our ministers from the government.
+
+Situation has grown particularly difficult for Ecevit, for it has become increasingly difficult to defend our continued participation in government (both to our party and to the general public). To then decide to remove ourselves from government would represent a departure from the policy of cooperation which İnönü tried to uphold from the beginning of the Memorandum. And as earlier this year, disagreements over our approach to working with the government – compared to that of the previous party leader (the old Pasha) – have re-emerged...
+
+- @stay: Ecevit insists on remaining in the government.
+- @withdraw: Let the Party Council vote.
+
+@stay
+on-arrival: {! AnatolianMemorandum.participation(Q,true); !}
+
+Despite facing much opposition, Ecevit has managed to persuade our party to continue to back the Melen government. However, parts of our party (especially the Left-Wing Kemalists and Republican Socialists) – along with many members of the public (who supported Ecevit precisely because he opposed military-backed governments) – have responded very negatively to our decision. Although İnönü continues to support us, many within our own party are beginning to question to what extent our approach to the Memorandum diverges from that taken by the previous party leadership.
+
+- @post_event: Continue...
+
+@withdraw
+on-arrival: {! AnatolianMemorandum.participation(Q,false); !}
+
+On the 4th of November, the Party Council voted (41 to 1, with 3 abstentions) to leave the Melen government. They have thus formally stated their view on whether we should continue to work with the military-backed government. Our participation in the Melen government (which began shortly after Ecevit became General Chairman) has therefore now come to an end.
+
+- @rubicon_inonu_departure: Continue...
+

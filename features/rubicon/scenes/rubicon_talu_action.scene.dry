@@ -1,0 +1,22 @@
+title: Talu's Action
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"taluAction"); !}
+
+= Talu's Action
+
+In an attempt to avoid a political dispute over the motion of interpellation, Naim Talu submitted his letter of resignation on October 13th. Prime Minister Ferit Melen, however, defended his minister and justified his policies. Our motion received support from the Democratic Party on October 16th. The Justice Party, National Reliance Party and Republican Party opposed our motion.
+
+As the Third Five-Year Development Plan is presented to the National Assembly on October 18th, the initial disagreements concerning agricultural prices, which were discussed on the Assembly floor, are now being drawn into a more general discussion concerning how the government deals with the economy. And now the differing views of the various parties backing the Melen government are beginning to surface...
+
+- @plan: Let’s see what happens to the Development Plan.
+
+@plan
+on-arrival: {! AnatolianMemorandum.mark(Q,"taluAction"); !}
+
+The Justice Party has indicated that should it return to power, it will not implement the present Development Plan – instead, it will modify it to conform with its own economic policy. Further developments regarding both Demirel and his party’s stance towards the government are expected at the forthcoming Justice Party congress (to be held between the 20th and 22nd of October).
+
+- @rubicon_ap_congress.after_talu: Continue...
+

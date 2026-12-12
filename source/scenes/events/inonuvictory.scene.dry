@@ -1,18 +1,16 @@
 title: **The Gray Purge**
 subtitle: İnönü has begun purging members of the Left of Center!
-view-if: year == 1972 and month = 6 and week = 1 and CHP_party_leader == "İnönü"
 max-visits: 1
-tags: event
 new-page: true
 priority: 1
-on-arrival: {!
+on-arrival: {! AnatolianMemorandum.once(Q,"greyPurge",function(){
 Q.q0_km_str = 1; Q.q0_lk_str = 2; Q.q0_ok_str = 5; Q.q0_rk_str = 3;
 Q.q1_km_str = 1; Q.q1_lk_str = 3; Q.q1_ok_str = 2; Q.q1_rk_str = 2;
 Q.q2_km_str = 0; Q.q2_lk_str = 1; Q.q2_ok_str = 5; Q.q2_rk_str = 2;
 Q.q3_km_str = 0; Q.q3_lk_str = 1; Q.q3_ok_str = 5; Q.q3_rk_str = 3;
 Q.q4_km_str = 1; Q.q4_lk_str = 1; Q.q4_ok_str = 5; Q.q4_rk_str = 3;
 Q.q5_km_str = 0; Q.q5_lk_str = 1; Q.q5_ok_str = 5; Q.q5_rk_str = 2;
-!}
+}); !}
 on-display: {!
 var cardEl = document.createElement('div');
 cardEl.className = "face-figure2";

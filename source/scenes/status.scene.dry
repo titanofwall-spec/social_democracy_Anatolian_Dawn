@@ -667,6 +667,9 @@ if (Q.congress_upcoming) {
     }
 }
 
+// Credentials affect the 1972 confidence vote, not faction strength or the opposing camp.
+Q.candidate_1_eligible_seats = Math.max(0,Q.candidate_1_seats-(Q.year===1972 && AnatolianMemorandum.state(Q).originalLaw==="passed" ? AnatolianMemorandumConfig.excludedDelegates : 0));
+
 // Determine outline colors based on candidate support
 function getOutline(support) {
     if (!Q.congress_upcoming) return "none";
@@ -756,7 +759,7 @@ if (Q.CHP_party_leader == "Ecevit" || Q.CHP_party_leader == "ecevit") Q.leader_p
 <img src="!}[+ candidate_1_portrait +]{!" style="width: 70px; height: 70px; border-radius: 50%; border: 3px solid #ca1010; object-fit: cover;">
 <div style="font-weight: bold; font-size: 0.85em; margin-top: 4px; color: #ca1010;">!}[+ candidate_1_name +]{!</div>
 <div style="font-size: 0.7em; margin-top: 2px;">!}[+ candidate_1_supporters +]{!</div>
-<div style="font-size: 0.75em; font-weight: bold; margin-top: 2px;">!}[+ candidate_1_seats +]{! seats</div>
+<div style="font-size: 0.75em; font-weight: bold; margin-top: 2px;">!}[+ candidate_1_eligible_seats +]{! seats</div>
 </div>
 <div style="text-align: center; width: 45%;">
 <img src="!}[+ candidate_2_portrait +]{!" style="width: 70px; height: 70px; border-radius: 50%; border: 3px solid #9e9e9e; object-fit: cover;">

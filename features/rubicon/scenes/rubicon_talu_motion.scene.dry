@@ -1,0 +1,30 @@
+title: The Motion of Interpellation Against Talu
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"taluMotion"); !}
+
+= The Motion of Interpellation Against Talu
+
+The Third Five-Year Development Plan is under discussion – and this has led to questions being raised about the policies of the Melen government. Policies relating to minimum prices for agricultural produce (for which Trade Minister Naim Talu is responsible) have proven unpopular within our party. As a result, our party is now requesting that a motion of interpellation be tabled against Talu.
+
+Whilst we can recognise the reasoning behind our party’s request, initiating an interpellation against a member of a government with which we are allied could severely damage relations between our party and the government – something which İnönü most definitely would not appreciate.
+
+- @submit: Submit the motion of interpellation.
+- @cooperate: We must preserve our cooperation with the government.
+
+@submit
+on-arrival: {! AnatolianMemorandum.taluMotion(Q,true); !}
+
+In accordance with the demands of our party, our parliamentary group has decided to submit a motion of interpellation against Naim Talu. Our decision has been received favourably within the party, though it has caused considerable dissatisfaction among those who wish to preserve our cooperation with the government.
+
+- @post_event: Continue...
+
+@cooperate
+on-arrival: {! AnatolianMemorandum.taluMotion(Q,false); !}
+
+Our decision not to pursue the motion of interpellation has caused considerable dissatisfaction among the Left-Wing Kemalists and Republican Socialists, who question the merits of our participation in a government whose economic policies we are unwilling to openly challenge. İnönü, however, welcomes our restraint.
+
+- @post_event: Continue...
+

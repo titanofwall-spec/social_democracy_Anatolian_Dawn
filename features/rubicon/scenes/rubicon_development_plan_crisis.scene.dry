@@ -1,0 +1,33 @@
+title: The Development Plan Crisis
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"planCrisis"); !}
+
+= The Development Plan Crisis
+
+On the 24th of October, despite many differences of opinion between them, both the Justice and Democratic Parties joined forces to submit proposals for amending the Third Five-Year Development Plan – contrary to the government's wishes. This has proved highly annoying to members of the Melen government, especially as one of the main parties upholding the government in parliament is the Justice Party.
+
+- @melen: Melen persuades Demirel to abandon the initiative.
+
+@melen
+on-arrival: {! AnatolianMemorandum.once(Q,"dpPlanBenefit",function(){ AnatolianMemorandum.configured(Q,"developmentPlan",AnatolianMemorandumConfig.developmentPlan); }); !}
+
+On the following day, Prime Minister Ferit Melen (who opposed the proposals) met with Demirel and asked him to persuade the Justice Party to withdraw its proposals. After this meeting, Demirel agreed to withdraw his support for the proposals – causing further annoyance to the Democratic Party, which has subsequently publicly criticised the Justice Party for abandoning their common position in favour of supporting the government instead.
+
+- @passes: The Development Plan passes by 193–98.
+
+@passes
+
+On October 26th, the Third Five-Year Development Plan was approved by the National Assembly (193 for, 98 against). Again, almost half of the Justice Party's parliamentarians did not vote. Both Ecevit and our party have criticised the Development Plan and the government's economic policy. Melen has responded by vigorously defending the Development Plan, thus intensifying differences of opinion between ourselves and the government (with whom we are associated).
+
+- @council: The CHP Party Council discusses withdrawing from the government.
+
+@council
+on-arrival: {! AnatolianMemorandum.mark(Q,"planCrisis"); !}
+
+Our Party Council met on October 27th to consider whether to withdraw our ministers from the Melen government. After considering this issue for a number of days, on October 30th the Council decided that our party would be prepared to continue to associate itself with the government if Melen retracted his latest comments criticising our stance on the Development Plan. Now it largely depends upon what action (or rather, non-action!) Melen takes...
+
+- @post_event: Continue...
+

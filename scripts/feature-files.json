@@ -103,7 +103,18 @@
     "actions/ministry/religious-affairs-directorate/religious_affairs_directorate.scene.dry": "source/scenes/government_affairs/religious_affairs_directorate.scene.dry",
     "features/coalitions/scenes/shuffle_cabinet.scene.dry": "source/scenes/government_affairs/shuffle_cabinet.scene.dry",
     "actions/agenda/womens-rights/womens_rights.scene.dry": "source/scenes/government_affairs/womens_rights.scene.dry",
-    "features/rubicon/scenes/memorandum_campaign_blocked.scene.dry": "source/scenes/memorandum_campaign_blocked.scene.dry"
+    "features/rubicon/scenes/memorandum_campaign_blocked.scene.dry": "source/scenes/memorandum_campaign_blocked.scene.dry",
+    "features/rubicon/scenes/rubicon_erim_parties_law.scene.dry": "source/scenes/events/rubicon_erim_parties_law.scene.dry",
+    "features/rubicon/scenes/rubicon_new_era.scene.dry": "source/scenes/events/rubicon_new_era.scene.dry",
+    "features/rubicon/scenes/rubicon_parties_law_passes.scene.dry": "source/scenes/events/rubicon_parties_law_passes.scene.dry",
+    "features/rubicon/scenes/rubicon_talu_motion.scene.dry": "source/scenes/events/rubicon_talu_motion.scene.dry",
+    "features/rubicon/scenes/rubicon_talu_action.scene.dry": "source/scenes/events/rubicon_talu_action.scene.dry",
+    "features/rubicon/scenes/rubicon_development_plan_crisis.scene.dry": "source/scenes/events/rubicon_development_plan_crisis.scene.dry",
+    "features/rubicon/scenes/rubicon_participation.scene.dry": "source/scenes/events/rubicon_participation.scene.dry",
+    "features/rubicon/scenes/rubicon_inonu_departure.scene.dry": "source/scenes/events/rubicon_inonu_departure.scene.dry",
+    "features/rubicon/scenes/rubicon_inonu_departure_may.scene.dry": "source/scenes/events/rubicon_inonu_departure_may.scene.dry",
+    "features/rubicon/scenes/rubicon_ap_government_future.scene.dry": "source/scenes/events/rubicon_ap_government_future.scene.dry",
+    "features/rubicon/scenes/rubicon_republican_party.scene.dry": "source/scenes/events/rubicon_republican_party.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",
@@ -194,6 +205,8 @@
     "features/demographics/images/rural.jpg": "img/demographics/rural.jpg",
     "economy/overview.js": "economic-overview.js",
     "economy/overview.css": "economic-overview.css",
-    "economy/tcmb.png": "img/tcmb.png"
+    "economy/tcmb.png": "img/tcmb.png",
+    "features/rubicon/memorandum-config.js": "memorandum-config.js",
+    "features/rubicon/memorandum.js": "memorandum.js"
   }
 }

@@ -10,7 +10,7 @@ max-visits: 24
 
 = Inter-Party Relationships
 
-The <span style="color: var(--party-chp-color);">**CHP**</span> is currently unable to govern independently due to the lack of an electoral majority, necessitating support from other parties. Although somewhat isolated from other political parties, inter-party dialogue remains essential for maintaining a democratic framework. The <span style="color: var(--party-chp-color);">**CHP**</span> may seek to establish additional connections with these parties or consider pursuing an independent stance.
+{!<p>Our party does not enjoy the necessary infrastructure in public electorate to achieve an electoral majority, therefore we must court the parties to our Left and the Right alike. And even if we are, intra-party dialogue remains essential for maintaining a democratic framework. In the end CHP may seek to establish additional connections with other parties or pursue a more independent stance.</p>!}
 
 - @liberals: Strengthen our bonds with our splinter party CGP
 - @center: Strengthen our bonds with the AP

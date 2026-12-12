@@ -1,147 +1,82 @@
-title: <span style="color: var(--party-chp-color);">**CHP**</span> Fifth Extraordinary Congress
-subtitle: The party stands at a crossroads.
-view-if: year = 1972 and month = 5 and ((rubicon_mode and rubicon_week = 1) or (not rubicon_mode and week = 2))
+title: Extraordinary Congress-Day I
+new-page: true
 max-visits: 1
 tags: event
-new-page: true
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"congress"); !}
 face-image: img/chp_congress.jpg
 
-= Fifth Extraordinary <span style="color: var(--party-chp-color);">**CHP**</span> Congress
+= Extraordinary Congress-Day I
 
-The day has come for the grand finale. With the years of struggle between the old guard and the reformists coming to a close, a grand showdown is set to take place this very congress on this very night.
+Following lengthy periods of preparation and intense debate in parliament on the issue of the Political Parties Law, the long-awaited day has come for our party congress to take place. For the first time since the March 12 Memorandum, our party delegates will be able to resolve the disagreement between the Party Council and the party’s General Chairman, which has progressively dominated party business during the last year.
 
-This congress is not one for party leadership but rather for the president of the congress, basically a symbolic victory for either side. The victory here has great importance however, as it will reveal which side has the upper hand for the upcoming leadership congress next week.
+Whilst delegates assembled for the congress, news came that İsmet İnönü had suffered a heart attack. It was then resolved to delay the congress for 24 hours. In light of doubts regarding İnönü’s health, 49 provincial chairmen put forward a proposal stating that if İnönü could not attend the congress, it should go ahead under the chairmanship of General Secretary Kamil Kırıkoğlu.
 
-The Ecevit camp has put forward Sırrı Atalay, a former justice minister. Opposing him is Hüdai Oral, a close associate of İnönü.
+This proposal was accepted. Shortly afterwards, news was received that İnönü would attend the congress tomorrow – and so the proposal was rescinded. Although there are substantial differences of opinion between ourselves and our General Chairman, we certainly do not wish to make decisions on behalf of our party in his absence. Tomorrow, both we and the old Pasha shall present ourselves before the very same delegates whose support we have both sought to gain during these difficult times.
 
-İnönü has been able to come to the congress only with the permission of his doctor and despite his ill state, he still hasn't hesitated to openly insulting Ecevit and the other reformist candidates.
+- @day_two: Continue to the next sitting.
 
-After calling Ecevit a "bandit", İnönü has shouted from the podium: "It's either me or Bülent", trying to use his persona to prevent a humiliating defeat. Ecevit responded with a simple statement:
+@day_two
 
-"The issue at hand is actually further than that of placing CHP's trajectory on its former state or replacing it with something new. Moreover, it's even further than the "It's either me, or Bülent" mindset. I am repeating once again, the primary thing that should be determined is this: will <span style="color: var(--party-chp-color);">**CHP**</span> be governed by command or law? This is what we will decide.
+= Extraordinary Congress-Day II
 
-**"I am going to say it more clearly, the decision at hand is this: Will we be the free and respectful members of a democratic party, or will we be its subjects? The decision is yours."**
+As İnönü entered the congress building, almost all members stood up to welcome him – except around twenty delegates from İzmir, Kars and Kastamonu. And then, during his speech at the congress, İnönü made statements which were to alter irrevocably the character of our fight within the party…
 
-Shall we begin the voting?
+"The dispute over the replacement of the Party Council and the Central Executive Committee, which has necessitated the convening of this congress, cannot be resolved with both Bülent and myself remaining in office."
 
-- @commence: Let's begin.
+Gradually, over recent months, Ecevit had started to consider more seriously the prospect of becoming leader of our party. Aware that as General Chairman of the CHP his comments would carry far greater political significance (and impact) than those of any opponent within the party, he had become more restrained in his criticism of the military. But it was never Ecevit’s intention to replace İnönü. Rather, he sought to maintain power for our movement and to alter our party’s position on the Memorandum. However, after listening to İnönü’s speech, Ecevit recognised what tomorrow’s vote could mean. If delegates reaffirmed their support for the current Party Council, then Ecevit could end up becoming leader of Atatürk’s party.
+
+Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırcılar. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. Despite the tense atmosphere, our candidate (Atalay) successfully obtained the post of congress chairman – defeating Oral, who received 575 votes (compared to 733 for Atalay).
+
+Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. Atalay succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked Atalay not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close.
+
+Although we did not come here to unseat İsmet İnönü, the old Pasha has now made the preservation of our majority synonymous with bringing an end to his own tenure as party leader...
+
+- @day_three: Continue to the next sitting.
+
+@day_three
+
+= Extraordinary Congress-Day III
+
+On the second day of the congress, Kemal Satır criticised our movement (the New Historical Current) for moving away from Kemalism and failing to recognise the achievements of Atatürk and the early years of the Republic. Instead, he claimed that we were trying to create a new party using the remnants of the CHP. Our movement had used the party only to further our own ambitions rather than for the benefit of the country – Satır claimed. Later, General Secretary Kamil Kırıkoğlu spoke on behalf of the Party Council. He pointed out to the congress how our party had been adversely affected by taking part in the Erim government – despite our persistent opposition to this course.
+
+"İsmet Pasha is not a sultan; he is the man who abolished the sultanate."
+
+After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırcılar insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method.
+
+Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), Atalay intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, Atalay informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress.
+
+Now, the fate of both the Party Council and İsmet İnönü (and possibly also the future course of the Republican People's Party) hangs in the balance as we await the results of the vote...
+
+- @commence: The delegates have spoken. All that remains is to count their votes.
 
 @commence
-go-to: aftervote
-on-display: {!
-// Use pre-computed congress results from per-quarter strength system
-var ecevitSeats = Q.candidate_1_seats || 0;
-var inonuSeats = Q.candidate_2_seats || 0;
-
-data = [
-  {
-      "id": "Ecevitists",
-      "legend": "Ecevitists",
-      "name": "Ecevit",
-      "seats": ecevitSeats,
-      "color": "#ca1010",
-  },
-  {
-      "id": "inonuists",
-      "legend": "inonuists",
-      "name": "inonu",
-      "seats": inonuSeats,
-      "color": "#9e9e9e",
-  },
-];
-if (window && d3) {
-    var width = 500;
-    var height = 500;
-    var screenWidth = document.getElementById('content').offsetWidth;
-    if (screenWidth < width - 50) {
-        width = screenWidth - 50;
-        height = width;
-        document.getElementById("parliament").style.height = screenWidth/2 + "px";
-    }
-
-    var parliament = d3.parliament();
-    parliament.width(width).height(height).innerRadiusCoef(0.4);
-    parliament.enter.fromCenter(true).smallToBig(true);
-    parliament.exit.toCenter(false).bigToSmall(true);
-    d3.select("#parliament").datum(data).call(parliament);
-
-    // Expose result
-    ecevitVictory = (ecevitSeats > inonuSeats);
-    try { if (typeof Q !== "undefined") Q.ecevitVictory = ecevitVictory; } catch(e) {}
-}
-!}
-
-{!<svg id="parliament" style="width: 500px; height: 250px;"> </svg>!}
+on-arrival: {! this._runActions(this.game.scenes.status.onArrival); AnatolianMemorandum.countCongress(Q); !}
+go-to: ecevit_wins if ecevitVictory; inonu_wins if not ecevitVictory
 
 @aftervote
-view-if: true
-
-The delegates have voted. The hall is filled with cheers and groans alike. The result is clear.
-
-- @ecevit_wins: Sırrı Atalay wins from the Reformist camp!
-- @inonu_wins: The old guard surprisingly holds on with Hüdai Oral, albeit barely.
+go-to: commence
 
 @ecevit_wins
-view-if: ecevitVictory
 
-The election of Sırrı Atalay has made the party's future direction clear. It won't be one of elitism but of idealism and populism. Now we must look forward to the grand congress next week- wait what?!
+= Extraordinary Congress — Ecevit Victory
 
-- @inonu_resigns: Seeing the results of the preliminary congress, İnönü has resigned from the post of party leadership!
+After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress re-affirmed their support for the current Party Council. Despite concerted efforts by the Satırcılar to try and remove us from our majority position, our movement has successfully maintained control of the party. And so, after initiating a campaign following Ecevit’s departure from the General Secretariat in response to the March 12 Memorandum, our movement has defeated the man who previously helped to form the basis of our ideology.
+
+However, the consequences of our success go further than simply re-confirming support for the current Party Council. As İnönü stated clearly during his speech to the congress, he recognised that he and Ecevit could not both continue to hold office should our movement succeed. For the first time in 34 years, there is a genuine prospect that the Republican People’s Party will undergo a change in leadership. And Ecevit – who initially intended only to alter the course of his party – may soon be required to both alter the course of his party and lead it…
+
+- @post_event: Continue...
+
+@inonu_wins
+
+= Extraordinary Congress — Ecevit Defeat
+
+After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress decided to withdraw their support for the current Party Council and instead support İnönü’s list. Despite our endeavours to maintain our majority position within the party over the last year, the Satırcılar have succeeded in defeating us. Thus, the control which our movement had held over the party since the 20th Ordinary Congress appears to be at an end. As the delegates decided to support the old Pasha, Ecevit is now in a very difficult situation. Our attempt to alter the party’s approach to the Memorandum has failed. And once more, those against whom we argued in order to prevent them from working with the military-supported government will be in a position to control the Republican People’s Party. So where do Ecevit and our movement fit in under these new circumstances?
+
+- @inonuvictory: Continue...
 
 @inonu_resigns
-on-arrival: {!
-Q.congress_upcoming = 0;
-Q.CHP_party_leader = "Ecevit";
-Q.party_leader_id = "ecevit";
-Q.left_kemalists_dissent -= 20;
-Q.kemalist_marxists_dissent -= 10;
-Q.disk_relation += 10;
-Q.TIP_relation += 10;
-Q.MHP_relation -= 5;
-if (!Q.right_kemalist_deal) {
-    if (typeof Q.right_kemalists_strength !== "undefined") {
-        Q.right_kemalists_strength = 0;
-    }
-    if (typeof Q.right_kemalists_dissent !== "undefined") {
-        Q.right_kemalists_dissent = 0;
-    }
-    Q.right_kemalists_resign = 1;
-    Q.right_kemalist_split = 1;
-    if (Q.satir_advisor) {
-        Q.satir_advisor = 0;
-        if (typeof Q.n_advisors !== "undefined" && Q.n_advisors > 0) {
-            Q.n_advisors -= 1;
-        }
-    }
-} else {
-    Q.right_kemalists_resign = 0;
-    Q.right_kemalist_split = 0;
-}
-// Install the new team without opening a free reshuffle.
-for (var key of Object.keys(Q)) {
-    if (/_advisor$/.test(key)) Q[key] = 0;
-}
-Q.ecevit_advisor = 1; // Party leader
-Q[Q.party_secretary_id + "_advisor"] = 1;
-Q.inonu_advisor = 1;
-Q.gunes_advisor = 1;
-Q.eyuboglu_advisor = 1;
-Q.n_advisors = 3;
-Q.shuffle_leadership_timer = 3;
-!}
-
-This marks the end of an era. The old wolf who held firm control over his party for over 30 years is now leaving the leadership post undefeated but also in a state of surrender. Not many words are exchanged between İnönü and Ecevit, and İnönü just takes his coat, salutes the party for one last time and leaves the congress building. Whether he will leave the party completely or not is not known yet.
-
-[? if right_kemalist_split : The Right-wing Kemalist faction refuses to accept Ecevit's victory and walks out of the congress hall. Their cadres disperse towards the CGP and other right-wing groupings, leaving our party firmly in the hands of the reformists. ?]
-[? if not right_kemalist_split and right_kemalist_deal : Thanks to the understanding we struck with Satır before the vote, the Right-wing Kemalists grit their teeth and remain within the party, at least for the moment. ?]
-
-- @shufflement: Return to the game.
+go-to: rubicon_new_era
 
 @shufflement
 go-to: main
-
-@inonu_wins
-view-if: not ecevitVictory
-on-arrival: {! AnatolianRules.adjustFactionStrength(Q, 'ok', 10); Q.congress_upcoming = 0; !}
-
-The old guard has somehow managed to pull off a victory with this vote. The Left is heavily demoralized over losing their intra-party majority and many of them focus their criticism on Ecevit, and his perceived romanticism.

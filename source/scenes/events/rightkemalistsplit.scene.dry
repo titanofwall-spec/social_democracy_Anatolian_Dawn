@@ -20,4 +20,4 @@ Roughly 30 delegates, led by Kemal Satır first and foremost, have collectively 
 
 @leave
 go-to: root
-on-arrival: chp_seats -= 32; other_seats += 32
+on-arrival: {! AnatolianMemorandum.ordinarySplit(Q); !}

@@ -1,12 +1,31 @@
 title: The AP Congress
-view-if: rubicon_mode and year = 1972 and month = 10 and rubicon_week = 3
-max-visits: 1
 tags: event
-priority: 100
-new-page: true
+max-visits: 1
+priority: 99
+view-if: {! return AnatolianMemorandum.due(Q,"apCongress") && !!this.state.visits.AP_introduction; !}
+go-to: alternative if {! return AnatolianMemorandum.apAlternative(Q); !}; historical if {! return !AnatolianMemorandum.apAlternative(Q); !}
 
-= The AP Congress
+@after_talu
+go-to: AP_introduction if {! return !this.state.visits.AP_introduction; !}; rubicon_ap_congress if {! return !!this.state.visits.AP_introduction && !AnatolianMemorandum.state(Q).apCongress; !}; post_event if {! return !!AnatolianMemorandum.state(Q).apCongress; !}
 
-October 22: AP Congress concludes.
+@historical
+on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
+
+The recent congress of the Justice Party highlighted increasing criticism from within the party regarding Süleyman Demirel’s role as leader. Although Demirel has exercised strong control over AP since becoming General Chairman in 1964, the subsequent loss of governmental power after the March 12 Memorandum, together with his alliance with military-backed governments, has left him open to criticism.
+
+Opposition to Demirel was especially voiced by delegates from Ankara who were campaigning for a Justice Party without Demirel as its leader. Yet the party leadership succeeded in preventing these delegates from attending the congress and holding new delegate elections. Thus, one of the most organised groups opposing Demirel was successfully sidelined.
+
+With this opposition sidelined, Demirel has emerged from the congress with his control over the Justice Party intact. And despite the many problems which both Demirel and his party have faced in recent years, the old Morrison has once again shown his skill at avoiding political demise. Undoubtedly, Demirel’s continued control of the party which holds the largest number of seats in the National Assembly will continue to play an important part in shaping political developments in our country over the next few months...
+
+- @post_event: Continue...
+
+@alternative
+on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
+
+The congress of the Justice Party (20–22 October) has become the centre of an increasing challenge to Süleyman Demirel from within his own party. Already weakened by developments relating to the collapse of the Erim government, Demirel's control over the party's parliamentary delegation has now been further threatened by opposition from various provincial branches of AP (especially the Ankara branch), which are pushing for a Justice Party without Demirel.
+
+Efforts by the party leadership to prevent Ankara delegates from attending the congress have been thwarted by changes to the Political Parties Law. With opposition members able to attend the congress, disputes have arisen between supporters of both sides – focusing particularly on Demirel's actions during the Memorandum Period as well as his alliance with military-backed administrations. And unable to suppress these criticisms, the party leadership has allowed the opposition to gain confidence.
+
+Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. Although the old Morrison has succeeded in maintaining his position, he has effectively lost control of the vehicle through which he previously dominated the political direction of our country. And this could turn out to be a key issue in the months ahead – especially as presidential elections loom on the horizon...
 
 - @post_event: Continue...

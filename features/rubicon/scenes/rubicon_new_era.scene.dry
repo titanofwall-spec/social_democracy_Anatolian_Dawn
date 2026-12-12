@@ -1,0 +1,20 @@
+title: A New Era for CHP
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"newEra"); !}
+on-arrival: {! AnatolianMemorandum.leadership(Q); !}
+
+= A New Era for CHP
+
+On the 8th of May, following the Extraordinary Congress, İsmet İnönü declared that he was stepping down as General Chairman of the Republican People's Party. Thus came to a close the 34-year period during which the venerable Pasha led our party (following the death of Atatürk in 1938). Despite any differences which we may have had with İsmet İnönü in recent years, we cannot ignore the invaluable contributions made by him to our Republic and to the preservation of our parliamentary system of government. For many years, it was almost unthinkable that the CHP could exist without İsmet İnönü as its leader.
+
+Another Extraordinary Congress was then organised on the 14th of May to choose İsmet İnönü’s replacement. Having gained the support of the delegates at the previous congress, Bülent Ecevit once again faced them to seek election as General Chairman. Just over a year ago, this man had resigned from his position as General Secretary in order to express his disapproval of our party’s involvement in the Erim government. Now he has been elected as the third General Chairman of the Republican People’s Party.
+
+Whilst our internal party conflict has largely come to a close, the situation which prompted us to engage in such conflict remains largely unaffected. The Turkish armed forces continue to control key areas of our civil administration. Further, large sections of our parliamentary representation continue to differ with us on our position concerning the Memorandum. And now Ecevit faces the formidable task of not only guiding our own movement but also leading all of Atatürk’s party – including those with whom we have fought so hard during the last year.
+
+We have obtained the authority to represent our party – now we need to obtain the authority to represent our people...
+
+- @post_event: A new chapter in the history of our party begins.
+

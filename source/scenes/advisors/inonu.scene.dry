@@ -7,9 +7,11 @@ new-page: true
 
 = İsmet İnönü
 
-İnönü is the old wolf at the helm of the party. Once the right-hand man of Atatürk, as a hero of the war of liberation he has been the party leader for the past 34 years. He is the primary representative of the old and elitist attitude of the party and is under increasing attack by the reformists, led by Ecevit. Will he be able to survive as the sole hegemon?
+{!<div><div><div><div><div></div></div></div></div></div><div><p>İnönü is the old wolf at the helm of the party. Once the right-hand man of Atatürk, as a hero of the war of liberation he has been the party leader for the past 34 years. He is the force that prevented 27th May coup from establishing an authoritarian state, he was the one that stopped Aydemir coups of 62' and 63', and he was the force that prevented the closure of the parliament in the 12th March Coup. He however carries a significantly different stance compared to ours regarding as to how to handle the current memorandum struggle, and it appears this conflict will be the boiling pot of years of increasing tensions within our party...</p></div>!}
 
-- @campaign: Campaigning
+{!We do not necessarily wish to overthrow İnönü or assume the leadership of the party; our goal remains in keeping our majoritarian influence within the party congress and steer our party to our stance regarding the Memorandum. We must continue talks with our leader to reiterate this fact to avoid unnecessary conflicts.!}
+
+- @campaign: Campaign
 - @stay: Ask İnönü to reassure the party’s old guard
 - @improve_relations: Improve our relations with İnönü
 - @root: Return to main
@@ -36,6 +38,6 @@ choose-if: advisor_action_timer = 0
 unavailable-subtitle: The next advisor action will be available next month.
 on-arrival: {! AnatolianCardActions.startAdvisorCooldown(Q); !} inonu_approval += 5
 
-We spoke with İnönü about the direction of the party and found some common ground.
+{!We do not necessarily wish to overthrow İnönü or assume the leadership of the party; our goal remains in keeping our majoritarian influence within the party congress and steer our party to our stance regarding the Memorandum. We must continue talks with our leader to reiterate this fact to avoid unnecessary conflicts.!}
 
 - @root: Return to main

@@ -1,6 +1,6 @@
 title: Presidential Election of 1973
 subtitle: Sunay's term comes to an end.
-view-if: not rubicon_mode and year == 1973 and month = 4 and week = 1
+view-if: year = 1973 and month = 4 and ((rubicon_mode and rubicon_week = 1) or (not rubicon_mode and week = 1))
 max-visits: 1
 tags: event
 new-page: true
@@ -15,6 +15,8 @@ In the election where both the upper chamber, Senate and the lower chamber, TBMM
 From the military camp the now resigned commander of the armed forces Faruk Gürler seems to be the overwhelming choice. One of the names who rejected cooperation with the Socialist putschists in the 9 March attempt, Faruk Gürler has been able to gather the support of the other generals and the military behind him. Though some within our party had chosen to vote for him in the former rounds, he consistently seems unable to get more than a third of the votes. There are rumours that in case Gürler is unable to be elected, the armed forces may begin a second intervention which may signal the death of the Turkish Democracy.
 
 AP, with their huge parliamentary presence has stood behind Tekin Arıburun. Also a former soldier with known right leaning tendencies, he has been unable to gather a comfortable majority as some within AP have repeatedly rejected voting for him and many chose to vote for the DP candidate, Ferruh Bozbeyli.
+
+[? if {! return AnatolianMemorandum.state(Q).apAuthority === "lost"; !} : Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. ?]
 
 The only candidate with a civilian background, Ferruh Bozbeyli has repeatedly stolen 40-50 votes from Tekin Arıburun and prevented him from being elected. While normally a civilian candidate would be our choice as well, Bozbeyli is a staunch conservative.
 

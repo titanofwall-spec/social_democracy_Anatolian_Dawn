@@ -9,7 +9,7 @@ tags: party_affairs
 
 = Fundraising
 
-For better or for worse, the party cannot exist without money.
+{!<p>Our party, having lost 4/5th of its assets to nationalization under Menderes's authoritarian reprisals, have became dependent on the party dues of its members and the state treasury share it enjoys to pursue its activities.</p>!}
 
 - @maintain: Maintain our current dues.
 - @reduce: Reduce dues.
@@ -43,4 +43,3 @@ Our members grumble at this, and some of the less committed members leave. But n
 @navigation_return_main
 title: Return
 go-to: main
-

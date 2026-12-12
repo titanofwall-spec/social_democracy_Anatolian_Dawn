@@ -2,12 +2,12 @@ title: Melen Receives the Mandate
 subtitle: May 15, 1972
 new-page: true
 max-visits: 1
-view-if: rubicon_mode and year = 1972 and month = 5 and rubicon_week = 3
+view-if: {! return Q.rubicon_mode && Q.year===1972 && Q.month===5 && Q.rubicon_week>=3 && AnatolianMemorandum.state(Q).leadershipInstalled; !}
 tags: event
 priority: 100
 
 = Melen Receives the Mandate
 
-Following Ürgüplü's failure to form a government, attention once again turns to President Sunay, who must find someone capable of resolving the continuing political crisis. MGP Chairman Turhan Feyzioğlu, having already been passed over in favor of Ürgüplü, eagerly anticipates that the responsibility will finally be entrusted to him. However, Sunay has other plans and instead gives the mandate to Ferit Melen, who has already been serving as acting Prime Minister since Erim's resignation. Unlike Feyzioğlu, whose repeated complaints about military interference, the weakened position of Parliament and the government's conduct have made his political intentions somewhat difficult for the military leadership to predict, Melen is a familiar and reliable figure. Having served as Defense Minister under Erim and already assumed responsibility for overseeing the outgoing government, Melen is someone whose views, intentions and political conduct are well understood by Sunay and the generals. With another failed attempt at forming a government behind them, the President and the military are unwilling to take further chances, leaving a disappointed Feyzioğlu to watch yet another opportunity slip through his fingers.
+{!<p>With the failure to establish a government and after excluding Turhan Feyzioğlu in favor of Ürgüplü, President Sunay now needs to appoint somebody to successfully overcome the current political impasse. Although Feyzioğlu was previously overlooked for the post, he is keenly looking forward to being chosen for the role. But Sunay has different ideas and decides to assign the task to Ferit Melen.&nbsp;</p><p>He has already been interim Prime Minister since Erim resigned. In contrast to Feyzioğlu, whose persistent criticisms of the military’s involvement, the parliment’s and government’s performance have made it more challenging for the military to analyze his political aims, Melen is both known and trusted. As well as having previously held the Defence Ministry within Erim’s administration, he has also already taken on the role of managing the interim government.&nbsp;</p><p>Consequently, both the President and the generals are very aware of Melen’s opinions, ambitions and politics. After experiencing a second unsuccessful government formation, neither the President nor the military are prepared to risk further failures. Thus, an eagerly awaiting Turhan Feyzioğlu is left disheartened as yet another chance to fulfil his political aspirations is lost...</p>!}
 
 - @rubicon_melen_invitation: Melen invites the CHP into his government

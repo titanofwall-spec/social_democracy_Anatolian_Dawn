@@ -1,0 +1,14 @@
+title: The Justice Party and the Future of the Government
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"apAftermath"); !}
+on-arrival: {! AnatolianMemorandum.mark(Q,"apAftermath"); !}
+
+= The Justice Party and the Future of the Government
+
+On the 15th of November, Ferruh Bozbeyli criticised Demirel for continuing to back a military-supported administration when the Justice Party had substantial representation in parliament. He urged Demirel to assume the responsibility of leading the government himself. The General Administrative Council of AP met the next day to decide on the party’s course of action. On the 18th of November, the Council unanimously voted to continue supporting the Melen government – thus resolving the immediate government crisis.
+
+- @post_event: And so the Memorandum continues...
+
