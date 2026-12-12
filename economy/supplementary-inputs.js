@@ -46,55 +46,11 @@
     // Equation 179. This converts units/prices, not annual flows into monthly flows.
     return amountMillion1972Tl * currentPriceIndex / priceIndex1972 / 1000;
   }
-  function irrigationServiceArea(completedInvestmentMillion1972Tl, actual = {}) {
-    const unitCost = parameter('irrigation_cost_tl72_per_ha', actual);
-    if (!(unitCost > 0)) throw new RangeError('Irrigation unit cost must be positive.');
-    return amount('completed irrigation investment', completedInvestmentMillion1972Tl) * 1e6 / unitCost;
-  }
-  function amnestyFoodSavings(prisonerDaysAvoided, actual = {}) {
-    return amount('avoided prisoner-days', prisonerDaysAvoided) * parameter('prison_food_cost_1972', actual) / 1e6;
-  }
-  function procurementGuarantee({ deliveredMarketValueMillion1972Tl, publicDemandMillion1972Tl,
-    realisedUnsoldLossMillion1972Tl, actual = {} }) {
-    const annualCap = parameter('guarantee_purchase_ref_72', actual);
-    const premium = ratio('guarantee premium', parameter('guarantee_price_premium', actual));
-    const delivered = Math.min(annualCap,
-      amount('delivered market value', deliveredMarketValueMillion1972Tl),
-      amount('existing public demand', publicDemandMillion1972Tl));
-    const loss = amount('realised unsold-goods loss', realisedUnsoldLossMillion1972Tl);
-    return {
-      unit: 'million_TL_1972/year', coveredMarketValue: delivered,
-      additionalExpenditure: delivered * premium + loss,
-      contractYears: parameter('guarantee_contract_years', actual),
-      basis: 'supplementary workbook proposal; actual delivery and public demand required',
-    };
-  }
-  function jointVenture({ domesticPaidMillion1972Tl, foreignPaidMillion1972Tl,
-    publicPaidMillion1972Tl, actual = {} }) {
-    const reference = parameter('joint_venture_equity_ref_72', actual);
-    const publicShare = ratio('joint venture public share', parameter('joint_venture_public_share', actual));
-    const foreignShare = ratio('joint venture foreign share', parameter('joint_venture_foreign_share', actual));
-    if (publicShare + foreignShare > 1) throw new RangeError('Ownership shares exceed total equity.');
-    const publicPaid = amount('public paid-in capital', publicPaidMillion1972Tl);
-    const foreignPaid = amount('foreign paid-in capital', foreignPaidMillion1972Tl);
-    const domesticPaid = amount('domestic paid-in capital', domesticPaidMillion1972Tl);
-    const publicCap = reference * publicShare, foreignCap = reference * foreignShare;
-    if (publicPaid > publicCap || foreignPaid > foreignCap || domesticPaid > reference - publicCap - foreignCap) {
-      throw new RangeError('Paid-in capital exceeds the specified project/share envelope.');
-    }
-    return {
-      unit: 'million_TL_1972', publicEquityAcquisition: publicPaid,
-      paidInEquity: domesticPaid + foreignPaid + publicPaid,
-      foreignCapitalReceipt: foreignPaid,
-      // Equity ownership transfer alone is neither consumption nor production.
-      ordinaryExpenditure: 0, automaticRealInvestment: 0,
-      basis: 'proposed project envelope; only actual paid-in amounts recognised',
-    };
-  }
-  function bankCapitalGap(requiredEquityMillion1972Tl, existingEquityMillion1972Tl) {
-    return Math.max(0, amount('required bank equity', requiredEquityMillion1972Tl) -
-      amount('existing bank equity', existingEquityMillion1972Tl));
-  }
+
+
+
+
+
   function hospitalProcedureCost({ additionalProcedures, equipmentMillion1972Tl, actual = {} }) {
     return {
       unit: 'million_TL_1972',
@@ -165,9 +121,7 @@
       upperExcessMillionTl:upper/1e6,firstBracketMillionTl:lower/1e6,scope:data.declaredIncome1973.scope};
   }
   function declaredTaxScaling(){return clone(data.declaredIncome1973.scaling);}
-  const api = { parameter, requirements, nominalBillionTl, irrigationServiceArea,
-    amnestyFoodSavings, procurementGuarantee, jointVenture, bankCapitalGap,
-    hospitalProcedureCost, unemploymentInsurance, declaredTaxReference1973,declaredTaxChange,declaredTaxScaling, MissingEconomicInput };
+  const api = { parameter, requirements, nominalBillionTl, hospitalProcedureCost, unemploymentInsurance, declaredTaxReference1973,declaredTaxChange,declaredTaxScaling, MissingEconomicInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AnatolianSupplementaryInputs = api;
 })(globalThis);

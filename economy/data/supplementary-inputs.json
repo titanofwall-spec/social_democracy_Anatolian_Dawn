@@ -97,98 +97,6 @@
       "citation": "https://documents1.worldbank.org/curated/en/913161468310471340/pdf/multi-page.pdf",
       "cell": "Girdiler!A3:G3"
     },
-    "arable_fao_1972_ha": {
-      "actions": [
-        7,
-        13
-      ],
-      "value": 25573000,
-      "unit": "ha",
-      "status": "Tarihsel (FAO/WDI aktarımı)",
-      "rule": "Alternatif tanım, nadas dahil; aktif alan ile karıştırma.",
-      "citation": "https://www.indexmundi.com/facts/turkey/indicator/AG.LND.ARBL.HA",
-      "cell": "Girdiler!A4:G4"
-    },
-    "irrigated_reference_1972_ha": {
-      "actions": [
-        13
-      ],
-      "value": 1700000,
-      "unit": "ha",
-      "status": "Tarihsel (yaklaşık)",
-      "rule": "Başlangıç sulanan alanı; yeni sulama net artışı mevcut alanla örtüşmez.",
-      "citation": "https://documents1.worldbank.org/curated/en/913161468310471340/pdf/multi-page.pdf",
-      "cell": "Girdiler!A5:G5"
-    },
-    "irrigation_project_total_usd": {
-      "actions": [
-        13
-      ],
-      "value": 36600000,
-      "unit": "USD",
-      "status": "Tarihsel proje tahmini",
-      "rule": "20.01.1972 IDA: rehabilitasyon, yeni sulama, drenaj, kredi, yol ve hizmetler birlikte.",
-      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf",
-      "cell": "Girdiler!A6:G6"
-    },
-    "irrigation_project_area_acres": {
-      "actions": [
-        13
-      ],
-      "value": 123000,
-      "unit": "acre",
-      "status": "Tarihsel proje tahmini",
-      "rule": "Toplam hizmet alanı; 64.000 acre önceden kısmen hizmet alıyordu.",
-      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf",
-      "cell": "Girdiler!A7:G7"
-    },
-    "irrigation_cost_tl72_per_ha": {
-      "actions": [
-        13
-      ],
-      "value": 11000,
-      "unit": "1972 TL/ha",
-      "status": "Tarihsel vekil / yuvarlatılmış",
-      "rule": "36,6 mn USD × 15 TL / (123.000 × 0,404685642 ha)=11.029 TL/ha; appraisal kuru 15; Aralık 1971 yeni kur 14 ile 10.294. 11.000 vekili, saf yeni inşaat maliyeti değil. 8.000–20.000 duyarlılık önerisi.",
-      "citation": "https://documents1.worldbank.org/curated/en/330951600690321484/pdf/Announcement-of-Eighteen-Million-Dollars-Credit-to-Turkey-for-Irrigation-on-January-20-1972.pdf | https://documents1.worldbank.org/curated/en/947211468110979613/pdf/multi-page.pdf",
-      "cell": "Girdiler!A8:G8"
-    },
-    "wheat_output_1972_t": {
-      "actions": [
-        10,
-        11
-      ],
-      "value": 12000000,
-      "unit": "ton/yıl",
-      "status": "Tarihsel (geçici tahmin)",
-      "rule": "TCMB 1972; hasat üretimi. TMO alım miktarı ile aynı değildir.",
-      "citation": "https://www.tcmb.gov.tr/wps/wcm/connect/5c90d167-20bb-4bfd-a13e-f7fb2cb273e7/1972_Yillik_Rapor.pdf",
-      "cell": "Girdiler!A9:G9"
-    },
-    "wheat_tmo_purchase_ref_t": {
-      "actions": [
-        10,
-        11
-      ],
-      "value": 1399738,
-      "unit": "ton/yıl",
-      "status": "Mevcut Excel referansı",
-      "rule": "TMO toplam hububat 1.478.393 ton (31.12.1972); buğdaya ait Excel referansını ayrıca doğrulamak gerekir. Hasat ve fiilî alım ile sınırla.",
-      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no) | https://www.tcmb.gov.tr/wps/wcm/connect/5c90d167-20bb-4bfd-a13e-f7fb2cb273e7/1972_Yillik_Rapor.pdf",
-      "cell": "Girdiler!A10:G10"
-    },
-    "tmo_purchase_step_tl72_per_kg": {
-      "actions": [
-        10,
-        11
-      ],
-      "value": 0.05,
-      "unit": "1972 TL/kg",
-      "status": "Mevcut Excel",
-      "rule": "Artış/azalış kademe; fiyat endekslemesi önerisi: P/P72.",
-      "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
-      "cell": "Girdiler!A11:G11"
-    },
     "ssk_daily_gross_wage_1972": {
       "actions": [
         24,
@@ -524,39 +432,6 @@
       "citation": "CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
       "cell": "Girdiler!A38:G38"
     },
-    "guarantee_purchase_ref_72": {
-      "actions": [
-        18
-      ],
-      "value": 100,
-      "unit": "mn 1972 TL/yıl",
-      "status": "Öneri",
-      "rule": "Sözleşme yoksa standart tek yıllık kamu alım değeri üst sınırı. Q_cap=100mn×P/P72 / piyasa fiyatı; mevcut kamu girdi alımı ve teslimatla sınırla.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
-      "cell": "Girdiler!A39:G39"
-    },
-    "guarantee_price_premium": {
-      "actions": [
-        18
-      ],
-      "value": 0.05,
-      "unit": "oran",
-      "status": "Öneri",
-      "rule": "P_gar=P_market×1,05; 0–10% duyarlılık. Tam teslimde referans ek fiyat farkı 5 mn 1972 TL/yıl; brüt kamu alımı zaten mevcut bütçedeyse ikinci defa gider değil.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
-      "cell": "Girdiler!A40:G40"
-    },
-    "guarantee_contract_years": {
-      "actions": [
-        18
-      ],
-      "value": 5,
-      "unit": "yıl",
-      "status": "Öneri",
-      "rule": "Uzun vadeli alım taahhüdü; her yıl teslimat ve kamu talebi ile sınırla.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
-      "cell": "Girdiler!A41:G41"
-    },
     "credit_tranche_72": {
       "actions": [
         24,
@@ -622,50 +497,6 @@
       "rule": "Taahhüt değil fiilî ödeme; yurt dışı ortak yoksa bu parametre uygulanmaz.",
       "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
       "cell": "Girdiler!A46:G46"
-    },
-    "transition_beneficiaries_cap": {
-      "actions": [
-        27
-      ],
-      "value": 10000,
-      "unit": "kişi",
-      "status": "Öneri",
-      "rule": "Yalnız fiilen işten ayrılan/kapsamda kalan; işsizlik sigortasıyla aynı ay için çift ödeme yok.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
-      "cell": "Girdiler!A47:G47"
-    },
-    "transition_allowance_replacement": {
-      "actions": [
-        27
-      ],
-      "value": 0.4,
-      "unit": "oran",
-      "status": "Öneri",
-      "rule": "123 ile uyumlu tasarım vekili; net ücret yerine brüt referans tanımına dikkat.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir. | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
-      "cell": "Girdiler!A48:G48"
-    },
-    "transition_allowance_max_months": {
-      "actions": [
-        27
-      ],
-      "value": 6,
-      "unit": "ay",
-      "status": "Öneri",
-      "rule": "Fiilî süreyle sınırlı; 123 ile çakışma netleştirilir.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir. | CHP_Bakanlık_Eylemleri_Etkileri.xlsx, J sütunu (eylem no)",
-      "cell": "Girdiler!A49:G49"
-    },
-    "public_import_distribution_cost_share": {
-      "actions": [
-        39
-      ],
-      "value": 0.03,
-      "unit": "oran/CIF TL",
-      "status": "Öneri",
-      "rule": "Mevcut %5 kanal kaydırma korunur; 0–6% duyarlılık. Satış fiyatı fiilî fiyat; net maliyet=max(0,CIF+lojistik−satış) ancak kâr varsa kamu geliri.",
-      "citation": "Önerilen oyun tasarımı varsayımı; tarihsel ölçüm değildir; onay ve duyarlılık testi gerekir.",
-      "cell": "Girdiler!A50:G50"
     },
     "luxury_import_share_ref": {
       "actions": [
@@ -796,20 +627,16 @@
       "cell": "Eylem denetimi!A4:J4"
     },
     "7": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Aktif tarla alanı 16,1 mn ha vekil; 100.000 dönüm=10.000 ha; fiilen işletilen pay ve devredilebilir arazi.",
-      "parameters": [
-        "sown_field_area_1972_ha",
-        "cultivated_including_fallow_1972_ha",
-        "arable_fao_1972_ha"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A5:J5"
     },
     "8": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "500 kooperatif; kapsanan satış değeri, mevcut aracılık marjı ve yeni üye payı. Maliyet tasarrufu gerçek satışa göre.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A6:J6"
     },
@@ -821,67 +648,45 @@
       "cell": "Eylem denetimi!A7:J7"
     },
     "10": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "TMO fiilî alım/satım ve stok, başlangıç destek fiyatı; referans alım 1.399.738 ton, 0,05 TL/kg kademe.",
-      "parameters": [
-        "wheat_output_1972_t",
-        "wheat_tmo_purchase_ref_t",
-        "tmo_purchase_step_tl72_per_kg"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A8:J8"
     },
     "11": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "10 ile aynı, fiyat ve alım farkı netleştirilir.",
-      "parameters": [
-        "wheat_output_1972_t",
-        "wheat_tmo_purchase_ref_t",
-        "tmo_purchase_step_tl72_per_kg"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A9:J9"
     },
     "12": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Kapsanan alan ve gerçek destek dağıtımı; 65,59 mn TL/yıl zarfı. Fiilen desteklenen tarla ha üzerinden etki.",
-      "parameters": [
-        "sown_field_area_1972_ha",
-        "cultivated_including_fallow_1972_ha"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A10:J10"
     },
     "13": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "11.000 TL72/ha proje vekili; 100 mn TL zarf tamamlanırsa yaklaşık 9.091 hizmet ha. Yeni/rehabilite alan ayrı; %15 verim mevcut.",
-      "parameters": [
-        "sown_field_area_1972_ha",
-        "cultivated_including_fallow_1972_ha",
-        "arable_fao_1972_ha",
-        "irrigated_reference_1972_ha",
-        "irrigation_project_total_usd",
-        "irrigation_project_area_acres",
-        "irrigation_cost_tl72_per_ha"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A11:J11"
     },
     "14": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Teslim edilen traktör ve yerli/ithal tedarik payı; mevcut 5.000 adet, 320 mn toplam ve 160 mn ilave hedef.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A12:J12"
     },
     "15": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Yayım gören tekil tarla alanı ve mezun/katılım; personel kapasitesine bağlı.",
-      "parameters": [
-        "sown_field_area_1972_ha",
-        "cultivated_including_fallow_1972_ha"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A13:J13"
     },
     "16": {
@@ -899,14 +704,10 @@
       "cell": "Eylem denetimi!A15:J15"
     },
     "18": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "5 yıllık, yıllık 100 mn TL72 değerli alım tavanı ve %5 prim önerisi; fiilî teslim, piyasa fiyatı, mevcut kamu talebi.",
-      "parameters": [
-        "guarantee_purchase_ref_72",
-        "guarantee_price_premium",
-        "guarantee_contract_years"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A16:J16"
     },
     "19": {
@@ -938,69 +739,51 @@
       "cell": "Eylem denetimi!A20:J20"
     },
     "23": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Fiilen ek özel yatırım, proje kimliği; 50 mn TL hedef mevcut.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A21:J21"
     },
     "24": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "yıllık gider",
-      "requiredStateOrContract": "Kredi çekilişi, kalan bakiye, vade/faiz ve iş başı sermaye. 100 mn dilim, %3 fark koşullu; iş başı sermaye=sektör K/istihdam veya proje verisi.",
-      "parameters": [
-        "ssk_daily_gross_wage_1972",
-        "workforce_reference_1972",
-        "credit_tranche_72",
-        "credit_interest_subsidy"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A22:J22"
     },
     "25": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "Ödenmiş sermaye, yerli/yabancı/kamu payı ve gerçekleşen yatırım; 100 mn proje ve %20 kamu/%20 dış payı öneri, anlaşmayla değiştirilir.",
-      "parameters": [
-        "joint_venture_equity_ref_72",
-        "joint_venture_public_share",
-        "joint_venture_foreign_share"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A23:J23"
     },
     "26": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "yıllık gider",
-      "requiredStateOrContract": "Fiilî anlaşma, ithal ekipman ve lisans bedeli/teslim, ortak sermaye; 25 ile aynı proje kimliğinde netleştir.",
-      "parameters": [
-        "joint_venture_equity_ref_72",
-        "joint_venture_public_share",
-        "joint_venture_foreign_share"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A24:J24"
     },
     "27": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "İşten çıkan/kapsanan çalışan, yeniden eğitim birim maliyeti ve yeniden istihdam; 10.000 kişi, %40, 6 ay önerisi; 123 ile çakışma yok.",
-      "parameters": [
-        "ssk_daily_gross_wage_1972",
-        "transition_beneficiaries_cap",
-        "transition_allowance_replacement",
-        "transition_allowance_max_months"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A25:J25"
     },
     "28": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "gelir kaybı",
-      "requiredStateOrContract": "Ek sayısal girdi saptanmadı; mevcut Excel H–K kurallarını uygula. Koşullu fiilî olay varsa ayrıca kaydet. Mali koşul: Seçici koruma ve tahsis düzenlemesi; yeni hibe varsa 23. satırla mükerrer yazma.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A26:J26"
     },
     "29": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "Kapsanan kâr/ücret toplamı; %5 dağılım değişimi, MPC farkı 0,25 mevcut; varlık devri varsa gerçek tazminat.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A27:J27"
     },
@@ -1068,12 +851,10 @@
       "cell": "Eylem denetimi!A36:J36"
     },
     "39": {
-      "status": "Koşullu/boş mali hücre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": "ilk gider, yıllık gider",
-      "requiredStateOrContract": "Temel mal ithalatının %5’i mevcut; CIF, kur, satış tahsilatı, lojistik (CIF %3 öneri). Aynı ithalatı tekrar sayma.",
-      "parameters": [
-        "public_import_distribution_cost_share"
-      ],
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
+      "parameters": [],
       "cell": "Eylem denetimi!A37:J37"
     },
     "40": {
@@ -1091,9 +872,9 @@
       "cell": "Eylem denetimi!A39:J39"
     },
     "42": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Akreditif kapsamındaki ihracat alacağı ve fiilî tahsilat açığı; kapsamı onaylanan krediyle sınırla.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A40:J40"
     },
@@ -1486,9 +1267,9 @@
       "cell": "Eylem denetimi!A90:J90"
     },
     "93": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Tamamlanan hat ve yük ton-km payı; 100 mn/yıl, %5 maliyet düşüşü mevcut.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A91:J91"
     },
@@ -1500,23 +1281,23 @@
       "cell": "Eylem denetimi!A92:J92"
     },
     "95": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Modernize tesislerin üretim maliyet payı ve çakışan E_add kanalı; fiilî proje.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A93:J93"
     },
     "96": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "OSB yerleşen yeni üretici ve gerçekleşen yatırım; 50 mn TL mevcut.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A94:J94"
     },
     "97": {
-      "status": "Yardımcı durum/parametre",
+      "status": "Macro programme — Combined R9 instructions, 12 December 2026; design calibration, not a historical estimate.",
       "blankCostFields": null,
-      "requiredStateOrContract": "Faal ek işyeri ve kredi/hibe payı; 302 işyeri mevcut referans.",
+      "requiredStateOrContract": "Existing macro realization, programme costs and aggregate accounts only; no project/contract observations.",
       "parameters": [],
       "cell": "Eylem denetimi!A95:J95"
     },
@@ -2195,7 +1976,7 @@
         "incomeThousandTl": 362517,
         "taxpayers": 88782,
         "upperExcessThousandTl": 0,
-        "firstBracketThousandTl": 221955.0,
+        "firstBracketThousandTl": 221955,
         "formulas": {
           "upperExcess": "=IF(A3>=1000000,MAX(0,C3-1000*D3),0)",
           "firstBracket": "=IF(B3=2500,C3,2.5*D3)"
@@ -2234,7 +2015,7 @@
         "incomeThousandTl": 2475648,
         "taxpayers": 70082,
         "upperExcessThousandTl": 0,
-        "firstBracketThousandTl": 175205.0,
+        "firstBracketThousandTl": 175205,
         "formulas": {
           "upperExcess": "=IF(A6>=1000000,MAX(0,C6-1000*D6),0)",
           "firstBracket": "=IF(B6=2500,C6,2.5*D6)"
@@ -2286,7 +2067,7 @@
         "incomeThousandTl": 718333,
         "taxpayers": 1206,
         "upperExcessThousandTl": 0,
-        "firstBracketThousandTl": 3015.0,
+        "firstBracketThousandTl": 3015,
         "formulas": {
           "upperExcess": "=IF(A10>=1000000,MAX(0,C10-1000*D10),0)",
           "firstBracket": "=IF(B10=2500,C10,2.5*D10)"
@@ -2325,7 +2106,7 @@
         "incomeThousandTl": 234921,
         "taxpayers": 138,
         "upperExcessThousandTl": 96921,
-        "firstBracketThousandTl": 345.0,
+        "firstBracketThousandTl": 345,
         "formulas": {
           "upperExcess": "=IF(A13>=1000000,MAX(0,C13-1000*D13),0)",
           "firstBracket": "=IF(B13=2500,C13,2.5*D13)"
@@ -2351,7 +2132,7 @@
         "incomeThousandTl": 132517,
         "taxpayers": 38,
         "upperExcessThousandTl": 94517,
-        "firstBracketThousandTl": 95.0,
+        "firstBracketThousandTl": 95,
         "formulas": {
           "upperExcess": "=IF(A15>=1000000,MAX(0,C15-1000*D15),0)",
           "firstBracket": "=IF(B15=2500,C15,2.5*D15)"
@@ -2377,7 +2158,7 @@
         "incomeThousandTl": 123320,
         "taxpayers": 10,
         "upperExcessThousandTl": 113320,
-        "firstBracketThousandTl": 25.0,
+        "firstBracketThousandTl": 25,
         "formulas": {
           "upperExcess": "=IF(A17>=1000000,MAX(0,C17-1000*D17),0)",
           "firstBracket": "=IF(B17=2500,C17,2.5*D17)"

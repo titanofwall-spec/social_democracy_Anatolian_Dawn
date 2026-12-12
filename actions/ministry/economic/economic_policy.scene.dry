@@ -66,7 +66,8 @@ Our regulation of speculative loans has forced companies to divert funds towards
 
 @common
 
-- @targeted_price_controls: Targeted price and cost inspections.
+- @tighten_price_controls: Tighten price controls.
+- @relax_price_controls: Relax price controls.
 - @anti_hoarding: Combat hoarding and monopolistic intermediaries.
 - @public_import_distribution: Import and distribute essential consumer goods through public bodies and cooperatives.
 - @essential_import_permits: Priority import permits for essential production inputs.
@@ -315,6 +316,32 @@ unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavaila
 on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.eoi_investment_priority",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.eoi_investment_priority","CHP"); !}
 
 = Give exports priority in investment incentives
+
+- @root: Continue.
+
+@tighten_price_controls
+title: Tighten price controls
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.tighten_price_controls",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.tighten_price_controls"); !} +]
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.tighten_price_controls",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.tighten_price_controls","CHP"); !}
+
+= Tighten price controls
+
+We strengthen price inspections and limit approved price increases. Existing price-control coverage remains in place. We must wait twelve months before changing this regime again.
+
+- @root: Continue.
+
+@relax_price_controls
+title: Relax price controls
+new-page: true
+choose-if: {! return AnatolianCardActions.governmentPolicyReady("economic_policy.relax_price_controls",Q); !}
+unavailable-subtitle: [+ {! return AnatolianCardActions.governmentPolicyUnavailableText(Q,"economic_policy.relax_price_controls"); !} +]
+on-arrival: {! AnatolianActionFinance.authorize(Q,"economic_policy.relax_price_controls",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.applyGovernmentPolicy(Q,"economic_policy.relax_price_controls","CHP"); !}
+
+= Relax price controls
+
+We allow a larger share of cost increases to pass into controlled prices and review them more often. Independent anti-hoarding measures remain in force. We must wait twelve months before changing this regime again.
 
 - @root: Continue.
 

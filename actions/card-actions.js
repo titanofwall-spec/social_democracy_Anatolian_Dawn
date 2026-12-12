@@ -305,6 +305,20 @@ const governmentPolicies=[
     "sets": {}
   },
   {
+    "id": "economic_policy.tighten_price_controls",
+    "label": "Tighten price controls",
+    "effects": {},
+    "support": {},
+    "sets": {}
+  },
+  {
+    "id": "economic_policy.relax_price_controls",
+    "label": "Relax price controls",
+    "effects": {},
+    "support": {},
+    "sets": {}
+  },
+  {
     "id": "economic_policy.anti_hoarding",
     "label": "Combat hoarding and monopolistic intermediaries",
     "effects": {},
@@ -795,8 +809,8 @@ function governmentPolicyPrerequisite(Q,id){
  return '';
 }
 // AD_POST_LABOUR_V1
-function governmentPolicyReady(id,Q){if(id==='police.separatist_activity'&&Q&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return false;return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!governmentPolicyPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
-function governmentPolicyUnavailableText(Q,id){if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return 'Armed personnel must constitute at least 3% of active Kurdish organization membership.';return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':governmentPolicyPrerequisite(Q,id)||'This policy is not available yet.';}
+function governmentPolicyReady(id,Q){if(Q&&root.AnatolianActionFinance?.priceRegimeUnavailable(Q,id))return false;if(id==='police.separatist_activity'&&Q&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return false;return governmentPolicies.some(p=>p.id===id&&p.effects!==null)&&(!Q||(!governmentPolicyPrerequisite(Q,id)&&(!oneTimeGovernmentPolicies.has(id)||!governmentPolicyEnacted(Q,id))));}
+function governmentPolicyUnavailableText(Q,id){const regime=root.AnatolianActionFinance?.priceRegimeUnavailable(Q,id);if(regime)return regime;if(id==='police.separatist_activity'&&!root.AnatolianKurdishOrganizations?.crackdownReady(Q))return 'Armed personnel must constitute at least 3% of active Kurdish organization membership.';return oneTimeGovernmentPolicies.has(id)&&governmentPolicyEnacted(Q,id)?'We have already enacted this reform.':governmentPolicyPrerequisite(Q,id)||'This policy is not available yet.';}
 function applyGovernmentPolicy(Q,id,party='CHP'){
  // Non-CHP cabinets no longer execute player ministry actions.
  if(party!=='CHP'||governmentPolicyPrerequisite(Q,id))return false;

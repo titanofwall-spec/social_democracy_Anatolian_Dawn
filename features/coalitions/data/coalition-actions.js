@@ -1,4 +1,4 @@
-/* Coalition positions: Liste_Yeni.xlsx, Sheet1. + = yes, - = no, 0 = negotiable. */
+/* Coalition positions retained; price-control alternatives share the existing approval family. */
 (function(r){r.AnatolianCoalitionActions=[
   {
     "id": "list-4",
@@ -531,9 +531,10 @@
   {
     "id": "policy-economic_policy-targeted_price_controls",
     "scenes": [
-      "economic_policy.targeted_price_controls"
+      "economic_policy.targeted_price_controls",
+      "economic_policy.tighten_price_controls"
     ],
-    "label": "Targeted price and cost inspections",
+    "label": "Tighten price controls",
     "row": 37,
     "source": "Hedefli fiyat ve maliyet denetimleri",
     "parties": {
@@ -2764,5 +2765,21 @@
       "religious_affairs_directorate.publications"
     ],
     "label": "Bring Religious Affairs Publications into Compliance with the Laws of the Republic"
+  },
+  {
+    "id": "policy-economic_policy-relax_price_controls",
+    "scenes": [
+      "economic_policy.relax_price_controls"
+    ],
+    "label": "Relax price controls",
+    "row": 179,
+    "source": "Price-control regime alternative; existing coalition approval family retained.",
+    "parties": {
+      "AP": "yellow",
+      "DP": "yellow",
+      "MSP": "green",
+      "CGP": "green"
+    },
+    "ministry": "economic"
   }
 ];if(typeof module!=="undefined")module.exports=r.AnatolianCoalitionActions;})(globalThis);
