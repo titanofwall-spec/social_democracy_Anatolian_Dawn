@@ -17,6 +17,7 @@ This proposal was accepted. Shortly afterwards, news was received that İnönü 
 - @day_two: Continue to the next sitting.
 
 @day_two
+on-arrival: {! this._runActions(this.game.scenes.status.onArrival); this._runActions(this.game.scenes['status.the_party'].onArrival); AnatolianMemorandum.speakerVote(Q); !}
 
 = Extraordinary Congress-Day II
 
@@ -26,15 +27,21 @@ As İnönü entered the congress building, almost all members stood up to welcom
 
 Gradually, over recent months, Ecevit had started to consider more seriously the prospect of becoming leader of our party. Aware that as General Chairman of the CHP his comments would carry far greater political significance (and impact) than those of any opponent within the party, he had become more restrained in his criticism of the military. But it was never Ecevit’s intention to replace İnönü. Rather, he sought to maintain power for our movement and to alter our party’s position on the Memorandum. However, after listening to İnönü’s speech, Ecevit recognised what tomorrow’s vote could mean. If delegates reaffirmed their support for the current Party Council, then Ecevit could end up becoming leader of Atatürk’s party.
 
-Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırcılar. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. Despite the tense atmosphere, our candidate (Atalay) successfully obtained the post of congress chairman – defeating Oral, who received 575 votes (compared to 733 for Atalay).
+Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırists. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. The delegates then voted to elect the congress chairman.
 
-Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. Atalay succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked Atalay not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close.
+[+ {! return AnatolianMemorandum.speakerGraph(Q); !} +]
+
+[? if congress_chairman_surname = "Atalay" : Sırrı Atalay has been elected congress chairman with [+ congress_speaker_atalay_votes +] votes, against [+ congress_speaker_oral_votes +] for Hüdai Oral. ?]
+[? if congress_chairman_surname = "Oral" : Hüdai Oral takes the chair following a divided vote: [+ congress_speaker_oral_votes +] delegates backed him, while [+ congress_speaker_atalay_votes +] supported Sırrı Atalay. ?]
+
+Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. [+ congress_chairman_surname +] succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked [+ congress_chairman_surname +] not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close.
 
 Although we did not come here to unseat İsmet İnönü, the old Pasha has now made the preservation of our majority synonymous with bringing an end to his own tenure as party leader...
 
 - @day_three: Continue to the next sitting.
 
 @day_three
+on-arrival: {! if(!AnatolianMemorandum.state(Q).speakerVote){this._runActions(this.game.scenes['status.the_party'].onArrival);AnatolianMemorandum.speakerVote(Q);} !}
 
 = Extraordinary Congress-Day III
 
@@ -42,16 +49,16 @@ On the second day of the congress, Kemal Satır criticised our movement (the New
 
 "İsmet Pasha is not a sultan; he is the man who abolished the sultanate."
 
-After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırcılar insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method.
+After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırists insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method.
 
-Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), Atalay intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, Atalay informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress.
+Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), [+ congress_chairman_surname +] intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, [+ congress_chairman_surname +] informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress.
 
 Now, the fate of both the Party Council and İsmet İnönü (and possibly also the future course of the Republican People's Party) hangs in the balance as we await the results of the vote...
 
 - @commence: The delegates have spoken. All that remains is to count their votes.
 
 @commence
-on-arrival: {! this._runActions(this.game.scenes.status.onArrival); AnatolianMemorandum.countCongress(Q); !}
+on-arrival: {! this._runActions(this.game.scenes.status.onArrival); this._runActions(this.game.scenes['status.the_party'].onArrival); AnatolianMemorandum.countCongress(Q); !}
 go-to: ecevit_wins if ecevitVictory; inonu_wins if not ecevitVictory
 
 @aftervote
@@ -61,7 +68,7 @@ go-to: commence
 
 = Extraordinary Congress — Ecevit Victory
 
-After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress re-affirmed their support for the current Party Council. Despite concerted efforts by the Satırcılar to try and remove us from our majority position, our movement has successfully maintained control of the party. And so, after initiating a campaign following Ecevit’s departure from the General Secretariat in response to the March 12 Memorandum, our movement has defeated the man who previously helped to form the basis of our ideology.
+After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress re-affirmed their support for the current Party Council. Despite concerted efforts by the Satırists to try and remove us from our majority position, our movement has successfully maintained control of the party. And so, after initiating a campaign following Ecevit’s departure from the General Secretariat in response to the March 12 Memorandum, our movement has defeated the man who previously helped to form the basis of our ideology.
 
 However, the consequences of our success go further than simply re-confirming support for the current Party Council. As İnönü stated clearly during his speech to the congress, he recognised that he and Ecevit could not both continue to hold office should our movement succeed. For the first time in 34 years, there is a genuine prospect that the Republican People’s Party will undergo a change in leadership. And Ecevit – who initially intended only to alter the course of his party – may soon be required to both alter the course of his party and lead it…
 
@@ -71,7 +78,7 @@ However, the consequences of our success go further than simply re-confirming su
 
 = Extraordinary Congress — Ecevit Defeat
 
-After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress decided to withdraw their support for the current Party Council and instead support İnönü’s list. Despite our endeavours to maintain our majority position within the party over the last year, the Satırcılar have succeeded in defeating us. Thus, the control which our movement had held over the party since the 20th Ordinary Congress appears to be at an end. As the delegates decided to support the old Pasha, Ecevit is now in a very difficult situation. Our attempt to alter the party’s approach to the Memorandum has failed. And once more, those against whom we argued in order to prevent them from working with the military-supported government will be in a position to control the Republican People’s Party. So where do Ecevit and our movement fit in under these new circumstances?
+After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress decided to withdraw their support for the current Party Council and instead support İnönü’s list. Despite our endeavours to maintain our majority position within the party over the last year, the Satırists have succeeded in defeating us. Thus, the control which our movement had held over the party since the 20th Ordinary Congress appears to be at an end. As the delegates decided to support the old Pasha, Ecevit is now in a very difficult situation. Our attempt to alter the party’s approach to the Memorandum has failed. And once more, those against whom we argued in order to prevent them from working with the military-supported government will be in a position to control the Republican People’s Party. So where do Ecevit and our movement fit in under these new circumstances?
 
 - @inonuvictory: Continue...
 

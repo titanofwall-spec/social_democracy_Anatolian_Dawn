@@ -114,7 +114,8 @@
     "features/rubicon/scenes/rubicon_inonu_departure.scene.dry": "source/scenes/events/rubicon_inonu_departure.scene.dry",
     "features/rubicon/scenes/rubicon_inonu_departure_may.scene.dry": "source/scenes/events/rubicon_inonu_departure_may.scene.dry",
     "features/rubicon/scenes/rubicon_ap_government_future.scene.dry": "source/scenes/events/rubicon_ap_government_future.scene.dry",
-    "features/rubicon/scenes/rubicon_republican_party.scene.dry": "source/scenes/events/rubicon_republican_party.scene.dry"
+    "features/rubicon/scenes/rubicon_republican_party.scene.dry": "source/scenes/events/rubicon_republican_party.scene.dry",
+    "features/rubicon/scenes/rubicon_cp_formation.scene.dry": "source/scenes/events/rubicon_cp_formation.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",
@@ -207,6 +208,7 @@
     "economy/overview.css": "economic-overview.css",
     "economy/tcmb.png": "img/tcmb.png",
     "features/rubicon/memorandum-config.js": "memorandum-config.js",
-    "features/rubicon/memorandum.js": "memorandum.js"
+    "features/rubicon/memorandum.js": "memorandum.js",
+    "features/rubicon/assets/party-cp.png": "img/party-cp.png"
   }
 }

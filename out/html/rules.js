@@ -339,7 +339,7 @@
     }
     /** @type {Readonly<Record<string, string>>} */
     const partyFlagFiles = Object.freeze({
-        CHP: 'party-chp.png', AP: 'party-ap.png', CGP: 'party-cgp.png', MGP: 'party-mgp.png',
+        CP: 'party-cp.png', CHP: 'party-chp.png', AP: 'party-ap.png', CGP: 'party-cgp.png', MGP: 'party-mgp.png',
         DP: 'party-dp.webp', MSP: 'party-msp.webp', MNP: 'mnp.png', MHP: 'MHP.png',
         TBP: 'party-tbp.png', MP: 'party-mp.webp', TIP: 'party-tip-early.svg', TKP: 'party-tkp.png',
         TSIP: 'party-tsip.png', TEP: 'party-tep.png', SDP: 'party-sdp.png'

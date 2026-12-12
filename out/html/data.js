@@ -1,4 +1,4 @@
-const tooltipList = [{searchString: "MGP", explanationText: "<img src=img/party-mgp.png> Milli Güven Partisi (National Trust Party)"}, {
+const tooltipList = [{searchString:"CP",explanationText:"<img src=\"img/party-cp.png\">Cumhuriyetçi Parti (Republican Party)."},{searchString: "MGP", explanationText: "<img src=img/party-mgp.png> Milli Güven Partisi (National Trust Party)"}, {
     searchString: "CHP",
     explanationText: "<img src=img/party-chp.png> Republican People's Party, our party."
 },
@@ -81,7 +81,7 @@ tooltipList.push({"searchString": "Grey Wolves", "explanationText": "Grey Wolves
 tooltipList.push({"searchString": "Raiders", "explanationText": "Raiders are a far-right paramilitary organization."});
 tooltipList.push({"searchString": "DEV-YOL", "explanationText": "DEV-YOL (Revolutionary Path) is a left-wing militant organization."});
 tooltipList.push({"searchString": "Police Forces", "explanationText": "Police forces maintain order and state security."});
-const colourList = [{word: "MGP", style: "font-weight: bold;"}, {word: "MNP", style: "font-weight: bold;"}, {
+const colourList = [{word:"CP",style:"font-weight:bold;"},{word: "MGP", style: "font-weight: bold;"}, {word: "MNP", style: "font-weight: bold;"}, {
         word: "CHP",
         style: "font-weight: bold;"
 },
@@ -232,7 +232,7 @@ colourList.push({word:'TBP',style:''});
 colourList.push({word:'MP',style:''});
 
 // One source of truth for the weight of every party label.
-const boldPartyNames=new Set(['CHP','AP','CGP','MGP','DP','MSP','MNP','MHP','TIP','TİP','TKP','TSİP','TSIP','TEP','SDP','TBP','MP','Independents','Kurdish Independents','Socialist Left','Others']);
+const boldPartyNames=new Set(['CHP','CP','AP','CGP','MGP','DP','MSP','MNP','MHP','TIP','TİP','TKP','TSİP','TSIP','TEP','SDP','TBP','MP','Independents','Kurdish Independents','Socialist Left','Others']);
 colourList.forEach(entry=>{if(boldPartyNames.has(entry.word))entry.style=entry.style.replace(/font-weight\s*:[^;]+;?/g,'')+';font-weight:bold;';});
 ['Independents','Kurdish Independents'].forEach(name=>{if(!tooltipList.some(t=>t.searchString===name))tooltipList.push({searchString:name,explanationText:name});});
 
@@ -297,7 +297,7 @@ globalThis.AnatolianGameColourEntries = colourList;
   ['Ahmet Şener','Ahmet Şener is a CHP deputy from Trabzon and member of the Party Assembly assigned to congress preparations.'],
   ['Coşkun Karagözoğlu','Coşkun Karagözoğlu is a CHP deputy from İzmir and member of the Party Assembly assigned to congress preparations.'],
   ['Sadrettin Çanga','Sadrettin Çanga is a CHP deputy from Bursa assigned to congress preparations.'],
-  ["Kemal Satır","<img src=\"img/portraits/KemalSatir.png\">Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırcılar\" (Satırists) he and his clique have been falling into irrelevance since the beginning of the 1970s."],
+  ["Kemal Satır","<img src=\"img/portraits/KemalSatir.png\">Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırists\" he and his clique have been falling into irrelevance since the beginning of the 1970s."],
   ['Çankaya Palace','Çankaya Palace, the presidential residence in Ankara, was the setting for consultations between the president and political leaders during the government crisis.']
 ].forEach(function(entry){
   if (!tooltipList.some(function(t){return t.searchString===entry[0];}))

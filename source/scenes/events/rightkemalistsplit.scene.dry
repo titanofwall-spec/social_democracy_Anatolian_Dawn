@@ -1,10 +1,12 @@
 title: Right-wing Kemalists are breaking off!
 subtitle: The battle for CHP reaches its conclusion.
-view-if: year = 1972 and month = 7 and week = 2 and right_kemalist_split = 1
+view-if: {! return AnatolianMemorandum.due(Q,"rightSplit"); !}
 max-visits: 1
 tags: event
+priority: 100
 new-page: true
 face-image: img/rightkemalistresignation.jpg
+on-arrival: {! AnatolianMemorandum.ordinarySplit(Q); !}
 
 = Right Wing Resignations
 
@@ -14,10 +16,9 @@ However, the resolution of this long-lasting conflict seems to be approaching.
 
 With Ecevit's victory in his conflict with İnönü on the chairmanship, the Left of Center has emerged as the triumphant faction within the party. With the rapid transformation of the party and its executive, the Right-wing Kemalists have chosen to abandon CHP and carve out a separate path to offer a 'national' alternative to the Social Democratic CHP appearing on the horizon.
 
-Roughly 30 delegates, led by Kemal Satır first and foremost, have collectively handed over their resignations to Chairman Ecevit and are currently independents, though we expect them to reach an agreement with [+ CGP_name +] and its leader Turhan Feyzioğlu to merge their political paths very soon.
+Led by Kemal Satır, 38 deputies and 16 senators have left the CHP to establish the Republican Party (CP). Their parliamentary seats now belong to the new party, which begins with 0.5% electoral support transferred from CHP. İnönü's position remains a separate question: the party has been established without his membership or endorsement.
 
 - @leave: Perhaps it's for the better...
 
 @leave
-go-to: root
-on-arrival: {! AnatolianMemorandum.ordinarySplit(Q); !}
+go-to: post_event

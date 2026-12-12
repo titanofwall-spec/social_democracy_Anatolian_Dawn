@@ -7,9 +7,9 @@ view-if: {! return AnatolianMemorandum.due(Q,"originalLaw"); !}
 
 = Erim's Political Parties Law
 
-On the 16th of February, the Erim government put forward a number of proposals (including proposals to end youth and women’s wings) relating to the Political Parties Law. After much discussion within the parliamentary committee, a report was presented (on the 22nd of April) which permitted the continued operation of such wings, although greatly limiting their role within parties. Subsequently, following the announcement of our Extraordinary Congress, the Satırcılar intensified pressure for the law to be passed. Parliamentary debate began on the 28th of April. And now, with just a few days left before our congress, the bill could soon be passed...
+On the 16th of February, the Erim government put forward a number of proposals (including proposals to end youth and women’s wings) relating to the Political Parties Law. After much discussion within the parliamentary committee, a report was presented (on the 22nd of April) which permitted the continued operation of such wings, although greatly limiting their role within parties. Subsequently, following the announcement of our Extraordinary Congress, the Satırists intensified pressure for the law to be passed. Parliamentary debate began on the 28th of April. And now, with just a few days left before our congress, the bill could soon be passed...
 
-If passed in its present form, the law will remove the right to vote at party congresses from those delegates who represent party wings – thereby depriving around 160 of our delegates of this right. Recognising our strong presence in both the party’s youth and women’s wings, the Satırcılar view the passage of this law as providing them with the means to change the result of our next congress in their favour. Many years of effort – and even the majority we have fought so hard to gain within our party – may be rendered meaningless by a single parliamentary decision. It is vital that we ensure that this law is not passed (or, at the very least, that its passage is postponed until after our congress).
+If passed in its present form, the law will remove the right to vote at party congresses from those delegates who represent party wings – thereby depriving around 160 of our delegates of this right. Recognising our strong presence in both the party’s youth and women’s wings, the Satırists view the passage of this law as providing them with the means to change the result of our next congress in their favour. Many years of effort – and even the majority we have fought so hard to gain within our party – may be rendered meaningless by a single parliamentary decision. It is vital that we ensure that this law is not passed (or, at the very least, that its passage is postponed until after our congress).
 
 - @block: We must prevent its passage by whatever means necessary!
 - @pass: We shall oppose the proposal through proper parliamentary means.
@@ -17,7 +17,7 @@ If passed in its present form, the law will remove the right to vote at party co
 @block
 on-arrival: {! AnatolianMemorandum.originalLaw(Q,true); !}
 
-Our parliamentary colleagues used some unorthodox methods to stop the bill from being passed, seeing that it wasn't possible for us to swing the votes in our ways, our colleagues first disconnects the electronic voting machines to prevent a vote. Later, however, when the electronic voting machines were reconnected to the system, the keys needed to open their cases disappeared... Our deputies continued to cause further disruptions – greatly annoying the Satırcılar – and prevented the commencement of voting.
+Our parliamentary colleagues used some unorthodox methods to stop the bill from being passed, seeing that it wasn't possible for us to swing the votes in our ways, our colleagues first disconnects the electronic voting machines to prevent a vote. Later, however, when the electronic voting machines were reconnected to the system, the keys needed to open their cases disappeared... Our deputies continued to cause further disruptions – greatly annoying the Satırists – and prevented the commencement of voting.
 
 While our conduct in parliament may not have been particularly dignified, we have accomplished what we had set out to do. With the deliberations sufficiently delayed, some 160 delegates sympathetic to our movement will retain their voting rights at the upcoming congress.
 
@@ -26,9 +26,9 @@ While our conduct in parliament may not have been particularly dignified, we hav
 @pass
 on-arrival: {! AnatolianMemorandum.originalLaw(Q,false); !}
 
-Despite attempts by our deputies to block it through parliamentary procedures, the Satırcılar (with substantial external support) have successfully pushed through the proposal. And just ahead of our Extraordinary Congress, they have invalidated the mandates of around 160 delegates who are favourable towards us.
+Despite attempts by our deputies to block it through parliamentary procedures, the Satırists (with substantial external support) have successfully pushed through the proposal. And just ahead of our Extraordinary Congress, they have invalidated the mandates of around 160 delegates who are favourable towards us.
 
-Within just a few days, much of what we have worked hard to achieve over many years within the party structures has been effectively destroyed. And without needing to persuade any of those delegates, the Satırcılar have successfully changed the dynamics of power at our congress. Our prospects of maintaining control of the Party Council have been greatly diminished...
+Within just a few days, much of what we have worked hard to achieve over many years within the party structures has been effectively destroyed. And without needing to persuade any of those delegates, the Satırists have successfully changed the dynamics of power at our congress. Our prospects of maintaining control of the Party Council have been greatly diminished...
 
 - @post_event: Continue...
 

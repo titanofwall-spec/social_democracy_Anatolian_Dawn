@@ -2631,7 +2631,7 @@
       "type": "scene",
       "title": "Right-wing Kemalist delegates join CGP.",
       "viewIf": {
-        "$code": "var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.cpScheduled && !m.cpFormed;"
+        "$code": "var m=AnatolianMemorandum.state(Q); return Q.year===1973 && Q.month===3 && Q.right_kemalist_split===1 && !m.cpScheduled && !m.inonuJoinedCp && !m.inonuIndependentSenator;"
       },
       "maxVisits": 1,
       "tags": [
@@ -2667,42 +2667,168 @@
     },
     "chp_fifth_congress.day_two": {
       "id": "chp_fifth_congress.day_two",
+      "onArrival": [
+        {
+          "$code": "this._runActions(this.game.scenes.status.onArrival); this._runActions(this.game.scenes['status.the_party'].onArrival); AnatolianMemorandum.speakerVote(Q);"
+        }
+      ],
       "options": [
         {
           "id": "@chp_fifth_congress.day_three",
           "title": "Continue to the next sitting."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Extraordinary Congress-Day II"
-        },
-        {
-          "type": "paragraph",
-          "content": "As İnönü entered the congress building, almost all members stood up to welcome him – except around twenty delegates from İzmir, Kars and Kastamonu. And then, during his speech at the congress, İnönü made statements which were to alter irrevocably the character of our fight within the party…"
-        },
-        {
-          "type": "paragraph",
-          "content": "\"The dispute over the replacement of the Party Council and the Central Executive Committee, which has necessitated the convening of this congress, cannot be resolved with both Bülent and myself remaining in office.\""
-        },
-        {
-          "type": "paragraph",
-          "content": "Gradually, over recent months, Ecevit had started to consider more seriously the prospect of becoming leader of our party. Aware that as General Chairman of the CHP his comments would carry far greater political significance (and impact) than those of any opponent within the party, he had become more restrained in his criticism of the military. But it was never Ecevit’s intention to replace İnönü. Rather, he sought to maintain power for our movement and to alter our party’s position on the Memorandum. However, after listening to İnönü’s speech, Ecevit recognised what tomorrow’s vote could mean. If delegates reaffirmed their support for the current Party Council, then Ecevit could end up becoming leader of Atatürk’s party."
-        },
-        {
-          "type": "paragraph",
-          "content": "Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırcılar. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. Despite the tense atmosphere, our candidate (Atalay) successfully obtained the post of congress chairman – defeating Oral, who received 575 votes (compared to 733 for Atalay)."
-        },
-        {
-          "type": "paragraph",
-          "content": "Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. Atalay succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked Atalay not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close."
-        },
-        {
-          "type": "paragraph",
-          "content": "Although we did not come here to unseat İsmet İnönü, the old Pasha has now made the preservation of our majority synonymous with bringing an end to his own tenure as party leader..."
-        }
-      ]
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Extraordinary Congress-Day II"
+          },
+          {
+            "type": "paragraph",
+            "content": "As İnönü entered the congress building, almost all members stood up to welcome him – except around twenty delegates from İzmir, Kars and Kastamonu. And then, during his speech at the congress, İnönü made statements which were to alter irrevocably the character of our fight within the party…"
+          },
+          {
+            "type": "paragraph",
+            "content": "\"The dispute over the replacement of the Party Council and the Central Executive Committee, which has necessitated the convening of this congress, cannot be resolved with both Bülent and myself remaining in office.\""
+          },
+          {
+            "type": "paragraph",
+            "content": "Gradually, over recent months, Ecevit had started to consider more seriously the prospect of becoming leader of our party. Aware that as General Chairman of the CHP his comments would carry far greater political significance (and impact) than those of any opponent within the party, he had become more restrained in his criticism of the military. But it was never Ecevit’s intention to replace İnönü. Rather, he sought to maintain power for our movement and to alter our party’s position on the Memorandum. However, after listening to İnönü’s speech, Ecevit recognised what tomorrow’s vote could mean. If delegates reaffirmed their support for the current Party Council, then Ecevit could end up becoming leader of Atatürk’s party."
+          },
+          {
+            "type": "paragraph",
+            "content": "Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırists. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. The delegates then voted to elect the congress chairman."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "Sırrı Atalay has been elected congress chairman with ",
+                  {
+                    "type": "insert",
+                    "insert": 2
+                  },
+                  " votes, against ",
+                  {
+                    "type": "insert",
+                    "insert": 3
+                  },
+                  " for Hüdai Oral. "
+                ],
+                "predicate": 1
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "Hüdai Oral takes the chair following a divided vote: ",
+                  {
+                    "type": "insert",
+                    "insert": 5
+                  },
+                  " delegates backed him, while ",
+                  {
+                    "type": "insert",
+                    "insert": 6
+                  },
+                  " supported Sırrı Atalay. "
+                ],
+                "predicate": 4
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. ",
+              {
+                "type": "insert",
+                "insert": 7
+              },
+              " succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked ",
+              {
+                "type": "insert",
+                "insert": 8
+              },
+              " not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Although we did not come here to unseat İsmet İnönü, the old Pasha has now made the preservation of our majority synonymous with bringing an end to his own tenure as party leader..."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianMemorandum.speakerGraph(Q);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] == \"Atalay\");"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_speaker_atalay_votes'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_speaker_oral_votes'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] == \"Oral\");"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_speaker_oral_votes'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_speaker_atalay_votes'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] || 0);"
+            }
+          }
+        ]
+      }
     },
     "chp_majority_announcement": {
       "id": "chp_majority_announcement",
@@ -10239,12 +10365,7 @@
       "id": "rightkemalistsplit.leave",
       "goTo": [
         {
-          "id": "root"
-        }
-      ],
-      "onArrival": [
-        {
-          "$code": "AnatolianMemorandum.ordinarySplit(Q);"
+          "id": "post_event"
         }
       ],
       "content": {
@@ -10258,59 +10379,48 @@
       "title": "Right-wing Kemalists are breaking off!",
       "subtitle": "The battle for CHP reaches its conclusion.",
       "viewIf": {
-        "$code": "return (((((Q['year'] || 0)===1972) && ((Q['month'] || 0)===7)) && ((Q['week'] || 0)===2)) && ((Q['right_kemalist_split'] || 0)===1));"
+        "$code": "return AnatolianMemorandum.due(Q,\"rightSplit\");"
       },
       "maxVisits": 1,
       "tags": [
         "event"
       ],
+      "priority": 100,
       "newPage": true,
       "faceImage": "img/rightkemalistresignation.jpg",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.ordinarySplit(Q);"
+        }
+      ],
       "options": [
         {
           "id": "@rightkemalistsplit.leave",
           "title": "Perhaps it's for the better..."
         }
       ],
-      "content": {
-        "content": [
-          {
-            "type": "heading",
-            "content": "Right Wing Resignations"
-          },
-          {
-            "type": "paragraph",
-            "content": "For years, since the coup of 1960 a battle has been raging between the reformists who wished to reposition CHP as a Social Democratic party and the old guard which hoped to stall or even prevent such a transformation that they saw as a betrayal of the values of Kemalism."
-          },
-          {
-            "type": "paragraph",
-            "content": "However, the resolution of this long-lasting conflict seems to be approaching."
-          },
-          {
-            "type": "paragraph",
-            "content": "With Ecevit's victory in his conflict with İnönü on the chairmanship, the Left of Center has emerged as the triumphant faction within the party. With the rapid transformation of the party and its executive, the Right-wing Kemalists have chosen to abandon CHP and carve out a separate path to offer a 'national' alternative to the Social Democratic CHP appearing on the horizon."
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Roughly 30 delegates, led by Kemal Satır first and foremost, have collectively handed over their resignations to Chairman Ecevit and are currently independents, though we expect them to reach an agreement with ",
-              {
-                "type": "insert",
-                "insert": 0
-              },
-              " and its leader Turhan Feyzioğlu to merge their political paths very soon."
-            ]
-          }
-        ],
-        "stateDependencies": [
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['CGP_name'] || 0);"
-            }
-          }
-        ]
-      },
+      "content": [
+        {
+          "type": "heading",
+          "content": "Right Wing Resignations"
+        },
+        {
+          "type": "paragraph",
+          "content": "For years, since the coup of 1960 a battle has been raging between the reformists who wished to reposition CHP as a Social Democratic party and the old guard which hoped to stall or even prevent such a transformation that they saw as a betrayal of the values of Kemalism."
+        },
+        {
+          "type": "paragraph",
+          "content": "However, the resolution of this long-lasting conflict seems to be approaching."
+        },
+        {
+          "type": "paragraph",
+          "content": "With Ecevit's victory in his conflict with İnönü on the chairmanship, the Left of Center has emerged as the triumphant faction within the party. With the rapid transformation of the party and its executive, the Right-wing Kemalists have chosen to abandon CHP and carve out a separate path to offer a 'national' alternative to the Social Democratic CHP appearing on the horizon."
+        },
+        {
+          "type": "paragraph",
+          "content": "Led by Kemal Satır, 38 deputies and 16 senators have left the CHP to establish the Republican Party (CP). Their parliamentary seats now belong to the new party, which begins with 0.5% electoral support transferred from CHP. İnönü's position remains a separate question: the party has been established without his membership or endorsement."
+        }
+      ],
       "countVisitsMax": 1
     },
     "rubicon_ap_congress.after_talu": {
@@ -10406,6 +10516,42 @@
             "type": "magic",
             "content": "<p>Over the following days, Muhsin Batur withdraws his support for İnönü and joins the other commanders in refusing to act against the military prosecutors. İnönü’s demands go unanswered, and Erim’s efforts to mediate fail.</p><p>Unable to control the military institutions nominally under his government, Erim submits his resignation on March 27. He believes the balance between the military, political parties and presidency has become unsustainable, but Cevdet Sunay refuses to accept his resignation like he did before in 1971, fearing further instability.</p><p>On March 31, the Ankara Martial Law Command publicly rejects the CHP’s allegations and defends the prosecutors. İnönü now finds himself confronting the very military authorities whose political involvement he reluctantly accepted to preserve parliamentary democracy, and who are increasingly unwilling to tolerate his criticism.</p>"
           }
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "rubicon_cp_formation": {
+      "id": "rubicon_cp_formation",
+      "type": "scene",
+      "title": "The Republican Party",
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 100,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"cpBaseCatchup\");"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.ordinarySplit(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "A new opponent takes shape."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Republican Party"
+        },
+        {
+          "type": "paragraph",
+          "content": "The deputies and senators who left CHP with Kemal Satır have established the Republican Party (CP). Its 38 deputies and 16 senators now sit as members of the new party, which begins with 0.5% support. İnönü has not joined CP; his political future remains a separate question."
         }
       ],
       "countVisitsMax": 1
@@ -10594,7 +10740,7 @@
       "content": [
         {
           "type": "paragraph",
-          "content": "Our parliamentary colleagues used some unorthodox methods to stop the bill from being passed, seeing that it wasn't possible for us to swing the votes in our ways, our colleagues first disconnects the electronic voting machines to prevent a vote. Later, however, when the electronic voting machines were reconnected to the system, the keys needed to open their cases disappeared... Our deputies continued to cause further disruptions – greatly annoying the Satırcılar – and prevented the commencement of voting."
+          "content": "Our parliamentary colleagues used some unorthodox methods to stop the bill from being passed, seeing that it wasn't possible for us to swing the votes in our ways, our colleagues first disconnects the electronic voting machines to prevent a vote. Later, however, when the electronic voting machines were reconnected to the system, the keys needed to open their cases disappeared... Our deputies continued to cause further disruptions – greatly annoying the Satırists – and prevented the commencement of voting."
         },
         {
           "type": "paragraph",
@@ -17277,7 +17423,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırcılar\" (Satırists) he and his clique have been falling into irrelevance since the beginning of the 1970s."
+          "content": "Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırists\" he and his clique have been falling into irrelevance since the beginning of the 1970s."
         }
       ]
     },
@@ -17574,38 +17720,71 @@
     },
     "chp_fifth_congress.day_three": {
       "id": "chp_fifth_congress.day_three",
+      "onArrival": [
+        {
+          "$code": "if(!AnatolianMemorandum.state(Q).speakerVote){this._runActions(this.game.scenes['status.the_party'].onArrival);AnatolianMemorandum.speakerVote(Q);}"
+        }
+      ],
       "options": [
         {
           "id": "@chp_fifth_congress.commence",
           "title": "The delegates have spoken. All that remains is to count their votes."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Extraordinary Congress-Day III"
-        },
-        {
-          "type": "paragraph",
-          "content": "On the second day of the congress, Kemal Satır criticised our movement (the New Historical Current) for moving away from Kemalism and failing to recognise the achievements of Atatürk and the early years of the Republic. Instead, he claimed that we were trying to create a new party using the remnants of the CHP. Our movement had used the party only to further our own ambitions rather than for the benefit of the country – Satır claimed. Later, General Secretary Kamil Kırıkoğlu spoke on behalf of the Party Council. He pointed out to the congress how our party had been adversely affected by taking part in the Erim government – despite our persistent opposition to this course."
-        },
-        {
-          "type": "paragraph",
-          "content": "\"İsmet Pasha is not a sultan; he is the man who abolished the sultanate.\""
-        },
-        {
-          "type": "paragraph",
-          "content": "After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırcılar insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method."
-        },
-        {
-          "type": "paragraph",
-          "content": "Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), Atalay intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, Atalay informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress."
-        },
-        {
-          "type": "paragraph",
-          "content": "Now, the fate of both the Party Council and İsmet İnönü (and possibly also the future course of the Republican People's Party) hangs in the balance as we await the results of the vote..."
-        }
-      ]
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Extraordinary Congress-Day III"
+          },
+          {
+            "type": "paragraph",
+            "content": "On the second day of the congress, Kemal Satır criticised our movement (the New Historical Current) for moving away from Kemalism and failing to recognise the achievements of Atatürk and the early years of the Republic. Instead, he claimed that we were trying to create a new party using the remnants of the CHP. Our movement had used the party only to further our own ambitions rather than for the benefit of the country – Satır claimed. Later, General Secretary Kamil Kırıkoğlu spoke on behalf of the Party Council. He pointed out to the congress how our party had been adversely affected by taking part in the Erim government – despite our persistent opposition to this course."
+          },
+          {
+            "type": "paragraph",
+            "content": "\"İsmet Pasha is not a sultan; he is the man who abolished the sultanate.\""
+          },
+          {
+            "type": "paragraph",
+            "content": "After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırists insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, ",
+              {
+                "type": "insert",
+                "insert": 1
+              },
+              " informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Now, the fate of both the Party Council and İsmet İnönü (and possibly also the future course of the Republican People's Party) hangs in the balance as we await the results of the vote..."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['congress_chairman_surname'] || 0);"
+            }
+          }
+        ]
+      }
     },
     "cumhurbaskanligi1.farukgurler": {
       "id": "cumhurbaskanligi1.farukgurler",
@@ -21273,11 +21452,11 @@
       "content": [
         {
           "type": "paragraph",
-          "content": "Despite attempts by our deputies to block it through parliamentary procedures, the Satırcılar (with substantial external support) have successfully pushed through the proposal. And just ahead of our Extraordinary Congress, they have invalidated the mandates of around 160 delegates who are favourable towards us."
+          "content": "Despite attempts by our deputies to block it through parliamentary procedures, the Satırists (with substantial external support) have successfully pushed through the proposal. And just ahead of our Extraordinary Congress, they have invalidated the mandates of around 160 delegates who are favourable towards us."
         },
         {
           "type": "paragraph",
-          "content": "Within just a few days, much of what we have worked hard to achieve over many years within the party structures has been effectively destroyed. And without needing to persuade any of those delegates, the Satırcılar have successfully changed the dynamics of power at our congress. Our prospects of maintaining control of the Party Council have been greatly diminished..."
+          "content": "Within just a few days, much of what we have worked hard to achieve over many years within the party structures has been effectively destroyed. And without needing to persuade any of those delegates, the Satırists have successfully changed the dynamics of power at our congress. Our prospects of maintaining control of the Party Council have been greatly diminished..."
         }
       ]
     },
@@ -21311,11 +21490,11 @@
         },
         {
           "type": "paragraph",
-          "content": "On the 16th of February, the Erim government put forward a number of proposals (including proposals to end youth and women’s wings) relating to the Political Parties Law. After much discussion within the parliamentary committee, a report was presented (on the 22nd of April) which permitted the continued operation of such wings, although greatly limiting their role within parties. Subsequently, following the announcement of our Extraordinary Congress, the Satırcılar intensified pressure for the law to be passed. Parliamentary debate began on the 28th of April. And now, with just a few days left before our congress, the bill could soon be passed..."
+          "content": "On the 16th of February, the Erim government put forward a number of proposals (including proposals to end youth and women’s wings) relating to the Political Parties Law. After much discussion within the parliamentary committee, a report was presented (on the 22nd of April) which permitted the continued operation of such wings, although greatly limiting their role within parties. Subsequently, following the announcement of our Extraordinary Congress, the Satırists intensified pressure for the law to be passed. Parliamentary debate began on the 28th of April. And now, with just a few days left before our congress, the bill could soon be passed..."
         },
         {
           "type": "paragraph",
-          "content": "If passed in its present form, the law will remove the right to vote at party congresses from those delegates who represent party wings – thereby depriving around 160 of our delegates of this right. Recognising our strong presence in both the party’s youth and women’s wings, the Satırcılar view the passage of this law as providing them with the means to change the result of our next congress in their favour. Many years of effort – and even the majority we have fought so hard to gain within our party – may be rendered meaningless by a single parliamentary decision. It is vital that we ensure that this law is not passed (or, at the very least, that its passage is postponed until after our congress)."
+          "content": "If passed in its present form, the law will remove the right to vote at party congresses from those delegates who represent party wings – thereby depriving around 160 of our delegates of this right. Recognising our strong presence in both the party’s youth and women’s wings, the Satırists view the passage of this law as providing them with the means to change the result of our next congress in their favour. Many years of effort – and even the majority we have fought so hard to gain within our party – may be rendered meaningless by a single parliamentary decision. It is vital that we ensure that this law is not passed (or, at the very least, that its passage is postponed until after our congress)."
         }
       ],
       "countVisitsMax": 1
@@ -25424,7 +25603,7 @@
       "id": "chp_fifth_congress.commence",
       "onArrival": [
         {
-          "$code": "this._runActions(this.game.scenes.status.onArrival); AnatolianMemorandum.countCongress(Q);"
+          "$code": "this._runActions(this.game.scenes.status.onArrival); this._runActions(this.game.scenes['status.the_party'].onArrival); AnatolianMemorandum.countCongress(Q);"
         }
       ],
       "goTo": [
@@ -31556,7 +31735,7 @@
         },
         {
           "type": "paragraph",
-          "content": "After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress re-affirmed their support for the current Party Council. Despite concerted efforts by the Satırcılar to try and remove us from our majority position, our movement has successfully maintained control of the party. And so, after initiating a campaign following Ecevit’s departure from the General Secretariat in response to the March 12 Memorandum, our movement has defeated the man who previously helped to form the basis of our ideology."
+          "content": "After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress re-affirmed their support for the current Party Council. Despite concerted efforts by the Satırists to try and remove us from our majority position, our movement has successfully maintained control of the party. And so, after initiating a campaign following Ecevit’s departure from the General Secretariat in response to the March 12 Memorandum, our movement has defeated the man who previously helped to form the basis of our ideology."
         },
         {
           "type": "paragraph",
@@ -34201,7 +34380,7 @@
         },
         {
           "type": "paragraph",
-          "content": "After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress decided to withdraw their support for the current Party Council and instead support İnönü’s list. Despite our endeavours to maintain our majority position within the party over the last year, the Satırcılar have succeeded in defeating us. Thus, the control which our movement had held over the party since the 20th Ordinary Congress appears to be at an end. As the delegates decided to support the old Pasha, Ecevit is now in a very difficult situation. Our attempt to alter the party’s approach to the Memorandum has failed. And once more, those against whom we argued in order to prevent them from working with the military-supported government will be in a position to control the Republican People’s Party. So where do Ecevit and our movement fit in under these new circumstances?"
+          "content": "After the vote-counting process was completed at the party headquarters, delegates at the Extraordinary Congress decided to withdraw their support for the current Party Council and instead support İnönü’s list. Despite our endeavours to maintain our majority position within the party over the last year, the Satırists have succeeded in defeating us. Thus, the control which our movement had held over the party since the 20th Ordinary Congress appears to be at an end. As the delegates decided to support the old Pasha, Ecevit is now in a very difficult situation. Our attempt to alter the party’s approach to the Memorandum has failed. And once more, those against whom we argued in order to prevent them from working with the military-supported government will be in a position to control the Republican People’s Party. So where do Ecevit and our movement fit in under these new circumstances?"
         }
       ]
     },
@@ -71805,6 +71984,7 @@
       "rightkemalistsplit": true,
       "rubicon_ap_government_future": true,
       "rubicon_condemned_to_rule": true,
+      "rubicon_cp_formation": true,
       "rubicon_election_concludes": true,
       "rubicon_election_starts": true,
       "rubicon_erim_between_inonu_and_generals": true,

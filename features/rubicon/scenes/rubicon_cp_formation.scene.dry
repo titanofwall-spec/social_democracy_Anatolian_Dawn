@@ -1,0 +1,13 @@
+title: The Republican Party
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"cpBaseCatchup"); !}
+on-arrival: {! AnatolianMemorandum.ordinarySplit(Q); !}
+
+= The Republican Party
+
+The deputies and senators who left CHP with Kemal Satır have established the Republican Party (CP). Its 38 deputies and 16 senators now sit as members of the new party, which begins with 0.5% support. İnönü has not joined CP; his political future remains a separate question.
+
+- @post_event: A new opponent takes shape.

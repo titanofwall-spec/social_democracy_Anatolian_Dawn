@@ -4,11 +4,11 @@
  */
 (function(root){
 'use strict';
-const partyDefaults={other:'#808080',chp:'#b6031d',AP:'#862381',CGP:'#5b7387',DP:'#4267B4',MSP:'#054521',MHP:'#954B00',TIP:'#982d3e',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32',TBP:'#fd4348',MP:'#d1c191',IND:'#808080',KI:'#c2d93f',SBP:'#9E5747',sapd:'#C40000'};
+const partyDefaults={other:'#808080',chp:'#b6031d',CP:'#808080',AP:'#862381',CGP:'#5b7387',DP:'#4267B4',MSP:'#054521',MHP:'#954B00',TIP:'#982d3e',TKP:'#820b09',TSIP:'#abab1a',TEP:'#ad673b',SDP:'#a83a32',TBP:'#fd4348',MP:'#d1c191',IND:'#808080',KI:'#c2d93f',SBP:'#9E5747',sapd:'#C40000'};
 const terms=[];
 const keys=Object.keys(partyDefaults).filter(k=>!['SBP','sapd'].includes(k));
 const alias={
- 'CHP':'chp','AP':'AP','MGP':'CGP','CGP':'CGP','DP':'DP',
+ 'CHP':'chp','CP':'CP','AP':'AP','MGP':'CGP','CGP':'CGP','DP':'DP',
  'MNP':'MSP','MSP':'MSP','MHP':'MHP','CKMP':'MHP',
  'TIP':'TIP','TİP':'TIP','Socialist Left':'TIP',
  'TKP':'TKP','TSIP':'TSIP','TSİP':'TSIP','TEP':'TEP','SDP':'SDP',

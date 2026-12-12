@@ -208,7 +208,7 @@ document.addEventListener('click', function(event) {
       var Q=ui.dendryEngine.state.qualities;
       if(!Q.cyprus_atilla2_started&&!Q.cyprus_atilla2_complete){
         var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),text;
-        while((text=walker.nextNode()))if(!['SCRIPT','STYLE'].includes(text.parentElement.tagName))text.nodeValue=text.nodeValue.replace(/Atilla I\b/g,'Atilla');
+        while((text=walker.nextNode())){if(['SCRIPT','STYLE'].includes(text.parentElement.tagName)||!text.nodeValue.includes('Atilla I'))continue;var normalized=text.nodeValue.replace(/Atilla I\b/g,'Atilla');if(normalized!==text.nodeValue)text.nodeValue=normalized;}
       }
       var tooltips = window.buttonTooltips || {};
       choices.forEach(function(choice, index) {
@@ -559,12 +559,12 @@ window.updateTitleScreenImages = function() {
   const leftImg = document.getElementById('cyprus-title-left-img');
   const rightImg = document.getElementById('cyprus-title-right-img');
 
-  if (statsTabs) statsTabs.style.display = isTitleScreen ? 'none' : '';
-  if (qualities) qualities.style.display = isTitleScreen ? 'none' : '';
-  if (partyTabs) partyTabs.style.display = isTitleScreen ? 'none' : '';
-  if (partyQualities) partyQualities.style.display = isTitleScreen ? 'none' : '';
-  if (leftImg) leftImg.style.display = isTitleScreen ? '' : 'none';
-  if (rightImg) rightImg.style.display = isTitleScreen ? '' : 'none';
+  if (statsTabs && statsTabs.style.display !== (isTitleScreen ? 'none' : '')) statsTabs.style.display = isTitleScreen ? 'none' : '';
+  if (qualities && qualities.style.display !== (isTitleScreen ? 'none' : '')) qualities.style.display = isTitleScreen ? 'none' : '';
+  if (partyTabs && partyTabs.style.display !== (isTitleScreen ? 'none' : '')) partyTabs.style.display = isTitleScreen ? 'none' : '';
+  if (partyQualities && partyQualities.style.display !== (isTitleScreen ? 'none' : '')) partyQualities.style.display = isTitleScreen ? 'none' : '';
+  if (leftImg && leftImg.style.display !== (isTitleScreen ? '' : 'none')) leftImg.style.display = isTitleScreen ? '' : 'none';
+  if (rightImg && rightImg.style.display !== (isTitleScreen ? '' : 'none')) rightImg.style.display = isTitleScreen ? '' : 'none';
 };
 
   window.showStats = function() {
@@ -890,6 +890,7 @@ function getPartyIdeology(party, Q) {
             var relationText = getRelationshipText(Q.TIP_relation);
             return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
+        if(searchString==='CP')return explanation+'<br>Leader: '+(Q.CP_party_leader||'Kemal Satır');
         if(searchString==='TBP'||searchString==='MP'){return explanation+'<br>Politics: '+(searchString==='TBP'?'Left (Alevi Democracy)':'Right (National Conservatism)')+'<br>Relation: '+getRelationshipText(Q[searchString+'_relation']);}
         if (searchString === 'Socialist Left') {
             var socialistLeftParties = [
@@ -972,7 +973,7 @@ function getPartyIdeology(party, Q) {
         return partyLabels;
     }
 
-    const partyTooltipLabels = new Set(['CHP', 'AP', 'DP', 'TIP', 'TİP', 'TKP', 'TSİP', 'TEP', 'SDP', 'CGP', 'MGP', 'MSP', 'MNP', 'MHP', 'CKMP', 'TBP', 'MP', 'T-KDP', 'Socialist Left']);
+    const partyTooltipLabels = new Set(['CHP', 'CP', 'AP', 'DP', 'TIP', 'TİP', 'TKP', 'TSİP', 'TEP', 'SDP', 'CGP', 'MGP', 'MSP', 'MNP', 'MHP', 'CKMP', 'TBP', 'MP', 'T-KDP', 'Socialist Left']);
 
     function applyWholesome(str, reopened) {
         const {tooltips, colours, regex} = getPartyLabelIndex();
