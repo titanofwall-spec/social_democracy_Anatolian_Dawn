@@ -58,8 +58,8 @@ const importSupplyMetrics=[
 ];
 const productionGroups=[
  {title:'Production',metrics:[
-  {key:'agriculturalProduction',name:'Agricultural output',unit:' index · Dec 1971 = 100',scale:100,decimals:1},
-  {key:'industrialProduction',name:'Industrial output',unit:' index · Dec 1971 = 100',scale:100,decimals:1}
+  {key:'agriculturalOutputIndex',name:'Agricultural output',unit:' index · Dec 1971 = 100',decimals:1},
+  {key:'industrialOutputIndex',name:'Industrial output',unit:' index · Dec 1971 = 100',decimals:1}
  ]},
  {title:'Economic Structure',sectors:true}
 ];
@@ -94,6 +94,21 @@ function signedAmount(value,direction=1){
  const rounded=Number((value*direction).toFixed(3));
  return (rounded>0?'+':rounded<0?'−':'')+format(Math.abs(rounded),3);
 }
+function productionValues(row){
+ const baseline=root.AnatolianEconomyBaseline,{sectorShares,sectorGrowth}=baseline.settings;
+ let output=row.sectorOutput;
+ // Older archives omit sector output. Reconstruct their recorded GDP allocation
+ // with the model's existing sector weights, without advancing the simulation.
+ if(!output&&Number.isFinite(row.realGdp)&&row.realGdp>=0&&Number.isInteger(row.month)&&row.month>=-1){
+  const weights=Object.fromEntries(Object.keys(sectorShares).map(key=>[key,sectorShares[key]*Math.pow(1+sectorGrowth[key]/100,(row.month+1)/12)]));
+  const total=Object.values(weights).reduce((sum,value)=>sum+value,0);
+  output=Object.fromEntries(Object.entries(weights).map(([key,weight])=>[key,row.realGdp*weight/total]));
+ }
+ // agriculturalProduction / industrialProduction are productivity indicators
+ // (equations 104–106), not output. Index actual sector output to Dec 1971.
+ const index=key=>Number.isFinite(output?.[key])&&output[key]>=0?100*output[key]/(baseline.initial.realGdp*sectorShares[key]):undefined;
+ return {agriculturalOutputIndex:index('agri'),industrialOutputIndex:index('industry')};
+}
 function records(Q){
  const model=Q.macro_model;if(!model)return [];
  const rows=new Map();for(const r of [...(model.overviewHistory||[]),...(model.history||[])])if(Number.isInteger(r.month)){
@@ -102,6 +117,7 @@ function records(Q){
  }
  const through=Math.min(119,(Number(Q.year)-1972)*12+Number(Q.month)-1);
  for(const r of rows.values()){
+  Object.assign(r,productionValues(r));
   const planned=financeBreakdown.expenditure.filter(item=>item.key!=='cashPaymentAdjustment');
   if(Number.isFinite(r.fiscalExpenditure)&&planned.every(item=>Number.isFinite(r[item.key])))
    r.cashPaymentAdjustment=r.fiscalExpenditure-planned.reduce((sum,item)=>sum+r[item.key],0);
@@ -110,7 +126,7 @@ function records(Q){
 }
 let toneRows=[];
 const signedResults=new Set(['realGdpGrowth','realGdpGrowth12','consumptionGrowth','fiscalBalance','budgetBalanceRatio','cashTradeBalance','netExports','reserveChange']);
-const favorableDirection={realGdp:1,realGdpPerCapita:1,agriculturalProduction:1,industrialProduction:1,reserves:1,importCover:1,exportCash:1,investment:1,consumption:1,realCredit:1,
+const favorableDirection={realGdp:1,realGdpPerCapita:1,agriculturalOutputIndex:1,industrialOutputIndex:1,reserves:1,importCover:1,exportCash:1,investment:1,consumption:1,realCredit:1,
  inflation:-1,unemployment:-1,fxStress:-1,shortage:-1,totalDebt:-1,arrears:-1,unpaidService:-1,interestDue:-1,serviceDue:-1,oilPrice:-1,lendingRate:-1};
 function resultTone(metric,row,previous){
  const value=row?.[metric.key];if(!Number.isFinite(value))return 'neutral';
