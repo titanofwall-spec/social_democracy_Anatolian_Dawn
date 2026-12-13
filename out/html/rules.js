@@ -497,7 +497,7 @@
     function refreshPartyNames(Q,visits) {
         migrateStateAliases(Q);
         visits=visits||{};
-        if(typeof Q.CGP_formed==='undefined')Q.CGP_formed=visits.cgpformation?1:0;
+        if(typeof Q.CGP_formed==='undefined')Q.CGP_formed=visits['cgpformation.cgp']||Q.memorandum?.done?.ordinaryMerger?1:0;
         if(typeof Q.MSP_formed==='undefined')Q.MSP_formed=visits.msp_formation?1:0;
         Q.CGP_name=Q.CGP_formed?'CGP':'MGP';
         Q.CGP_full_name=Q.CGP_formed?'Cumhuriyetçi Güven Partisi (Republican Trust Party)':'Milli Güven Partisi (National Trust Party)';

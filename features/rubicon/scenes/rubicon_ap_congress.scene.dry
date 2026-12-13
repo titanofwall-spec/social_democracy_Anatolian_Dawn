@@ -9,23 +9,35 @@ go-to: alternative if {! return AnatolianMemorandum.apAlternative(Q); !}; histor
 go-to: AP_introduction if {! return !this.state.visits.AP_introduction; !}; rubicon_ap_congress if {! return !!this.state.visits.AP_introduction && !AnatolianMemorandum.state(Q).apCongress; !}; post_event if {! return !!AnatolianMemorandum.state(Q).apCongress; !}
 
 @historical
+title: The AP Congress — The Outcome
+new-page: true
 on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
 
-The recent congress of the Justice Party highlighted increasing criticism from within the party regarding Süleyman Demirel’s role as leader. Although Demirel has exercised strong control over AP since becoming General Chairman in 1964, the subsequent loss of governmental power after the March 12 Memorandum, together with his alliance with military-backed governments, has left him open to criticism.
+= The AP Congress — The Outcome
 
-Opposition to Demirel was especially voiced by delegates from Ankara who were campaigning for a Justice Party without Demirel as its leader. Yet the party leadership succeeded in preventing these delegates from attending the congress and holding new delegate elections. Thus, one of the most organised groups opposing Demirel was successfully sidelined.
+Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments.
 
-With this opposition sidelined, Demirel has emerged from the congress with his control over the Justice Party intact. And despite the many problems which both Demirel and his party have faced in recent years, the old Morrison has once again shown his skill at avoiding political demise. Undoubtedly, Demirel’s continued control of the party which holds the largest number of seats in the National Assembly will continue to play an important part in shaping political developments in our country over the next few months...
+[? if {! return !AnatolianMemorandum.state(Q).revisedLawEnacted; !}: Delegates from Ankara were successfully excluded from the congress by the party leadership – despite attempts by those wanting to establish an AP led by someone other than Demirel to enter the congress. One well-organised group opposed to Demirel was thus excluded. ?][? if {! return !!AnatolianMemorandum.state(Q).revisedLawEnacted; !}: The party leadership attempted to exclude delegates from Ankara who wanted to establish an AP led by someone other than Demirel. However, changes to the Political Parties Law enabled these delegates to enter the congress. Disputes then occurred between the supporters of both groups – particularly relating to Demirel’s actions during the Memorandum Period and his association with military-backed governments. ?]
 
-- @post_event: Continue...
+[? if {! return !AnatolianMemorandum.state(Q).erimMotionPassed; !}: Aydın Yalçın (who had publicly criticised Demirel at a joint meeting of AP’s parliamentary groups in May) tried to speak at the congress but was stopped from doing so. ?][? if {! return !!AnatolianMemorandum.state(Q).erimMotionPassed; !}: Encouraged by receiving backing from certain of his parliamentary friends in May, Aydın Yalçın spoke at the congress. However, his criticisms of Demirel did not win much support from congress delegates. He too was then sidelined. ?]
+
+Despite facing opposition, Demirel has successfully retained control of AP. And despite numerous difficulties confronting both Demirel and his party in recent years, the old Morrison has once again managed to avoid losing power. Undoubtedly, Demirel’s continued control of the party with the most National Assembly seats will continue to be crucial in influencing events in our country in the coming months...
+
+- @post_event: The old Morrison lives to fight another day...
 
 @alternative
+title: The AP Congress — The Outcome
+new-page: true
 on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
 
-The congress of the Justice Party (20–22 October) has become the centre of an increasing challenge to Süleyman Demirel from within his own party. Already weakened by developments relating to the collapse of the Erim government, Demirel's control over the party's parliamentary delegation has now been further threatened by opposition from various provincial branches of AP (especially the Ankara branch), which are pushing for a Justice Party without Demirel.
+= The AP Congress — The Outcome
 
-Efforts by the party leadership to prevent Ankara delegates from attending the congress have been thwarted by changes to the Political Parties Law. With opposition members able to attend the congress, disputes have arisen between supporters of both sides – focusing particularly on Demirel's actions during the Memorandum Period as well as his alliance with military-backed administrations. And unable to suppress these criticisms, the party leadership has allowed the opposition to gain confidence.
+The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel.
 
-Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. Although the old Morrison has succeeded in maintaining his position, he has effectively lost control of the vehicle through which he previously dominated the political direction of our country. And this could turn out to be a key issue in the months ahead – especially as presidential elections loom on the horizon...
+Attempts by the party leadership to exclude Ankara delegates from the congress were blocked by amendments to the Political Parties Law. With opposition delegates allowed to enter the congress, arguments broke out between supporters of both camps – particularly over Demirel’s conduct during the Memorandum Period and his association with military-backed governments.
 
-- @post_event: Continue...
+Aydın Yalçın (who had successfully obtained backing from 13 of his fellow parliamentarians in May) spoke at the congress and even put forward an opposition list. Whilst unsuccessful in defeating Demirel, Yalçın did manage to win the backing of 165 congress delegates. And unable to silence Yalçın, the party leadership has allowed the opposition to bolster its position.
+
+Whilst continuing as General Chairman, Demirel no longer has full control over his party as he once did. Indeed, he can no longer count upon the large AP parliamentary party that he formerly controlled – almost like his private army – to follow his lead unreservedly. While successfully retaining his position, Demirel has effectively lost command of the instrument by which he previously dictated the course of politics in our country. And this may well prove to be a critical factor – particularly given that presidential elections are approaching – in determining events in the coming months.
+
+- @post_event: How much longer can Demirel keep his party together?

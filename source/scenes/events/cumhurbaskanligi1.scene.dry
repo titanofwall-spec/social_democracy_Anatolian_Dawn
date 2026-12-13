@@ -1,6 +1,6 @@
 title: Presidential Election of 1973
 subtitle: Sunay's term comes to an end.
-view-if: year = 1973 and month = 4 and ((rubicon_mode and rubicon_week = 1) or (not rubicon_mode and week = 1))
+view-if: {! return AnatolianMemorandum.due(Q,"presidentialElection"); !}
 max-visits: 1
 tags: event
 new-page: true
@@ -16,7 +16,7 @@ From the military camp the now resigned commander of the armed forces Faruk Gür
 
 AP, with their huge parliamentary presence has stood behind Tekin Arıburun. Also a former soldier with known right leaning tendencies, he has been unable to gather a comfortable majority as some within AP have repeatedly rejected voting for him and many chose to vote for the DP candidate, Ferruh Bozbeyli.
 
-[? if {! return AnatolianMemorandum.state(Q).apAuthority === "lost"; !} : Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. ?]
+[? if {! return AnatolianMemorandum.state(Q).apAuthority === "lost"; !}: Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. ?]
 
 The only candidate with a civilian background, Ferruh Bozbeyli has repeatedly stolen 40-50 votes from Tekin Arıburun and prevented him from being elected. While normally a civilian candidate would be our choice as well, Bozbeyli is a staunch conservative.
 
@@ -30,7 +30,7 @@ Our party has up until now refused to participate in the elections. However, tim
 subtitle: Korutürk is also a former soldier, however he is seen as much of a neutral and unifying candidate.
 choose-if: AP_relation >= 40
 unavailable-subtitle: No, that didn't happen. AP doesn't trust us enough and we never get the expected cooperation message.
-on-arrival: AP_relation += 3; CGP_relation += 3; {!
+on-arrival: {! AnatolianMemorandum.electPresident(Q,"Fahri Korutürk"); !} AP_relation += 3; CGP_relation += 3; {!
 Q.president = "Fahri Korutürk";
 if(typeof AnatolianSenate!=="undefined")AnatolianSenate.recordPresident(Q);
 !}
@@ -95,9 +95,9 @@ if (window && d3) {
 With the support of CHP, CGP and AP; Korutürk has begun his presidency. While he is generally viewed as a mediating force, we will see how his presidency will go.
 
 @farukgurler
-choose-if: left_kemalists_strength <= 4000
-unavailable-subtitle: Our reformist delegates are against serving the desires of the military and prevent us from taking such an action!
-on-arrival: AP_relation -= 10; workers_chp -= 5; rural_chp -= 4; state_employees_chp -= 2; alevis_chp -= 3; kurds_chp -= 3; coup_timer -= 3; left_kemalists_dissent += 15; {!
+choose-if: {! return Q.left_kemalists_strength<=4000 && AnatolianMemorandum.gurlerEligible(Q); !}
+unavailable-subtitle: [? if {! return !AnatolianMemorandum.gurlerEligible(Q); !}: Demirel retains control of AP's parliamentary delegation. ?][? if left_kemalists_strength > 4000 : Our reformist delegates are against serving the desires of the military and prevent us from taking such an action! ?]
+on-arrival: {! AnatolianMemorandum.electPresident(Q,"Faruk Gürler"); !} AP_relation -= 10; workers_chp -= 5; rural_chp -= 4; state_employees_chp -= 2; alevis_chp -= 3; kurds_chp -= 3; coup_timer -= 3; left_kemalists_dissent += 15; {!
 Q.president = "Faruk Gürler";
 if(typeof AnatolianSenate!=="undefined")AnatolianSenate.recordPresident(Q);
 !}
@@ -157,7 +157,7 @@ After a meeting with the prime minister and the generals, <span style="color: va
 After a number of failed rounds, the military surrounded the lower chamber. Under pressure from all sides, some AP delegates have accepted to vote for Gürler and now he is announced to be the president of Turkey for the next seven years. While Gürler is known for his left-wing tendencies, this maneuver will cost us a lot and Demirel will not forget this.
 
 @sunay
-on-arrival: coup_timer += 1; {! if(typeof AnatolianSenate!=="undefined")AnatolianSenate.recordPresident(Q); !}
+on-arrival: {! AnatolianMemorandum.electPresident(Q,"Cevdet Sunay"); !} coup_timer += 1; {! if(typeof AnatolianSenate!=="undefined")AnatolianSenate.recordPresident(Q); !}
 on-display: {!
 data = [
   {

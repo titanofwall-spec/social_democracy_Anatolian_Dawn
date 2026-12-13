@@ -2996,6 +2996,9 @@
       "unavailableSubtitle": "No, that didn't happen. AP doesn't trust us enough and we never get the expected cooperation message.",
       "onArrival": [
         {
+          "$code": "AnatolianMemorandum.electPresident(Q,\"Fahri Korutürk\");"
+        },
+        {
           "$code": "Q['AP_relation'] = (Q['AP_relation'] || 0) + 3;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) + 3;"
         },
         {
@@ -10574,6 +10577,11 @@
     "rubicon_dp_motion.support": {
       "id": "rubicon_dp_motion.support",
       "subtitle": "Ecevit meets with his faction members!",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.submitErim(Q);"
+        }
+      ],
       "options": [
         {
           "id": "@rubicon_dp_motion.negotiate",
@@ -11792,6 +11800,204 @@
       ],
       "countVisitsMax": 1
     },
+    "rubicon_yalcin_challenge.vote": {
+      "id": "rubicon_yalcin_challenge.vote",
+      "goTo": [
+        {
+          "id": "rubicon_yalcin_challenge.alternative",
+          "predicate": {
+            "$code": "return !!AnatolianMemorandum.state(Q).erimMotionPassed;"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_challenge.historical",
+          "predicate": {
+            "$code": "return !AnatolianMemorandum.state(Q).erimMotionPassed;"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "rubicon_yalcin_expulsion.historical": {
+      "id": "rubicon_yalcin_expulsion.historical",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Further divisions within AP…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Expulsion of Aydın Yalçın"
+        },
+        {
+          "type": "paragraph",
+          "content": "On March 23rd, Aydın Yalçın was expelled from AP. Despite openly challenging Demirel’s leadership since the fall of the Erim government, Yalçın had failed to attract significant backing from either AP’s parliamentary members or party delegates. The expulsion marks the end of Yalçın’s efforts to challenge Demirel’s position as leader of AP from within the party."
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "emphasis-2",
+              "content": "AP:"
+            },
+            " −1 deputy. ",
+            {
+              "type": "emphasis-2",
+              "content": "Independents:"
+            },
+            " +1 deputy."
+          ]
+        }
+      ]
+    },
+    "rubicon_yalcin_joins_mgp": {
+      "id": "rubicon_yalcin_joins_mgp",
+      "type": "scene",
+      "title": {
+        "content": [
+          "Yalçın and His Supporters Join the ",
+          {
+            "type": "insert",
+            "insert": 0
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 100,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"yalcinAccession\");"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.yalcinAccession(Q);"
+        }
+      ],
+      "onDisplay": [
+        {
+          "$code": "var figure=document.createElement('div');figure.className='face-figure2';\nvar logo=new Image();logo.className='face-img';logo.src=AnatolianRules.partyFlag(Q.CGP_name);logo.alt=Q.CGP_name;figure.appendChild(logo);\ndocument.querySelector('#page #mid_panel #content').appendChild(figure);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Another dent in Demirel’s power..."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": [
+              "Yalçın and His Supporters Join the ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Following the expulsion of Aydın Yalçın from AP (in March) and the subsequent departure of 13 of his fellow MPs, the 14 independent MPs have now chosen to join the ",
+              {
+                "type": "insert",
+                "insert": 1
+              },
+              "."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Whilst Demirel has successfully removed a number of his most vocal critics from AP – at the cost of losing them from the AP parliamentary delegation – the ",
+              {
+                "type": "insert",
+                "insert": 2
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": "(which has predominantly taken MPs from our own ranks) ",
+                "predicate": 3
+              },
+              " is now accepting former AP members into its fold."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "emphasis-2",
+                "content": "Independents:"
+              },
+              " −14 deputies. ",
+              {
+                "type": "emphasis-2",
+                "content": [
+                  {
+                    "type": "insert",
+                    "insert": 4
+                  },
+                  ":"
+                ]
+              },
+              " +14 deputies."
+            ]
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return (((Q['CGP_formed'] || 0)) !== 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
     "satirannouncement.letsgo": {
       "id": "satirannouncement.letsgo",
       "goTo": [
@@ -11890,7 +12096,7 @@
         },
         {
           "type": "paragraph",
-          "content": "In a surprising twist of events, the new chief of the general staff, Faruk Gürler, has voluntarily resigned from his post. Even though not much is known about the motive behind such an action, some within our party ranks speculate it may be because Gürler is preparing to run as a candidate in the presidential election next month, which has a tradition of electing high-ranking officers."
+          "content": "In a surprising twist of events, the new chief of the general staff, Faruk Gürler, has voluntarily resigned from his post. Even though not much is known about the motive behind such an action, some within our party ranks speculate it may be because Gürler is preparing to run as a candidate in the upcoming presidential election, which has a tradition of electing high-ranking officers."
         },
         {
           "type": "paragraph",
@@ -15870,6 +16076,12 @@
       ],
       "goTo": [
         {
+          "id": "cumhurbaskanligi1",
+          "predicate": {
+            "$code": "return !Q.cyprus_mode && !Q.coup_roll_success && AnatolianMemorandum.due(Q,\"presidentialElection\");"
+          }
+        },
+        {
           "id": "cyprus_campaign_continue",
           "predicate": {
             "$code": "return (((((Q['cyprus_mode'] || 0) != 0) && ((Q['cyprus_campaign_resume'] || 0) == 1)) && ((Q['calculate_economy_health'] || 0) != 1)) && ((Q['coup_roll_success'] || 0) != 1));"
@@ -17786,10 +17998,40 @@
     "cumhurbaskanligi1.farukgurler": {
       "id": "cumhurbaskanligi1.farukgurler",
       "chooseIf": {
-        "$code": "return ((Q['left_kemalists_strength'] || 0) <= 4000);"
+        "$code": "return Q.left_kemalists_strength<=4000 && AnatolianMemorandum.gurlerEligible(Q);"
       },
-      "unavailableSubtitle": "Our reformist delegates are against serving the desires of the military and prevent us from taking such an action!",
+      "unavailableSubtitle": {
+        "content": [
+          {
+            "type": "conditional",
+            "content": "Demirel retains control of AP's parliamentary delegation.",
+            "predicate": 0
+          },
+          {
+            "type": "conditional",
+            "content": "Our reformist delegates are against serving the desires of the military and prevent us from taking such an action!",
+            "predicate": 1
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return ((Q['left_kemalists_strength'] || 0) > 4000);"
+            }
+          }
+        ]
+      },
       "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.electPresident(Q,\"Faruk Gürler\");"
+        },
         {
           "$code": "Q['AP_relation'] = (Q['AP_relation'] || 0) - 10;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 5;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 4;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 2;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) - 3;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) - 3;\nQ['coup_timer'] = (Q['coup_timer'] || 0) - 3;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 15;"
         },
@@ -21358,6 +21600,8 @@
     },
     "rubicon_ap_congress.historical": {
       "id": "rubicon_ap_congress.historical",
+      "title": "The AP Congress — The Outcome",
+      "newPage": true,
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.resolveAp(Q);"
@@ -21366,23 +21610,83 @@
       "options": [
         {
           "id": "@post_event",
-          "title": "Continue..."
+          "title": "The old Morrison lives to fight another day..."
         }
       ],
-      "content": [
-        {
-          "type": "paragraph",
-          "content": "The recent congress of the Justice Party highlighted increasing criticism from within the party regarding Süleyman Demirel’s role as leader. Although Demirel has exercised strong control over AP since becoming General Chairman in 1964, the subsequent loss of governmental power after the March 12 Memorandum, together with his alliance with military-backed governments, has left him open to criticism."
-        },
-        {
-          "type": "paragraph",
-          "content": "Opposition to Demirel was especially voiced by delegates from Ankara who were campaigning for a Justice Party without Demirel as its leader. Yet the party leadership succeeded in preventing these delegates from attending the congress and holding new delegate elections. Thus, one of the most organised groups opposing Demirel was successfully sidelined."
-        },
-        {
-          "type": "paragraph",
-          "content": "With this opposition sidelined, Demirel has emerged from the congress with his control over the Justice Party intact. And despite the many problems which both Demirel and his party have faced in recent years, the old Morrison has once again shown his skill at avoiding political demise. Undoubtedly, Demirel’s continued control of the party which holds the largest number of seats in the National Assembly will continue to play an important part in shaping political developments in our country over the next few months..."
-        }
-      ]
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The AP Congress — The Outcome"
+          },
+          {
+            "type": "paragraph",
+            "content": "Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Delegates from Ankara were successfully excluded from the congress by the party leadership – despite attempts by those wanting to establish an AP led by someone other than Demirel to enter the congress. One well-organised group opposed to Demirel was thus excluded.",
+                "predicate": 0
+              },
+              {
+                "type": "conditional",
+                "content": "The party leadership attempted to exclude delegates from Ankara who wanted to establish an AP led by someone other than Demirel. However, changes to the Political Parties Law enabled these delegates to enter the congress. Disputes then occurred between the supporters of both groups – particularly relating to Demirel’s actions during the Memorandum Period and his association with military-backed governments.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Aydın Yalçın (who had publicly criticised Demirel at a joint meeting of AP’s parliamentary groups in May) tried to speak at the congress but was stopped from doing so.",
+                "predicate": 2
+              },
+              {
+                "type": "conditional",
+                "content": "Encouraged by receiving backing from certain of his parliamentary friends in May, Aydın Yalçın spoke at the congress. However, his criticisms of Demirel did not win much support from congress delegates. He too was then sidelined.",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Despite facing opposition, Demirel has successfully retained control of AP. And despite numerous difficulties confronting both Demirel and his party in recent years, the old Morrison has once again managed to avoid losing power. Undoubtedly, Demirel’s continued control of the party with the most National Assembly seats will continue to be crucial in influencing events in our country in the coming months..."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).revisedLawEnacted;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!AnatolianMemorandum.state(Q).revisedLawEnacted;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).erimMotionPassed;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!AnatolianMemorandum.state(Q).erimMotionPassed;"
+            }
+          }
+        ]
+      }
     },
     "rubicon_development_plan_crisis.passes": {
       "id": "rubicon_development_plan_crisis.passes",
@@ -21400,11 +21704,12 @@
     "rubicon_dp_motion.negotiate": {
       "id": "rubicon_dp_motion.negotiate",
       "chooseIf": {
-        "$code": "return ((Q['resources'] || 0) >= 2);"
+        "$code": "return (((Q['resources'] || 0) >= 2) && ((Q['AP_relation'] || 0) >= 40));"
       },
+      "unavailableSubtitle": "Requires 2 resources and at least 40 relations with AP.",
       "onArrival": [
         {
-          "$code": "AnatolianMemorandum.once(Q,\"erimNegotiation\",function(){if(Q.resources<2)throw Error(\"Insufficient resources.\");Q.resources-=2;Q.rubicon_interpellation=1;});"
+          "$code": "AnatolianMemorandum.negotiateErim(Q);"
         }
       ],
       "options": [
@@ -22024,6 +22329,65 @@
         }
       ],
       "countVisitsMax": 1
+    },
+    "rubicon_yalcin_challenge.historical": {
+      "id": "rubicon_yalcin_challenge.historical",
+      "newPage": true,
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.yalcinChallenge(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue..."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Aydın Yalçın Challenges Demirel"
+        },
+        {
+          "type": "paragraph",
+          "content": "Only 3 members (including Yalçın) supported Yalçın’s motion. And despite the problems which Demirel has encountered since the Memorandum was issued, Demirel’s political opponents continue to find it difficult to challenge him effectively."
+        }
+      ]
+    },
+    "rubicon_yalcin_expulsion.collapsed": {
+      "id": "rubicon_yalcin_expulsion.collapsed",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Further divisions within AP…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Expulsion of Aydın Yalçın"
+        },
+        {
+          "type": "paragraph",
+          "content": "Despite making good headway at last October’s AP congress, Yalçın and his supporters have seen their position within AP seriously undermined by their inability to secure the election of Gürler. Again, Demirel has managed to successfully neutralise one of his more vocal critics. And on March 23rd, Aydın Yalçın was expelled from AP – without any of Yalçın’s own parliamentary supporters joining him."
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "emphasis-2",
+              "content": "AP:"
+            },
+            " −1 deputy. ",
+            {
+              "type": "emphasis-2",
+              "content": "Independents:"
+            },
+            " +1 deputy."
+          ]
+        }
+      ]
     },
     "senate_election.done": {
       "id": "senate_election.done",
@@ -25626,6 +25990,9 @@
       "id": "cumhurbaskanligi1.sunay",
       "onArrival": [
         {
+          "$code": "AnatolianMemorandum.electPresident(Q,\"Cevdet Sunay\");"
+        },
+        {
           "$code": "Q['coup_timer'] = (Q['coup_timer'] || 0) + 1;"
         },
         {
@@ -25668,7 +26035,7 @@
       "title": "Presidential Election of 1973",
       "subtitle": "Sunay's term comes to an end.",
       "viewIf": {
-        "$code": "return ((((Q['year'] || 0)===1973) && ((Q['month'] || 0)===4)) && (((((((Q['rubicon_mode'] || 0)) !== 0) && ((Q['rubicon_week'] || 0)===1))) || (((!(((Q['rubicon_mode'] || 0)) !== 0)) && ((Q['week'] || 0)===1))))));"
+        "$code": "return AnatolianMemorandum.due(Q,\"presidentialElection\");"
       },
       "maxVisits": 1,
       "tags": [
@@ -25717,7 +26084,7 @@
             "content": [
               {
                 "type": "conditional",
-                "content": ": Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally.",
+                "content": "Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally.",
                 "predicate": 0
               },
               ""
@@ -26845,6 +27212,8 @@
     },
     "rubicon_ap_congress.alternative": {
       "id": "rubicon_ap_congress.alternative",
+      "title": "The AP Congress — The Outcome",
+      "newPage": true,
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.resolveAp(Q);"
@@ -26853,21 +27222,29 @@
       "options": [
         {
           "id": "@post_event",
-          "title": "Continue..."
+          "title": "How much longer can Demirel keep his party together?"
         }
       ],
       "content": [
         {
-          "type": "paragraph",
-          "content": "The congress of the Justice Party (20–22 October) has become the centre of an increasing challenge to Süleyman Demirel from within his own party. Already weakened by developments relating to the collapse of the Erim government, Demirel's control over the party's parliamentary delegation has now been further threatened by opposition from various provincial branches of AP (especially the Ankara branch), which are pushing for a Justice Party without Demirel."
+          "type": "heading",
+          "content": "The AP Congress — The Outcome"
         },
         {
           "type": "paragraph",
-          "content": "Efforts by the party leadership to prevent Ankara delegates from attending the congress have been thwarted by changes to the Political Parties Law. With opposition members able to attend the congress, disputes have arisen between supporters of both sides – focusing particularly on Demirel's actions during the Memorandum Period as well as his alliance with military-backed administrations. And unable to suppress these criticisms, the party leadership has allowed the opposition to gain confidence."
+          "content": "The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel."
         },
         {
           "type": "paragraph",
-          "content": "Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally. Although the old Morrison has succeeded in maintaining his position, he has effectively lost control of the vehicle through which he previously dominated the political direction of our country. And this could turn out to be a key issue in the months ahead – especially as presidential elections loom on the horizon..."
+          "content": "Attempts by the party leadership to exclude Ankara delegates from the congress were blocked by amendments to the Political Parties Law. With opposition delegates allowed to enter the congress, arguments broke out between supporters of both camps – particularly over Demirel’s conduct during the Memorandum Period and his association with military-backed governments."
+        },
+        {
+          "type": "paragraph",
+          "content": "Aydın Yalçın (who had successfully obtained backing from 13 of his fellow parliamentarians in May) spoke at the congress and even put forward an opposition list. Whilst unsuccessful in defeating Demirel, Yalçın did manage to win the backing of 165 congress delegates. And unable to silence Yalçın, the party leadership has allowed the opposition to bolster its position."
+        },
+        {
+          "type": "paragraph",
+          "content": "Whilst continuing as General Chairman, Demirel no longer has full control over his party as he once did. Indeed, he can no longer count upon the large AP parliamentary party that he formerly controlled – almost like his private army – to follow his lead unreservedly. While successfully retaining his position, Demirel has effectively lost command of the instrument by which he previously dictated the course of politics in our country. And this may well prove to be a critical factor – particularly given that presidential elections are approaching – in determining events in the coming months."
         }
       ]
     },
@@ -26969,6 +27346,154 @@
         "content": "Despite managing to gain MGP to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent.",
         "type": "paragraph"
       }
+    },
+    "rubicon_yalcin_challenge.alternative": {
+      "id": "rubicon_yalcin_challenge.alternative",
+      "newPage": true,
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.yalcinChallenge(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue..."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Aydın Yalçın Challenges Demirel"
+        },
+        {
+          "type": "paragraph",
+          "content": "14 members (including Yalçın) supported Yalçın’s motion. Although the motion was rejected, recent events relating to the Erim government have clearly boosted those in Demirel’s own party who oppose him. Whether this opposition increases further in the coming months ahead of the AP congress remains to be seen…"
+        }
+      ]
+    },
+    "rubicon_yalcin_challenge": {
+      "id": "rubicon_yalcin_challenge",
+      "type": "scene",
+      "title": "Aydın Yalçın Challenges Demirel",
+      "subtitle": "May 16, 1972",
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 99,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"yalcinChallenge\");"
+      },
+      "options": [
+        {
+          "id": "@rubicon_yalcin_challenge.vote",
+          "title": "The parliamentary group votes on Yalçın’s proposal."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Aydın Yalçın Challenges Demirel"
+        },
+        {
+          "type": "paragraph",
+          "content": "On the 16th of May, Aydın Yalçın strongly attacked Demirel for, amongst other things, supporting Ürgüplü without first discussing this with AP’s parliamentary group. He also blamed Demirel for causing the present political situation and for not talking to the armed forces to secure a return to power for AP (which does have a majority in parliament)."
+        },
+        {
+          "type": "paragraph",
+          "content": "Yalçın argued that AP needs to re-establish good relations with the military and then re-enter government independently. Yalçın suggested that Demirel (either temporarily or permanently) should step aside to allow the parliamentary group to consider what action should be taken by AP after the fall of the Erim government."
+        },
+        {
+          "type": "paragraph",
+          "content": "Demirel responded by attacking the Memorandum. He rejected claims that it was his party which had caused the present political problem. Instead, he reiterated that he was determined to re-establish ‘people’s rule’ through elections (October 1973). He also challenged his opponents to say what they would do in his absence."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "rubicon_yalcin_expulsion.collective": {
+      "id": "rubicon_yalcin_expulsion.collective",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Further divisions within AP…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Expulsion of Aydın Yalçın"
+        },
+        {
+          "type": "paragraph",
+          "content": "On March 23rd, Aydın Yalçın was expelled from AP. But following Gürler’s election, Demirel’s strength within AP is now much reduced compared to a year ago. As a result of Yalçın’s expulsion from AP, 13 of Yalçın’s fellow deputies have also opted to quit AP in support of him."
+        },
+        {
+          "type": "paragraph",
+          "content": "Whilst still independent, these 14 deputies may soon allow other right-wing parties to increase their parliamentary representation…"
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "emphasis-2",
+              "content": "AP:"
+            },
+            " −14 deputies. ",
+            {
+              "type": "emphasis-2",
+              "content": "Independents:"
+            },
+            " +14 deputies."
+          ]
+        }
+      ]
+    },
+    "rubicon_yalcin_expulsion": {
+      "id": "rubicon_yalcin_expulsion",
+      "type": "scene",
+      "title": "The Expulsion of Aydın Yalçın",
+      "subtitle": "March 23, 1973",
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 100,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"yalcinExpulsion\");"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.expelYalcin(Q);"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "rubicon_yalcin_expulsion.historical",
+          "predicate": {
+            "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion.collapsed",
+          "predicate": {
+            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner!==\"Faruk Gürler\";"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion.collective",
+          "predicate": {
+            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner===\"Faruk Gürler\";"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      },
+      "countVisitsMax": 1
     },
     "trade_economic_plan.eoi": {
       "id": "trade_economic_plan.eoi",
@@ -72003,6 +72528,7 @@
       "rubicon_sunay": true,
       "rubicon_talu_action": true,
       "rubicon_three_death_sentences": true,
+      "rubicon_yalcin_joins_mgp": true,
       "satirannouncement": true,
       "semihsencer": true,
       "senate_president_death": true,
@@ -72032,6 +72558,8 @@
       "ohp_funding": true,
       "rubicon_ap_congress": true,
       "rubicon_development_plan_crisis": true,
+      "rubicon_yalcin_challenge": true,
+      "rubicon_yalcin_expulsion": true,
       "trade_economic_plan": true,
       "local_elections": true,
       "gezmis": true,

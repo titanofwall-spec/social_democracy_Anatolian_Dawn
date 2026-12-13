@@ -1,0 +1,41 @@
+title: The Expulsion of Aydın Yalçın
+subtitle: March 23, 1973
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"yalcinExpulsion"); !}
+on-arrival: {! AnatolianMemorandum.expelYalcin(Q); !}
+go-to: historical if {! return !AnatolianMemorandum.gurlerEligible(Q); !}; collapsed if {! return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner!=="Faruk Gürler"; !}; collective if {! return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner==="Faruk Gürler"; !}
+
+@historical
+
+= The Expulsion of Aydın Yalçın
+
+On March 23rd, Aydın Yalçın was expelled from AP. Despite openly challenging Demirel’s leadership since the fall of the Erim government, Yalçın had failed to attract significant backing from either AP’s parliamentary members or party delegates. The expulsion marks the end of Yalçın’s efforts to challenge Demirel’s position as leader of AP from within the party.
+
+**AP:** −1 deputy. **Independents:** +1 deputy.
+
+- @post_event: Further divisions within AP…
+
+@collapsed
+
+= The Expulsion of Aydın Yalçın
+
+Despite making good headway at last October’s AP congress, Yalçın and his supporters have seen their position within AP seriously undermined by their inability to secure the election of Gürler. Again, Demirel has managed to successfully neutralise one of his more vocal critics. And on March 23rd, Aydın Yalçın was expelled from AP – without any of Yalçın’s own parliamentary supporters joining him.
+
+**AP:** −1 deputy. **Independents:** +1 deputy.
+
+- @post_event: Further divisions within AP…
+
+@collective
+
+= The Expulsion of Aydın Yalçın
+
+On March 23rd, Aydın Yalçın was expelled from AP. But following Gürler’s election, Demirel’s strength within AP is now much reduced compared to a year ago. As a result of Yalçın’s expulsion from AP, 13 of Yalçın’s fellow deputies have also opted to quit AP in support of him.
+
+Whilst still independent, these 14 deputies may soon allow other right-wing parties to increase their parliamentary representation…
+
+**AP:** −14 deputies. **Independents:** +14 deputies.
+
+- @post_event: Further divisions within AP…

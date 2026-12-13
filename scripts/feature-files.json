@@ -115,7 +115,10 @@
     "features/rubicon/scenes/rubicon_inonu_departure_may.scene.dry": "source/scenes/events/rubicon_inonu_departure_may.scene.dry",
     "features/rubicon/scenes/rubicon_ap_government_future.scene.dry": "source/scenes/events/rubicon_ap_government_future.scene.dry",
     "features/rubicon/scenes/rubicon_republican_party.scene.dry": "source/scenes/events/rubicon_republican_party.scene.dry",
-    "features/rubicon/scenes/rubicon_cp_formation.scene.dry": "source/scenes/events/rubicon_cp_formation.scene.dry"
+    "features/rubicon/scenes/rubicon_cp_formation.scene.dry": "source/scenes/events/rubicon_cp_formation.scene.dry",
+    "features/rubicon/scenes/rubicon_yalcin_challenge.scene.dry": "source/scenes/events/rubicon_yalcin_challenge.scene.dry",
+    "features/rubicon/scenes/rubicon_yalcin_expulsion.scene.dry": "source/scenes/events/rubicon_yalcin_expulsion.scene.dry",
+    "features/rubicon/scenes/rubicon_yalcin_joins_mgp.scene.dry": "source/scenes/events/rubicon_yalcin_joins_mgp.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",

@@ -1,0 +1,22 @@
+title: Yalçın and His Supporters Join the [+ CGP_name +]
+new-page: true
+max-visits: 1
+tags: event
+priority: 100
+view-if: {! return AnatolianMemorandum.due(Q,"yalcinAccession"); !}
+on-arrival: {! AnatolianMemorandum.yalcinAccession(Q); !}
+on-display: {!
+var figure=document.createElement('div');figure.className='face-figure2';
+var logo=new Image();logo.className='face-img';logo.src=AnatolianRules.partyFlag(Q.CGP_name);logo.alt=Q.CGP_name;figure.appendChild(logo);
+document.querySelector('#page #mid_panel #content').appendChild(figure);
+!}
+
+= Yalçın and His Supporters Join the [+ CGP_name +]
+
+Following the expulsion of Aydın Yalçın from AP (in March) and the subsequent departure of 13 of his fellow MPs, the 14 independent MPs have now chosen to join the [+ CGP_name +].
+
+Whilst Demirel has successfully removed a number of his most vocal critics from AP – at the cost of losing them from the AP parliamentary delegation – the [+ CGP_name +] [? if CGP_formed : (which has predominantly taken MPs from our own ranks) ?] is now accepting former AP members into its fold.
+
+**Independents:** −14 deputies. **[+ CGP_name +]:** +14 deputies.
+
+- @post_event: Another dent in Demirel’s power...

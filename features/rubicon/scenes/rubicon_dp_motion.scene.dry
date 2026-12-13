@@ -18,6 +18,7 @@ priority: 100
 
 @support
 subtitle: Ecevit meets with his faction members!
+on-arrival: {! AnatolianMemorandum.submitErim(Q); !}
 
 Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the **MGP** and **AP** parliamentary groups in search of the votes necessary to pass it.
 
@@ -25,8 +26,9 @@ Ecevit gathers the members of the Left of the Center movement and declares his d
 - @fail: We fail to convince the **AP** parliamentary group.
 
 @negotiate
-choose-if: resources >= 2
-on-arrival: {! AnatolianMemorandum.once(Q,"erimNegotiation",function(){if(Q.resources<2)throw Error("Insufficient resources.");Q.resources-=2;Q.rubicon_interpellation=1;}); !}
+choose-if: resources >= 2 and AP_relation >= 40
+unavailable-subtitle: Requires 2 resources and at least 40 relations with AP.
+on-arrival: {! AnatolianMemorandum.negotiateErim(Q); !}
 
 {!The MGP and the AP both have now been successfully induced to support the DP's interpellation. MGP had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>!}
 

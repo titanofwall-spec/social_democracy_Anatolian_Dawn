@@ -1,0 +1,40 @@
+title: Aydın Yalçın Challenges Demirel
+subtitle: May 16, 1972
+new-page: true
+max-visits: 1
+tags: event
+priority: 99
+view-if: {! return AnatolianMemorandum.due(Q,"yalcinChallenge"); !}
+
+= Aydın Yalçın Challenges Demirel
+
+On the 16th of May, Aydın Yalçın strongly attacked Demirel for, amongst other things, supporting Ürgüplü without first discussing this with AP’s parliamentary group. He also blamed Demirel for causing the present political situation and for not talking to the armed forces to secure a return to power for AP (which does have a majority in parliament).
+
+Yalçın argued that AP needs to re-establish good relations with the military and then re-enter government independently. Yalçın suggested that Demirel (either temporarily or permanently) should step aside to allow the parliamentary group to consider what action should be taken by AP after the fall of the Erim government.
+
+Demirel responded by attacking the Memorandum. He rejected claims that it was his party which had caused the present political problem. Instead, he reiterated that he was determined to re-establish ‘people’s rule’ through elections (October 1973). He also challenged his opponents to say what they would do in his absence.
+
+- @vote: The parliamentary group votes on Yalçın’s proposal.
+
+@vote
+go-to: alternative if {! return !!AnatolianMemorandum.state(Q).erimMotionPassed; !}; historical if {! return !AnatolianMemorandum.state(Q).erimMotionPassed; !}
+
+@historical
+new-page: true
+on-arrival: {! AnatolianMemorandum.yalcinChallenge(Q); !}
+
+= Aydın Yalçın Challenges Demirel
+
+Only 3 members (including Yalçın) supported Yalçın’s motion. And despite the problems which Demirel has encountered since the Memorandum was issued, Demirel’s political opponents continue to find it difficult to challenge him effectively.
+
+- @post_event: Continue...
+
+@alternative
+new-page: true
+on-arrival: {! AnatolianMemorandum.yalcinChallenge(Q); !}
+
+= Aydın Yalçın Challenges Demirel
+
+14 members (including Yalçın) supported Yalçın’s motion. Although the motion was rejected, recent events relating to the Erim government have clearly boosted those in Demirel’s own party who oppose him. Whether this opposition increases further in the coming months ahead of the AP congress remains to be seen…
+
+- @post_event: Continue...
