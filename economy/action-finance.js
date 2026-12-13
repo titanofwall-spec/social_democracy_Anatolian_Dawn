@@ -412,12 +412,16 @@ const Ministry15=(()=>{
     if (!Number.isInteger(schedule.projectMonths) || schedule.projectMonths < 1) throw new Error('Project months must be a positive integer.');
     return {cost,channel,needed,schedule,input,tax};
   }
+  function directTaxCutLimitReached(Q) {
+    return (Q?.action_finance?.commitments || []).filter(e=>e.action===68).length>=6;
+  }
   function quote(Q, scene) {
     const a = byScene.get(scene); if (!a) return null;
+    if(a.number===68&&directTaxCutLimitReached(Q))return {action:a,needed:['Direct taxes have already been reduced six times.']};
     try { return {action:a,...resolve(Q,a)}; }
     catch (error) { return {action:a,needed:[error.message]}; }
   }
-  function reason(Q,scene) { const regime=priceRegimeUnavailable(Q,scene);if(regime)return regime;const q=quote(Q,scene); return q?.needed.length ? 'Funding details required: '+q.needed.join('; ')+'.' : ''; }
+  function reason(Q,scene) { if(byScene.get(scene)?.number===68&&directTaxCutLimitReached(Q))return 'Direct taxes have already been reduced six times.';const regime=priceRegimeUnavailable(Q,scene);if(regime)return regime;const q=quote(Q,scene); return q?.needed.length ? 'Funding details required: '+q.needed.join('; ')+'.' : ''; }
   const fmt = n => new Intl.NumberFormat('en',{maximumFractionDigits:3}).format(n);
   // AD_ANNUAL_ACTION_PRICES_V1: January opening price level, held throughout the year.
   // Actual settlement indexation remains monthly; commitments remain in 1972 TL.
@@ -453,6 +457,7 @@ const Ministry15=(()=>{
     const a=byScene.get(scene); if (!a) return null;
     const ledger=ensure(Q);
     if (token?.entry) return token.entry;
+    if(a.number===68&&directTaxCutLimitReached(Q))throw new Error('Direct taxes have already been reduced six times.');
     if(labourOneTimeActions.has(a.number)&&scene.startsWith('labor_affairs.')){
       const prior=ledger.commitments.find(e=>e.scene===scene);
       if(prior){initializeLabourResult(prior);if(token)token.entry=prior;return prior;}
@@ -596,6 +601,6 @@ const Ministry15=(()=>{
       return run.call(this,actions);
     };
   }
-  const api={priceRegimeUnavailable,r9Actions,r9Has,setMinistry15Outcome,setContractOutcome,projectFields,projectEntries,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
+  const api={directTaxCutLimitReached,priceRegimeUnavailable,r9Actions,r9Has,setMinistry15Outcome,setContractOutcome,projectFields,projectEntries,ministry15PoliticalProgress,postLabourMonthly,ensure,byScene,quote,reason,describe,authorize,payments,monthly,taxInputs,summary,install,annualQuoteFactor,PRICE_1972,labourEconomics,initializeLabourResult,generateLabourObservations,labourSimulationDefaults};
   root.AnatolianActionFinance=api;if(node)module.exports=api;
 })(globalThis);

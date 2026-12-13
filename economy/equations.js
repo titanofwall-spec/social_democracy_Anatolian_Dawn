@@ -400,8 +400,11 @@ function calculate({month,history,inputs={},p}){
  const desiredInvestmentPlan=baseInvestment+investmentAction+reinv.I,desiredGovernmentPlan=governmentBase*(1+(num(inputs.governmentBonus)+num(inputs.governmentTargetBonus))/100)+governmentAction;
  // 142: public expenditure cuts map into the public consumption and fixed investment orders.
  const unit=policy.unitCost({rawPrivateULC:privateWage/labourProductivity,wage:privateWage,labourProductivity,scale:learning.scale,inputPrice,previousDemandPrice:o.demandPrice});
- const incomeParts=h=>{const price=num(h.r9?.effective,h.cpi),factor=12/(K*price),g=h.r9?.fiscalGroups;return {remit:factor*h.remittances*h.exchangeRate/1000,revenue:factor*h.fiscalRevenue,delay:g?factor*(S.r7k6_personnel_hh*(g.personnel.unpaid-g.personnel.settled)+S.r7k4_transfer*(g.transfer.unpaid-g.transfer.settled)):0};};
- const initialIncome=o.initialIncome||incomeParts(history.find(h=>h.month===-1)||history[0]),incomeAnchorAdjustment=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity)*mean(Array.from({length:12},(_,i)=>{const h=lag(i+1),v=incomeParts(h);return S.incomeAnchorRemit*(v.remit-initialIncome.remit*h.realGdp/O.Y)-S.incomeAnchorRevenue*(v.revenue-initialIncome.revenue*h.realGdp/O.Y)-v.delay;}));
+ const initialIncome=O.C+S.r7k4_income_proxy*O.YN/K,
+       incomeAnchorAdjustment=num(inputs.consumptionPropensity,externalProfile.consumptionPropensity)*mean(Array.from({length:12},(_,i)=>{
+         const h=lag(i+1),ref=initialIncome*h.realGdp/O.Y;
+         return num(h.r9?.household?.realIncome,ref)-ref;
+       }));
 
  const cutReal=12*(fiscal.cut*(plannedExpenditure/Math.max(eps,plannedExpenditure+pos(num(inputs.financialAcquisitions))))+(actions.some(a=>a.row===63&&t>=a.at&&t<a.at+3)?.02*baseExpense:0))/(K*previousPrice),desiredGovernment=pos(desiredGovernmentPlan-cutReal*closures.fiscalWeights.current),investmentBeforeSupplier=pos(desiredInvestmentPlan-cutReal*closures.fiscalWeights.investment);
  const householdDistributionAdjustment=distributionAdjustment(history);
