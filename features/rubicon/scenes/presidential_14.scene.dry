@@ -21,7 +21,6 @@ on-arrival: {! AnatolianPresidency.enter(Q,14); !}
 on-arrival: {! AnatolianPresidency.talks(Q,true); !}
 choose-if: {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}
 view-if: {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}
-subtitle: No resource cost.
 
 Our party has initiated talks with AP to form a new government. Neither party is particularly keen to cooperate with the other to govern – but both seem prepared to explore this possibility. However, as yet, it remains unclear who will become PM.
 

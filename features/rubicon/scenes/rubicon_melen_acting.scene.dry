@@ -9,6 +9,6 @@ on-arrival: {! AnatolianMinistryPassives.assignCabinet(Q, "Ferit Melen"); !}
 
 = Ferit Melen Takes Charge
 
-{!<p data-pm-slice="0 0 []"><span data-prompt-literal-paste="">After Nihat Erim's resignation, his cabinet's Defence Minister, Ferit Melen, has been entrusted by President Cevdet Sunay to serve as acting Prime Minister, until a new government can be established. It is now essential for Turkey, still affected by the military memorandum, to create a government which is expected to achieve a parliamentary majority and also satisfy the military</span>.</p>!}
+{!<span data-prompt-literal-paste="">After Nihat Erim's resignation, his cabinet's Defence Minister, Ferit Melen, has been entrusted by President Cevdet Sunay to serve as acting Prime Minister, until a new government can be established. It is now essential for Turkey, still affected by the military memorandum, to create a government which is expected to achieve a parliamentary majority and also satisfy the military</span>.!}
 
 - @rubicon_inonu_walkout: Continue...

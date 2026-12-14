@@ -5,7 +5,7 @@
 (function(root){'use strict';
 const config={
  // The DİSK congress date is provisional; change it here once established.
- dates:{disk_congress:[1973,1,1],union_opposition:[1972,1,1],sdsk_campaign:[1973,4,1],turkis_congress_begins:[1973,5,4],turkis_congress_continues:[1973,6,1],sdsk_future:[1973,6,2],socialist_fragmentation:[1972,1,2],socialist_elections:[1973,8,4],disk_endorsement1:[1973,9,1],turkis_endorsement:[1973,9,2]},
+ dates:{disk_congress:[1973,1,1],union_opposition:[1972,2,2],sdsk_campaign:[1973,4,1],turkis_congress_begins:[1973,5,4],turkis_congress_continues:[1973,6,1],sdsk_future:[1973,6,2],socialist_fragmentation:[1972,2,3],socialist_elections:[1973,8,4],disk_endorsement1:[1973,9,1],turkis_endorsement:[1973,9,2]},
  initial:{diskStrength:.30,turkisRelations:20,interRelations:20},
  congress:{delegates:256,sdskBaseline:70,majority:129,investmentCost:2,delegatesPerInvestment:10,statuteRelations:80,workerSupport:10},
  electorate:{ruralPoints:1.6,aybarPoints:.5,baydarPoints:.15,boranPoints:.45,diskPoints:.6},

@@ -15,8 +15,8 @@ With the Extraordinary Congress now concluded and the circumstances which had pr
 - @abandon: Let the political current decide its fate.
 
 @pursue
+subtitle: −2 Resources
 choose-if: resources >= 2
-unavailable-subtitle: Requires 2 resources.
 on-arrival: {! AnatolianMemorandum.pursueLaw(Q,true); !}
 
 Our deputies have worked closely with the government to promote the passage of a revised version of the Political Parties Law through parliament. Whilst this bill does not hold the same political importance as it once did, our readiness to work with the government (on issues where we agree) has been much appreciated by İnönü. He perceives this as a welcome change from our former wholly rigid approach to dealing with the military-backed governments.

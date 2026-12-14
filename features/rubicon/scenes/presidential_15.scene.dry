@@ -15,10 +15,9 @@ We now need to decide whether we are prepared to accept AP’s proposals for a j
 - @refuse: Refuse to accept AP’s proposals.
 
 @accept
+subtitle: −1 Resource
 on-arrival: {! AnatolianPresidency.choose(Q,"coalition",true); !}
 choose-if: {! return AnatolianPresidency.eligible(Q,"coalition"); !}
-subtitle: −1 Resource; CHP: Labor, Education, Defense; AP: 7 ministries. Martial law ends when the coalition forms.
-unavailable-subtitle: Requires AP relations ≥50, İnönü outside CP, and 1 resource.
 
 An agreement has been reached with AP to form a government under Naim Talu as PM. Our party will gain control of 3 ministries – Labor, National Education and National Defense. The remaining 7 ministries will be allocated to AP.
 

@@ -6,6 +6,6 @@ on-arrival: {! AnatolianMinistryPassives.assignCabinet(Q, "Ferit Melen"); !}
 
 = Ferit Melen Takes Charge
 
-{!<p>Following Nihat Erim's resignation, President Cevdet Sunay has charged Nihat's Defence Minister, Ferit Melen, with serving as acting Prime Minister until a new government can be assembled. Under the current military memorandum cloud hanging over the nation, it is vital that a government is produced which is capable of passing a vote of confidence in the parliament while also satisfy the military.</p>!}
+{!Following Nihat Erim's resignation, President Cevdet Sunay has charged Nihat's Defence Minister, Ferit Melen, with serving as acting Prime Minister until a new government can be assembled. Under the current military memorandum cloud hanging over the nation, it is vital that a government is produced which is capable of passing a vote of confidence in the parliament while also satisfy the military.!}
 
 - @post_event: Continue...

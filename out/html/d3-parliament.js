@@ -21,6 +21,10 @@ d3.parliament = function() {
             "bigToSmall": true,
             "toCenter": true
         };
+    // Event graphs can animate deterministically without consuming the game's RNG.
+    var animationDuration = null, animationStagger = 0;
+    function seatDuration() { return animationDuration === null ? 1000 + Math.random()*800 : animationDuration; }
+    function seatDelay(d, i) { return animationStagger * i; }
 
     /* events */
     var parliamentDispatch = d3.dispatch("click", "dblclick", "mousedown", "mouseenter",
@@ -171,7 +175,7 @@ d3.parliament = function() {
             circlesEnter.attr("stroke", seatOutline);
             circlesEnter.attr("stroke-width", seatStrokeWidth);
             if (enter.fromCenter || enter.smallToBig) {
-                var t = circlesEnter.transition().duration(function() { return 1000 + Math.random()*800; });
+                var t = circlesEnter.transition().delay(seatDelay).duration(seatDuration);
                 if (enter.fromCenter) {
                     t.attr("cx", seatX);
                     t.attr("cy", seatY);
@@ -190,7 +194,7 @@ d3.parliament = function() {
 
             /* animation updating seats in the parliament */
             if (update.animate) {
-              var circlesUpdate = circles.transition().duration(function() { return 1000 + Math.random()*800; });
+              var circlesUpdate = circles.transition().delay(seatDelay).duration(seatDuration);
             } else {
               var circlesUpdate = circles;
             }
@@ -203,7 +207,7 @@ d3.parliament = function() {
 
             /* animation removing seats from the parliament */
             if (exit.toCenter || exit.bigToSmall) {
-                var t = circles.exit().transition().duration(function() { return 1000 + Math.random()*800; });
+                var t = circles.exit().transition().delay(seatDelay).duration(seatDuration);
                 if (exit.toCenter) {
                     t.attr("cx", 0).attr("cy", 0);
                 }
@@ -220,6 +224,16 @@ d3.parliament = function() {
     parliament.width = function(value) {
         if (!arguments.length) return width;
         width = value;
+        return parliament;
+    };
+    parliament.animationDuration = function(value) {
+        if (!arguments.length) return animationDuration;
+        animationDuration = value === null ? null : Math.max(0, Number(value) || 0);
+        return parliament;
+    };
+    parliament.animationStagger = function(value) {
+        if (!arguments.length) return animationStagger;
+        animationStagger = Math.max(0, Number(value) || 0);
         return parliament;
     };
 

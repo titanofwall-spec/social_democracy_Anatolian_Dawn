@@ -13,10 +13,9 @@ While this would avoid having to immediately find another candidate acceptable t
 - @refuse: Make no declaration of support.
 
 @accept
+subtitle: −1 Resource
 on-arrival: {! AnatolianPresidency.choose(Q,"sunay",true); !}
 choose-if: {! return AnatolianPresidency.eligible(Q,"sunay"); !}
-subtitle: −1 Resource; Army Approval +10; Democracy +1 if the amendment passes.
-unavailable-subtitle: Requires AP relations ≥40, İnönü outside CP, and 1 resource.
 
 We have declared our support for the proposal to amend the Constitution to extend Sunay’s presidential term. We will endeavor to obtain the necessary parliamentary support for this proposal. Should we achieve this, Sunay will be able to extend his presidential term until March 1975.
 

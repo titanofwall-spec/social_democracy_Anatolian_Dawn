@@ -39,13 +39,17 @@ function membership(Q){
  return {assembly,electedSenate:{...elected},assemblyTotal,senateTotal,required,negotiatingSeats:base,cpSeats:cp,cpRequired:base<required&&cp>0,cpSufficient:base+cp>=required,additionalSupportNeeded:Math.max(0,required-base-cp)};
 }
 function parliamentHtml(Q){
- const p=state(Q),v=p.parliamentAtElection||membership(Q);
+ const p=state(Q),v=Q.year>=1975&&p.election1975?.parliament?p.election1975.parliament:p.parliamentAtElection||membership(Q);
  const P=root.AnatolianProvinces,colors=root.AnatolianColorPalette?.current?.parties||P?.colors||{};
- const parties=[...new Set([...Object.keys(v.assembly),...Object.keys(v.electedSenate)])];
- const rows=parties.map(k=>({id:k,name:P?.label?P.label(Q,k):(k==='chp'?'CHP':k),seats:n(v.assembly[k])+n(v.electedSenate[k]),color:colors[k]||'#808080'}));
+ const rows=seats=>Object.entries(seats).filter(([,count])=>n(count)>0).map(([k,count])=>({id:k,name:P?.label?P.label(Q,k):(k==='chp'?'CHP':k),seats:n(count),color:colors[k]||'#808080'}));
+ const assembly=rows(v.assembly),senate=rows(v.electedSenate);
  const extra=v.senateTotal-Object.values(v.electedSenate).reduce((a,b)=>a+n(b),0);
- if(extra>0)rows.push({id:'other-senators',name:'Other senators',seats:extra,color:'#a78c85'});
- return '<p>National Assembly: <b>'+v.assemblyTotal+'</b> · Senate: <b>'+v.senateTotal+'</b> · Absolute majority: <b>'+v.required+'</b></p>'+M().seatGraph('Combined parliamentary composition',rows)+(v.cpRequired?'<p>CP’s '+v.cpSeats+' parliamentarians are needed alongside the negotiating parties'+(v.cpSufficient?'.':'; further parliamentary support is also needed.')+'</p>':'');
+ if(extra>0){
+  const appointed=Math.min(15,extra),committee=Math.min(18,extra-appointed),former=Math.max(0,extra-appointed-committee);
+  senate.push({id:'appointed-senators',name:'Appointed senators',seats:appointed,color:'#999999'},{id:'national-unity-committee',name:'National Unity Committee',seats:committee,color:'#6c6c6c'});
+  if(former)senate.push({id:'former-presidents',name:'Former presidents',seats:former,color:'#a78c85'});
+ }
+ return '<section class="presidential-parliament" aria-label="Parliamentary composition"><p class="presidential-joint-sitting"><span>Joint sitting</span><span>Majority required <strong>'+v.required+'</strong></span></p><div class="presidential-chambers">'+M().seatGraph('National Assembly · '+v.assemblyTotal+' seats',assembly)+M().seatGraph('Senate · '+v.senateTotal+' seats',senate)+'</div></section>';
 }
 // Use the same provincial preference pools, national polling calculation and
 // redistribution rules as the existing popularity system. Solve the two

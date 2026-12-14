@@ -10351,6 +10351,7 @@
     },
     "presidential_02.accept": {
       "id": "presidential_02.accept",
+      "subtitle": "−2 Resources",
       "onArrival": [
         {
           "$code": "AnatolianPresidency.choose(Q,\"gurler\",true);"
@@ -10359,8 +10360,6 @@
       "chooseIf": {
         "$code": "return AnatolianPresidency.eligible(Q,\"gurler\");"
       },
-      "subtitle": "−2 Resources",
-      "unavailableSubtitle": "Demirel must have lost control of AP’s parliamentary delegation. Requires AP relations ≥50, İnönü outside CP, and 2 resources.",
       "options": [
         {
           "id": "@post_event",
@@ -10463,6 +10462,7 @@
     },
     "presidential_05.accept": {
       "id": "presidential_05.accept",
+      "subtitle": "−1 Resource",
       "onArrival": [
         {
           "$code": "AnatolianPresidency.choose(Q,\"sunay\",true);"
@@ -10471,8 +10471,6 @@
       "chooseIf": {
         "$code": "return AnatolianPresidency.eligible(Q,\"sunay\");"
       },
-      "subtitle": "−1 Resource; Army Approval +10; Democracy +1 if the amendment passes.",
-      "unavailableSubtitle": "Requires AP relations ≥40, İnönü outside CP, and 1 resource.",
       "options": [
         {
           "id": "@post_event",
@@ -11222,7 +11220,6 @@
       "viewIf": {
         "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
       },
-      "subtitle": "No resource cost.",
       "options": [
         {
           "id": "@post_event",
@@ -11236,6 +11233,7 @@
     },
     "presidential_15.accept": {
       "id": "presidential_15.accept",
+      "subtitle": "−1 Resource",
       "onArrival": [
         {
           "$code": "AnatolianPresidency.choose(Q,\"coalition\",true);"
@@ -11244,8 +11242,6 @@
       "chooseIf": {
         "$code": "return AnatolianPresidency.eligible(Q,\"coalition\");"
       },
-      "subtitle": "−1 Resource; CHP: Labor, Education, Defense; AP: 7 ministries. Martial law ends when the coalition forms.",
-      "unavailableSubtitle": "Requires AP relations ≥50, İnönü outside CP, and 1 resource.",
       "options": [
         {
           "id": "@post_event",
@@ -12139,25 +12135,20 @@
       ],
       "countVisitsMax": 1
     },
-    "rubicon_ap_congress.after_talu": {
-      "id": "rubicon_ap_congress.after_talu",
+    "rubicon_ap_congress.proceed": {
+      "id": "rubicon_ap_congress.proceed",
+      "newPage": false,
       "goTo": [
         {
-          "id": "AP_introduction",
+          "id": "rubicon_ap_congress.alternative",
           "predicate": {
-            "$code": "return !this.state.visits.AP_introduction;"
+            "$code": "return AnatolianMemorandum.apAlternative(Q);"
           }
         },
         {
-          "id": "rubicon_ap_congress",
+          "id": "rubicon_ap_congress.historical",
           "predicate": {
-            "$code": "return !!this.state.visits.AP_introduction && !AnatolianMemorandum.state(Q).apCongress;"
-          }
-        },
-        {
-          "id": "post_event",
-          "predicate": {
-            "$code": "return !!AnatolianMemorandum.state(Q).apCongress;"
+            "$code": "return !AnatolianMemorandum.apAlternative(Q);"
           }
         }
       ],
@@ -12228,9 +12219,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Over the following days, Muhsin Batur withdraws his support for İnönü and joins the other commanders in refusing to act against the military prosecutors. İnönü’s demands go unanswered, and Erim’s efforts to mediate fail."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Unable to control the military institutions nominally under his government, Erim submits his resignation on March 27. He believes the balance between the military, political parties and presidency has become unsustainable, but Cevdet Sunay refuses to accept his resignation like he did before in 1971, fearing further instability."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Over the following days, Muhsin Batur withdraws his support for İnönü and joins the other commanders in refusing to act against the military prosecutors. İnönü’s demands go unanswered, and Erim’s efforts to mediate fail.</p><p>Unable to control the military institutions nominally under his government, Erim submits his resignation on March 27. He believes the balance between the military, political parties and presidency has become unsustainable, but Cevdet Sunay refuses to accept his resignation like he did before in 1971, fearing further instability.</p><p>On March 31, the Ankara Martial Law Command publicly rejects the CHP’s allegations and defends the prosecutors. İnönü now finds himself confronting the very military authorities whose political involvement he reluctantly accepted to preserve parliamentary democracy, and who are increasingly unwilling to tolerate his criticism.</p>"
+            "content": "On March 31, the Ankara Martial Law Command publicly rejects the CHP’s allegations and defends the prosecutors. İnönü now finds himself confronting the very military authorities whose political involvement he reluctantly accepted to preserve parliamentary democracy, and who are increasingly unwilling to tolerate his criticism."
           }
         }
       ],
@@ -12292,7 +12303,6 @@
     },
     "rubicon_dp_motion.support": {
       "id": "rubicon_dp_motion.support",
-      "subtitle": "Ecevit meets with his faction members!",
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.submitErim(Q);"
@@ -12316,7 +12326,7 @@
                   "insert": 0
                 }
               },
-              " parliamentary groups (2 Resources)."
+              " parliamentary groups."
             ],
             "stateDependencies": [
               {
@@ -12396,9 +12406,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The investigation which Nihat Erim asked for has now been completed. Sadly however, under great military pressure, the Ministry of National Defense, headed by Ferit Melen, produced a report exonerating the military prosecutors from allegations that they had not overstepped their bounds or tried to undermine the CHP. İnönü, in uproar, continues to call for the prosecutors to be sacked. He deems their behavior to be a dangerous example of military intervention in non-military life."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Different views starts to emerge within the military apparatus, Air Force Commander Muhsin Batur believes the charges levelled at İnönü to be excessively strong. In an attempt to appease İnönü, Erim meets with the Big 4 and draws attention to İnönü's contribution to the Republic and his post-March 12 Memorandum backing of Parliament. He implores the generals to obtain an apology for him."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "The investigation which Nihat Erim asked for has now been completed. Sadly however, under great military pressure, the Ministry of National Defense, headed by Ferit Melen, produced a report exonerating the military prosecutors from allegations that they had not overstepped their bounds or tried to undermine the CHP. İnönü, in uproar, continues to call for the prosecutors to be sacked. He deems their behavior to be a dangerous example of military intervention in non-military life.<br><br>Different views starts to emerge within the military apparatus, Air Force Commander Muhsin Batur believes the charges levelled at İnönü to be excessively strong. In an attempt to appease İnönü, Erim meets with the Big 4 and draws attention to İnönü's contribution to the Republic and his post-March 12 Memorandum backing of Parliament. He implores the generals to obtain an apology for him.<br><br><p>However, his endeavors prove unsuccessful. Memduh Tağmaç, Faruk Gürler and Celal Eyiceoğlu argue that the prosecutors were correct in their powers. Even though Batur was inclined to side with İnönü, eventually all four commanders decided to support the Ankara Martial Law Court. Erim thus finds it difficult to both appease İnönü and yet retain the favor of the generals upon whom his government relies...</p>"
+            "content": "However, his endeavors prove unsuccessful. Memduh Tağmaç, Faruk Gürler and Celal Eyiceoğlu argue that the prosecutors were correct in their powers. Even though Batur was inclined to side with İnönü, eventually all four commanders decided to support the Ankara Martial Law Court. Erim thus finds it difficult to both appease İnönü and yet retain the favor of the generals upon whom his government relies..."
           }
         }
       ],
@@ -12454,9 +12484,19 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Over the following days, İnönü refuses to accept the allegations which have been levelled against him and our party. Following our joint party statement İnönü reqıests for the six military prosecutors preparing the indictment to be dismissed as he claims that they have acted outside their remit in bringing politically motivated charges which are not relevant to the court case. Matters have become so bad that both the Prime Minister Nihat Erim and the Chief of the General Staff Memduh Tağmaç, have met İnönü in an effort to solve the problem. Yet İnönü believes mere expressions of regret are insufficient. As the allegations were public, he is determined that those who have made them should face appropriate consequences."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Over the following days, İnönü refuses to accept the allegations which have been levelled against him and our party. Following our joint party statement İnönü reqıests for the six military prosecutors preparing the indictment to be dismissed as he claims that they have acted outside their remit in bringing politically motivated charges which are not relevant to the court case. Matters have become so bad that both the Prime Minister Nihat Erim and the Chief of the General Staff Memduh Tağmaç, have met İnönü in an effort to solve the problem. Yet İnönü believes mere expressions of regret are insufficient. As the allegations were public, he is determined that those who have made them should face appropriate consequences.</p><p>During the meeting, Tağmaç emphasizes that as the military prosecutors work autonomously, the General Staff cannot interfere in their processes. Nevertheless, İnönü still does not accept this. He is convinced that personnel in the Turkish military should not be allowed to bring allegations without facing consequences. Erim, who shares İnönü’s view that the allegations are unjust, is therefore placed in a difficult position. Currently he is caught between two options, while İnönü is keen for particular steps to be implemented, the military is hesitant about doing so. To legally address the situation, Erim asks both the Ministries of Justice and National Defense to enquire into and advise him on whether the prosecutors went beyond their remit.</p>"
+            "content": "During the meeting, Tağmaç emphasizes that as the military prosecutors work autonomously, the General Staff cannot interfere in their processes. Nevertheless, İnönü still does not accept this. He is convinced that personnel in the Turkish military should not be allowed to bring allegations without facing consequences. Erim, who shares İnönü’s view that the allegations are unjust, is therefore placed in a difficult position. Currently he is caught between two options, while İnönü is keen for particular steps to be implemented, the military is hesitant about doing so. To legally address the situation, Erim asks both the Ministries of Justice and National Defense to enquire into and advise him on whether the prosecutors went beyond their remit."
           }
         }
       ],
@@ -12612,9 +12652,49 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The argument regarding delegate attendance at the congress has escalated beyond the Party Assembly and into the organization of the congress itself."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "İnönü has named three individuals (Ahmet Şener, Coşkun Karagözoğlu and Sadrettin Çanga) to audit and then produce identity cards for party delegates. While he feels that this is essential to ensure an organized congress, Ecevit and his supporters are concerned that it may be used to control which people can attend."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "İnönü is insistent that only delegates from the last (20th) Party Congress should be admitted. But we believe that newly elected delegates from provinces, who are often affiliated to the Left of the Centre current, also require recognition. Should İnönü’s team decide that these people are not acceptable they may be excluded, despite having been elected by their party bodies."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Although we value İnönü’s work and acknowledge his responsibility for congress organization, we do not agree that a triumvirate should hold such crucial decision making power. Party regulations and internal elections are what should validate delegates."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "The argument regarding delegate attendance at the congress has escalated beyond the Party Assembly and into the organization of the congress itself.<div><br>İnönü has named three individuals (Ahmet Şener, Coşkun Karagözoğlu and Sadrettin Çanga) to audit and then produce identity cards for party delegates. While he feels that this is essential to ensure an organized congress, Ecevit and his supporters are concerned that it may be used to control which people can attend. <br> <br>İnönü is insistent that only delegates from the last (20th) Party Congress should be admitted. But we believe that newly elected delegates from provinces, who are often affiliated to the Left of the Centre current, also require recognition. Should İnönü’s team decide that these people are not acceptable they may be excluded, despite having been elected by their party bodies. <br> <br>Although we value İnönü’s work and acknowledge his responsibility for congress organization, we do not agree that a triumvirate should hold such crucial decision making power. Party regulations and internal elections are what should validate delegates. <br> <br><p>As mentioned above, we put forward a further concern which further rankles with İnönü. Neither side is prepared to make concessions and identity cards have themselves turned into a political issue. Nevertheless we must not allow this issue to overshadow the fundamental debate about our party’s future direction!</p></div>"
+            "content": "As mentioned above, we put forward a further concern which further rankles with İnönü. Neither side is prepared to make concessions and identity cards have themselves turned into a political issue. Nevertheless we must not allow this issue to overshadow the fundamental debate about our party’s future direction!"
           }
         }
       ],
@@ -12742,9 +12822,47 @@
               },
               {
                 "type": "magic",
-                "content": " and some AP members of parliament, the DP's interpellation motion passes. Rather than the anticipated failed attempt to oppose Erim's government, the Prime Minister experiences a humiliating parliamentary loss. This deeply shocks Ankara's political community.<div><br></div><div>Members of the AP party, which until recently mainly backed the military campaign to undermine the 1961 constitution, have gone against their party's chairman Süleyman Demirel and caucused with their primary rivals and ideological competitors. Given such blatant rejection of his authority, Erim feels there is no point in continuing in government and accepts the motion.<div> <br><p>While we have unexpectedly succeeded in winning parliamentary support, there are major political repercussions. News that Ecevit has secretly allied with other parties, without even informing the General Chairman, causes İnönü great anger. He feels that Ecevit has thwarted the party leadership's endeavors to maintain parliament while avoiding direct military conflict.</p><p>Increasingly, İnönü perceives Ecevit to be both impetuous and unappreciative of the CHP leadership's authority. Differences of opinion between İnönü and Ecevit about the most effective way of supporting parliamentary democracy and the implications of this for Kemalism are turning into a deeply personal quarrel.</p><p>For İnönü, Ecevit's boisterous and impolitic behavior is now a greater issue than their differing views..</p></div></div>"
-              }
+                "content": "and some AP members of parliament, the DP's interpellation motion passes. Rather than the anticipated failed attempt to oppose Erim's government, the Prime Minister experiences a humiliating parliamentary loss. This deeply shocks Ankara's political community."
+              },
+              ""
             ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "Members of the AP party, which until recently mainly backed the military campaign to undermine the 1961 constitution, have gone against their party's chairman Süleyman Demirel and caucused with their primary rivals and ideological competitors. Given such blatant rejection of his authority, Erim feels there is no point in continuing in government and accepts the motion."
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "While we have unexpectedly succeeded in winning parliamentary support, there are major political repercussions. News that Ecevit has secretly allied with other parties, without even informing the General Chairman, causes İnönü great anger. He feels that Ecevit has thwarted the party leadership's endeavors to maintain parliament while avoiding direct military conflict."
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "Increasingly, İnönü perceives Ecevit to be both impetuous and unappreciative of the CHP leadership's authority. Differences of opinion between İnönü and Ecevit about the most effective way of supporting parliamentary democracy and the implications of this for Kemalism are turning into a deeply personal quarrel."
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "magic",
+              "content": "For İnönü, Ecevit's boisterous and impolitic behavior is now a greater issue than their differing views.."
+            }
           }
         ],
         "stateDependencies": [
@@ -12792,7 +12910,7 @@
           "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p data-pm-slice=\"0 0 []\"><span data-prompt-literal-paste=\"\">After Nihat Erim's resignation, his cabinet's Defence Minister, Ferit Melen, has been entrusted by President Cevdet Sunay to serve as acting Prime Minister, until a new government can be established. It is now essential for Turkey, still affected by the military memorandum, to create a government which is expected to achieve a parliamentary majority and also satisfy the military</span>.</p>"
+            "content": "<span data-prompt-literal-paste=\"\">After Nihat Erim's resignation, his cabinet's Defence Minister, Ferit Melen, has been entrusted by President Cevdet Sunay to serve as acting Prime Minister, until a new government can be established. It is now essential for Turkey, still affected by the military memorandum, to create a government which is expected to achieve a parliamentary majority and also satisfy the military</span>."
           }
         }
       ],
@@ -12832,7 +12950,7 @@
           "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Following much political debate and inter-party talks, Ferit Melen has at last been able to create a new government. His cabinet has then gained sufficient backing within parliament and has successfully had a vote of confidence. This has therefore concluded the drawn-out governmental situation. Yet, given that the military still has great power and control within politics, it is unclear if Melen will be any more successful than past governments in the build up to presidential elections which now hang over the country, as well as the military itself...</p>"
+            "content": "Following much political debate and inter-party talks, Ferit Melen has at last been able to create a new government. His cabinet has then gained sufficient backing within parliament and has successfully had a vote of confidence. This has therefore concluded the drawn-out governmental situation. Yet, given that the military still has great power and control within politics, it is unclear if Melen will be any more successful than past governments in the build up to presidential elections which now hang over the country, as well as the military itself..."
           }
         }
       ],
@@ -12865,7 +12983,7 @@
           "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Following Nihat Erim's resignation, President Cevdet Sunay has charged Nihat's Defence Minister, Ferit Melen, with serving as acting Prime Minister until a new government can be assembled. Under the current military memorandum cloud hanging over the nation, it is vital that a government is produced which is capable of passing a vote of confidence in the parliament while also satisfy the military.</p>"
+            "content": "Following Nihat Erim's resignation, President Cevdet Sunay has charged Nihat's Defence Minister, Ferit Melen, with serving as acting Prime Minister until a new government can be assembled. Under the current military memorandum cloud hanging over the nation, it is vital that a government is produced which is capable of passing a vote of confidence in the parliament while also satisfy the military."
           }
         }
       ],
@@ -12919,9 +13037,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "With the failure to establish a government and after excluding Turhan Feyzioğlu in favor of Ürgüplü, President Sunay now needs to appoint somebody to successfully overcome the current political impasse. Although Feyzioğlu was previously overlooked for the post, he is keenly looking forward to being chosen for the role. But Sunay has different ideas and decides to assign the task to Ferit Melen.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "He has already been interim Prime Minister since Erim resigned. In contrast to Feyzioğlu, whose persistent criticisms of the military’s involvement, the parliment’s and government’s performance have made it more challenging for the military to analyze his political aims, Melen is both known and trusted. As well as having previously held the Defence Ministry within Erim’s administration, he has also already taken on the role of managing the interim government.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>With the failure to establish a government and after excluding Turhan Feyzioğlu in favor of Ürgüplü, President Sunay now needs to appoint somebody to successfully overcome the current political impasse. Although Feyzioğlu was previously overlooked for the post, he is keenly looking forward to being chosen for the role. But Sunay has different ideas and decides to assign the task to Ferit Melen.&nbsp;</p><p>He has already been interim Prime Minister since Erim resigned. In contrast to Feyzioğlu, whose persistent criticisms of the military’s involvement, the parliment’s and government’s performance have made it more challenging for the military to analyze his political aims, Melen is both known and trusted. As well as having previously held the Defence Ministry within Erim’s administration, he has also already taken on the role of managing the interim government.&nbsp;</p><p>Consequently, both the President and the generals are very aware of Melen’s opinions, ambitions and politics. After experiencing a second unsuccessful government formation, neither the President nor the military are prepared to risk further failures. Thus, an eagerly awaiting Turhan Feyzioğlu is left disheartened as yet another chance to fulfil his political aspirations is lost...</p>"
+            "content": "Consequently, both the President and the generals are very aware of Melen’s opinions, ambitions and politics. After experiencing a second unsuccessful government formation, neither the President nor the military are prepared to risk further failures. Thus, an eagerly awaiting Turhan Feyzioğlu is left disheartened as yet another chance to fulfil his political aspirations is lost..."
           }
         }
       ],
@@ -12953,9 +13091,39 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The trial of TÖS has become highly politicised by the indictment produced by the six prosecutors from the Ankara Martial Law Command. Besides the charges related to the teachers' union, these prosecutors have also levelled extremely grave accusations against our party, the CHP and İsmet İnönü. The indictment alleges that since Atatürk's death, our party has adopted erroneous policies; has mismanaged the economy; has meddled in the aftermath of May 27 and has neglected the values of the republic. Particularly disturbing is the fact that these charges have emanated from the military prosecutors whose role is to dispense justice objectively in the name of the state."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Among the accusations attributed to the prosecutors are:<ul><li>Through the \"Left-of-Center\" movement, İnönü deliberately and intentionally sought to legitimize communism.</li><li>Everyone in the CHP is corrupt. </li><li>İnönü is the reason for the economic problems experienced during WWII.</li><li>İnönü caused a rift within the National Unity Committee and introduced personal interests into the events of May 27.</li><li>İnönü and the CHP are traitors to the nation; they deliberately sabotaged Turkish politics and the Turkish economy during the governments that held power between 1961 and 1965.</li><li>The CHP is communist and engages in communist propaganda.</li><li>The CHP harbors members of DEV-GENÇ, and DEV-GENÇ works for the CHP.</li><li>By establishing the Village Institutes (Köy Enstitüleri), the CHP attempted to spread communism and anarchy throughout the country.</li></ul>"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "İnönü becomes extremely furious at the accusations and considers them an attempt to besmirch him and his party. After guiding Turkey through the perils of World War II and overseeing its transition to multiparty democracy, he finds it unacceptable that military prosecutors are now portraying him as a traitor. İnönü, Atatürk's right-hand man, the man who won our first military victory in the War of Independence, our chief Prime Minister during Atatürk's presidency, the very same man who consistently placed the safety of democracy above the interests of himself and his party, just so our Republic could flourish, is now being slandered and potentially threatened by the fascist junta!"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "The trial of TÖS has become highly politicised by the indictment produced by the six prosecutors from the Ankara Martial Law Command. Besides the charges related to the teachers' union, these prosecutors have also levelled extremely grave accusations against our party, the CHP and İsmet İnönü. The indictment alleges that since Atatürk's death, our party has adopted erroneous policies; has mismanaged the economy; has meddled in the aftermath of May 27 and has neglected the values of the republic. Particularly disturbing is the fact that these charges have emanated from the military prosecutors whose role is to dispense justice objectively in the name of the state.<div>Among the accusations attributed to the prosecutors are:<ul><li>Through the \"Left-of-Center\" movement, İnönü deliberately and intentionally sought to legitimize communism.</li><li>Everyone in the CHP is corrupt.<br></li><li>İnönü is the reason for the economic problems experienced during WWII.</li><li>İnönü caused a rift within the National Unity Committee and introduced personal interests into the events of May 27.</li><li>İnönü and the CHP are traitors to the nation; they deliberately sabotaged Turkish politics and the Turkish economy during the governments that held power between 1961 and 1965.</li><li>The CHP is communist and engages in communist propaganda.</li><li>The CHP harbors members of DEV-GENÇ, and DEV-GENÇ works for the CHP.</li><li>By establishing the Village Institutes (Köy Enstitüleri), the CHP attempted to spread communism and anarchy throughout the country.</li></ul><p>İnönü becomes extremely furious at the accusations and considers them an attempt to besmirch him and his party. After guiding Turkey through the perils of World War II and overseeing its transition to multiparty democracy, he finds it unacceptable that military prosecutors are now portraying him as a traitor. İnönü, Atatürk's right-hand man, the man who won our first military victory in the War of Independence, our chief Prime Minister during Atatürk's presidency, the very same man who consistently placed the safety of democracy above the interests of himself and his party, just so our Republic could flourish, is now being slandered and potentially threatened by the fascist junta!</p><p>İnönü claims that the allegations are politically biased and should never be part of a case against for the Teacher Unions. He also challenges the military prosecutors’ right to comment on Turkey’s long and complex political past. The executive committees of the CHP parliamentary groups together with the Central Executive Committee then issue a joint statement which condemns the allegations and urges the government to hold the military prosecutors accountable for their behavior. Despite İnönü’s great respect for the Turkish Armed Forces, he is adamant that he will not stand by and allow himself or Turkish democracy as a whole to become the target of such abuse!</p></div>"
+            "content": "İnönü claims that the allegations are politically biased and should never be part of a case against for the Teacher Unions. He also challenges the military prosecutors’ right to comment on Turkey’s long and complex political past. The executive committees of the CHP parliamentary groups together with the Central Executive Committee then issue a joint statement which condemns the allegations and urges the government to hold the military prosecutors accountable for their behavior. Despite İnönü’s great respect for the Turkish Armed Forces, he is adamant that he will not stand by and allow himself or Turkish democracy as a whole to become the target of such abuse!"
           }
         }
       ],
@@ -13059,9 +13227,49 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Ürgüplü continues his efforts to form a new government and member of the CHP Party Assembly, İbrahim Öktem has requested an audience with the future Prime Minister. Following his discussions with CHP Secretary General Kâmil Kırıkoğlu and Bülent Ecevit, Öktem conveys their position on how to solve the current government impasse and ensure CHP involvement.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "He places great importance on the successful implementation of the changes set out in the March 12 Memorandum. The honor and prestige of the military can only be upheld by a truly reform orientated government and not yet another failed government."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Ecevit, since his meeting with president Sunay, has been trying to showcase that neither he nor his faction was vehemently opposed to the military and, now that he was in the party helm, had to walk the very thin line he himself criticized İnönü for doing so..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Öktem further highlights the need for effective ministers who can then successfully implement these reforms. He cautions Ürgüplü against making the same errors as those in Erim's previous governments. Yet, there is also a problem in choosing CHP ministers as there are strong divisions within the party between the Ecevit and İnönü camps. Ürgüplü is optimistic that he can identify people from both groups who will be appropriate ministers."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "Ürgüplü continues his efforts to form a new government and member of the CHP Party Assembly, İbrahim Öktem has requested an audience with the future Prime Minister. Following his discussions with CHP Secretary General Kâmil Kırıkoğlu and Bülent Ecevit, Öktem conveys their position on how to solve the current government impasse and ensure CHP involvement.&nbsp;<div><br></div><div>He places great importance on the successful implementation of the changes set out in the March 12 Memorandum. The honor and prestige of the military can only be upheld by a truly reform orientated government and not yet another failed government.<br><br>Ecevit, since his meeting with president Sunay, has been trying to showcase that neither he nor his faction was vehemently opposed to the military and, now that he was in the party helm, had to walk the very thin line he himself criticized İnönü for doing so...<br><br><p>Öktem further highlights the need for effective ministers who can then successfully implement these reforms. He cautions Ürgüplü against making the same errors as those in Erim's previous governments. Yet, there is also a problem in choosing CHP ministers as there are strong divisions within the party between the Ecevit and İnönü camps. Ürgüplü is optimistic that he can identify people from both groups who will be appropriate ministers.</p><p>In this way, he aims to achieve CHP support for his government, without involving the party's internal differences in his cabinet. Overall, the meeting proves to be a successful one with both parties keen to see an end to the government impasse.</p></div>"
+            "content": "In this way, he aims to achieve CHP support for his government, without involving the party's internal differences in his cabinet. Overall, the meeting proves to be a successful one with both parties keen to see an end to the government impasse."
           }
         }
       ],
@@ -13099,9 +13307,89 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Ever since the March 12 Memorandum in 1971 that had forced Süleyman Demirel's government to resign, we have been under a series of military backed governments. While the parliament and civilian institutions remain intact, partly thanks to our party leader İnönü's actions, the army's influence is severely felt in every aspect of our republic."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "12th March was a response to earlier 9th March coup attempt, perpetrators of which were a cadre of lower rank officers with ambitions of forming a Ba'athist style Socialist junta government. The premiership to form a government since then has passed to Nihat Erim, a member of our party that left it to be an independent with Left leaning but Anti Communist stances and a notable history, his majority technocratic government had aimed to pass a series of reforms with the executive authority mandated to it."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "However the newly formed government had quickly lost is authority after the abduction and murder of Israeli Consul General Ephraim Elrom by the THKP-C. Prompting army to take effective control of the state and operating Operation Balyoz (Sledgehammer) against the insurgent Left, yet it also attacked intellectuals, journalists, trade unions and students whom faced arrest and torture to this day; publications were censored, universities restricted, and constitutional freedoms gradually dismantled..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Erim's first government's reform agenda therefore collapsed between military interference and obstruction from Demirel’s Justice Party. In December, eleven ministers resigned, bringing down his first cabinet. His second government, assembled under the generals’ influence, abandoned its predecessor’s reformist ambitions and merely became the instruments of the military through which the daily management of our republic is under military influence..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Meanwhile, our party is experiencing its own reckoning, İsmet İnönü has always opposed the memorandum, however his decision to support Erim's civilian government by giving it cabinet members had resulted in resignation of Grand Secretary Ecevit, while this something İnönü had done to prevent the closure of the parliament, this approach was not accepted by the growing Center of the Left movement that, while was founded by İnönü, had since became the prime rival to his authority with Ecevit on the helm."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The seat of Grand Secretary after Ecevit's resignation was given to Kamil Kırıkoğlu, who himself was from the further Left groups in the party and a crucial member in our pursuit of overcoming the existing party leadership..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "On one side we had the ever approaching danger of complete military control, on another we had the largest party in the parliament, despite having been the ones kicked out of government, happily supporting them in their actions to strict civil liberties, and a increasingly tense political struggle within our own party..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "We are now crossing the The Bridge of Sırat, we will have to fight back against the junta, preserve our dominant stance in the party and gain the mandate from the people themselves... As Atatürk had once done, we most accomplish great merits with so little time..."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Ever since the March 12 Memorandum in 1971 that had forced Süleyman Demirel's government to resign, we have been under a series of military backed governments. While the parliament and civilian institutions remain intact, partly thanks to our party leader İnönü's actions, the army's influence is severely felt in every aspect of our republic.<br><br>12th March was a response to earlier 9th March coup attempt, perpetrators of which were a cadre of lower rank officers with ambitions of forming a Ba'athist style Socialist junta government. The premiership to form a government since then has passed to Nihat Erim, a member of our party that left it to be an independent with Left leaning but Anti Communist stances and a notable history, his majority technocratic government had aimed to pass a series of reforms with the executive authority mandated to it. <br><br>However the newly formed government had quickly lost is authority after the abduction and murder of Israeli Consul General Ephraim Elrom by the THKP-C. Prompting army to take effective control of the state and operating Operation Balyoz (Sledgehammer) against the insurgent Left, yet it also attacked intellectuals, journalists, trade unions and students whom faced arrest and torture to this day; publications were censored, universities restricted, and constitutional freedoms gradually dismantled...<br><br>Erim's first government's reform agenda therefore collapsed between military interference and obstruction from Demirel’s Justice Party. In December, eleven ministers resigned, bringing down his first cabinet. His second government, assembled under the generals’ influence, abandoned its predecessor’s reformist ambitions and merely became the instruments of the military through which the daily management of our republic is under military influence...<br><br>Meanwhile, our party is experiencing its own reckoning, İsmet İnönü has always opposed the memorandum, however his decision to support Erim's civilian government by giving it cabinet members had resulted in resignation of Grand Secretary Ecevit, while this something İnönü had done to prevent the closure of the parliament, this approach was not accepted by the growing Center of the Left movement that, while was founded by İnönü, had since became the prime rival to his authority with Ecevit on the helm.<br><br>The seat of Grand Secretary after Ecevit's resignation was given to Kamil Kırıkoğlu, who himself was from the further Left groups in the party and a crucial member in our pursuit of overcoming the existing party leadership...<br><br>On one side we had the ever approaching danger of complete military control, on another we had the largest party in the parliament, despite having been the ones kicked out of government, happily supporting them in their actions to strict civil liberties, and a increasingly tense political struggle within our own party...<br><br>We are now crossing the The Bridge of Sırat, we will have to fight back against the junta, preserve our dominant stance in the party and gain the mandate from the people themselves... As Atatürk had once done, we most accomplish great merits with so little time...<br><br>We will breath week by week for the duration of direct military backed governments, where our primary focus will be bringing civil rule back to our republic before, and above, all else...</p>"
+            "content": "We will breath week by week for the duration of direct military backed governments, where our primary focus will be bringing civil rule back to our republic before, and above, all else..."
           }
         }
       ],
@@ -13133,9 +13421,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Violence breaks out in Parliament. In a heated debate on March 25, İsmail Hakkı Şengüler, an AP deputy, makes an inflammatory statement, claiming that İnönü is the \"root, trunk, branches, and cause\" of the political violence within the country!&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "This comment causes a furious reaction from CHP members. CHP deputies stand up from their seats and rush toward the podium. Members of the AP attempt to respond. A commotion ensues in the chamber as members from both parties begin shoving each other around the podium.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "<p>Violence breaks out in Parliament. In a heated debate on March 25, İsmail Hakkı Şengüler, an AP deputy, makes an inflammatory statement, claiming that İnönü is the \"root, trunk, branches, and cause\" of the political violence within the country!&nbsp;</p><p>This comment causes a furious reaction from CHP members. CHP deputies stand up from their seats and rush toward the podium. Members of the AP attempt to respond. A commotion ensues in the chamber as members from both parties begin shoving each other around the podium.&nbsp;</p><p>Members of Parliament are forced to pull the deputies apart. CHP members quickly escort elderly İnönü out of the Assembly Hall so he will not be harmed. However, despite order finally being restored within the chamber, it is clear that the atmosphere in Ankara is extremely toxic. Even within Parliament itself, violence is spreading.</p>"
+            "content": "Members of Parliament are forced to pull the deputies apart. CHP members quickly escort elderly İnönü out of the Assembly Hall so he will not be harmed. However, despite order finally being restored within the chamber, it is clear that the atmosphere in Ankara is extremely toxic. Even within Parliament itself, violence is spreading."
           }
         }
       ],
@@ -13161,10 +13469,10 @@
     },
     "rubicon_parties_law.pursue": {
       "id": "rubicon_parties_law.pursue",
+      "subtitle": "−2 Resources",
       "chooseIf": {
         "$code": "return ((Q['resources'] || 0) >= 2);"
       },
-      "unavailableSubtitle": "Requires 2 resources.",
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.pursueLaw(Q,true);"
@@ -13247,7 +13555,17 @@
             "content": [
               {
                 "type": "magic",
-                "content": "Despite our victory in the Constitutional Court, the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan are being discussed in parliament on the 24th of April in correct procedure. İnönü once again pleads with the deputies to reduce the sentences of the three young men to life imprisonment. He argues that capital punishment should not be given to people for political crimes.&nbsp;<div><br><div>However, his arguments fell upon deaf ears. As the AP, "
+                "content": "Despite our victory in the Constitutional Court, the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan are being discussed in parliament on the 24th of April in correct procedure. İnönü once again pleads with the deputies to reduce the sentences of the three young men to life imprisonment. He argues that capital punishment should not be given to people for political crimes.&nbsp;"
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "However, his arguments fell upon deaf ears. As the AP, "
               },
               {
                 "type": "insert",
@@ -13255,7 +13573,7 @@
               },
               {
                 "type": "magic",
-                "content": " and even Satır and his allies from our party support the execution, the bill was passed with a huge majority: 273 to 48 (2 abstentions). We have not managed to do much apart from delay the executions. The bill will be sent to the Senate. With so many members of parliament so set on seeing these young men executed, it now seems very unlikely that they will be saved...</div></div>"
+                "content": " and even Satır and his allies from our party support the execution, the bill was passed with a huge majority: 273 to 48 (2 abstentions). We have not managed to do much apart from delay the executions. The bill will be sent to the Senate. With so many members of parliament so set on seeing these young men executed, it now seems very unlikely that they will be saved..."
               },
               ""
             ]
@@ -13314,9 +13632,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Despite Parliament's decision to carry out the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan, İnönü and our party continue to strive to save these youths. The CHP has taken the legal action which was initiated by İnönü, contesting the constitutionality of the law which permits the executions. It claims that Parliament did not adhere to constitutional guidelines in passing the law."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "On April 6, the Constitutional Court sides with us and quashes the law on constitutional grounds. This is extremely pleasing for both the CHP and the anti-execution movement. For the first time since Parliament authorised the youths' death sentences it seems that we may have succeeded in doing what our parliamentary opponents have so far been unable to achieve."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "Despite Parliament's decision to carry out the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan, İnönü and our party continue to strive to save these youths. The CHP has taken the legal action which was initiated by İnönü, contesting the constitutionality of the law which permits the executions. It claims that Parliament did not adhere to constitutional guidelines in passing the law.<div><br>On April 6, the Constitutional Court sides with us and quashes the law on constitutional grounds. This is extremely pleasing for both the CHP and the anti-execution movement. For the first time since Parliament authorised the youths' death sentences it seems that we may have succeeded in doing what our parliamentary opponents have so far been unable to achieve.<br><br><p>Unfortunately, however, although the court has not reversed the youths' initial death sentences, the AP and other pro-execution parties still maintain a large majority within Parliament. They are well placed to re-submit and then correctly pass the bill.&nbsp;We have for the time being successfully saved these three young people from execution but only time will tell if we can stop them ultimately being executed....</p></div>"
+            "content": "Unfortunately, however, although the court has not reversed the youths' initial death sentences, the AP and other pro-execution parties still maintain a large majority within Parliament. They are well placed to re-submit and then correctly pass the bill.&nbsp;We have for the time being successfully saved these three young people from execution but only time will tell if we can stop them ultimately being executed...."
           }
         }
       ],
@@ -13508,7 +13846,17 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<div>On March 10, parliament begins debating the hanging of three revolutionary students, Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan. Many of our CHP colleagues including İnönü and Ecevit are strongly against this repressive measure and believe that the killing of these youths will not really help to solve Turkey’s political violence problem. Unfortunately, a further CHP-AP clash soon occurs during the meeting. An AP spokesman, Seyfi Öztürk, claims that the Left of Center is responsible for instigating the political disturbances that resulted in the March 12 Memorandum.<br><br>Necdet Uğur, CHP deputy, reacts angrily to what he describes as the use of the army’s prosecution system as a tool of repression against our party. Despite our objections, the majority of parliament is in favor of the hangings. Apart from the AP and "
+                "content": "On March 10, parliament begins debating the hanging of three revolutionary students, Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan. Many of our CHP colleagues including İnönü and Ecevit are strongly against this repressive measure and believe that the killing of these youths will not really help to solve Turkey’s political violence problem. Unfortunately, a further CHP-AP clash soon occurs during the meeting. An AP spokesman, Seyfi Öztürk, claims that the Left of Center is responsible for instigating the political disturbances that resulted in the March 12 Memorandum."
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "Necdet Uğur, CHP deputy, reacts angrily to what he describes as the use of the army’s prosecution system as a tool of repression against our party. Despite our objections, the majority of parliament is in favor of the hangings. Apart from the AP and "
               },
               {
                 "type": "insert",
@@ -13516,7 +13864,7 @@
               },
               {
                 "type": "magic",
-                "content": ", some CHP members flocked around Kemal Satır also back the vote. Following a vote, 238 members approve the death penalty compared to just 53 who reject it, six were also absent. However, İnönü is determined not to permit this issue to be concluded so easily...</div>"
+                "content": ", some CHP members flocked around Kemal Satır also back the vote. Following a vote, 238 members approve the death penalty compared to just 53 who reject it, six were also absent. However, İnönü is determined not to permit this issue to be concluded so easily..."
               },
               ""
             ]
@@ -13627,9 +13975,17 @@
               },
               {
                 "type": "magic",
-                "content": " and DP. Successfully uniting such politically diverse parties, Ürgüplü then submits his cabinet and government agenda to President Cevdet Sunay, hoping to thus end the current political impasse. However, Ürgüplü does have his own agenda. Rather than merely prolonging last year’s military sponsored governments, he aims to reinstate a parliamentary system, to ready the nation for forthcoming elections and to thereby conclude the March 12 era. This is extremely different to what both Sunay and the military had anticipated when they gave Ürgüplü the task of setting up a government, however...<br><br><p>Despite the fact that Ürgüplü has drawn up a cabinet and agenda, Sunay declines to endorse these, in effect preventing a government from being established. He deems that Ürgüplü’s would not be in-line with the aims of the March 12 Memorandum. Furthermore, the military is still reluctant to relinquish control over Turkey’s political direction. Despite his extensive political knowledge and the backing he has won within parliament, Ürgüplü cannot persuade Sunay to change his position. Instead of disregarding his agenda and endeavoring to create a fresh government which the military would be more content with like Erim before, Ürgüplü hands his mandate back to the President. Consequently, his short-lived mission to end the government problem has failed. Yet again, there is no resolution to the issue of Turkey’s leadership...</p>"
-              }
+                "content": "and DP. Successfully uniting such politically diverse parties, Ürgüplü then submits his cabinet and government agenda to President Cevdet Sunay, hoping to thus end the current political impasse. However, Ürgüplü does have his own agenda. Rather than merely prolonging last year’s military sponsored governments, he aims to reinstate a parliamentary system, to ready the nation for forthcoming elections and to thereby conclude the March 12 era. This is extremely different to what both Sunay and the military had anticipated when they gave Ürgüplü the task of setting up a government, however..."
+              },
+              ""
             ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "magic",
+              "content": "Despite the fact that Ürgüplü has drawn up a cabinet and agenda, Sunay declines to endorse these, in effect preventing a government from being established. He deems that Ürgüplü’s would not be in-line with the aims of the March 12 Memorandum. Furthermore, the military is still reluctant to relinquish control over Turkey’s political direction. Despite his extensive political knowledge and the backing he has won within parliament, Ürgüplü cannot persuade Sunay to change his position. Instead of disregarding his agenda and endeavoring to create a fresh government which the military would be more content with like Erim before, Ürgüplü hands his mandate back to the President. Consequently, his short-lived mission to end the government problem has failed. Yet again, there is no resolution to the issue of Turkey’s leadership..."
+            }
           }
         ],
         "stateDependencies": [
@@ -13848,7 +14204,6 @@
           "id": "root"
         }
       ],
-      "subtitle": "Boynuz kulağı geçmeli...",
       "content": {
         "content": "",
         "type": "paragraph"
@@ -17846,7 +18201,7 @@
         "type": "paragraph",
         "content": {
           "type": "magic",
-          "content": "<p>Our attempts at electoral campaigning and public rallies are continuously met with authoritarian persecution by the military. As long as the rule of the junta prevails, hoping for better polling numbers remain or last worry...</p>"
+          "content": "Our attempts at electoral campaigning and public rallies are continuously met with authoritarian persecution by the military. As long as the rule of the junta prevails, hoping for better polling numbers remain or last worry..."
         }
       }
     },
@@ -24224,94 +24579,31 @@
       ],
       "countVisitsMax": 1
     },
-    "rubicon_ap_congress.historical": {
-      "id": "rubicon_ap_congress.historical",
-      "title": "The AP Congress — The Outcome",
-      "newPage": true,
-      "onArrival": [
+    "rubicon_ap_congress.after_talu": {
+      "id": "rubicon_ap_congress.after_talu",
+      "goTo": [
         {
-          "$code": "AnatolianMemorandum.resolveAp(Q);"
-        }
-      ],
-      "options": [
+          "id": "AP_introduction",
+          "predicate": {
+            "$code": "return !this.state.visits.AP_introduction;"
+          }
+        },
         {
-          "id": "@post_event",
-          "title": "The old Morrison lives to fight another day..."
+          "id": "rubicon_ap_congress",
+          "predicate": {
+            "$code": "return !!this.state.visits.AP_introduction && !AnatolianMemorandum.state(Q).apCongress;"
+          }
+        },
+        {
+          "id": "post_event",
+          "predicate": {
+            "$code": "return !!AnatolianMemorandum.state(Q).apCongress;"
+          }
         }
       ],
       "content": {
-        "content": [
-          {
-            "type": "heading",
-            "content": "The AP Congress — The Outcome"
-          },
-          {
-            "type": "paragraph",
-            "content": "Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments."
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Delegates from Ankara were successfully excluded from the congress by the party leadership – despite attempts by those wanting to establish an AP led by someone other than Demirel to enter the congress. One well-organised group opposed to Demirel was thus excluded.",
-                "predicate": 0
-              },
-              {
-                "type": "conditional",
-                "content": "The party leadership attempted to exclude delegates from Ankara who wanted to establish an AP led by someone other than Demirel. However, changes to the Political Parties Law enabled these delegates to enter the congress. Disputes then occurred between the supporters of both groups – particularly relating to Demirel’s actions during the Memorandum Period and his association with military-backed governments.",
-                "predicate": 1
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Aydın Yalçın (who had publicly criticised Demirel at a joint meeting of AP’s parliamentary groups in May) tried to speak at the congress but was stopped from doing so.",
-                "predicate": 2
-              },
-              {
-                "type": "conditional",
-                "content": "Encouraged by receiving backing from certain of his parliamentary friends in May, Aydın Yalçın spoke at the congress. However, his criticisms of Demirel did not win much support from congress delegates. He too was then sidelined.",
-                "predicate": 3
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": "Despite facing opposition, Demirel has successfully retained control of AP. And despite numerous difficulties confronting both Demirel and his party in recent years, the old Morrison has once again managed to avoid losing power. Undoubtedly, Demirel’s continued control of the party with the most National Assembly seats will continue to be crucial in influencing events in our country in the coming months..."
-          }
-        ],
-        "stateDependencies": [
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return !AnatolianMemorandum.state(Q).revisedLawEnacted;"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return !!AnatolianMemorandum.state(Q).revisedLawEnacted;"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return !AnatolianMemorandum.state(Q).erimMotionPassed;"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return !!AnatolianMemorandum.state(Q).erimMotionPassed;"
-            }
-          }
-        ]
+        "content": "",
+        "type": "paragraph"
       }
     },
     "rubicon_development_plan_crisis.passes": {
@@ -24351,10 +24643,10 @@
     },
     "rubicon_dp_motion.negotiate": {
       "id": "rubicon_dp_motion.negotiate",
+      "subtitle": "−2 Resources",
       "chooseIf": {
         "$code": "return (((Q['resources'] || 0) >= 2) && ((Q['AP_relation'] || 0) >= 40));"
       },
-      "unavailableSubtitle": "Requires 2 resources and at least 40 relations with AP.",
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.negotiateErim(Q);"
@@ -24536,9 +24828,49 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Although the CHP has never been run as a dictatorship, İnönü has always dominated the party. His role as the co-founder of the republic, being the leader in the Second World War, and then during the passage to the multi-party democracy, as well his other numerous accomplishments has led İnönü being the strongest personality within the party."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "However, this is no longer sufficient to ensure İnönü continues to have absolute backing. While İnönü feels that by working with post-March 12 governments, parliament has been saved from being directly controlled by the military, Ecevit and the Left of the Center movement view this as a validation of military involvement. This issue has now come before the Party Assembly."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "As the Left of the Center movement has increased in power, an extraordinary congress was not being organized. However controversy struck about which members should be allowed to attend. While İnönü wanted members from the last congress to go, however those that were elected into their positions since then, that were also often aligned to our Left of the Center movement, also wishes to participate. Thus we were not debating over whichever people has the right to represent our party in the coming congress."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "During the assembly meeting, İnönü announces that the congress will take place in Ankara on May 5 with the delegates of the last congress. When the Left of the Center demanded that the Party Assembly discuss its arrangements and agenda further, İnönü rejected as he considered the matter settled. Arguments erupted, and İnönü ended the meeting and walked out with his supporters."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "Although the CHP has never been run as a dictatorship, İnönü has always dominated the party. His role as the co-founder of the republic, being the leader in the Second World War, and then during the passage to the multi-party democracy, as well his other numerous accomplishments has led İnönü being the strongest personality within the party.<br> <br>However, this is no longer sufficient to ensure İnönü continues to have absolute backing. While İnönü feels that by working with post-March 12 governments, parliament has been saved from being directly controlled by the military, Ecevit and the Left of the Center movement view this as a validation of military involvement. This issue has now come before the Party Assembly. <br> <br>As the Left of the Center movement has increased in power, an extraordinary congress was not being organized. However controversy struck about which members should be allowed to attend. While İnönü wanted members from the last congress to go, however those that were elected into their positions since then, that were also often aligned to our Left of the Center movement, also wishes to participate. Thus we were not debating over whichever people has the right to represent our party in the coming congress.<br> <br>During the assembly meeting, İnönü announces that the congress will take place in Ankara on May 5 with the delegates of the last congress. When the Left of the Center demanded that the Party Assembly discuss its arrangements and agenda further, İnönü rejected as he considered the matter settled. Arguments erupted, and İnönü ended the meeting and walked out with his supporters.<div><p><br></p><p>Despite İnönü’s continued role as chairman, we must decide whether to break up the assembly as a mark of respect for his position, or to press on without him. To continue would boost the Assembly’s autonomy and our image amongst reformist members. However, it would further inflame tensions with İnönü. Alternatively, if we disperse, although avoiding confrontation, we would be giving way on the congress issue.</p></div>"
+            "content": "Despite İnönü’s continued role as chairman, we must decide whether to break up the assembly as a mark of respect for his position, or to press on without him. To continue would boost the Assembly’s autonomy and our image amongst reformist members. However, it would further inflame tensions with İnönü. Alternatively, if we disperse, although avoiding confrontation, we would be giving way on the congress issue."
           }
         }
       ],
@@ -24557,13 +24889,25 @@
           "title": "Continue..."
         }
       ],
-      "content": {
-        "type": "paragraph",
-        "content": {
-          "type": "magic",
-          "content": "The CHP parliamentary groups has rejected the prospect of becoming part of Melen’s government; thus continuing our opposition to military-led governments. While our members have applauded this decision, we are still prevented from running demonstrations or engaging in political activity due to the memorandum restrictions.&nbsp;<div>Much more importantly, this decision has further enraged İnönü. He feels that Ecevit is, yet again, putting ideology before upholding the institution of parliamentary democracy. As their relationship continues to worsen, it is now even more questionable whether İnönü will continue to be a member of the CHP...<br></div>"
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The CHP parliamentary groups has rejected the prospect of becoming part of Melen’s government; thus continuing our opposition to military-led governments. While our members have applauded this decision, we are still prevented from running demonstrations or engaging in political activity due to the memorandum restrictions.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": {
+            "type": "magic",
+            "content": "Much more importantly, this decision has further enraged İnönü. He feels that Ecevit is, yet again, putting ideology before upholding the institution of parliamentary democracy. As their relationship continues to worsen, it is now even more questionable whether İnönü will continue to be a member of the CHP..."
+          }
         }
-      }
+      ]
     },
     "rubicon_melen_invitation": {
       "id": "rubicon_melen_invitation",
@@ -24589,9 +24933,29 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Having been given the mandate to create the next government, Ferit Melen is now negotiating with members of parliament in an attempt to obtain support for his administration. Accompanied by Secretary General Kâmil Kırıkoğlu and CHP Parliamentary Group Deputy Chairman Kemal Demir, Melen meets with CHP Chairman Bülent Ecevit. He outlines his proposed governmental policies and then asks the CHP if they are interested in being involved. While pleased at the prospect of debating the political direction of the country, the CHP Chairman underlines that his party will not compromise its values or make undue concessions."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "The re-establishment of proper parliamentary democracy was Ecevit's principal goal. As well as this, he wishes to see an end to the abnormal political situation that has been prevalent in Turkey since the March 12 Memorandum. Melen appeared very happy to work with Ecevit on these issues and the meeting concludes successfully with much agreement being reached between the two. Nevertheless, Ecevit does not have the power to decide this issue and so the CHP's parliamentary groups must now consider and then approve the CHP's involvement in Melen's administration. While the new party leadership has always been resolutely anti-military, by not taking part in government the CHP may actually be continuing to hinder political freedom. Therefore we are faced with a challenging choice."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "Having been given the mandate to create the next government, Ferit Melen is now negotiating with members of parliament in an attempt to obtain support for his administration. Accompanied by Secretary General Kâmil Kırıkoğlu and CHP Parliamentary Group Deputy Chairman Kemal Demir, Melen meets with CHP Chairman Bülent Ecevit. He outlines his proposed governmental policies and then asks the CHP if they are interested in being involved. While pleased at the prospect of debating the political direction of the country, the CHP Chairman underlines that his party will not compromise its values or make undue concessions.<br><br>The re-establishment of proper parliamentary democracy was Ecevit's principal goal. As well as this, he wishes to see an end to the abnormal political situation that has been prevalent in Turkey since the March 12 Memorandum. Melen appeared very happy to work with Ecevit on these issues and the meeting concludes successfully with much agreement being reached between the two. Nevertheless, Ecevit does not have the power to decide this issue and so the CHP's parliamentary groups must now consider and then approve the CHP's involvement in Melen's administration. While the new party leadership has always been resolutely anti-military, by not taking part in government the CHP may actually be continuing to hinder political freedom. Therefore we are faced with a challenging choice.<br><br><p>While our involvement in Melen's administration would enable us to recommence demonstrations and political work, this would still be hampered by military oversight. Furthermore, there can be little doubt that many of our supporters will be greatly disheartened by the CHP's re- involvement in a government supported by the military. By not working with Melen we avoid this negative effect on our popularity. However, our political work will again be affected while the current government is in place. Even more crucially, İnönü will be highly offended by our decision. Although he is no longer Chairman, he continues to exert massive influence over the CHP and is convinced that it is essential for parliamentary democracy to stay intact and to prevent a complete military coup that the CHP should become involved in government. Whether or not İnönü stays with the CHP is still of huge significance for our future. A renewed conflict with him could therefore have ramifications that extend well beyond this current government issue...</p>"
+            "content": "While our involvement in Melen's administration would enable us to recommence demonstrations and political work, this would still be hampered by military oversight. Furthermore, there can be little doubt that many of our supporters will be greatly disheartened by the CHP's re- involvement in a government supported by the military. By not working with Melen we avoid this negative effect on our popularity. However, our political work will again be affected while the current government is in place. Even more crucially, İnönü will be highly offended by our decision. Although he is no longer Chairman, he continues to exert massive influence over the CHP and is convinced that it is essential for parliamentary democracy to stay intact and to prevent a complete military coup that the CHP should become involved in government. Whether or not İnönü stays with the CHP is still of huge significance for our future. A renewed conflict with him could therefore have ramifications that extend well beyond this current government issue..."
           }
         }
       ],
@@ -30105,7 +30469,6 @@
           "$code": "AnatolianPresidency.selectCompromise(Q);"
         }
       ],
-      "subtitle": "Army Approval below 70: Korutürk. Army Approval 70 or higher: Avcı.",
       "options": [
         {
           "id": "@post_event",
@@ -30298,10 +30661,10 @@
       },
       "countVisitsMax": 1
     },
-    "rubicon_ap_congress.alternative": {
-      "id": "rubicon_ap_congress.alternative",
+    "rubicon_ap_congress.historical": {
+      "id": "rubicon_ap_congress.historical",
       "title": "The AP Congress — The Outcome",
-      "newPage": true,
+      "newPage": false,
       "onArrival": [
         {
           "$code": "AnatolianMemorandum.resolveAp(Q);"
@@ -30310,63 +30673,79 @@
       "options": [
         {
           "id": "@post_event",
-          "title": "How much longer can Demirel keep his party together?"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The AP Congress — The Outcome"
-        },
-        {
-          "type": "paragraph",
-          "content": "The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel."
-        },
-        {
-          "type": "paragraph",
-          "content": "Attempts by the party leadership to exclude Ankara delegates from the congress were blocked by amendments to the Political Parties Law. With opposition delegates allowed to enter the congress, arguments broke out between supporters of both camps – particularly over Demirel’s conduct during the Memorandum Period and his association with military-backed governments."
-        },
-        {
-          "type": "paragraph",
-          "content": "Aydın Yalçın (who had successfully obtained backing from 13 of his fellow parliamentarians in May) spoke at the congress and even put forward an opposition list. Whilst unsuccessful in defeating Demirel, Yalçın did manage to win the backing of 165 congress delegates. And unable to silence Yalçın, the party leadership has allowed the opposition to bolster its position."
-        },
-        {
-          "type": "paragraph",
-          "content": "Whilst continuing as General Chairman, Demirel no longer has full control over his party as he once did. Indeed, he can no longer count upon the large AP parliamentary party that he formerly controlled – almost like his private army – to follow his lead unreservedly. While successfully retaining his position, Demirel has effectively lost command of the instrument by which he previously dictated the course of politics in our country. And this may well prove to be a critical factor – particularly given that presidential elections are approaching – in determining events in the coming months."
-        }
-      ]
-    },
-    "rubicon_ap_congress": {
-      "id": "rubicon_ap_congress",
-      "type": "scene",
-      "title": "The AP Congress",
-      "tags": [
-        "event"
-      ],
-      "maxVisits": 1,
-      "priority": 99,
-      "viewIf": {
-        "$code": "return AnatolianMemorandum.due(Q,\"apCongress\") && !!this.state.visits.AP_introduction;"
-      },
-      "goTo": [
-        {
-          "id": "rubicon_ap_congress.alternative",
-          "predicate": {
-            "$code": "return AnatolianMemorandum.apAlternative(Q);"
-          }
-        },
-        {
-          "id": "rubicon_ap_congress.historical",
-          "predicate": {
-            "$code": "return !AnatolianMemorandum.apAlternative(Q);"
-          }
+          "title": "The old Morrison lives to fight another day..."
         }
       ],
       "content": {
-        "content": "",
-        "type": "paragraph"
-      },
-      "countVisitsMax": 1
+        "content": [
+          {
+            "type": "heading",
+            "content": "= The Outcome"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Delegates from Ankara were successfully excluded from the congress by the party leadership – despite attempts by those wanting to establish an AP led by someone other than Demirel to enter the congress. One well-organised group opposed to Demirel was thus excluded.",
+                "predicate": 0
+              },
+              {
+                "type": "conditional",
+                "content": "The party leadership attempted to exclude delegates from Ankara who wanted to establish an AP led by someone other than Demirel. However, changes to the Political Parties Law enabled these delegates to enter the congress. Disputes then occurred between the supporters of both groups – particularly relating to Demirel’s actions during the Memorandum Period and his association with military-backed governments.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Aydın Yalçın (who had publicly criticised Demirel at a joint meeting of AP’s parliamentary groups in May) tried to speak at the congress but was stopped from doing so.",
+                "predicate": 2
+              },
+              {
+                "type": "conditional",
+                "content": "Encouraged by receiving backing from certain of his parliamentary friends in May, Aydın Yalçın spoke at the congress. However, his criticisms of Demirel did not win much support from congress delegates. He too was then sidelined.",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Despite facing opposition, Demirel has successfully retained control of AP. And despite numerous difficulties confronting both Demirel and his party in recent years, the old Morrison has once again managed to avoid losing power. Undoubtedly, Demirel’s continued control of the party with the most National Assembly seats will continue to be crucial in influencing events in our country in the coming months..."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).revisedLawEnacted;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!AnatolianMemorandum.state(Q).revisedLawEnacted;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).erimMotionPassed;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!AnatolianMemorandum.state(Q).erimMotionPassed;"
+            }
+          }
+        ]
+      }
     },
     "rubicon_development_plan_crisis.council": {
       "id": "rubicon_development_plan_crisis.council",
@@ -33780,6 +34159,102 @@
         "type": "paragraph"
       }
     },
+    "rubicon_ap_congress.alternative": {
+      "id": "rubicon_ap_congress.alternative",
+      "title": "The AP Congress — The Outcome",
+      "newPage": false,
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.resolveAp(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "How much longer can Demirel keep his party together?"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "= The Outcome"
+        },
+        {
+          "type": "paragraph",
+          "content": "Attempts by the party leadership to exclude Ankara delegates from the congress were blocked by amendments to the Political Parties Law. With opposition delegates allowed to enter the congress, arguments broke out between supporters of both camps – particularly over Demirel’s conduct during the Memorandum Period and his association with military-backed governments."
+        },
+        {
+          "type": "paragraph",
+          "content": "Aydın Yalçın (who had successfully obtained backing from 13 of his fellow parliamentarians in May) spoke at the congress and even put forward an opposition list. Whilst unsuccessful in defeating Demirel, Yalçın did manage to win the backing of 165 congress delegates. And unable to silence Yalçın, the party leadership has allowed the opposition to bolster its position."
+        },
+        {
+          "type": "paragraph",
+          "content": "Whilst continuing as General Chairman, Demirel no longer has full control over his party as he once did. Indeed, he can no longer count upon the large AP parliamentary party that he formerly controlled – almost like his private army – to follow his lead unreservedly. While successfully retaining his position, Demirel has effectively lost command of the instrument by which he previously dictated the course of politics in our country. And this may well prove to be a critical factor – particularly given that presidential elections are approaching – in determining events in the coming months."
+        }
+      ]
+    },
+    "rubicon_ap_congress": {
+      "id": "rubicon_ap_congress",
+      "type": "scene",
+      "title": "The AP Congress",
+      "tags": [
+        "event"
+      ],
+      "maxVisits": 1,
+      "priority": 99,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"apCongress\") && !!this.state.visits.AP_introduction;"
+      },
+      "newPage": true,
+      "options": [
+        {
+          "id": "@rubicon_ap_congress.proceed",
+          "title": "Continue to the congress."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The AP Congress"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": "The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel.",
+              "predicate": 1
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.apAlternative(Q);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianMemorandum.apAlternative(Q);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
     "rubicon_dp_motion.abstain": {
       "id": "rubicon_dp_motion.abstain",
       "onArrival": [
@@ -33787,7 +34262,6 @@
           "$code": "Q['rubicon_interpellation'] = 0;"
         }
       ],
-      "subtitle": "Ecevit should not risk conflict with the military, and his own party...",
       "options": [
         {
           "id": "@post_event",
@@ -33848,9 +34322,79 @@
         },
         {
           "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Since becoming prime minister of a military-backed government, Erim has become increasingly frustrated with his inability to pass his planned reforms since last year when his initial technocratic administration disintegrated after Operation Balyoz."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Furthermore, he has battled against both the military and Parliament in his attempts to address deeper-rooted problems facing the country as well as trying to mediate between İnönü and the Big 4. Consequently, he has come to feel increasingly powerless."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Because he feels that the current parliament does not allow him to realize his aspirations, Erim has presented President Cevdet Sunay with additional requests. Firstly, he would like to acquire the ‘dictatorial’ power to make legally binding decrees. Secondly, he wants a consensus between the parties whereby temporary political activity is halted. Ideally, Erim hopes that in doing this he will be empowered to implement his government’s agenda more easily. Nevertheless, bestowing dictatorial power upon a government which is so dependent on the military is by no means comforting for Turkish democracy."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Considerable debate has surrounded Erim’s requests. Above all, the DP has responded very vocally. Established in 1970 by right-wing deputies who had left Demirel’s AP, the DP is headed by Ferruh Bozbeyli. As well as being influenced by the old Democratic Party, it upholds both parliamentary and populist values. DP leaders are particularly passionate about maintaining the legitimacy of representative government and are highly opposed to top-down administration."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Following the March 12 Memorandum, the DP has consistently refused to support military-sponsored regimes. It views Erim’s purportedly neutral administration as endangering Parliament’s supervisory role over the government. The DP has consequently lodged an interpellation motion against Erim, alleging that he is not only eroding constitutional rule but is also exacerbating the political predicament."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Unfortunately, the DP cannot successfully table this motion by itself due to parliament arithmetic and other parties are hesitant to pledge their support. For indeed, it appears to be unwise to strike down the man picked by the military when the man himself had already issued another resignation shortly after issuing his bill to the parliament, therefore many in Parliament perceive that Erim’s government is close to collapse regardless.&nbsp;"
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "magic",
+              "content": "Nevertheless, as previously, both Sunay and the military have refused Erim’s resignation and&nbsp;they may well continue to do so, however if the interpellation motion passes then the prime minister would be resigned of his post automatically and military couldn't once more brute force another Erim led government."
+            },
+            ""
+          ]
+        },
+        {
+          "type": "paragraph",
           "content": {
             "type": "magic",
-            "content": "Since becoming prime minister of a military-backed government, Erim has become increasingly frustrated with his inability to pass his planned reforms since last year when his initial technocratic administration disintegrated after Operation Balyoz.<div><br></div><div>Furthermore, he has battled against both the military and Parliament in his attempts to address deeper-rooted problems facing the country as well as trying to mediate between İnönü and the Big 4. Consequently, he has come to feel increasingly powerless.<div><div> <br>Because he feels that the current parliament does not allow him to realize his aspirations, Erim has presented President Cevdet Sunay with additional requests. Firstly, he would like to acquire the ‘dictatorial’ power to make legally binding decrees. Secondly, he wants a consensus between the parties whereby temporary political activity is halted. Ideally, Erim hopes that in doing this he will be empowered to implement his government’s agenda more easily. Nevertheless, bestowing dictatorial power upon a government which is so dependent on the military is by no means comforting for Turkish democracy. <br> <br>Considerable debate has surrounded Erim’s requests. Above all, the DP has responded very vocally. Established in 1970 by right-wing deputies who had left Demirel’s AP, the DP is headed by Ferruh Bozbeyli. As well as being influenced by the old Democratic Party, it upholds both parliamentary and populist values. DP leaders are particularly passionate about maintaining the legitimacy of representative government and are highly opposed to top-down administration.</div><div><br></div><div>Following the March 12 Memorandum, the DP has consistently refused to support military-sponsored regimes. It views Erim’s purportedly neutral administration as endangering Parliament’s supervisory role over the government. The DP has consequently lodged an interpellation motion against Erim, alleging that he is not only eroding constitutional rule but is also exacerbating the political predicament.<br> <br>Unfortunately, the DP cannot successfully table this motion by itself due to parliament arithmetic and other parties are hesitant to pledge their support. For indeed, it appears to be unwise to strike down the man picked by the military when the man himself had already issued another resignation shortly after issuing his bill to the parliament, therefore many in Parliament perceive that Erim’s government is close to collapse regardless.&nbsp;</div><div><br></div><div>Nevertheless, as previously, both Sunay and the military have refused Erim’s resignation and&nbsp;they may well continue to do so, however if the interpellation motion passes then the prime minister would be resigned of his post automatically and military couldn't once more brute force another Erim led&nbsp;</div><div>government.</div><div><br>While DP seems to be alone at the moment,, our Left of the Center movement has the chance to take initiative. We can exploit the DP’s parliamentary motion in order to contest the military-sponsored regime, using precisely the mechanisms which the generals purport to value. Although endorsing the motion may not produce significant results – in view of Erim’s government’s already evident fragility – it could speed up the forthcoming conclusion, and thus re-assert Parliament’s legitimacy. Nonetheless, it does carry the potential to further strain relations with the generals and to cause discord with İnönü concerning the most appropriate strategy for upholding parliamentary democracy...<br></div></div></div>"
+            "content": "While DP seems to be alone at the moment,, our Left of the Center movement has the chance to take initiative. We can exploit the DP’s parliamentary motion in order to contest the military-sponsored regime, using precisely the mechanisms which the generals purport to value. Although endorsing the motion may not produce significant results – in view of Erim’s government’s already evident fragility – it could speed up the forthcoming conclusion, and thus re-assert Parliament’s legitimacy. Nonetheless, it does carry the potential to further strain relations with the generals and to cause discord with İnönü concerning the most appropriate strategy for upholding parliamentary democracy..."
           }
         }
       ],
@@ -77790,12 +78334,12 @@
       "cyprusintro": true,
       "kurdish_org_founding_1978": true,
       "ohp_funding": true,
-      "rubicon_ap_congress": true,
       "rubicon_development_plan_crisis": true,
       "rubicon_yalcin_challenge": true,
       "trade_economic_plan": true,
       "local_elections": true,
       "gezmis": true,
+      "rubicon_ap_congress": true,
       "rubicon_dp_motion": true,
       "rubicon_yalcin_expulsion": true,
       "chp_fifth_congress": true,

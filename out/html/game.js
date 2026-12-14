@@ -1039,17 +1039,30 @@ function getPartyIdeology(party, Q) {
         const entry=getPartyLabelIndex().tooltips.get(name);
         return entry?getDynamicTooltipContent(entry.canonicalName||name,entry,undefined,historical):name;
     };
+    const pendingEventSeats=new Set();
+    let eventSeatObserver;
+    function drawEventSeats(svg){
+        if(svg.querySelector('g.parliament'))return;
+        try{
+            const rows=JSON.parse(decodeURIComponent(svg.dataset.eventSeats));
+            if(!rows.length)return;
+            const animate=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            const graph=d3.parliament().width(500).height(500).innerRadiusCoef(.4);
+            graph.enter.fromCenter(animate).smallToBig(animate);graph.update.animate(false);graph.exit.toCenter(false).bigToSmall(false);
+            graph.animationDuration?.(600);graph.animationStagger?.(.6);
+            d3.select(svg).datum(rows).call(graph);
+            svg.dataset.eventSeatState='rendered';
+        }catch(error){console.error('Event seat graph:',error);}
+    }
     function renderEventSeats(host){
         if(!host||!window.d3?.parliament)return;
+        for(const svg of pendingEventSeats)if(!svg.isConnected){eventSeatObserver?.unobserve(svg);pendingEventSeats.delete(svg);}
+        if(!eventSeatObserver&&typeof IntersectionObserver!=='undefined')eventSeatObserver=new IntersectionObserver(entries=>{
+            for(const entry of entries)if(entry.isIntersecting){eventSeatObserver.unobserve(entry.target);pendingEventSeats.delete(entry.target);drawEventSeats(entry.target);}
+        },{threshold:.08});
         for(const svg of host.querySelectorAll('svg.event-seat-graph[data-event-seats]')){
-            if(svg.querySelector('g.parliament'))continue;
-            try{
-                const rows=JSON.parse(decodeURIComponent(svg.dataset.eventSeats));
-                if(!rows.length)continue;
-                const graph=d3.parliament().width(500).height(500).innerRadiusCoef(.4);
-                graph.enter.fromCenter(false).smallToBig(false);graph.update.animate(false);graph.exit.toCenter(false).bigToSmall(false);
-                d3.select(svg).datum(rows).call(graph);
-            }catch(error){console.error('Event seat graph:',error);}
+            if(svg.querySelector('g.parliament')||svg.dataset.eventSeatState==='rendered'||pendingEventSeats.has(svg))continue;
+            if(eventSeatObserver){pendingEventSeats.add(svg);eventSeatObserver.observe(svg);}else drawEventSeats(svg);
         }
     }
     // A DOM pass also covers content emitted directly by scene expansions and

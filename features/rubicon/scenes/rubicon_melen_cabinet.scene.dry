@@ -9,6 +9,6 @@ on-arrival: {! AnatolianMemorandum.cabinet(Q); !}
 
 = The Melen Government Takes Office
 
-{!<p>Following much political debate and inter-party talks, Ferit Melen has at last been able to create a new government. His cabinet has then gained sufficient backing within parliament and has successfully had a vote of confidence. This has therefore concluded the drawn-out governmental situation. Yet, given that the military still has great power and control within politics, it is unclear if Melen will be any more successful than past governments in the build up to presidential elections which now hang over the country, as well as the military itself...</p>!}
+{!Following much political debate and inter-party talks, Ferit Melen has at last been able to create a new government. His cabinet has then gained sufficient backing within parliament and has successfully had a vote of confidence. This has therefore concluded the drawn-out governmental situation. Yet, given that the military still has great power and control within politics, it is unclear if Melen will be any more successful than past governments in the build up to presidential elections which now hang over the country, as well as the military itself...!}
 
 - @post_event: Rule of the Memorandum marches on...

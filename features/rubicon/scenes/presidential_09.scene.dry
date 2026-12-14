@@ -36,7 +36,6 @@ new-page: true
 
 @agree
 on-arrival: {! AnatolianPresidency.selectCompromise(Q); !}
-subtitle: Army Approval below 70: Korutürk. Army Approval 70 or higher: Avcı.
 
 
 

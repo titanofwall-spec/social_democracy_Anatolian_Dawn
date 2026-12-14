@@ -1986,6 +1986,15 @@ body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-
 .event-seat-vote figcaption { margin-bottom: .5em; }
 .event-seat-vote > svg { display: block; overflow: visible; }
 .event-seat-legend { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-top: .4em; font-size: .9em; }
+.event-seat-legend > span { min-width:0; overflow-wrap:anywhere; }
+.presidential-parliament { container-type:inline-size; margin:1.2em 0; }
+.presidential-joint-sitting { display:flex; justify-content:space-between; gap:.5em 1em; flex-wrap:wrap; padding-bottom:.5em; border-bottom:1px solid currentColor; font-size:.9em; }
+.presidential-chambers { display:grid; grid-template-columns:minmax(0,1fr); gap:1.2em; align-items:start; }
+.presidential-chambers .event-seat-vote { min-width:0; max-width:none; margin:0; padding:.8em; border:1px solid #b9b5ab; box-sizing:border-box; }
+.presidential-chambers .event-seat-vote figcaption { margin:0 0 .5em; }
+.presidential-chambers .event-seat-vote > svg { width:100%; max-width:100% !important; }
+.presidential-chambers .event-seat-legend { font-size:.8em; line-height:1.4; }
+@container(min-width:720px){.presidential-chambers { grid-template-columns:repeat(2,minmax(0,1fr)); }}
 #content > p:empty { display: none; }
 
 .presidential-office > p { margin: .55em 0; }

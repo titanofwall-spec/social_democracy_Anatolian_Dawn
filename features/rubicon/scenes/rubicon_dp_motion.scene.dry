@@ -7,27 +7,36 @@ priority: 100
 
 = The Democratic Party Challenges Erim
 
-{!Since becoming prime minister of a military-backed government, Erim has become increasingly frustrated with his inability to pass his planned reforms since last year when his initial technocratic administration disintegrated after Operation Balyoz.<div><br></div><div>Furthermore, he has battled against both the military and Parliament in his attempts to address deeper-rooted problems facing the country as well as trying to mediate between İnönü and the Big 4. Consequently, he has come to feel increasingly powerless.<div><div>
-<br>Because he feels that the current parliament does not allow him to realize his aspirations, Erim has presented President Cevdet Sunay with additional requests. Firstly, he would like to acquire the ‘dictatorial’ power to make legally binding decrees. Secondly, he wants a consensus between the parties whereby temporary political activity is halted. Ideally, Erim hopes that in doing this he will be empowered to implement his government’s agenda more easily. Nevertheless, bestowing dictatorial power upon a government which is so dependent on the military is by no means comforting for Turkish democracy.
-<br>
-<br>Considerable debate has surrounded Erim’s requests. Above all, the DP has responded very vocally. Established in 1970 by right-wing deputies who had left Demirel’s AP, the DP is headed by Ferruh Bozbeyli. As well as being influenced by the old Democratic Party, it upholds both parliamentary and populist values. DP leaders are particularly passionate about maintaining the legitimacy of representative government and are highly opposed to top-down administration.</div><div><br></div><div>Following the March 12 Memorandum, the DP has consistently refused to support military-sponsored regimes. It views Erim’s purportedly neutral administration as endangering Parliament’s supervisory role over the government. The DP has consequently lodged an interpellation motion against Erim, alleging that he is not only eroding constitutional rule but is also exacerbating the political predicament.<br>
-<br>Unfortunately, the DP cannot successfully table this motion by itself due to parliament arithmetic and other parties are hesitant to pledge their support. For indeed, it appears to be unwise to strike down the man picked by the military when the man himself had already issued another resignation shortly after issuing his bill to the parliament, therefore many in Parliament perceive that Erim’s government is close to collapse regardless.&nbsp;</div><div><br></div><div>Nevertheless, as previously, both Sunay and the military have refused Erim’s resignation and&nbsp;they may well continue to do so, however if the interpellation motion passes then the prime minister would be resigned of his post automatically and military couldn't once more brute force another Erim led&nbsp;</div><div>government.</div><div><br>While DP seems to be alone at the moment,, our Left of the Center movement has the chance to take initiative. We can exploit the DP’s parliamentary motion in order to contest the military-sponsored regime, using precisely the mechanisms which the generals purport to value. Although endorsing the motion may not produce significant results – in view of Erim’s government’s already evident fragility – it could speed up the forthcoming conclusion, and thus re-assert Parliament’s legitimacy. Nonetheless, it does carry the potential to further strain relations with the generals and to cause discord with İnönü concerning the most appropriate strategy for upholding parliamentary democracy...<br></div></div></div>!}
+{!Since becoming prime minister of a military-backed government, Erim has become increasingly frustrated with his inability to pass his planned reforms since last year when his initial technocratic administration disintegrated after Operation Balyoz.!}
+
+{!Furthermore, he has battled against both the military and Parliament in his attempts to address deeper-rooted problems facing the country as well as trying to mediate between İnönü and the Big 4. Consequently, he has come to feel increasingly powerless.!}
+
+{!Because he feels that the current parliament does not allow him to realize his aspirations, Erim has presented President Cevdet Sunay with additional requests. Firstly, he would like to acquire the ‘dictatorial’ power to make legally binding decrees. Secondly, he wants a consensus between the parties whereby temporary political activity is halted. Ideally, Erim hopes that in doing this he will be empowered to implement his government’s agenda more easily. Nevertheless, bestowing dictatorial power upon a government which is so dependent on the military is by no means comforting for Turkish democracy.!}
+
+{!Considerable debate has surrounded Erim’s requests. Above all, the DP has responded very vocally. Established in 1970 by right-wing deputies who had left Demirel’s AP, the DP is headed by Ferruh Bozbeyli. As well as being influenced by the old Democratic Party, it upholds both parliamentary and populist values. DP leaders are particularly passionate about maintaining the legitimacy of representative government and are highly opposed to top-down administration.!}
+
+{!Following the March 12 Memorandum, the DP has consistently refused to support military-sponsored regimes. It views Erim’s purportedly neutral administration as endangering Parliament’s supervisory role over the government. The DP has consequently lodged an interpellation motion against Erim, alleging that he is not only eroding constitutional rule but is also exacerbating the political predicament.!}
+
+{!Unfortunately, the DP cannot successfully table this motion by itself due to parliament arithmetic and other parties are hesitant to pledge their support. For indeed, it appears to be unwise to strike down the man picked by the military when the man himself had already issued another resignation shortly after issuing his bill to the parliament, therefore many in Parliament perceive that Erim’s government is close to collapse regardless.&nbsp;!}
+
+{!Nevertheless, as previously, both Sunay and the military have refused Erim’s resignation and&nbsp;they may well continue to do so, however if the interpellation motion passes then the prime minister would be resigned of his post automatically and military couldn't once more brute force another Erim led government.!}
+
+{!While DP seems to be alone at the moment,, our Left of the Center movement has the chance to take initiative. We can exploit the DP’s parliamentary motion in order to contest the military-sponsored regime, using precisely the mechanisms which the generals purport to value. Although endorsing the motion may not produce significant results – in view of Erim’s government’s already evident fragility – it could speed up the forthcoming conclusion, and thus re-assert Parliament’s legitimacy. Nonetheless, it does carry the potential to further strain relations with the generals and to cause discord with İnönü concerning the most appropriate strategy for upholding parliamentary democracy...!}
 
 - @support: We should support the **DP**! We cannot let the generals run the country through Parliament!
 - @abstain: Erim is clearly on his way out.
 
 @support
-subtitle: Ecevit meets with his faction members!
 on-arrival: {! AnatolianMemorandum.submitErim(Q); !}
 
 Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the **[+ CGP_name +]** and **AP** parliamentary groups in search of the votes necessary to pass it.
 
-- @negotiate: We secure the support of the **AP** and **[+ CGP_name +]** parliamentary groups (2 Resources).
+- @negotiate: We secure the support of the **AP** and **[+ CGP_name +]** parliamentary groups.
 - @fail: We fail to convince the **AP** parliamentary group.
 
 @negotiate
+subtitle: −2 Resources
 choose-if: resources >= 2 and AP_relation >= 40
-unavailable-subtitle: Requires 2 resources and at least 40 relations with AP.
 on-arrival: {! AnatolianMemorandum.negotiateErim(Q); !}
 
 {!The !}[+ CGP_name +]{! and the AP both have now been successfully induced to support the DP's interpellation. !}[+ CGP_name +]{! had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>!}
@@ -45,7 +54,6 @@ Despite managing to gain [+ CGP_name +] to our side for the interpellation, we f
 
 @abstain
 on-arrival: rubicon_interpellation = 0
-subtitle: Ecevit should not risk conflict with the military, and his own party...
 
 However, Ecevit has decided not to back the **DP**'s motion as he feels little can be gained by antagonizing the military. As the **DP** motion did not receive a large enough majority in parliament, Erim remains in office for now.
 

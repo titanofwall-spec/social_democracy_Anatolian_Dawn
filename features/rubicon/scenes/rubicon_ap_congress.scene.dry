@@ -3,6 +3,18 @@ tags: event
 max-visits: 1
 priority: 99
 view-if: {! return AnatolianMemorandum.due(Q,"apCongress") && !!this.state.visits.AP_introduction; !}
+new-page: true
+
+= The AP Congress
+
+[? if {! return !AnatolianMemorandum.apAlternative(Q); !}: Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments. ?]
+
+[? if {! return AnatolianMemorandum.apAlternative(Q); !}: The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel. ?]
+
+- @proceed: Continue to the congress.
+
+@proceed
+new-page: false
 go-to: alternative if {! return AnatolianMemorandum.apAlternative(Q); !}; historical if {! return !AnatolianMemorandum.apAlternative(Q); !}
 
 @after_talu
@@ -10,12 +22,12 @@ go-to: AP_introduction if {! return !this.state.visits.AP_introduction; !}; rubi
 
 @historical
 title: The AP Congress — The Outcome
-new-page: true
+new-page: false
 on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
 
-= The AP Congress — The Outcome
+== The Outcome
 
-Criticism of Süleyman Demirel has increasingly been raised at the recent AP congress. Despite Demirel’s tight grip on AP since becoming General Chairman in 1964, he has been criticised due to the loss of governmental power following the March 12 Memorandum, along with his association with military-backed governments.
+
 
 [? if {! return !AnatolianMemorandum.state(Q).revisedLawEnacted; !}: Delegates from Ankara were successfully excluded from the congress by the party leadership – despite attempts by those wanting to establish an AP led by someone other than Demirel to enter the congress. One well-organised group opposed to Demirel was thus excluded. ?][? if {! return !!AnatolianMemorandum.state(Q).revisedLawEnacted; !}: The party leadership attempted to exclude delegates from Ankara who wanted to establish an AP led by someone other than Demirel. However, changes to the Political Parties Law enabled these delegates to enter the congress. Disputes then occurred between the supporters of both groups – particularly relating to Demirel’s actions during the Memorandum Period and his association with military-backed governments. ?]
 
@@ -27,12 +39,12 @@ Despite facing opposition, Demirel has successfully retained control of AP. And 
 
 @alternative
 title: The AP Congress — The Outcome
-new-page: true
+new-page: false
 on-arrival: {! AnatolianMemorandum.resolveAp(Q); !}
 
-= The AP Congress — The Outcome
+== The Outcome
 
-The congress of AP (20–22 October) has provided the focus for growing internal criticism of Süleyman Demirel. Already weakened by events surrounding the fall of the Erim government, Demirel’s control over AP’s parliamentary representatives has now been further undermined by opposition from various regional AP branches (notably Ankara) which are seeking to create an AP not led by Demirel.
+
 
 Attempts by the party leadership to exclude Ankara delegates from the congress were blocked by amendments to the Political Parties Law. With opposition delegates allowed to enter the congress, arguments broke out between supporters of both camps – particularly over Demirel’s conduct during the Memorandum Period and his association with military-backed governments.
 
