@@ -1970,3 +1970,20 @@ body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-
 #leader-tooltip-layer.character-tooltip>.character-tooltip-panel{display:flow-root!important;box-sizing:border-box!important;width:min(270px,calc((100vw - 16px)/1.05))!important;max-width:none!important;padding:12px!important;text-align:left!important}
 #leader-tooltip-layer.character-tooltip .character-tooltip-panel>img{display:block;float:left;width:min(var(--character-portrait-width),40%);max-width:40%;height:auto;margin:0 12px 6px 0;box-sizing:border-box}
 #leader-tooltip-layer.character-tooltip .character-tooltip-description{min-width:0;overflow-wrap:break-word}
+
+/* Source tooltip bodies are data for the detached hover layer. Keeping these
+   absolutely positioned but merely invisible extended event scroll areas far
+   below their last choice, especially for long biographies. */
+:is(.mytooltip,.wide_tooltip-wrap):not(#leader-tooltip-layer) > :is(.mytooltiptext,.wide_tooltip-tip) {
+  display: none !important;
+}
+#leader-tooltip-layer > :is(.mytooltiptext,.wide_tooltip-tip) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.event-seat-vote { margin: 1em 0; max-width: 560px; }
+.event-seat-vote figcaption { margin-bottom: .5em; }
+.event-seat-vote > svg { display: block; overflow: visible; }
+.event-seat-legend { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-top: .4em; font-size: .9em; }
+#content > p:empty { display: none; }

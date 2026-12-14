@@ -788,7 +788,11 @@ window.displayText = function (text) {
     if(celebrationEngine&&['cyprus_campaign_final','cyprus_sarachane_rally'].includes(celebrationEngine.state.sceneId))AnatolianRules.cyprusRoadmap.startEndingMusic(celebrationEngine.state.qualities);
   }
 
-        return applyWholesome(text);
+  // Dendry calls this for individual inline fragments, including opening tags
+  // whose closing tags arrive after a quality insertion. Parsing those pieces
+  // as separate HTML documents closes authored tooltip spans prematurely.
+  // Decorate the assembled event/sidebar DOM instead.
+        return text;
     };
 
     //To get a value
@@ -1002,6 +1006,7 @@ function getPartyIdeology(party, Q) {
                 span.append(document.createTextNode(label==='TIP'?'TİP':label));
                 if(entry){
                     span.className='event-label-formatted mytooltip'+(partyTooltipLabels.has(canonical)?' party-tooltip':entry.kind==='character'?' character-tooltip':'');
+                    span.dataset.tooltipTerm=canonical;
                     span.tabIndex=0;
                     const tip=document.createElement('span');tip.className='mytooltiptext';
                     tip.innerHTML=getDynamicTooltipContent(canonical,entry,reopened);span.append(tip);
@@ -1014,7 +1019,10 @@ function getPartyIdeology(party, Q) {
     }
     function applyWholesome(str,reopened) {
         const template=document.createElement('template');template.innerHTML=String(str);
-        decorateText(template.content,reopened);return template.innerHTML;
+        const fragment=template.content;
+        decorateText(fragment,reopened);
+        const output=document.createElement('div');output.append(fragment);
+        return output.innerHTML;
     }
     window.formatPartyLabel=applyWholesome;
     window.partyTooltipHtml=function(name){
@@ -1062,6 +1070,7 @@ function getPartyIdeology(party, Q) {
           sidebarDisclosures.set(key(previousTab, section), section.open);
       });
       panel.innerHTML = html;
+      decorateText(panel);
       panel.dataset.sidebarTab = tab;
       panel.querySelectorAll('details.status-disclosure').forEach(function(section) {
           var saved = sidebarDisclosures.get(key(tab, section));
@@ -1415,6 +1424,7 @@ function getPartyIdeology(party, Q) {
     var tip=target.querySelector('.mytooltiptext,.wide_tooltip-tip,.province-group-tip');if(!tip)return;
     var character=target.classList.contains('character-tooltip')||/^(Archbishop Makarios|Nikos Sampson|Deniz Gezmiş|Hikmet Kıvılcımlı|Henry Kissinger|Kamil Kırıkoğlu|Süleyman Demirel|Ferruh Bozbeyli|Turhan Feyzioğlu|Nihat Erim)/.test(tip.textContent.trim());
     if(owner!==target){hide();owner=target;layer=document.createElement('div');layer.id='leader-tooltip-layer';layer.className='mytooltip wide_tooltip-wrap';layer.classList.toggle('party-tooltip',target.classList.contains('party-tooltip'));layer.classList.toggle('faction-tooltip',target.classList.contains('faction-tooltip'));layer.classList.toggle('character-tooltip',character);layer.setAttribute('role','tooltip');
+      if(target.dataset.tooltipTerm&&window.partyTooltipHtml)tip.innerHTML=window.partyTooltipHtml(target.dataset.tooltipTerm);
       var clone=tip.cloneNode(true),computed=getComputedStyle(tip);
       ['box-sizing','width','max-width','padding','font-size','font-family','line-height','font-weight','background-color','color','border','border-radius','box-shadow','text-align'].forEach(function(k){clone.style.setProperty(k,computed.getPropertyValue(k));});
       clone.style.cssText+=';position:static;display:block;visibility:visible;opacity:1;transform:none;margin:0;transition:none;';

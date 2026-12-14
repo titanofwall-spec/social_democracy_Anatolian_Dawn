@@ -7,6 +7,8 @@
 
   var OPENING = 'music/50yilmarsi.mp3';
   var MEMORANDUM = 'music/memorandum-rubicon.mp3';
+  // Reserved for the extraordinary congress, never the regular rotation.
+  var CONGRESS = 'music/notalarsavasinca.mp3';
   // The opening march belongs to the opening, not the post-Rubicon rotation.
   var REGULAR = [
     "music/Yeni_Bir_Turkiye.mp3",
@@ -51,6 +53,24 @@
         (state.visits && state.visits.rubicon_opening)));
   }
 
+  function isCongressActive(ui) {
+    var state = ui && ui.dendryEngine && ui.dendryEngine.state;
+    return !!(state && !state.qualities.cyprus_mode &&
+      /^chp_fifth_congress(?:[._]|$)/.test(state.sceneId || ''));
+  }
+
+  function playCongress(ui) {
+    if (!ui || ui.disable_audio) return;
+    clearOpeningWait(ui.currentAudio);
+    if (isTrack(ui, CONGRESS)) {
+      ui.currentAudio.loop = true;
+      ui.audioPlaylist = [CONGRESS];
+      ui.audioQueue = [];
+      return;
+    }
+    ui.audio('clear nofade loop ' + CONGRESS);
+  }
+
   function clearOpeningWait(audio) {
     if (!audio || !audio._anatolianRubiconOnEnded) return;
     if (audio.onended === audio._anatolianRubiconOnEnded) {
@@ -71,11 +91,12 @@
       return;
     }
     // Single long soundtrack, repeated until the historical period ends.
-    ui.audio('clear loop ' + MEMORANDUM);
+    ui.audio('clear ' + (isTrack(ui, CONGRESS) ? 'nofade ' : '') + 'loop ' + MEMORANDUM);
   }
 
   function begin(ui) {
     if (!ui || ui.disable_audio) return;
+    if (isCongressActive(ui)) { playCongress(ui); return; }
     var audio = ui.currentAudio;
     if (audio && isTrack(ui, OPENING) && !audio.ended) {
       if (audio._anatolianRubiconOnEnded === audio.onended) return;
@@ -98,17 +119,18 @@
   function finish(ui) {
     if (!ui) return;
     clearOpeningWait(ui.currentAudio);
-    if (ui.disable_audio || !isTrack(ui, MEMORANDUM)) return;
+    if (ui.disable_audio || (!isTrack(ui, MEMORANDUM) && !isTrack(ui, CONGRESS))) return;
     // Do not shuffle here first: Dendry defers a shuffled switch until the
     // current track ends, and the Rubicon album could run for hours.
-    ui.audio('clear ' + REGULAR[0]);
+    ui.audio('clear ' + (isTrack(ui, CONGRESS) ? 'nofade ' : '') + REGULAR[0]);
     ui.audio('shuffle ' + REGULAR.join(' '));
   }
 
   function sync(ui) {
     if (!ui || !ui.currentAudio || !ui.dendryEngine ||
         !ui.dendryEngine.state) return;
-    if (isRubiconActive(ui)) begin(ui);
+    if (isCongressActive(ui)) playCongress(ui);
+    else if (isRubiconActive(ui)) begin(ui);
     else finish(ui);
   }
 
