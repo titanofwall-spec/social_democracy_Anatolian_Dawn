@@ -1,37 +1,52 @@
-title: DİSK endorsement for the election.
-subtitle: With the absence of TİP, DİSK has to decide on a position!
-view-if: year == 1973 and month = 9 and week = 1
-max-visits: 1
-tags: event
+title: DİSK’s Electoral Position
 new-page: true
+max-visits: 1
 face-image: img/diskendorse1.png
+on-arrival: {! AnatolianUnions.enter(Q,"disk_endorsement1","root"); !}
 
-= DİSK Endorsement
+= DİSK’s Electoral Position
 
-With only one month left until the general elections, the leftist syndicates, especially DİSK have been left in a strange dilemma. While their electoral allegiance normally lay with the Turkish Workers' Party, TİP, since they have been banned during the memorandum, DİSK has been put into a position where it will either boycott the election or endorse another party, likeliest being us, <span style="color: var(--party-chp-color);">**CHP**</span>. DİSK has control over many of the industrial workers affiliated with TİP and in their absence, they can rally roughly half of the former TİP voters, depending on their course of action.
+As the date of the general elections approaches, DİSK finds itself in a difficult position. Traditionally, close links existed between DİSK and TİP. However, following TİP’s disbanding, DİSK has lost its main political partner.
 
-Kemal Türkler, the head of DİSK knew this especially well. A labourer all his life, he knew how much the representation of the rights and the ideals of the workers meant. They needed to raise their voice against the crushing waves of both capital and the army, uniting in their desire to suffocate and rid the workers of the fruits of their labour.
+Our party’s altered policies have attracted the attention of DİSK’s trade unionists. They recognize that by collaborating with us they can further their own objectives.
 
-The rise of the left of center movement in <span style="color: var(--party-chp-color);">**CHP**</span> intrigued him in that sense. Perhaps with their shift to the left, they can provide the platform for the workers to continue their political struggle, until the repression eases and an alternative can be found.
+Nevertheless, as outlined above, socialist trade unionists recognize that we differ ideologically from them. And so, to collaborate with us, they will wish to ensure that we will fulfill our commitments to trade unions.
 
-However, endorsing <span style="color: var(--party-chp-color);">**CHP**</span> would also mean the acceptance of the unjust ban of TİP, and if they can't be too sure about whether <span style="color: var(--party-chp-color);">**CHP**</span> would keep their side of the deal, as they are not true adherents of Socialism which will bring humanity to its salvation, they may entirely lose their credibility as the syndicate of the workers by failing to uphold the interests of the workers.
+Kemal Türkler and DİSK’s leadership must now determine whether DİSK will offer its support in the upcoming general elections.
 
-Türkler had to make a decision, and he had to make it fast.
+- @decision: Await DİSK’s Decision
 
-He picked up the phone and dialed [? if disk_relation >= 49 : Bay Ecevit's personal number. ?][? if disk_relation < 49 : the number of the <span style="color: var(--party-chp-color);">**CHP**</span> headquarters. ?] His voice rang through the decrepit telephone:
-
-- @endorse: "Hello, Bülent Bey. We are ready to endorse <span style="color: var(--party-chp-color);">**CHP**</span> in the upcoming general elections."
-- @refuse: "Hello, I have called you to let you know that DİSK is not planning to endorse any parties in the upcoming general elections."
+@decision
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"disk_endorsement1","decision"); !}
+go-to: endorse if {! return !!AnatolianUnions.ensure(Q).diskDecision; !}; refuse if {! return !AnatolianUnions.ensure(Q).diskDecision; !}
 
 @endorse
-subtitle: We have managed DİSK to endorse us thanks to our good relations!
-view-if: disk_relation > 49 or union_reform  == yes
-on-arrival: disk_endorsement = true; disk_relation += 3
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"disk_endorsement1","endorse"); !}
 
-DİSK will rally the industrial workers that otherwise aligned with TİP and other smaller Socialist parties. Socialists and Social Democrats show meaningful example of collaboration at a time of crisis.
+DİSK has announced that it will support our party in the coming general elections.
+
+Despite recognizing that we differ from DİSK ideologically, the confederation has determined that collaborating with us allows organized labor to further pursue its political and economic objectives – without needing to turn to TİP for support.
+
+So DİSK’s decision constitutes significant progress in relations between socialist trade unionists and our party.
+
+We must then demonstrate that we merit the confidence which organized labor has shown in us.
+
+- @finish: Return
 
 @refuse
-subtitle: Our relations with DİSK are seemingly not good enough for cooperation.
-view-if: disk_relation <= 49
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"disk_endorsement1","refuse"); !}
 
-DİSK has announced that it's going to boycott the upcoming general elections and urge the industrial workers not to vote for any party, including us.
+DİSK has announced that it will not support any party in the coming general elections.
+
+While recognizing our party’s altered position, DİSK’s leadership does not believe that collaborating with us would effectively enable organized labor to further promote its own interests.
+
+Until such time as circumstances permit the reestablishment of political representation for the socialist movement to further pursue its objectives, DİSK will continue to follow an independent political line.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"disk_endorsement1"); !}
+go-to: post_event

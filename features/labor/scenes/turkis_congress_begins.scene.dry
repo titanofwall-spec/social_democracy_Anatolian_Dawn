@@ -1,0 +1,50 @@
+title: The TÜRK-İŞ Congress Begins
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_begins","root"); !}
+
+= The TÜRK-İŞ Congress Begins
+
+*Just prior to the commencement of TÜRK-İŞ’s congress*
+
+On May 24th, Seyfi Demirsoy met with Halil Tunç.
+
+Throughout this period, Demirsoy continued to praise Süleyman Demirel – whom he believed had understood TÜRK-İŞ and its issues better than any other prime minister.
+
+Nevertheless, although Demirsoy voiced such opinions, those within TÜRK-İŞ who favor the non-alignment policy cannot automatically be considered to be AP supporters. Halil Tunç – a social democrat – continues to support TÜRK-İŞ’s non-alignment policy.
+
+Thus, while there are ideological differences between members of TÜRK-İŞ, the issue of organized labor’s role in our country’s political sphere is also important in defining the differing positions within TÜRK-İŞ.
+
+- @opening: Go to Congress
+
+@opening
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_begins","opening"); !}
+
+On May 28th, TÜRK-İŞ’s congress commenced – and differences began to emerge between TÜRK-İŞ’s current leadership and SDSK.
+
+In protest at what he perceived as inappropriate behavior by TÜRK-İŞ’s leadership, Bülent Ecevit declined to attend the congress.
+
+However, İsmet İnönü did attend and gave a speech highlighting the importance of workers and organized labor in our country’s political and economic life.
+
+The commencement of TÜRK-İŞ’s congress marks the start of the biggest challenge to TÜRK-İŞ’s current leadership since the socialist trade unionists left the confederation in 1967.
+
+- @statement: Continue
+
+@statement
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_begins","statement"); !}
+
+On May 29th, Bülent Ecevit made a statement commenting on TÜRK-İŞ’s congress.
+
+Critiquing Demirsoy’s leadership, Ecevit stated that Demirsoy had placed employers’ interests above those of workers. He then supported SDSK.
+
+Given that many of our country’s existing institutions favor AP, Ecevit argued that continuing to support the same political interests as AP meant workers would lose their independent political voice.
+
+Our party’s commitment to furthering workers’ rights provides the basis for our support for the social democrats in TÜRK-İŞ.
+
+- @finish: We Support the Social Democratic Trade Unionists
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"turkis_congress_begins"); !}
+go-to: post_event

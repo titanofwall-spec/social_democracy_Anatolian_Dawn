@@ -15,6 +15,7 @@ var campaignHasEnded = function() {
 };
 if (campaignHasEnded()) return;
 AnatolianMemorandum.update(Q,this.state.visits);
+if(AnatolianUnions.beforeAdvance(Q))return;
 // Switch calendars only after the election outcome is settled. Check the
 // mandatory queue in the new calendar before spending the pending turn.
 if(Q.rubicon_mode && AnatolianPresidency.memorandumComplete(Q)) {
@@ -542,31 +543,33 @@ if (Q.year >= 1972 && !Q.streetfighting_joever) {
     }
 }
 
-// 3. DİSK vs TÜRK-İŞ balance
+if(turnAdvanced){
+// 3. DİSK vs TÜRK-İŞ organizational strength
 if (Q.disk_turkis_conflict >= 0.80) {
     // Total TÜRK-İŞ Dominance → overwhelming DİSK weakness
-    Q.democracystatus -= 4/24;
+    Q.democracystatus -= 4/(Q.rubicon_mode?48:24);
 } else if (Q.disk_turkis_conflict >= 0.60) {
     // TÜRK-İŞ leaning → slightly weaker DİSK
-    Q.democracystatus -= 2/24;
+    Q.democracystatus -= 2/(Q.rubicon_mode?48:24);
 } else if (Q.disk_turkis_conflict < 0.20) {
     // Total DİSK Dominance → overwhelming DİSK strength
-    Q.democracystatus += 4/24;
+    Q.democracystatus += 4/(Q.rubicon_mode?48:24);
 } else if (Q.disk_turkis_conflict < 0.40) {
     // DİSK leaning → slightly stronger DİSK
-    Q.democracystatus += 2/24;
+    Q.democracystatus += 2/(Q.rubicon_mode?48:24);
 }
 
 // DİSK-TÜRK-İŞ power dynamic yearly drift
 if (!Q.CHP_in_government) {
     // CHP not in government: drift towards TÜRK-İŞ by 8/year
-    Q.disk_turkis_conflict += 0.08/24;
+    Q.disk_turkis_conflict += 0.08/(Q.rubicon_mode?48:24);
 } else if (Q.labor_minister_party == 'CHP') {
     // CHP holds labour ministry: drift towards DİSK by 8/year
-    Q.disk_turkis_conflict -= 0.08/24;
+    Q.disk_turkis_conflict -= 0.08/(Q.rubicon_mode?48:24);
 }
 // CHP in government but not controlling labour ministry: no change
 Q.disk_turkis_conflict = Math.max(0, Math.min(1, Q.disk_turkis_conflict));
+}
 
 
 // Clamp democracystatus to [0, 100]
@@ -693,7 +696,7 @@ if(typeof AnatolianCoalitions!=="undefined")AnatolianCoalitions.update(Q);
 // Recalculate paramilitary force effectiveness (strength × militancy) every turn
 
 !}
-go-to: presidential_dispatch if {! return AnatolianPresidency.pending(Q); !}; ordinary_routing if {! return !AnatolianPresidency.pending(Q); !}
+go-to: union_dispatch if {! return !!AnatolianUnions.pending(Q); !}; presidential_dispatch if {! return !AnatolianUnions.pending(Q) && AnatolianPresidency.pending(Q); !}; ordinary_routing if {! return !AnatolianUnions.pending(Q) && !AnatolianPresidency.pending(Q); !}
 
 = [? if cyprus_mode = 0 : [+ month : month +] [+ year +] ?]
 

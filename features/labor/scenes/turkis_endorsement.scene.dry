@@ -1,0 +1,47 @@
+title: TÜRK-İŞ’s Electoral Position
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_endorsement","root"); !}
+
+= TÜRK-İŞ’s Electoral Position
+
+Following the amendment of its statutes, TÜRK-İŞ is no longer restricted from supporting political parties.
+
+For the 1st time since adopting its policy of non-engagement with political parties (in 1964), TÜRK-İŞ must now decide whether to formally support a political party in the forthcoming general elections.
+
+Our party has a significant opportunity to boost relations with organized labor by securing TÜRK-İŞ’s electoral support.
+
+However, although TÜRK-İŞ has renounced its non-engagement policy, it may not support our party. Rather, TÜRK-İŞ’s choice will be influenced by the political beliefs of its own leadership, along with our relationship with TÜRK-İŞ and our own endeavors to persuade TÜRK-İŞ to collaborate with us.
+
+- @decision: Await TÜRK-İŞ’s Decision
+
+@decision
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_endorsement","decision"); !}
+go-to: endorse if {! return !!Q.turkis_endorsement; !}; refuse if {! return !Q.turkis_endorsement; !}
+
+@endorse
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_endorsement","endorse"); !}
+
+Leaders of TÜRK-İŞ have announced that they will support our party in the coming general elections.
+
+This represents a new course for TÜRK-İŞ – deviating from its previous policy (since 1964). It also signifies the achievement of the Social Democratic Trade Unionists’ own aim of seeking closer cooperation between organized labor and our party.
+
+Our party successfully secures formal electoral support from Turkey’s largest trade union body.
+
+- @finish: Return
+
+@refuse
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_endorsement","refuse"); !}
+
+Despite renouncing its non-engagement policy, TÜRK-İŞ’s leadership has decided not to support our party in the coming general elections.
+
+While TÜRK-İŞ’s amended statutes permit it to engage with political parties, both disagreements within organized labor and TÜRK-İŞ’s leadership’s own political beliefs continue to influence its relationship with us. Further steps will be necessary to establish a foundation for enhanced cooperation with TÜRK-İŞ.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"turkis_endorsement"); !}
+go-to: post_event

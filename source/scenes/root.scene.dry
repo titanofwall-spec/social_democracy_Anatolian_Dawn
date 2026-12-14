@@ -1,5 +1,5 @@
 title: Root Scene
-on-arrival: {! AnatolianCardActions.backAdvisor(this); !}
+on-arrival: {! AnatolianUnions.endSimulation(Q); AnatolianCardActions.backAdvisor(this); !}
 new-page: true
 go-to: post_event if started = 1; start_menu if started = 0
 
@@ -416,7 +416,7 @@ Q.women_reform = 0
 
 // Union Relations system
 Q.disk_relation = 35; // Starting at "cool" (29.9-39.9 range)
-Q.disk_turkis_conflict = 0.50; // Starting at "Balanced" (0.40-0.60)
+Q.disk_turkis_conflict = 0.70; // DİSK 30%, TÜRK-İŞ 70%.
 Q.union_reform = "no";
 
 // Update army_in_government based on prime_minister_party
@@ -1019,6 +1019,6 @@ if (Q.cyprus_mode == 1) {
 }
 !}
 new-page: true
-go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
+go-to: union_dispatch if {! return !!AnatolianUnions.pending(Q); !}; main if {! return Q.difficulty>=0 && !AnatolianUnions.pending(Q); !}; main.main_easy if {! return Q.difficulty<0 && !AnatolianUnions.pending(Q); !}
 
 = 1972

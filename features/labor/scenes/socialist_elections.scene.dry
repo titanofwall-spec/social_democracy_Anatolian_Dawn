@@ -1,0 +1,60 @@
+title: The Socialists and the General Elections
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_elections","root"); !}
+
+= The Socialists and the General Elections
+
+As general elections approach, much debate has arisen among various parts of the socialist movement about where they stand in relation to the forthcoming elections.
+
+Previously divisive issues within TİP have now resulted in differing views on how socialists should handle their political representation.
+
+Some seek to obtain political representation in the National Assembly via another political party. Others believe that socialists should back our party – or alternatively decide not to participate in elections at all.
+
+- @aybar: Continue
+
+@aybar
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_elections","aybar"); !}
+
+Mehmet Ali Aybar and other socialists have tried to collaborate with TBP to secure entry for socialists into the National Assembly.
+
+Mustafa Timisi and TBP have collaborated with selected members of the former TİP. Socialists were also involved in helping to formulate TBP’s election manifesto.
+
+Aybar continues to refuse to collaborate with us. He believes that preserving the independence of a distinct socialist grouping is crucial.
+
+Therefore, irrespective of any shifts in our party’s policies, the socialists associated with Aybar are unlikely to cease seeking to secure independent socialist seats in the National Assembly.
+
+- @baydar: What Will the Other Socialists Do?
+
+@baydar
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_elections","baydar"); !}
+
+While taking a different route from Aybar, other socialists recognize that supporting our party provides the best way for them to secure political representation for themselves in the approaching general elections.
+
+Both Oya Baydar and other socialists choose to support CHP and not seek independent socialist political representation – through TBP.
+
+Despite holding different ideological positions from ours, these socialists regard our party as a viable alternative to the parties which have dominated Turkish politics during the period of the Memorandum.
+
+By doing this, they allow us to seek support from members of the former TİP electorate – without having to seek support from DİSK.
+
+- @boran: Continue
+
+@boran
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_elections","boran"); !}
+
+Behice Boran and other socialists have opted to take another course regarding the next general elections.
+
+Rather than supporting CHP and/or collaborating with TBP to stand in elections, Boran proposes that socialists should avoid voting while TİP remains outlawed.
+
+They consider that supporting any party other than a socialist one will not sustain the independent position of the socialist groupings – nor provide adequate political representation for them.
+
+Consequently, members of the former TİP electorate will be dispersed across different political groupings for the 1973 general elections.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"socialist_elections"); !}
+go-to: post_event

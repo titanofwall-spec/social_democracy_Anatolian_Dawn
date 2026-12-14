@@ -8,6 +8,7 @@ set-jump: post_election
 
 @scenario_1973
 on-arrival: {!
+AnatolianUnions.beginSimulation(Q);
 // Turkish demographic groups with accurate percentages
 Q.rural = 45; // Rural population
 Q.workers = 15; // Industrial workers
@@ -50,6 +51,7 @@ set-jump: post_election
 
 @scenario_1977
 on-arrival: {!
+AnatolianUnions.beginSimulation(Q);
 // Turkish demographic groups with accurate percentages - 1977 variation
 Q.rural = 45; // Rural population
 Q.workers = 15; // Industrial workers
@@ -92,6 +94,7 @@ set-jump: post_election
 
 @scenario_1979
 on-arrival: {!
+AnatolianUnions.beginSimulation(Q);
 // Turkish demographic groups with accurate percentages - 1979 by-election scenario
 Q.rural = 45; // Rural population
 Q.workers = 15; // Industrial workers

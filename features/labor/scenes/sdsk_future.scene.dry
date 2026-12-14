@@ -1,0 +1,47 @@
+title: The Future of SDSK
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"sdsk_future","root"); !}
+go-to: departure if {! return AnatolianUnions.ensure(Q).winner==="Seyfi Demirsoy"; !}; transformation if {! return AnatolianUnions.ensure(Q).winner==="Halit Mısırlıoğlu"; !}
+
+@departure
+new-page: true
+on-arrival: {! AnatolianUnions.enter(Q,"sdsk_future","departure"); !}
+
+= The Future of SDSK
+
+*(Seyfi Demirsoy has been reelected.)*
+
+Following the defeat of Halit Mısırlıoğlu at the TÜRK-İŞ congress, Abdullah Baştürk and SDSK have been obliged to reexamine their involvement in TÜRK-İŞ.
+
+As they have failed to effect change from within TÜRK-İŞ, SDSK-affiliated trade unions have begun to leave the confederation to join DİSK.
+
+This represents a major shift in the structure of organized labor in Turkey. DİSK will now welcome a substantially increased number of social democratic trade unionists – in addition to its existing base of socialist trade unionists – into its ranks.
+
+The balance within organized labor is changing.
+
+- @finish: Return
+
+@transformation
+new-page: true
+on-arrival: {! AnatolianUnions.enter(Q,"sdsk_future","transformation"); !}
+
+= The Future of SDSK
+
+*(Halit Mısırlıoğlu has been elected.)*
+
+With Halit Mısırlıoğlu’s successful election as TÜRK-İŞ’s new leader, Abdullah Baştürk and SDSK have achieved their aim of effecting change within TÜRK-İŞ.
+
+Under its new leadership, TÜRK-İŞ is expected to adopt a markedly different approach to dealing with political and economic issues relating to organized labor.
+
+Furthermore, differences between TÜRK-İŞ’s and DİSK’s policies have diminished. This has created new possibilities for closer cooperation between these 2 trade union confederations.
+
+Our party may assist in promoting closer links between them – possibly overcoming some of the divisions which have existed within Turkey’s organized labor sector since 1967.
+
+A new era for Turkey’s organized labor movement.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"sdsk_future"); !}
+go-to: post_event

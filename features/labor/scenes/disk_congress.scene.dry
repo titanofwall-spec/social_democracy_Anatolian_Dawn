@@ -1,0 +1,30 @@
+title: The DİSK Congress
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"disk_congress","root"); !}
+
+= The DİSK Congress
+
+The Confederation of Revolutionary Trade Unions (DİSK) was founded in 1967 by a number of socialist trade unionists who disagreed with the policy of political non-alignment adopted by TÜRK-İŞ. DİSK has since developed as the main left-wing trade union federation in Turkey.
+
+While historically DİSK has had strong links with TİP – which has since been disbanded – the socialist movement has now lost its traditional political ally. Our party has seen new possibilities for working with socialist trade unionists due to the change in our own party’s policy.
+
+At DİSK’s congress, representatives will select leaders to define the direction, both politically and organizationally, that DİSK takes in the future.
+
+- @results: Go to Election
+
+@results
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"disk_congress","results"); !}
+
+Kemal Türkler (who has been DİSK’s leader since its formation) has been reelected by DİSK’s congress.
+
+Continuing under the leadership of Türkler, DİSK is set to retain its socialist stance. As parliamentary democracy is about to be restored, it is especially important to ascertain what political direction DİSK will take – in the absence of TİP.
+
+Our party’s links with DİSK – and our own commitment to supporting organized labor – may play a key role in defining DİSK’s stance for the next general elections.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"disk_congress"); !}
+go-to: post_event

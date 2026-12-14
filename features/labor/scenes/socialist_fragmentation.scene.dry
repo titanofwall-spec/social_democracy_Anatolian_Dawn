@@ -1,0 +1,32 @@
+title: The Fragmentation of the Socialist Movement
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_fragmentation","root"); !}
+
+= The Fragmentation of the Socialist Movement
+
+Following the 12 March Memorandum, TİP was disbanded, leaving the socialist movement without its main political voice. However, divisions which had existed within TİP prior to its disbandment have continued to affect members of the movement.
+
+While some socialists continue to seek to represent workers’ interests independently of political parties, others have started to reassess their view of our party – particularly in light of our party’s changed policy. Many of TİP’s ex-members have also lost their political representation as a result of TİP’s disbandment.
+
+Our party has thus seized an opportunity to attract to itself sections of the electorate who previously saw TİP as primarily responsible for representing their interests.
+
+- @rural: What Has Happened to TİP’s Ex-members?
+
+@rural
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"socialist_fragmentation","rural"); !}
+
+While TİP was associated with both the socialist movement and the industrial working class, a large part of TİP’s pre-disbandment electorate was drawn from the countryside of our country.
+
+Disbanding TİP has led to the breakdown of much of this rural-based organization – and many former TİP supporters no longer identify with the socialist movement politically.
+
+Our party has increasingly emphasized issues relating to the countryside – including land reform – and has thereby provided an alternative political option for these former TİP supporters.
+
+Meanwhile, the remaining elements of the socialist movement are increasingly focusing on urban areas within our country.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"socialist_fragmentation"); !}
+go-to: post_event

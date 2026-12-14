@@ -29,7 +29,7 @@ function elect(Q,e=due(Q)){
  if(!e)return null;const s=ensure(Q),id=key(e),existing=(Q.province_election_history||[]).find(x=>x.key===id);if(existing)return existing;
  // Senate returns never write lower-house votes, seats, or general election dates.
  const before=totals(Q);
- const atElection={...copy(Q),year:e.year,month:e.month,week:e.week},snap=P.compute(atElection,false),provinces=snap.provinces.filter(p=>D.provinces.some(d=>d.id===p.id&&d.group===e.group));
+ const atElection={...copy(Q),year:e.year,month:e.month,week:e.week},snap=P.compute(atElection,false,undefined,'senate'),provinces=snap.provinces.filter(p=>D.provinces.some(d=>d.id===p.id&&d.group===e.group));
  snap.partyKeys=Object.keys(snap.votes);const votes=Object.fromEntries(snap.partyKeys.map(k=>[k,0])),seats={...votes};
  for(const p of provinces){const config=D.provinces.find(d=>d.id===p.id),adjusted={...p.electionVotes};if(adjusted.IND)adjusted.IND*=p.independentFactor;p.seats=P.dhondt(adjusted,config.seats);s.provinces[p.id]=copy(p.seats);for(const k of snap.partyKeys){votes[k]+=p.votes[k]||0;seats[k]+=p.seats[k]||0;}}
  Object.assign(snap,{key:id,kind:'senate',group:e.group,year:e.year,month:e.month,week:e.week,provinces,votes,seats,totalVotes:sum(votes),totalPopulation:provinces.reduce((a,p)=>a+p.population,0),socialistLeftFormed:!!Q.socialist_left_formed,partyNames:Object.fromEntries(snap.partyKeys.map(k=>[k,P.label(Q,k)])),senateComposition:totals(Q),senatePreviousComposition:before,senatePermanent:{mbk:18,former:former(atElection)},senateAppointed:15});

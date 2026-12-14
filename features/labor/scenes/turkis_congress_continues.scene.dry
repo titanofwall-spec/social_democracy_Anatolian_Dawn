@@ -1,0 +1,96 @@
+title: The TÜRK-İŞ Congress Continues
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","root"); !}
+
+= The TÜRK-İŞ Congress Continues
+
+Again, on June 2nd, Bülent Ecevit criticized Seyfi Demirsoy’s leadership. He reaffirmed his support for Halit Mısırlıoğlu and SDSK.
+
+As the congress draws to a close, representatives must decide who will become the new leader of TÜRK-İŞ. They will also need to decide whether TÜRK-İŞ should continue to adhere to its 1964 policy of non-alignment with political parties.
+
+The result of the congress could radically alter the relationship between organized labor and political parties in Turkey.
+
+- @statutes: Go to Vote on Statutes
+
+@statutes
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","statutes"); !}
+
+On June 3rd, representatives voted on changes to TÜRK-İŞ’s statutes.
+
+Primarily, SDSK members want to remove restrictions which prevent TÜRK-İŞ from officially supporting political parties. They also wish to ensure that all TÜRK-İŞ-affiliated trade unions are represented on TÜRK-İŞ’s governing body – rather than allowing a small group of trade unions to continue to dominate TÜRK-İŞ’s administration.
+
+Adopting these proposals would mark a major change from the present system governing TÜRK-İŞ.
+
+- @statute_result: See Results of Vote
+
+@statute_result
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","statute_result"); !}
+go-to: statutes_accepted if {! return AnatolianUnions.ensure(Q).statutePassed; !}; statutes_rejected if {! return !AnatolianUnions.ensure(Q).statutePassed; !}
+
+@statutes_rejected
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","statutes_rejected"); !}
+
+The congress has rejected SDSK’s proposed amendments. Consequently, TÜRK-İŞ continues to follow its non-alignment policy. And the existing TÜRK-İŞ administration remains in place.
+
+- @leadership: Go to Elect New TÜRK-İŞ Leader
+
+@statutes_accepted
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","statutes_accepted"); !}
+
+The congress has accepted SDSK’s proposed amendments. Consequently, TÜRK-İŞ will no longer be restricted from officially supporting political parties. And all TÜRK-İŞ-affiliated trade unions will be represented on TÜRK-İŞ’s governing body.
+
+- @leadership: Go to Elect New TÜRK-İŞ Leader
+
+@leadership
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","leadership"); !}
+
+Representatives from TÜRK-İŞ are meeting to choose the new leader of the confederation.
+
+Seyfi Demirsoy – representing TÜRK-İŞ’s existing leadership – faces Halit Mısırlıoğlu – the candidate for the new leadership backed by SDSK.
+
+The election will determine whether TÜRK-İŞ remains under the control of its existing leadership – or if the social democrats successfully effect change and install a new leader.
+
+- @leadership_result: See Results of Election
+
+@leadership_result
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","leadership_result"); !}
+go-to: demirsoy if {! return AnatolianUnions.ensure(Q).winner==="Seyfi Demirsoy"; !}; misirlioglu if {! return AnatolianUnions.ensure(Q).winner==="Halit Mısırlıoğlu"; !}
+
+@demirsoy
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","demirsoy"); !}
+
+Despite SDSK enjoying substantial backing from TÜRK-İŞ’s workers, the opposition has not managed to win a majority of votes at the congress.
+
+Seyfi Demirsoy has been reelected as TÜRK-İŞ’s leader. Halit Mısırlıoğlu and SDSK have suffered a major reverse.
+
+As they have failed to effect change from within TÜRK-İŞ, Abdullah Baştürk and SDSK-affiliated trade unions must now reevaluate their involvement in the confederation.
+
+[+ {! return AnatolianUnions.graph(Q); !} +]
+
+- @finish: Return
+
+@misirlioglu
+new-page: false
+on-arrival: {! AnatolianUnions.enter(Q,"turkis_congress_continues","misirlioglu"); !}
+
+The social democrats have succeeded in obtaining a majority of votes at the congress, thus ending Seyfi Demirsoy’s leadership of TÜRK-İŞ.
+
+Halit Mısırlıoğlu has been elected to succeed Demirsoy as TÜRK-İŞ’s leader – completing the struggle led by Abdullah Baştürk and the social democrats since DİSK was formed in 1967.
+
+For the 1st time, the largest trade union federation in Turkey will be led by the Social Democratic Trade Unionists. This opens up new possibilities for collaboration between our party and organized labor.
+
+[+ {! return AnatolianUnions.graph(Q); !} +]
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"turkis_congress_continues"); !}
+go-to: post_event

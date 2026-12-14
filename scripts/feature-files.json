@@ -140,7 +140,17 @@
     "features/rubicon/scenes/presidential_21.scene.dry": "source/scenes/events/presidential_21.scene.dry",
     "features/rubicon/scenes/presidential_22.scene.dry": "source/scenes/events/presidential_22.scene.dry",
     "features/rubicon/scenes/presidential_dispatch.scene.dry": "source/scenes/events/presidential_dispatch.scene.dry",
-    "features/rubicon/scenes/presidential_inauguration.scene.dry": "source/scenes/events/presidential_inauguration.scene.dry"
+    "features/rubicon/scenes/presidential_inauguration.scene.dry": "source/scenes/events/presidential_inauguration.scene.dry",
+    "features/labor/scenes/union_opposition.scene.dry": "source/scenes/events/union_opposition.scene.dry",
+    "features/labor/scenes/sdsk_campaign.scene.dry": "source/scenes/events/sdsk_campaign.scene.dry",
+    "features/labor/scenes/disk_congress.scene.dry": "source/scenes/events/disk_congress.scene.dry",
+    "features/labor/scenes/turkis_congress_begins.scene.dry": "source/scenes/events/turkis_congress_begins.scene.dry",
+    "features/labor/scenes/socialist_fragmentation.scene.dry": "source/scenes/events/socialist_fragmentation.scene.dry",
+    "features/labor/scenes/socialist_elections.scene.dry": "source/scenes/events/socialist_elections.scene.dry",
+    "features/labor/scenes/turkis_congress_continues.scene.dry": "source/scenes/events/turkis_congress_continues.scene.dry",
+    "features/labor/scenes/sdsk_future.scene.dry": "source/scenes/events/sdsk_future.scene.dry",
+    "features/labor/scenes/turkis_endorsement.scene.dry": "source/scenes/events/turkis_endorsement.scene.dry",
+    "features/labor/scenes/union_dispatch.scene.dry": "source/scenes/events/union_dispatch.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",
@@ -235,6 +245,9 @@
     "features/rubicon/memorandum-config.js": "memorandum-config.js",
     "features/rubicon/memorandum.js": "memorandum.js",
     "features/rubicon/assets/party-cp.png": "img/party-cp.png",
-    "features/rubicon/presidency.js": "presidency.js"
+    "features/rubicon/presidency.js": "presidency.js",
+    "features/labor/unions-config.js": "unions-config.js",
+    "features/labor/unions.js": "unions.js",
+    "features/labor/unions.css": "unions.css"
   }
 }

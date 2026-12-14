@@ -1,0 +1,22 @@
+title: The SDSK Campaign
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"sdsk_campaign","root"); !}
+
+= The SDSK Campaign
+
+On April 6th and 7th, Abdullah Baştürk and SDSK formally began campaigning for the next TÜRK-İŞ congress.
+
+While a large proportion of TÜRK-İŞ’s workers belong to trade unions affiliated with the social democrats – and so represent a large section of its workforce – these trade unions do not hold a matching position within TÜRK-İŞ. Rather, while SDSK-affiliated trade unions represent a majority of TÜRK-İŞ’s workforce, they constitute a minority of TÜRK-İŞ’s trade unions.
+
+Many trade unions still need to decide which side they will support in the pending election.
+
+SDSK members have put forward Halit Mısırlıoğlu as their candidate to oppose current TÜRK-İŞ leader Seyfi Demirsoy. Whether they succeed in replacing Demirsoy will largely depend on their ability to persuade representatives from other TÜRK-İŞ-affiliated trade unions to support them.
+
+We shall see how they fare.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"sdsk_campaign"); !}
+go-to: post_event

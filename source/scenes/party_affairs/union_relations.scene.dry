@@ -16,46 +16,152 @@ In contrast, our rising Center of the Left movement, carried by our collective g
 
 However, this definition must be substantiated through robust engagement with the labor movement to achieve legitimacy and strength. The principal left-wing syndicate, DİSK, has expressed interest in the party's recent direction. Strategies to further strengthen the relationship with DİSK should be considered.
 
-- @municipalities: We have the opportunity to strengthen DİSK within the municipalities under our administration, despite the influence of the right-wing syndicate TÜRK-İŞ.
-- @reform: We may commit to implementing extensive labour reforms upon entering government. However, failure to fulfill these commitments could result in significant negative consequences.
-- @funding: We could allocate a portion of our party resources to DİSK, although there is a risk that these resources may be absorbed by syndicate bureaucracy.
-- @meeting: We might consider arranging a meeting with the chairman of DİSK, Kemal Türkler, to demonstrate our commitment and intentions.
-- @root: We can't take any action right now.
+
+[? if {! var s=AnatolianUnions.ensure(Q);return s.campaign&&!s.winner; !}: [+ {! return AnatolianUnions.graph(Q); !} +] ?]
+
+- @reform: Promise Extensive Labor Reforms
+- @meeting: Meet the Chairman of DİSK
+- @funding: Provide Financial Assistance to DİSK
+- @municipalities: Expand DİSK’s Organization Within Our Municipalities
+- @turkis_meeting: Meet the Chairman of TÜRK-İŞ
+- @sdsk_support: Support the Social Democratic Trade Unionists
+- @union_contacts: Establish Contacts with TÜRK-İŞ-Affiliated Trade Unions
+- @cooperation: Encourage Cooperation Between DİSK and TÜRK-İŞ
+- @candidate_support: Support a Candidate for Union Leadership
+- @disk_cooperation: Negotiate Electoral Cooperation with DİSK
+- @turkis_cooperation: Negotiate Electoral Cooperation with TÜRK-İŞ
+- @unification: Pursue Confederation Unification
+- @root: We can’t take any action right now.
 - @easy_discard
 
-@municipalities
-choose-if: municipality_control_level == 3 or municipality_control_level == 4
-unavailable-subtitle: Our control over the municipalities is not sufficient enough!
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 5; disk_turkis_conflict -= 0.05; AP_relation -= 5; DP_relation -= 5
-
-We have empowered DİSK in our municipalities.
-
 @reform
-choose-if: not union_reform == yes
-unavailable-subtitle: We have already promised extensive labour reforms. Now is the time to enact them.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 10; AP_relation -= 5; DP_relation -= 5; union_reform = yes
+choose-if: {! return AnatolianUnions.available(Q,"reform"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+view-if: {! return Q.union_reform!=="yes"&&Q.union_reform!==true; !}
+on-arrival: {! AnatolianUnions.action(Q,"reform"); !}
 
 We have promised extensive labour reforms. We have to keep our promise.
 
+- @root: Return
+
+@meeting
+choose-if: {! return AnatolianUnions.available(Q,"meeting"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+on-arrival: {! AnatolianUnions.action(Q,"meeting"); !}
+
+We have paid a visit to the DİSK headquarters. If we want to improve relations further, we will have to take solid action.
+
+- @root: Return
+
 @funding
-subtitle: -1 resources
-choose-if: resources >= 1
-unavailable-subtitle: Not enough resources.,
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} resources -= 1; disk_relation += 5; workers_chp += 3
+choose-if: {! return AnatolianUnions.available(Q,"funding"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+subtitle: −1 Resources
+on-arrival: {! AnatolianUnions.action(Q,"funding"); !}
 
 We have transferred some of our resources to DİSK.
 
-@meeting
-choose-if: union_visit_timer <= 0
-unavailable-subtitle: We have already visited the DİSK headquarters this year. Simply visiting them again will not improve our relations.
-on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} disk_relation += 2; AP_relation -= 2; union_visit_timer = 12
+- @root: Return
 
-We have paid a visit to the DİSK headquarters. If we want to improve our relations further, we will have to take solid action.
+@municipalities
+choose-if: {! return AnatolianUnions.available(Q,"municipalities"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+on-arrival: {! AnatolianUnions.action(Q,"municipalities"); !}
+
+We have empowered DİSK in our municipalities.
+
+- @root: Return
+
+@turkis_meeting
+choose-if: {! return AnatolianUnions.available(Q,"turkis_meeting"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+on-arrival: {! AnatolianUnions.action(Q,"turkis_meeting"); !}
+
+We meet TÜRK-İŞ’s chairman to discuss the interests of organized labor.
+
+- @root: Return
+
+@sdsk_support
+new-page: true
+choose-if: {! return AnatolianUnions.available(Q,"sdsk_support"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+subtitle: −2 Resources
+view-if: {! return AnatolianUnions.ensure(Q).sdsk==="opposition"&&!AnatolianUnions.ensure(Q).winner; !}
+on-arrival: {! AnatolianUnions.action(Q,"sdsk_support"); !}
+
+We support the Social Democratic Trade Unionists in the coming TÜRK-İŞ congress.
+
+[? if {! return AnatolianUnions.ensure(Q).campaign; !}: [+ {! return AnatolianUnions.graph(Q); !} +] ?]
+
+- @root: Return
+
+@union_contacts
+choose-if: {! return AnatolianUnions.available(Q,"union_contacts"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+subtitle: −1 Resources
+on-arrival: {! AnatolianUnions.action(Q,"union_contacts"); !}
+
+We establish contacts with TÜRK-İŞ-affiliated trade unions.
+
+- @root: Return
+
+@cooperation
+choose-if: {! return AnatolianUnions.available(Q,"cooperation"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+subtitle: −1 Resources
+on-arrival: {! AnatolianUnions.action(Q,"cooperation"); !}
+
+We encourage cooperation between the two confederations.
+
+- @root: Return
+
+@candidate_support
+new-page: true
+choose-if: {! return AnatolianUnions.available(Q,"candidate_support"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+subtitle: −2 Resources
+view-if: {! return AnatolianUnions.ensure(Q).campaign&&!AnatolianUnions.ensure(Q).winner; !}
+on-arrival: {! AnatolianUnions.action(Q,"candidate_support"); !}
+
+We support Halit Mısırlıoğlu’s campaign for TÜRK-İŞ’s leadership.
+
+[? if {! return AnatolianUnions.ensure(Q).campaign; !}: [+ {! return AnatolianUnions.graph(Q); !} +] ?]
+
+- @root: Return
+
+@disk_cooperation
+choose-if: {! return AnatolianUnions.available(Q,"disk_cooperation"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+view-if: {! return AnatolianUnions.ensure(Q).diskCongress; !}
+on-arrival: {! AnatolianUnions.action(Q,"disk_cooperation"); !}
+
+Our representatives discuss electoral cooperation with DİSK.
+
+- @root: Return
+
+@turkis_cooperation
+choose-if: {! return AnatolianUnions.available(Q,"turkis_cooperation"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+view-if: {! return !AnatolianUnions.ensure(Q).nonalignment; !}
+on-arrival: {! AnatolianUnions.action(Q,"turkis_cooperation"); !}
+
+Our representatives discuss electoral cooperation with TÜRK-İŞ.
+
+- @root: Return
+
+@unification
+choose-if: {! return AnatolianUnions.available(Q,"unification"); !}
+unavailable-subtitle: The conditions for this action are not currently met.
+view-if: {! return AnatolianUnions.ensure(Q).cooperationPossible; !}
+on-arrival: {! AnatolianUnions.action(Q,"unification"); !}
+
+The confederations must agree on the terms of any future unification.
+
+- @root: Return
 
 @root
+go-to: .root
 
-We can't take any action regarding union relations right now.
 @navigation_return_main
 title: Return
 go-to: main
-

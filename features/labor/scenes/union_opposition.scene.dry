@@ -1,0 +1,22 @@
+title: The Opposition Within TÜRK-İŞ
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianUnions.enter(Q,"union_opposition","root"); !}
+
+= The Opposition Within TÜRK-İŞ
+
+During the premiership of İsmet İnönü in 1964, TÜRK-İŞ pursued a policy of non-alignment with political parties. It claimed that organized labor should promote its own interests – separate from any political party. However, after AP’s landslide win in the 1965 general elections, members closely linked to AP progressively came to dominate TÜRK-İŞ.
+
+2 other groups within TÜRK-İŞ had strongly criticized TÜRK-İŞ’s non-alignment policy. These were the aforementioned socialist trade unionists (who later went on to found DİSK in 1967) and a second group known as the Social Democratic Trade Unionists Council (SDSK), led by Abdullah Baştürk.
+
+After the socialist trade unionists left TÜRK-İŞ, Baştürk became the main opponent of the then TÜRK-İŞ leadership. SDSK claims that organized labor cannot properly represent workers’ interests without engaging with political parties.
+
+With TÜRK-İŞ’s next congress scheduled for 1973, our party now has the opportunity to further strengthen links with the largest trade union federation in our country – particularly given the emergence of a strong opposing group within TÜRK-İŞ.
+
+We should monitor developments in TÜRK-İŞ closely.
+
+- @finish: Return
+
+@finish
+on-arrival: {! AnatolianUnions.finish(Q,"union_opposition"); !}
+go-to: post_event

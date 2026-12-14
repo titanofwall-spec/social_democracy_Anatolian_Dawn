@@ -222,13 +222,9 @@ TBP: Alevi Democracy (Mustafa Timisi)
 
 {!</details>!}
 
-{!<details class="status-disclosure" open><summary><h1>Union Relations</h1></summary>!}
+{!<details class="status-disclosure" open><summary><h1>Labor Movement</h1></summary>!}
 
-DİSK: [+ disk_relation : relationships +]
-
-DİSK - TÜRK-İŞ Conflict: [? if disk_turkis_conflict < 0.20: Total DİSK Dominance ?][? if disk_turkis_conflict >= 0.20 and disk_turkis_conflict < 0.40: DİSK leaning ?][? if disk_turkis_conflict >= 0.40 and disk_turkis_conflict < 0.60: Balanced ?][? if disk_turkis_conflict >= 0.60 and disk_turkis_conflict < 0.80: TÜRK-İŞ leaning ?][? if disk_turkis_conflict >= 0.80: Total TÜRK-İŞ Dominance ?]
-
-
+[+ {! return AnatolianUnions.html(Q); !} +]
 
 {!</details>!}
 

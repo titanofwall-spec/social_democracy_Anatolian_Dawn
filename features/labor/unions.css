@@ -1,0 +1,11 @@
+.labor-movement { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em; }
+.labor-movement section { min-width:0; }
+.labor-movement h2 { margin:.3em 0 .6em; font-size:1em; }
+.labor-movement section p { display:flex; justify-content:space-between; gap:.5em; margin:.4em 0; }
+.labor-movement section p strong { text-align:right; font-weight:normal; }
+.labor-movement .labor-balance { grid-column:1/-1; border-top:1px solid currentColor; padding-top:.5em; }
+.labor-movement .labor-balance > p { display:block; }
+.labor-balance-bar { display:inline-flex; width:10em; gap:2px; vertical-align:middle; margin:0 .4em; }
+.labor-balance-bar i { flex:1; height:.6em; border:1px solid currentColor; }
+.labor-balance-bar .disk { background:#b6031d; }.labor-balance-bar .turkis { background:#5b7387; }
+@media(max-width:480px){.labor-movement { grid-template-columns:1fr; }}
