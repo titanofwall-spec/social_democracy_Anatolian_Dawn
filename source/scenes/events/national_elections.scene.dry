@@ -273,7 +273,7 @@ Forced Marriage (CHP + MSP): [+ unholy_coalition +] seats
 
 Bourgeois Coalition (AP + [+ CGP_name +] + DP): [+ bourgeois_coalition +] seats
 
-Nationalist Front Coalition (AP + CGP + MSP + MHP): [+ nationalist_front_coalition +] seats
+Nationalist Front Coalition (AP + [+ CGP_name +] + MSP + MHP): [+ nationalist_front_coalition +] seats
 
 [? if far_right_urgency <= 1 and MHP_r >= 15 : The rapid rise in MHP votes is extremely worrying. Many had believed that the party was moribund; now, some of us consider it to be the greatest threat to democracy in Turkey. ?]
 
@@ -292,12 +292,12 @@ Nationalist Front Coalition (AP + CGP + MSP + MHP): [+ nationalist_front_coaliti
 
 @kemalist_coalition
 title: We can form a Kemalist coalition.
-subtitle: CHP + CGP ([+ kemalist_coalition +] seats)
+subtitle: CHP + [+ CGP_name +] ([+ kemalist_coalition +] seats)
 view-if: kemalist_coalition >= 226
 choose-if: CGP_relation >= 40
-unavailable-subtitle: Personal feuds between the members of CHP and CGP prevent a coalition arrangement!
+unavailable-subtitle: Personal feuds between the members of CHP and [+ CGP_name +] prevent a coalition arrangement!
 
-We have the numbers to enter into coalition with the ideologically closest party to our right, CGP!
+We have the numbers to enter into coalition with the ideologically closest party to our right, [+ CGP_name +]!
 
 - @ministriesa: First, we must select our ministries.
 - @coalition_menu: Let us consider our other options.

@@ -10,7 +10,7 @@ const n=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v:d;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const tick=Q=>n(Q.year,1972)*24+(n(Q.month,1)-1)*2+(n(Q.week,1)-1);
 const votes=(Q,p)=>n(Q[(p==='CHP'?'chp':p)+'_seats']);
-const display=(Q,p)=>p==='CGP'?(Q.CGP_name||'CGP'):p;
+const display=(Q,p)=>root.AnatolianRules.partyName(Q,p);
 const escapeText=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function secretaryName(Q){const name=String(Q.party_secretary||''),scenes=root.dendryUI?.dendryEngine?.game?.scenes||{},id=Q.party_secretary_id||'',title=scenes[id]?.title||scenes['advisors.'+id]?.title;if(typeof title==='string'&&(!name||title===name||title.endsWith(' '+name)))return title;const match=Object.values(scenes).find(s=>s.isPinnedCard&&typeof s.title==='string'&&(s.title===name||s.title.endsWith(' '+name)));return match?.title||name||'the General Secretary';}
 // Resolve current officeholders at display and appointment time; never cache rendered names.
@@ -22,6 +22,9 @@ function leaderName(Q,party,full=false){
 }
 function rightPremier(Q){const f=Q.coalition_formation;return f?.round==='final'&&f.year!==1973?(f.year===1975?'Baykara':'Şentürk'):leaderName(Q,'AP',true);}
 function dynamicProse(Q,prose){
+ // Keep the historical merger clause distinct from present-day party labels.
+ const merger='MGP which led to formation of CGP',token='{{party_merger_history}}';
+ prose=root.AnatolianRules.partyText(Q,prose.replace(merger,token)).replace(token,merger);
  if(/\{\{(?:CHP|AP|DP|CGP|MSP)_leader|\{\{right_premier/.test(prose))return prose.replace(/\{\{(CHP|AP|DP|CGP|MSP)_leader(_full)?\}\}/g,(_,party,full)=>leaderName(Q,party,!!full)).replace(/\{\{right_premier\}\}/g,rightPremier(Q)).replace(/\{\{secretary\}\}/g,secretaryName(Q));
  const replacements={'Bülent Ecevit':leaderName(Q,'CHP',true),'Ecevit':leaderName(Q,'CHP'),'Süleyman Demirel':leaderName(Q,'AP',true),'Demirel':leaderName(Q,'AP'),'Ferruh Bozbeyli':leaderName(Q,'DP',true),'Bozbeyli':leaderName(Q,'DP'),'Turhan Feyzioğlu':leaderName(Q,'CGP',true),'Feyzioğlu':leaderName(Q,'CGP'),'Necmettin Erbakan':leaderName(Q,'MSP',true),'Erbakan':leaderName(Q,'MSP'),'Şentürk':rightPremier(Q),'{{secretary}}':secretaryName(Q)};
  return prose.replace(/Bülent Ecevit|Süleyman Demirel|Ferruh Bozbeyli|Turhan Feyzioğlu|Necmettin Erbakan|Ecevit|Demirel|Bozbeyli|Feyzioğlu|Erbakan|Şentürk|\{\{secretary\}\}/g,name=>replacements[name]);

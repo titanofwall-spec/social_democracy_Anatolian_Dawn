@@ -26,6 +26,7 @@ function ensure(Q){if(!Q.started||!Array.isArray(Q.parties)||!Q.parties.includes
 // supplied starting support, further gains deepen local support before spreading into rival territory.
 // The weighted target remains unchanged; no province-win limit or starting-vote rewrite is applied.
 function shiftClass(Q,c,party,delta){
+ if(party==='chp'&&delta>0)delta*=popularityGainMultiplier(Q);
  // Preserve the original model's region-specific electoral affinities.
  // Later ballot balancing, not uncontrolled growth, enforces universal ceilings.
  if(!delta)return;
@@ -242,12 +243,15 @@ function migrateHistory(Q){
  }finally{delete Q.province_history_migrating;}
 }
 // Exact mode is for prescribed national event changes; ordinary coalition limits remain the default.
-function addPollingPoints(Q,points,exact=false){if(points>0)points*=root.AnatolianNationalCoalition?.electoralMultiplier(Q)??1;ensure(Q);const coalition=root.AnatolianNationalCoalition,beforeCells=coalition?copy(Q.province_pools):null,coalitionState=coalition?copy(Q.national_coalition):null,beforeMirror=coalition?copy(Q.province_aggregate_mirror):null;const before=pollingTotals(Q).fractions.chp,target=clamp(before+points/100,0,1),original=copy(Q.province_pools);function set(f){for(const p of rows)for(const c of classes){const v=copy(original[p.id].preferences[c]);v.chp=n(v.chp)*f;const next=norm(v);transferCHPGain(original[p.id].preferences[c],next,Q);Q.province_pools[p.id].preferences[c]=next;}delete Q.province_aggregate_mirror;sync(Q);}let lo=.000001,hi=1000000;for(let i=0;i<40;i++){const mid=Math.sqrt(lo*hi);set(mid);if(pollingTotals(Q).fractions.chp<target)lo=mid;else hi=mid;}set(Math.sqrt(lo*hi));if(coalition){Q.national_coalition=coalitionState;if(!exact)for(const p of rows)for(const c of classes)coalition.limitCell(Q,c,n(beforeCells[p.id].preferences[c].chp),Q.province_pools[p.id].preferences[c],n(beforeMirror[c+'_chp'])/100);delete Q.province_aggregate_mirror;sync(Q);}R.refreshPolls(Q);}
+// Advisor actions already blend their voter changes by one half. All other
+// positive demographic gains receive the same period penalty here, once.
+function popularityGainMultiplier(Q){return Q.rubicon_mode&&!root.AnatolianCardActions?.advisorEffectsActive(Q)? .5:1;}
+function addPollingPoints(Q,points,exact=false){if(points>0)points*=(root.AnatolianNationalCoalition?.electoralMultiplier(Q)??1)*(exact?1:popularityGainMultiplier(Q));ensure(Q);const coalition=root.AnatolianNationalCoalition,beforeCells=coalition?copy(Q.province_pools):null,coalitionState=coalition?copy(Q.national_coalition):null,beforeMirror=coalition?copy(Q.province_aggregate_mirror):null;const before=pollingTotals(Q).fractions.chp,target=clamp(before+points/100,0,1),original=copy(Q.province_pools);function set(f){for(const p of rows)for(const c of classes){const v=copy(original[p.id].preferences[c]);v.chp=n(v.chp)*f;const next=norm(v);transferCHPGain(original[p.id].preferences[c],next,Q);Q.province_pools[p.id].preferences[c]=next;}delete Q.province_aggregate_mirror;sync(Q);}let lo=.000001,hi=1000000;for(let i=0;i<40;i++){const mid=Math.sqrt(lo*hi);set(mid);if(pollingTotals(Q).fractions.chp<target)lo=mid;else hi=mid;}set(Math.sqrt(lo*hi));if(coalition){Q.national_coalition=coalitionState;if(!exact)for(const p of rows)for(const c of classes)coalition.limitCell(Q,c,n(beforeCells[p.id].preferences[c].chp),Q.province_pools[p.id].preferences[c],n(beforeMirror[c+'_chp'])/100);delete Q.province_aggregate_mirror;sync(Q);}R.refreshPolls(Q);}
 const colors=(root.AnatolianColorPalette||(typeof require==='function'?require('./'+'color-palette.js'):null)).current.parties;
 const provinceOtherParties=['MP','TBP','IND','KI'];
 function reportingVotes(votes,national,socialistFormed){const keys=national?R.otherPollParties:provinceOtherParties,result={...votes};if(socialistFormed)for(const k of ['TKP','TSIP','TEP','SDP']){result.TIP=n(result.TIP)+n(result[k]);delete result[k];}result.other=0;for(const k of keys){result.other+=n(result[k]);delete result[k];}return result;}
-function label(Q,p){return ({chp:'CHP',TIP:'TİP',TSIP:'TSİP',CGP:Q.CGP_name||'MGP',MSP:Q.MSP_name||'MNP',IND:'Independents',KI:'Kurdish Independents',other:'Other'})[p]||p;}
-root.AnatolianProvinces={balanceProvincialVotes:applyProvincialVoteBalance,ensure,active,sync,shiftClass,transferCHPGain,compute,pollingTotals,addPollingPoints,projectVotes,applyElection,populations,nationalPopulation,demographics,seatQuotas,dhondt,label,colors,reportingVotes,provinceOtherParties,classPreferences,startingPreferences,data:D};
+function label(Q,p){return ({chp:'CHP',TIP:'TİP',TSIP:'TSİP',CGP:R.partyName(Q,'CGP'),MSP:Q.MSP_name||'MNP',IND:'Independents',KI:'Kurdish Independents',other:'Other'})[p]||p;}
+root.AnatolianProvinces={balanceProvincialVotes:applyProvincialVoteBalance,ensure,active,sync,shiftClass,transferCHPGain,compute,pollingTotals,addPollingPoints,popularityGainMultiplier,projectVotes,applyElection,populations,nationalPopulation,demographics,seatQuotas,dhondt,label,colors,reportingVotes,provinceOtherParties,classPreferences,startingPreferences,data:D};
 if(typeof module!=='undefined')module.exports=root.AnatolianProvinces;
 })(globalThis);
 

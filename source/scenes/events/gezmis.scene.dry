@@ -69,8 +69,8 @@ data = [
   },
   {
       "id": "CGP-Aye",
-      "legend": "CGP (Aye)",
-      "name": "CGP",
+      "legend": AnatolianRules.partyName(Q,"CGP") + " (Aye)",
+      "name": AnatolianRules.partyName(Q,"CGP"),
       "seats": 15,
       "color": "#158e33",
   },

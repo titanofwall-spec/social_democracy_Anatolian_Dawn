@@ -313,11 +313,11 @@ on-arrival: {! AnatolianCoalitions.rightGovernment(Q); !}
 
 @right_form
 view-if: {! return Q.coalition_formation.year===1973||Q.coalition_formation.round!=="final"; !}
-title: The AP–MSP–CGP Government
+title: The AP–MSP–[+ CGP_name +] Government
 new-page: true
 on-arrival: {! AnatolianCoalitions.rightGovernment(Q); !}
 
-= The AP–MSP–CGP Government
+= The AP–MSP–[+ CGP_name +] Government
 
 [+ {! return AnatolianCoalitions.eventText(Q,"formed"); !} +]
 

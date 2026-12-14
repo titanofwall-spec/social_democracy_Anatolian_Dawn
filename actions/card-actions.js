@@ -6,6 +6,7 @@ const timerKey=id=>(timerAliases[id]||id)+'_timer';
 const navigation=(id,title='')=>/\.navigation_return_/.test(id)||/^Return$/i.test(String(title))||/^(root|main|easy_discard|cancel_advisor_action)$/.test(id)||/\.(root|no|none|back|return|back_to_main|decline|easy_discard|cancel_advisor_action)$/.test(id)||/^(?:Take no action|We will not take|We (?:either )?won.t|Choosing not|Do nothing|Return to|Back to)/i.test(String(title));
 const advisorContexts=new WeakMap();
 function advisorEffect(Q,amount){return amount*(advisorContexts.get(Q)||1);}
+function advisorEffectsActive(Q){return advisorContexts.has(Q);}
 // Scale quantitative political effects, not costs, cooldowns, appointments,
 // enactment flags or menu navigation. Faction gains scale at their input below.
 const advisorQuantities=new Set(['inonu_approval','democracystatus','nationalism','socialism','pacifism','chp_law','disk_turkis_conflict','public_works_support','coup_timer']);
@@ -870,5 +871,5 @@ function applyGovernmentPolicy(Q,id,party='CHP'){
  if(oneTimeGovernmentPolicies.has(id))(Q.government_policy_enacted||={})[id]=true;
  return true;
 }
-const api={governmentPolicies,governmentPolicyReady,governmentPolicyUnavailableText,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,advisorEffect,installAdvisorEffects,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
+const api={governmentPolicies,governmentPolicyReady,governmentPolicyUnavailableText,applyGovernmentPolicy,startAdvisorCooldown,beginAdvisor,backAdvisor,commitAdvisor,advisorEffect,advisorEffectsActive,installAdvisorEffects,install,available,begin,back,commit,timerKey};root.AnatolianCardActions=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

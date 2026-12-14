@@ -15,12 +15,14 @@ var campaignHasEnded = function() {
 };
 if (campaignHasEnded()) return;
 AnatolianMemorandum.update(Q,this.state.visits);
+// Switch calendars only after the election outcome is settled. Check the
+// mandatory queue in the new calendar before spending the pending turn.
+if(Q.rubicon_mode && AnatolianPresidency.memorandumComplete(Q)) {
+    AnatolianRules.exitRubicon(Q, window.AnatolianRubiconMusic, this.ui);
+}
 if(AnatolianPresidency.beforeAdvance(Q))return;
 AnatolianRules.ensureKurdishIssue(Q);
 if(typeof AnatolianDynamicDemographics!=="undefined" && Q.started) AnatolianDynamicDemographics.ensure(Q);
-if (Q.rubicon_mode && (Q.year > 1973 || (Q.year === 1973 && Q.month > 4))) {
-    AnatolianRules.exitRubicon(Q, window.AnatolianRubiconMusic, this.ui);
-}
 var turnAdvanced = Q.month_actions >= 1 && (!Q.cyprus_mode || Q.cyprus_calendar_advance == 1);
 if (Q.cyprus_mode && !turnAdvanced) Q.month_actions = 0;
 Q.cyprus_calendar_advance = 0;

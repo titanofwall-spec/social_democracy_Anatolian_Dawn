@@ -2598,24 +2598,41 @@
           "title": "Damocles's sword finally falls."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Right-wing Kemalist delegates join CGP"
-        },
-        {
-          "type": "paragraph",
-          "content": "Earlier, as a reaction to Ecevit's victory in the party congress, Right-wing Kemalists had handed their resignations to the new leadership and become independents to pursue a separate political agenda."
-        },
-        {
-          "type": "paragraph",
-          "content": "Today however their undetermined position in the parliament seems to have come to an end. After an hours-long meeting between the leaders of the splitters such as Kemal Satır and the chairman of CGP, Turhan Feyzioğlu, an agreement has been reached to merge the temporary party (CP, Republican Party) formed by the independent delegates and Feyzioğlu's party (MGP, National Trust Party) into CGP, or the Republican Trust Party."
-        },
-        {
-          "type": "paragraph",
-          "content": "Largely a continuation of the MGP in terms of its organization and Nationalist/Corporatist rhetoric, CGP has ostensibly solidified itself as a right wing alternative to the new Social Democratic CHP."
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Right-wing Kemalist delegates join CGP"
+          },
+          {
+            "type": "paragraph",
+            "content": "Earlier, as a reaction to Ecevit's victory in the party congress, Right-wing Kemalists had handed their resignations to the new leadership and become independents to pursue a separate political agenda."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Today however their undetermined position in the parliament seems to have come to an end. After an hours-long meeting between the leaders of the splitters such as Kemal Satır and the chairman of ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              ", Turhan Feyzioğlu, an agreement has been reached to merge the temporary party (CP, Republican Party) formed by the independent delegates and Feyzioğlu's party (MGP, National Trust Party) into CGP, or the Republican Trust Party."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Largely a continuation of the MGP in terms of its organization and Nationalist/Corporatist rhetoric, CGP has ostensibly solidified itself as a right wing alternative to the new Social Democratic CHP."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "chp_fifth_congress.day_two": {
@@ -2740,14 +2757,21 @@
           },
           {
             "type": "paragraph",
-            "content": "Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırists. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. The delegates then voted to elect the congress chairman."
+            "content": [
+              "Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              ") by the Satırists. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. The delegates then voted to elect the congress chairman."
+            ]
           },
           {
             "type": "paragraph",
             "content": [
               {
                 "type": "insert",
-                "insert": 0
+                "insert": 1
               },
               ""
             ]
@@ -2761,16 +2785,16 @@
                   "Sırrı Atalay has been elected congress chairman with ",
                   {
                     "type": "insert",
-                    "insert": 2
+                    "insert": 3
                   },
                   " votes, against ",
                   {
                     "type": "insert",
-                    "insert": 3
+                    "insert": 4
                   },
                   " for Hüdai Oral. "
                 ],
-                "predicate": 1
+                "predicate": 2
               },
               ""
             ]
@@ -2784,16 +2808,16 @@
                   "Hüdai Oral takes the chair following a divided vote: ",
                   {
                     "type": "insert",
-                    "insert": 5
+                    "insert": 6
                   },
                   " delegates backed him, while ",
                   {
                     "type": "insert",
-                    "insert": 6
+                    "insert": 7
                   },
                   " supported Sırrı Atalay. "
                 ],
-                "predicate": 4
+                "predicate": 5
               },
               ""
             ]
@@ -2804,12 +2828,12 @@
               "Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. ",
               {
                 "type": "insert",
-                "insert": 7
+                "insert": 8
               },
               " succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked ",
               {
                 "type": "insert",
-                "insert": 8
+                "insert": 9
               },
               " not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close."
             ]
@@ -2820,6 +2844,12 @@
           }
         ],
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "insert",
             "fn": {
@@ -7595,7 +7625,7 @@
       ],
       "onDisplay": [
         {
-          "$code": "data = [\n  {\n      \"id\": \"CHP-Nay\",\n      \"legend\": \"CHP (Nay)\",\n      \"name\": \"CHP\",\n      \"seats\": 48,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"TIP-Nay\",\n      \"legend\": \"TİP (Nay)\",\n      \"name\": \"TİP\",\n      \"seats\": 2,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"Others-Nay\",\n      \"legend\": \"Others (Nay)\",\n      \"name\": \"Others\",\n      \"seats\": 8,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"CHP-Aye\",\n      \"legend\": \"CHP (Aye)\",\n      \"name\": \"CHP\",\n      \"seats\": 29,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"AP-Aye\",\n      \"legend\": \"AP (Aye)\",\n      \"name\": \"AP\",\n      \"seats\": 236,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"CGP-Aye\",\n      \"legend\": \"CGP (Aye)\",\n      \"name\": \"CGP\",\n      \"seats\": 15,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"Others-Aye\",\n      \"legend\": \"Others (Aye)\",\n      \"name\": \"Others\",\n      \"seats\": 24,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"MHP-Aye\",\n      \"legend\": \"MHP (Aye)\",\n      \"name\": \"MHP\",\n      \"seats\": 1,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"CHP-Absent\",\n      \"legend\": \"CHP (Absent)\",\n      \"name\": \"CHP\",\n      \"seats\": 66,\n      \"color\": \"#9e9e9e\",\n  },\n  {\n      \"id\": \"AP-Absent\",\n      \"legend\": \"AP (Absent)\",\n      \"name\": \"AP\",\n      \"seats\": 20,\n      \"color\": \"#9e9e9e\",\n  },\n];\nif (window && d3) {\n    var width = 500;\n    var height = 500;\n    var screenWidth = document.getElementById('content').offsetWidth;\n    if (screenWidth < width - 50) {\n        width = screenWidth - 50;\n        height = width;\n        document.getElementById(\"parliament\").style.height = screenWidth/2 + \"px\";\n    }\n\n    var parliament = d3.parliament();\n    parliament.width(width).height(height).innerRadiusCoef(0.4);\n    parliament.enter.fromCenter(true).smallToBig(true);\n    parliament.exit.toCenter(false).bigToSmall(true);\n    d3.select(\"#parliament\").datum(data).call(parliament);\n    // Calculate green and red votes\n    var greenVotes = 0, redVotes = 0;\n    data.forEach(function(d) {\n        if (d.color === \"#158e33\") { greenVotes += d.seats; }\n        if (d.color === \"#c51313\") { redVotes += d.seats; }\n    });\n    // Store result for DendryNexus (must use Q. for persistent state)\n    Q.gezmisVoteAye = (greenVotes > redVotes);\n  // Boolean: true if green > red\n  var isAye = (greenVotes > redVotes);\n\n  // Expose to Dendry view-if:\n  gezmisVoteAye = isAye;\n\n  // Also persist if Q exists (won't break if it doesn't)\n  try { if (typeof Q !== \"undefined\") Q.gezmisVoteAye = isAye; } catch (e) {}\n}"
+          "$code": "data = [\n  {\n      \"id\": \"CHP-Nay\",\n      \"legend\": \"CHP (Nay)\",\n      \"name\": \"CHP\",\n      \"seats\": 48,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"TIP-Nay\",\n      \"legend\": \"TİP (Nay)\",\n      \"name\": \"TİP\",\n      \"seats\": 2,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"Others-Nay\",\n      \"legend\": \"Others (Nay)\",\n      \"name\": \"Others\",\n      \"seats\": 8,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"CHP-Aye\",\n      \"legend\": \"CHP (Aye)\",\n      \"name\": \"CHP\",\n      \"seats\": 29,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"AP-Aye\",\n      \"legend\": \"AP (Aye)\",\n      \"name\": \"AP\",\n      \"seats\": 236,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"CGP-Aye\",\n      \"legend\": AnatolianRules.partyName(Q,\"CGP\") + \" (Aye)\",\n      \"name\": AnatolianRules.partyName(Q,\"CGP\"),\n      \"seats\": 15,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"Others-Aye\",\n      \"legend\": \"Others (Aye)\",\n      \"name\": \"Others\",\n      \"seats\": 24,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"MHP-Aye\",\n      \"legend\": \"MHP (Aye)\",\n      \"name\": \"MHP\",\n      \"seats\": 1,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"CHP-Absent\",\n      \"legend\": \"CHP (Absent)\",\n      \"name\": \"CHP\",\n      \"seats\": 66,\n      \"color\": \"#9e9e9e\",\n  },\n  {\n      \"id\": \"AP-Absent\",\n      \"legend\": \"AP (Absent)\",\n      \"name\": \"AP\",\n      \"seats\": 20,\n      \"color\": \"#9e9e9e\",\n  },\n];\nif (window && d3) {\n    var width = 500;\n    var height = 500;\n    var screenWidth = document.getElementById('content').offsetWidth;\n    if (screenWidth < width - 50) {\n        width = screenWidth - 50;\n        height = width;\n        document.getElementById(\"parliament\").style.height = screenWidth/2 + \"px\";\n    }\n\n    var parliament = d3.parliament();\n    parliament.width(width).height(height).innerRadiusCoef(0.4);\n    parliament.enter.fromCenter(true).smallToBig(true);\n    parliament.exit.toCenter(false).bigToSmall(true);\n    d3.select(\"#parliament\").datum(data).call(parliament);\n    // Calculate green and red votes\n    var greenVotes = 0, redVotes = 0;\n    data.forEach(function(d) {\n        if (d.color === \"#158e33\") { greenVotes += d.seats; }\n        if (d.color === \"#c51313\") { redVotes += d.seats; }\n    });\n    // Store result for DendryNexus (must use Q. for persistent state)\n    Q.gezmisVoteAye = (greenVotes > redVotes);\n  // Boolean: true if green > red\n  var isAye = (greenVotes > redVotes);\n\n  // Expose to Dendry view-if:\n  gezmisVoteAye = isAye;\n\n  // Also persist if Q exists (won't break if it doesn't)\n  try { if (typeof Q !== \"undefined\") Q.gezmisVoteAye = isAye; } catch (e) {}\n}"
         }
       ],
       "content": {
@@ -8533,10 +8563,15 @@
           {
             "type": "paragraph",
             "content": [
-              "<span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-AP-color); font-weight: bold;\">Demirel</span><span class=\"wide_tooltip-tip\"><img src=\"img/demirell.jpg\">Süleyman Demirel. The chairman of AP and the leader of the main opposition. He is known for his political maneuvering and survival instincts.</span></span>, <span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-DP-color); font-weight: bold;\">Bozbeyli</span><span class=\"wide_tooltip-tip\"><img src=\"img/bozbeyli.jpeg\">Ferruh Bozbeyli. The chairman of the right-wing DP. He is a young lawyer who defended the former members of the Democrat Party during the political trials that followed the 1960 coup.</span></span>, <span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-CGP-color); font-weight: bold;\">Feyzioğlu</span><span class=\"wide_tooltip-tip\"><img src=\"img/feyzioglu.jpg\">Turhan Feyzioğlu. The chairman of CGP, he was expected to be İnönü's successor before he was overshadowed by Ecevit's and the Left of Center's rise.</span></span> and <span class=\"wide_tooltip-wrap\"><span style=\"color: #7c8287; font-weight: bold;\">Nihat Erim</span><span class=\"wide_tooltip-tip\"><img src=\"img/nihaterim.jpg\">Nihat Erim. A prominent Right-wing Kemalist, he was the prime minister in the cabinet that followed the 12 March Memorandum in 1971.</span></span> stepped into the room one by one and took their seats. Amid curious eyes, Ecevit signalled National Defense Minister ",
+              "<span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-AP-color); font-weight: bold;\">Demirel</span><span class=\"wide_tooltip-tip\"><img src=\"img/demirell.jpg\">Süleyman Demirel. The chairman of AP and the leader of the main opposition. He is known for his political maneuvering and survival instincts.</span></span>, <span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-DP-color); font-weight: bold;\">Bozbeyli</span><span class=\"wide_tooltip-tip\"><img src=\"img/bozbeyli.jpeg\">Ferruh Bozbeyli. The chairman of the right-wing DP. He is a young lawyer who defended the former members of the Democrat Party during the political trials that followed the 1960 coup.</span></span>, <span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-CGP-color); font-weight: bold;\">Feyzioğlu</span><span class=\"wide_tooltip-tip\"><img src=\"img/feyzioglu.jpg\">Turhan Feyzioğlu. The chairman of ",
               {
                 "type": "insert",
                 "insert": 0
+              },
+              ", he was expected to be İnönü's successor before he was overshadowed by Ecevit's and the Left of Center's rise.</span></span> and <span class=\"wide_tooltip-wrap\"><span style=\"color: #7c8287; font-weight: bold;\">Nihat Erim</span><span class=\"wide_tooltip-tip\"><img src=\"img/nihaterim.jpg\">Nihat Erim. A prominent Right-wing Kemalist, he was the prime minister in the cabinet that followed the 12 March Memorandum in 1971.</span></span> stepped into the room one by one and took their seats. Amid curious eyes, Ecevit signalled National Defense Minister ",
+              {
+                "type": "insert",
+                "insert": 1
               },
               " to begin the briefing."
             ]
@@ -8563,7 +8598,14 @@
           },
           {
             "type": "paragraph",
-            "content": "<span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-CGP-color); font-weight: bold;\">Feyzioğlu</span><span class=\"wide_tooltip-tip\"><img src=\"img/feyzioglu.jpg\">Turhan Feyzioğlu. The chairman of CGP, he was expected to be İnönü's successor before he was overshadowed by Ecevit's and the Left of Center's rise.</span></span> was more reluctant too and asked the government to prioritize the diplomatic means. 'We can take action to exclude the Cypriot government from the European Council. We can impose pressure to prevent Sampson's junta from getting international recognition. We can convince the other countries of our position through a diplomatic offensive. We can use NATO for this purpose.'"
+            "content": [
+              "<span class=\"wide_tooltip-wrap\"><span style=\"color: var(--party-CGP-color); font-weight: bold;\">Feyzioğlu</span><span class=\"wide_tooltip-tip\"><img src=\"img/feyzioglu.jpg\">Turhan Feyzioğlu. The chairman of ",
+              {
+                "type": "insert",
+                "insert": 2
+              },
+              ", he was expected to be İnönü's successor before he was overshadowed by Ecevit's and the Left of Center's rise.</span></span> was more reluctant too and asked the government to prioritize the diplomatic means. 'We can take action to exclude the Cypriot government from the European Council. We can impose pressure to prevent Sampson's junta from getting international recognition. We can convince the other countries of our position through a diplomatic offensive. We can use NATO for this purpose.'"
+            ]
           },
           {
             "type": "paragraph",
@@ -8578,7 +8620,19 @@
           {
             "type": "insert",
             "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
               "$code": "return (Q['defense_minister'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
             }
           }
         ]
@@ -9664,10 +9718,15 @@
           {
             "type": "paragraph",
             "content": [
-              "Nationalist Front Coalition (AP + CGP + MSP + MHP): ",
+              "Nationalist Front Coalition (AP + ",
               {
                 "type": "insert",
                 "insert": 60
+              },
+              " + MSP + MHP): ",
+              {
+                "type": "insert",
+                "insert": 61
               },
               " seats"
             ]
@@ -9678,7 +9737,7 @@
               {
                 "type": "conditional",
                 "content": "The rapid rise in MHP votes is extremely worrying. Many had believed that the party was moribund; now, some of us consider it to be the greatest threat to democracy in Turkey. ",
-                "predicate": 61
+                "predicate": 62
               },
               ""
             ]
@@ -10048,6 +10107,12 @@
           {
             "type": "insert",
             "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
               "$code": "return (Q['nationalist_front_coalition'] || 0);"
             }
           },
@@ -10293,24 +10358,7 @@
       "chooseIf": {
         "$code": "return AnatolianPresidency.eligible(Q,\"gurler\");"
       },
-      "subtitle": {
-        "content": [
-          "−2 Resources; CHP −1 pp; AP −0.5 pp; Army Approval +20; ",
-          {
-            "type": "insert",
-            "insert": 0
-          },
-          " relations +10; Democracy −1."
-        ],
-        "stateDependencies": [
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['CGP_name'] || 0);"
-            }
-          }
-        ]
-      },
+      "subtitle": "−2 Resources",
       "unavailableSubtitle": "Demirel must have lost control of AP’s parliamentary delegation. Requires AP relations ≥50, İnönü outside CP, and 2 resources.",
       "options": [
         {
@@ -10341,86 +10389,24 @@
           "title": "A General returns to Çankaya…"
         }
       ],
-      "content": {
-        "content": [
-          {
-            "type": "heading",
-            "content": "The Election of Faruk Gürler"
-          },
-          {
-            "type": "paragraph",
-            "content": "Having successfully obtained parliamentary support for Gürler’s candidacy, we have secured the election of Faruk Gürler as the 6th President of the Republic of Turkey. Despite facing opposition to his candidacy, we have successfully obtained enough parliamentary support for Gürler."
-          },
-          {
-            "type": "paragraph",
-            "content": "While the armed forces welcome our decision, many of our party members are wondering why the movement which has so strongly opposed the Memorandum has now come to play such a key role in ensuring that the former Chief of the General Staff is elected President."
-          },
-          {
-            "type": "paragraph",
-            "content": "With Gürler set to take up the role of President following the end of Sunay’s term, our relationship with the military has entered a new phase."
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "emphasis-2",
-                "content": "CHP:"
-              },
-              " −1 pp. ",
-              {
-                "type": "emphasis-2",
-                "content": "AP:"
-              },
-              " −0.5 pp. ",
-              {
-                "type": "emphasis-2",
-                "content": "Army Approval:"
-              },
-              " +20. ",
-              {
-                "type": "emphasis-2",
-                "content": [
-                  {
-                    "type": "insert",
-                    "insert": 0
-                  },
-                  " relations:"
-                ]
-              },
-              " +10. ",
-              {
-                "type": "emphasis-2",
-                "content": "Democracy:"
-              },
-              " −1."
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "insert",
-                "insert": 1
-              },
-              ""
-            ]
-          }
-        ],
-        "stateDependencies": [
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return (Q['CGP_name'] || 0);"
-            }
-          },
-          {
-            "type": "insert",
-            "fn": {
-              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
-            }
-          }
-        ]
-      },
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Election of Faruk Gürler"
+        },
+        {
+          "type": "paragraph",
+          "content": "Having successfully obtained parliamentary support for Gürler’s candidacy, we have secured the election of Faruk Gürler as the 6th President of the Republic of Turkey. Despite facing opposition to his candidacy, we have successfully obtained enough parliamentary support for Gürler."
+        },
+        {
+          "type": "paragraph",
+          "content": "While the armed forces welcome our decision, many of our party members are wondering why the movement which has so strongly opposed the Memorandum has now come to play such a key role in ensuring that the former Chief of the General Staff is elected President."
+        },
+        {
+          "type": "paragraph",
+          "content": "With Gürler set to take up the role of President following the end of Sunay’s term, our relationship with the military has entered a new phase."
+        }
+      ],
       "countVisitsMax": 1
     },
     "presidential_04.resignation": {
@@ -12314,19 +12300,32 @@
       "options": [
         {
           "id": "@rubicon_dp_motion.negotiate",
-          "title": [
-            "We secure the support of the ",
-            {
-              "type": "emphasis-2",
-              "content": "AP"
-            },
-            " and ",
-            {
-              "type": "emphasis-2",
-              "content": "MGP"
-            },
-            " parliamentary groups (2 Resources)."
-          ]
+          "title": {
+            "content": [
+              "We secure the support of the ",
+              {
+                "type": "emphasis-2",
+                "content": "AP"
+              },
+              " and ",
+              {
+                "type": "emphasis-2",
+                "content": {
+                  "type": "insert",
+                  "insert": 0
+                }
+              },
+              " parliamentary groups (2 Resources)."
+            ],
+            "stateDependencies": [
+              {
+                "type": "insert",
+                "fn": {
+                  "$code": "return (Q['CGP_name'] || 0);"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "@rubicon_dp_motion.fail",
@@ -12341,52 +12340,34 @@
         }
       ],
       "content": {
-        "type": "paragraph",
-        "content": [
-          "Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the ",
+        "content": {
+          "type": "paragraph",
+          "content": [
+            "Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the ",
+            {
+              "type": "emphasis-2",
+              "content": {
+                "type": "insert",
+                "insert": 0
+              }
+            },
+            " and ",
+            {
+              "type": "emphasis-2",
+              "content": "AP"
+            },
+            " parliamentary groups in search of the votes necessary to pass it."
+          ]
+        },
+        "stateDependencies": [
           {
-            "type": "emphasis-2",
-            "content": "MGP"
-          },
-          " and ",
-          {
-            "type": "emphasis-2",
-            "content": "AP"
-          },
-          " parliamentary groups in search of the votes necessary to pass it."
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
         ]
       }
-    },
-    "rubicon_election_starts": {
-      "id": "rubicon_election_starts",
-      "type": "scene",
-      "title": "The Presidential Election Begins",
-      "viewIf": {
-        "$code": "return ((((((Q['rubicon_mode'] || 0)) !== 0) && ((Q['year'] || 0)===1973)) && ((Q['month'] || 0)===3)) && ((Q['rubicon_week'] || 0)===2));"
-      },
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "priority": 100,
-      "newPage": true,
-      "options": [
-        {
-          "id": "@post_event",
-          "title": "Continue..."
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Presidential Election Begins"
-        },
-        {
-          "type": "paragraph",
-          "content": "March 13: Presidential election process begins."
-        }
-      ],
-      "countVisitsMax": 1
     },
     "rubicon_erim_between_inonu_and_generals": {
       "id": "rubicon_erim_between_inonu_and_generals",
@@ -12497,24 +12478,41 @@
           "title": "It didn't have to come to this..."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Departure of the Old Pasha"
-        },
-        {
-          "type": "paragraph",
-          "content": "On the 5th of November, in response to the decision made by our Party Council to leave the Melen government, İsmet İnönü tendered his resignation from the Republican People’s Party. Having served as General Chairman of our party for 34 years and having been one of its leading figures since the creation of our republic, the venerable Pasha has left the party which he helped found alongside Atatürk. Our ministers, who refused to accept the decision of our Party Council, have also left the party but have decided to continue holding office in the government."
-        },
-        {
-          "type": "paragraph",
-          "content": "The following day, the Independent Peopleists (Bağımsız Halkçılar) also declared that they were leaving the CHP. Thus, our withdrawal from the government has led to another split within our own party – something which we will have to contend with in the coming months."
-        },
-        {
-          "type": "paragraph",
-          "content": "Following the withdrawal of the CHP from the government, Ferit Melen has started talks with the leaders of AP, MGP, DP and CP about sustaining his government. Meanwhile, Demirel has stated that the Justice Party will decide whether to continue supporting the government through its own party structures."
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Departure of the Old Pasha"
+          },
+          {
+            "type": "paragraph",
+            "content": "On the 5th of November, in response to the decision made by our Party Council to leave the Melen government, İsmet İnönü tendered his resignation from the Republican People’s Party. Having served as General Chairman of our party for 34 years and having been one of its leading figures since the creation of our republic, the venerable Pasha has left the party which he helped found alongside Atatürk. Our ministers, who refused to accept the decision of our Party Council, have also left the party but have decided to continue holding office in the government."
+          },
+          {
+            "type": "paragraph",
+            "content": "The following day, the Independent Peopleists (Bağımsız Halkçılar) also declared that they were leaving the CHP. Thus, our withdrawal from the government has led to another split within our own party – something which we will have to contend with in the coming months."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Following the withdrawal of the CHP from the government, Ferit Melen has started talks with the leaders of AP, ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              ", DP and CP about sustaining his government. Meanwhile, Demirel has stated that the Justice Party will decide whether to continue supporting the government through its own party structures."
+            ]
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_inonu_departure_may": {
@@ -12670,16 +12668,33 @@
           "title": "Continue..."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Democratic Party Challenges Erim"
-        },
-        {
-          "type": "paragraph",
-          "content": "Despite managing to gain MGP to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent."
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Democratic Party Challenges Erim"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Despite managing to gain ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent."
+            ]
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_interpellation_passes": {
@@ -12707,19 +12722,39 @@
           "title": "Ferit Melen Takes Charge"
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "The Democratic Party Challenges Erim"
-        },
-        {
-          "type": "paragraph",
-          "content": {
-            "type": "magic",
-            "content": "With the votes of CHP, MGP and some AP members of parliament, the DP's interpellation motion passes. Rather than the anticipated failed attempt to oppose Erim's government, the Prime Minister experiences a humiliating parliamentary loss. This deeply shocks Ankara's political community.<div><br></div><div>Members of the AP party, which until recently mainly backed the military campaign to undermine the 1961 constitution, have gone against their party's chairman Süleyman Demirel and caucused with their primary rivals and ideological competitors. Given such blatant rejection of his authority, Erim feels there is no point in continuing in government and accepts the motion.<div> <br><p>While we have unexpectedly succeeded in winning parliamentary support, there are major political repercussions. News that Ecevit has secretly allied with other parties, without even informing the General Chairman, causes İnönü great anger. He feels that Ecevit has thwarted the party leadership's endeavors to maintain parliament while avoiding direct military conflict.</p><p>Increasingly, İnönü perceives Ecevit to be both impetuous and unappreciative of the CHP leadership's authority. Differences of opinion between İnönü and Ecevit about the most effective way of supporting parliamentary democracy and the implications of this for Kemalism are turning into a deeply personal quarrel.</p><p>For İnönü, Ecevit's boisterous and impolitic behavior is now a greater issue than their differing views..</p></div></div>"
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Democratic Party Challenges Erim"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "With the votes of CHP, "
+              },
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              {
+                "type": "magic",
+                "content": " and some AP members of parliament, the DP's interpellation motion passes. Rather than the anticipated failed attempt to oppose Erim's government, the Prime Minister experiences a humiliating parliamentary loss. This deeply shocks Ankara's political community.<div><br></div><div>Members of the AP party, which until recently mainly backed the military campaign to undermine the 1961 constitution, have gone against their party's chairman Süleyman Demirel and caucused with their primary rivals and ideological competitors. Given such blatant rejection of his authority, Erim feels there is no point in continuing in government and accepts the motion.<div> <br><p>While we have unexpectedly succeeded in winning parliamentary support, there are major political repercussions. News that Ecevit has secretly allied with other parties, without even informing the General Chairman, causes İnönü great anger. He feels that Ecevit has thwarted the party leadership's endeavors to maintain parliament while avoiding direct military conflict.</p><p>Increasingly, İnönü perceives Ecevit to be both impetuous and unappreciative of the CHP leadership's authority. Differences of opinion between İnönü and Ecevit about the most effective way of supporting parliamentary democracy and the implications of this for Kemalism are turning into a deeply personal quarrel.</p><p>For İnönü, Ecevit's boisterous and impolitic behavior is now a greater issue than their differing views..</p></div></div>"
+              }
+            ]
           }
-        }
-      ],
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_melen_acting": {
@@ -13211,7 +13246,15 @@
             "content": [
               {
                 "type": "magic",
-                "content": "Despite our victory in the Constitutional Court, the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan are being discussed in parliament on the 24th of April in correct procedure. İnönü once again pleads with the deputies to reduce the sentences of the three young men to life imprisonment. He argues that capital punishment should not be given to people for political crimes.&nbsp;<div><br><div>However, his arguments fell upon deaf ears. As the AP, MGP and even Satır and his allies from our party support the execution, the bill was passed with a huge majority: 273 to 48 (2 abstentions). We have not managed to do much apart from delay the executions. The bill will be sent to the Senate. With so many members of parliament so set on seeing these young men executed, it now seems very unlikely that they will be saved...</div></div>"
+                "content": "Despite our victory in the Constitutional Court, the executions of Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan are being discussed in parliament on the 24th of April in correct procedure. İnönü once again pleads with the deputies to reduce the sentences of the three young men to life imprisonment. He argues that capital punishment should not be given to people for political crimes.&nbsp;<div><br><div>However, his arguments fell upon deaf ears. As the AP, "
+              },
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              {
+                "type": "magic",
+                "content": " and even Satır and his allies from our party support the execution, the bill was passed with a huge majority: 273 to 48 (2 abstentions). We have not managed to do much apart from delay the executions. The bill will be sent to the Senate. With so many members of parliament so set on seeing these young men executed, it now seems very unlikely that they will be saved...</div></div>"
               },
               ""
             ]
@@ -13221,13 +13264,19 @@
             "content": [
               {
                 "type": "insert",
-                "insert": 0
+                "insert": 1
               },
               ""
             ]
           }
         ],
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "insert",
             "fn": {
@@ -13458,7 +13507,15 @@
             "content": [
               {
                 "type": "magic",
-                "content": "<div>On March 10, parliament begins debating the hanging of three revolutionary students, Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan. Many of our CHP colleagues including İnönü and Ecevit are strongly against this repressive measure and believe that the killing of these youths will not really help to solve Turkey’s political violence problem. Unfortunately, a further CHP-AP clash soon occurs during the meeting. An AP spokesman, Seyfi Öztürk, claims that the Left of Center is responsible for instigating the political disturbances that resulted in the March 12 Memorandum.<br><br>Necdet Uğur, CHP deputy, reacts angrily to what he describes as the use of the army’s prosecution system as a tool of repression against our party. Despite our objections, the majority of parliament is in favor of the hangings. Apart from the AP and MGP, some CHP members flocked around Kemal Satır also back the vote. Following a vote, 238 members approve the death penalty compared to just 53 who reject it, six were also absent. However, İnönü is determined not to permit this issue to be concluded so easily...</div>"
+                "content": "<div>On March 10, parliament begins debating the hanging of three revolutionary students, Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan. Many of our CHP colleagues including İnönü and Ecevit are strongly against this repressive measure and believe that the killing of these youths will not really help to solve Turkey’s political violence problem. Unfortunately, a further CHP-AP clash soon occurs during the meeting. An AP spokesman, Seyfi Öztürk, claims that the Left of Center is responsible for instigating the political disturbances that resulted in the March 12 Memorandum.<br><br>Necdet Uğur, CHP deputy, reacts angrily to what he describes as the use of the army’s prosecution system as a tool of repression against our party. Despite our objections, the majority of parliament is in favor of the hangings. Apart from the AP and "
+              },
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              {
+                "type": "magic",
+                "content": ", some CHP members flocked around Kemal Satır also back the vote. Following a vote, 238 members approve the death penalty compared to just 53 who reject it, six were also absent. However, İnönü is determined not to permit this issue to be concluded so easily...</div>"
               },
               ""
             ]
@@ -13468,13 +13525,19 @@
             "content": [
               {
                 "type": "insert",
-                "insert": 0
+                "insert": 1
               },
               ""
             ]
           }
         ],
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "insert",
             "fn": {
@@ -13498,20 +13561,37 @@
           "title": "Continue..."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Ürgüplü Receives the Mandate"
-        },
-        {
-          "type": "paragraph",
-          "content": "At around the same time as Ecevit's private meeting with President Sunay, developments took place at Çankaya Palace. With Erim having resigned from his position as Prime Minister, several political figures are hoping to be appointed in his place. Most notable among these is MGP Chairman Turhan Feyzioğlu, who believed he had a real chance at assuming the role of Prime Minister. However, it is not one of the party leaders that President Sunay chooses to take on the responsibility of forming a new government. Instead, he calls on Suat Hayri Ürgüplü, an independent senator, former Prime Minister and one of the most respected elder statesmen in Turkey, to take on the responsibility. Ürgüplü is called to Çankaya Palace and given the mandate to form a new government."
-        },
-        {
-          "type": "paragraph",
-          "content": "The son of Mustafa Hayri Efendi, who served as Sheikh ul-Islam in the closing years of the Ottoman Empire, Ürgüplü comes from a prominent Ottoman family with aristocratic roots. Throughout his long career, he has been involved in several political movements, including the CHP, the Democratic Party and the political circles of the AP. Having served as President of the Senate and as Prime Minister in 1965, Ürgüplü has gained a reputation as a dignified and independent statesman. In the wake of the collapse of İnönü's final coalition government, Ürgüplü was able to unite various right-wing parties in Parliament and govern the country until the general elections. This unique skill in uniting different political parties made Ürgüplü very appealing to both Sunay and the military. They hoped that Ürgüplü would be able to form a viable majority in Parliament once again, resolving the current government crisis. As such, for now at least, the task of solving the political crisis lies with someone who has previously had considerable success in doing exactly this."
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Ürgüplü Receives the Mandate"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "At around the same time as Ecevit's private meeting with President Sunay, developments took place at Çankaya Palace. With Erim having resigned from his position as Prime Minister, several political figures are hoping to be appointed in his place. Most notable among these is ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " Chairman Turhan Feyzioğlu, who believed he had a real chance at assuming the role of Prime Minister. However, it is not one of the party leaders that President Sunay chooses to take on the responsibility of forming a new government. Instead, he calls on Suat Hayri Ürgüplü, an independent senator, former Prime Minister and one of the most respected elder statesmen in Turkey, to take on the responsibility. Ürgüplü is called to Çankaya Palace and given the mandate to form a new government."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "The son of Mustafa Hayri Efendi, who served as Sheikh ul-Islam in the closing years of the Ottoman Empire, Ürgüplü comes from a prominent Ottoman family with aristocratic roots. Throughout his long career, he has been involved in several political movements, including the CHP, the Democratic Party and the political circles of the AP. Having served as President of the Senate and as Prime Minister in 1965, Ürgüplü has gained a reputation as a dignified and independent statesman. In the wake of the collapse of İnönü's final coalition government, Ürgüplü was able to unite various right-wing parties in Parliament and govern the country until the general elections. This unique skill in uniting different political parties made Ürgüplü very appealing to both Sunay and the military. They hoped that Ürgüplü would be able to form a viable majority in Parliament once again, resolving the current government crisis. As such, for now at least, the task of solving the political crisis lies with someone who has previously had considerable success in doing exactly this."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_urguplu_rejected": {
@@ -13527,19 +13607,39 @@
           "title": "If only the Junta let us be..."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Ürgüplü's Government Is Rejected"
-        },
-        {
-          "type": "paragraph",
-          "content": {
-            "type": "magic",
-            "content": "Following almost two weeks of party consultations, Suat Hayri Ürgüplü has succeeded in devising a government which has the backing of the CHP, AP, MGP and DP. Successfully uniting such politically diverse parties, Ürgüplü then submits his cabinet and government agenda to President Cevdet Sunay, hoping to thus end the current political impasse. However, Ürgüplü does have his own agenda. Rather than merely prolonging last year’s military sponsored governments, he aims to reinstate a parliamentary system, to ready the nation for forthcoming elections and to thereby conclude the March 12 era. This is extremely different to what both Sunay and the military had anticipated when they gave Ürgüplü the task of setting up a government, however...<br><br><p>Despite the fact that Ürgüplü has drawn up a cabinet and agenda, Sunay declines to endorse these, in effect preventing a government from being established. He deems that Ürgüplü’s would not be in-line with the aims of the March 12 Memorandum. Furthermore, the military is still reluctant to relinquish control over Turkey’s political direction. Despite his extensive political knowledge and the backing he has won within parliament, Ürgüplü cannot persuade Sunay to change his position. Instead of disregarding his agenda and endeavoring to create a fresh government which the military would be more content with like Erim before, Ürgüplü hands his mandate back to the President. Consequently, his short-lived mission to end the government problem has failed. Yet again, there is no resolution to the issue of Turkey’s leadership...</p>"
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Ürgüplü's Government Is Rejected"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "Following almost two weeks of party consultations, Suat Hayri Ürgüplü has succeeded in devising a government which has the backing of the CHP, AP, "
+              },
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              {
+                "type": "magic",
+                "content": " and DP. Successfully uniting such politically diverse parties, Ürgüplü then submits his cabinet and government agenda to President Cevdet Sunay, hoping to thus end the current political impasse. However, Ürgüplü does have his own agenda. Rather than merely prolonging last year’s military sponsored governments, he aims to reinstate a parliamentary system, to ready the nation for forthcoming elections and to thereby conclude the March 12 era. This is extremely different to what both Sunay and the military had anticipated when they gave Ürgüplü the task of setting up a government, however...<br><br><p>Despite the fact that Ürgüplü has drawn up a cabinet and agenda, Sunay declines to endorse these, in effect preventing a government from being established. He deems that Ürgüplü’s would not be in-line with the aims of the March 12 Memorandum. Furthermore, the military is still reluctant to relinquish control over Turkey’s political direction. Despite his extensive political knowledge and the backing he has won within parliament, Ürgüplü cannot persuade Sunay to change his position. Instead of disregarding his agenda and endeavoring to create a fresh government which the military would be more content with like Erim before, Ürgüplü hands his mandate back to the President. Consequently, his short-lived mission to end the government problem has failed. Yet again, there is no resolution to the issue of Turkey’s leadership...</p>"
+              }
+            ]
           }
-        }
-      ],
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "rubicon_yalcin_challenge.vote": {
@@ -15522,10 +15622,15 @@
                     "type": "insert",
                     "insert": 11
                   },
-                  ";\">CGP: ",
+                  ";\">",
                   {
                     "type": "insert",
                     "insert": 12
+                  },
+                  ": ",
+                  {
+                    "type": "insert",
+                    "insert": 13
                   },
                   " seats</span> "
                 ],
@@ -15543,16 +15648,16 @@
                   "<span style=\"color: ",
                   {
                     "type": "insert",
-                    "insert": 14
+                    "insert": 15
                   },
                   ";\">DP: ",
                   {
                     "type": "insert",
-                    "insert": 15
+                    "insert": 16
                   },
                   " seats</span> "
                 ],
-                "predicate": 13
+                "predicate": 14
               },
               ""
             ]
@@ -15564,18 +15669,18 @@
                 "type": "conditional",
                 "content": [
                   "<span style=\"color: ",
-                  {
-                    "type": "insert",
-                    "insert": 17
-                  },
-                  ";\">MSP: ",
                   {
                     "type": "insert",
                     "insert": 18
                   },
+                  ";\">MSP: ",
+                  {
+                    "type": "insert",
+                    "insert": 19
+                  },
                   " seats</span> "
                 ],
-                "predicate": 16
+                "predicate": 17
               },
               ""
             ]
@@ -15587,18 +15692,18 @@
                 "type": "conditional",
                 "content": [
                   "<span style=\"color: ",
-                  {
-                    "type": "insert",
-                    "insert": 20
-                  },
-                  ";\">MHP: ",
                   {
                     "type": "insert",
                     "insert": 21
                   },
+                  ";\">MHP: ",
+                  {
+                    "type": "insert",
+                    "insert": 22
+                  },
                   " seats</span> "
                 ],
-                "predicate": 19
+                "predicate": 20
               },
               ""
             ]
@@ -15612,16 +15717,16 @@
                   "<span style=\"color: ",
                   {
                     "type": "insert",
-                    "insert": 23
+                    "insert": 24
                   },
                   ";\">Others: ",
                   {
                     "type": "insert",
-                    "insert": 24
+                    "insert": 25
                   },
                   " seats</span> "
                 ],
-                "predicate": 22
+                "predicate": 23
               },
               ""
             ]
@@ -15647,7 +15752,7 @@
               ": ",
               {
                 "type": "insert",
-                "insert": 25
+                "insert": 26
               },
               " seats"
             ]
@@ -15663,7 +15768,7 @@
               ": ",
               {
                 "type": "insert",
-                "insert": 26
+                "insert": 27
               },
               " seats"
             ]
@@ -15682,11 +15787,11 @@
                   ": ",
                   {
                     "type": "insert",
-                    "insert": 28
+                    "insert": 29
                   },
                   " seats"
                 ],
-                "predicate": 27
+                "predicate": 28
               },
               ""
             ]
@@ -15712,25 +15817,25 @@
               " (",
               {
                 "type": "insert",
-                "insert": 29
+                "insert": 30
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 30
+                  "insert": 31
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 31
+                "insert": 32
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 32
+                "insert": 33
               },
               " NO</span>",
               {
@@ -15739,11 +15844,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 34
+                    "insert": 35
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 33
+                "predicate": 34
               },
               ""
             ]
@@ -15759,25 +15864,25 @@
               " (",
               {
                 "type": "insert",
-                "insert": 35
+                "insert": 36
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 36
+                  "insert": 37
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 37
+                "insert": 38
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 38
+                "insert": 39
               },
               " NO</span>",
               {
@@ -15786,11 +15891,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 40
+                    "insert": 41
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 39
+                "predicate": 40
               },
               ""
             ]
@@ -15806,25 +15911,25 @@
               " (",
               {
                 "type": "insert",
-                "insert": 41
+                "insert": 42
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 42
+                  "insert": 43
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 43
+                "insert": 44
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 44
+                "insert": 45
               },
               " NO</span>",
               {
@@ -15833,11 +15938,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 46
+                    "insert": 47
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 45
+                "predicate": 46
               },
               ""
             ]
@@ -15848,30 +15953,33 @@
               "- ",
               {
                 "type": "emphasis-2",
-                "content": "CGP"
+                "content": {
+                  "type": "insert",
+                  "insert": 48
+                }
               },
               " (",
               {
                 "type": "insert",
-                "insert": 47
+                "insert": 49
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 48
+                  "insert": 50
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 49
+                "insert": 51
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 50
+                "insert": 52
               },
               " NO</span>",
               {
@@ -15880,11 +15988,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 52
+                    "insert": 54
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 51
+                "predicate": 53
               },
               ""
             ]
@@ -15903,25 +16011,25 @@
                   " (",
                   {
                     "type": "insert",
-                    "insert": 54
+                    "insert": 56
                   },
                   " seats): ",
                   {
                     "type": "emphasis-2",
                     "content": {
                       "type": "insert",
-                      "insert": 55
+                      "insert": 57
                     }
                   },
                   " - <span style=\"color: #158e33;\">",
                   {
                     "type": "insert",
-                    "insert": 56
+                    "insert": 58
                   },
                   " YES</span>, <span style=\"color: #c51313;\">",
                   {
                     "type": "insert",
-                    "insert": 57
+                    "insert": 59
                   },
                   " NO</span>",
                   {
@@ -15930,14 +16038,14 @@
                       ", <span style=\"color: #9e9e9e;\">",
                       {
                         "type": "insert",
-                        "insert": 59
+                        "insert": 61
                       },
                       " ABSTAIN</span>"
                     ],
-                    "predicate": 58
+                    "predicate": 60
                   }
                 ],
-                "predicate": 53
+                "predicate": 55
               },
               ""
             ]
@@ -15956,25 +16064,25 @@
                   " (",
                   {
                     "type": "insert",
-                    "insert": 61
+                    "insert": 63
                   },
                   " seats): ",
                   {
                     "type": "emphasis-2",
                     "content": {
                       "type": "insert",
-                      "insert": 62
+                      "insert": 64
                     }
                   },
                   " - <span style=\"color: #158e33;\">",
                   {
                     "type": "insert",
-                    "insert": 63
+                    "insert": 65
                   },
                   " YES</span>, <span style=\"color: #c51313;\">",
                   {
                     "type": "insert",
-                    "insert": 64
+                    "insert": 66
                   },
                   " NO</span>",
                   {
@@ -15983,14 +16091,14 @@
                       ", <span style=\"color: #9e9e9e;\">",
                       {
                         "type": "insert",
-                        "insert": 66
+                        "insert": 68
                       },
                       " ABSTAIN</span>"
                     ],
-                    "predicate": 65
+                    "predicate": 67
                   }
                 ],
-                "predicate": 60
+                "predicate": 62
               },
               ""
             ]
@@ -16006,25 +16114,25 @@
               " (",
               {
                 "type": "insert",
-                "insert": 67
+                "insert": 69
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 68
+                  "insert": 70
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 69
+                "insert": 71
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 70
+                "insert": 72
               },
               " NO</span>",
               {
@@ -16033,11 +16141,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 72
+                    "insert": 74
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 71
+                "predicate": 73
               },
               ""
             ]
@@ -16053,25 +16161,25 @@
               " (",
               {
                 "type": "insert",
-                "insert": 73
+                "insert": 75
               },
               " seats): ",
               {
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 74
+                  "insert": 76
                 }
               },
               " - <span style=\"color: #158e33;\">",
               {
                 "type": "insert",
-                "insert": 75
+                "insert": 77
               },
               " YES</span>, <span style=\"color: #c51313;\">",
               {
                 "type": "insert",
-                "insert": 76
+                "insert": 78
               },
               " NO</span>",
               {
@@ -16080,11 +16188,11 @@
                   ", <span style=\"color: #9e9e9e;\">",
                   {
                     "type": "insert",
-                    "insert": 78
+                    "insert": 80
                   },
                   " ABSTAIN</span>"
                 ],
-                "predicate": 77
+                "predicate": 79
               },
               ""
             ]
@@ -16113,11 +16221,11 @@
                   ": ",
                   {
                     "type": "insert",
-                    "insert": 80
+                    "insert": 82
                   },
                   " seats"
                 ],
-                "predicate": 79
+                "predicate": 81
               },
               ""
             ]
@@ -16135,7 +16243,7 @@
                   },
                   " "
                 ],
-                "predicate": 81
+                "predicate": 83
               },
               ""
             ]
@@ -16212,6 +16320,12 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['cgp_color'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
             }
           },
           {
@@ -16422,6 +16536,12 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['center_abstain_count'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
             }
           },
           {
@@ -16900,61 +17020,61 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['labor_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.labor_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['interior_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.interior_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['finance_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.finance_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['economic_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.economic_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['justice_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.justice_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['foreign_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.foreign_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['defense_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.defense_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['agriculture_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.agriculture_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['industrial_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.industrial_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['education_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.education_minister_party);"
             }
           }
         ]
@@ -17838,20 +17958,8 @@
                 "content": "\" style=\"color: var(--party-CGP-color);\"><strong>"
               },
               {
-                "type": "conditional",
-                "content": "CGP",
-                "predicate": 4
-              },
-              {
-                "type": "conditional",
-                "content": [
-                  "",
-                  {
-                    "type": "insert",
-                    "insert": 6
-                  }
-                ],
-                "predicate": 5
+                "type": "insert",
+                "insert": 4
               },
               {
                 "type": "magic",
@@ -17860,7 +17968,7 @@
               ": ",
               {
                 "type": "insert",
-                "insert": 7
+                "insert": 5
               },
               ""
             ]
@@ -17876,7 +17984,7 @@
               "</span>: ",
               {
                 "type": "insert",
-                "insert": 8
+                "insert": 6
               },
               ""
             ]
@@ -17892,7 +18000,7 @@
               "</span>: ",
               {
                 "type": "insert",
-                "insert": 9
+                "insert": 7
               },
               ""
             ]
@@ -17906,7 +18014,7 @@
               },
               {
                 "type": "insert",
-                "insert": 10
+                "insert": 8
               },
               {
                 "type": "magic",
@@ -17914,7 +18022,7 @@
               },
               {
                 "type": "insert",
-                "insert": 11
+                "insert": 9
               },
               {
                 "type": "magic",
@@ -17923,7 +18031,7 @@
               ": ",
               {
                 "type": "insert",
-                "insert": 12
+                "insert": 10
               },
               ""
             ]
@@ -17939,7 +18047,7 @@
               "</span>: ",
               {
                 "type": "insert",
-                "insert": 13
+                "insert": 11
               },
               ""
             ]
@@ -17968,11 +18076,11 @@
                   "</span>: Kemalism (",
                   {
                     "type": "insert",
-                    "insert": 15
+                    "insert": 13
                   },
                   ") "
                 ],
-                "predicate": 14
+                "predicate": 12
               },
               ""
             ]
@@ -17987,7 +18095,7 @@
               {
                 "type": "conditional",
                 "content": "MP: National Conservatism (Cemal Tural)",
-                "predicate": 16
+                "predicate": 14
               },
               ""
             ]
@@ -18004,17 +18112,17 @@
               {
                 "type": "conditional",
                 "content": "Unorganized (Factional Committees) ",
-                "predicate": 17
+                "predicate": 15
               },
               {
                 "type": "conditional",
                 "content": "Marxism-Leninism (Behice Boran) ",
-                "predicate": 18
+                "predicate": 16
               },
               {
                 "type": "conditional",
                 "content": "Democratic Socialism (Aybar) ",
-                "predicate": 19
+                "predicate": 17
               },
               ""
             ]
@@ -18031,12 +18139,12 @@
               {
                 "type": "conditional",
                 "content": "Kemalism (İnönü) ",
-                "predicate": 20
+                "predicate": 18
               },
               {
                 "type": "conditional",
                 "content": "Left Kemalism (Ecevit) ",
-                "predicate": 21
+                "predicate": 19
               },
               ""
             ]
@@ -18049,14 +18157,14 @@
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 22
+                  "insert": 20
                 }
               },
               "</span>: ",
               {
                 "type": "conditional",
                 "content": "Right Kemalism (Feyzioğlu) ",
-                "predicate": 23
+                "predicate": 21
               },
               ""
             ]
@@ -18073,7 +18181,7 @@
               {
                 "type": "conditional",
                 "content": "Conservative Liberalism (Demirel) ",
-                "predicate": 24
+                "predicate": 22
               },
               ""
             ]
@@ -18090,7 +18198,7 @@
               {
                 "type": "conditional",
                 "content": "Conservative Populism (Bozbeyli) ",
-                "predicate": 25
+                "predicate": 23
               },
               ""
             ]
@@ -18103,24 +18211,24 @@
                 "type": "emphasis-2",
                 "content": {
                   "type": "insert",
-                  "insert": 26
+                  "insert": 24
                 }
               },
               "</span>: ",
               {
                 "type": "conditional",
                 "content": "Unorganized (Banned) ",
-                "predicate": 27
+                "predicate": 25
               },
               {
                 "type": "conditional",
                 "content": "Islamic Conservatism (Süleyman Arif) ",
-                "predicate": 28
+                "predicate": 26
               },
               {
                 "type": "conditional",
                 "content": "National Vision (Erbakan) ",
-                "predicate": 29
+                "predicate": 27
               },
               ""
             ]
@@ -18137,7 +18245,7 @@
               {
                 "type": "conditional",
                 "content": "Turkic-Islamic Synthesis (Türkeş) ",
-                "predicate": 30
+                "predicate": 28
               },
               ""
             ]
@@ -18177,7 +18285,7 @@
             "content": [
               {
                 "type": "insert",
-                "insert": 31
+                "insert": 29
               },
               ""
             ]
@@ -18197,7 +18305,7 @@
             "content": [
               {
                 "type": "insert",
-                "insert": 32
+                "insert": 30
               },
               ""
             ]
@@ -18228,7 +18336,7 @@
               "DİSK: ",
               {
                 "type": "insert",
-                "insert": 33
+                "insert": 31
               },
               ""
             ]
@@ -18240,27 +18348,27 @@
               {
                 "type": "conditional",
                 "content": "Total DİSK Dominance ",
-                "predicate": 34
+                "predicate": 32
               },
               {
                 "type": "conditional",
                 "content": "DİSK leaning ",
-                "predicate": 35
+                "predicate": 33
               },
               {
                 "type": "conditional",
                 "content": "Balanced ",
-                "predicate": 36
+                "predicate": 34
               },
               {
                 "type": "conditional",
                 "content": "TÜRK-İŞ leaning ",
-                "predicate": 37
+                "predicate": 35
               },
               {
                 "type": "conditional",
                 "content": "Total TÜRK-İŞ Dominance ",
-                "predicate": 38
+                "predicate": 36
               },
               ""
             ]
@@ -18304,21 +18412,9 @@
             }
           },
           {
-            "type": "predicate",
-            "fn": {
-              "$code": "return (!(((Q['CGP_name'] || 0)) !== 0));"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return ((Q['CGP_name'] || 0) != 0);"
-            }
-          },
-          {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['CGP_name'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,\"CGP\");"
             }
           },
           {
@@ -22601,8 +22697,25 @@
         }
       ],
       "content": {
-        "content": "Ferit Melen begins his government with the parliamentary support of CHP, CGP and AP.",
-        "type": "paragraph"
+        "content": {
+          "type": "paragraph",
+          "content": [
+            "Ferit Melen begins his government with the parliamentary support of CHP, ",
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            " and AP."
+          ]
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
       }
     },
     "ferit_melen_pm": {
@@ -22630,28 +22743,43 @@
           "title": "We will tolerate the government, for there is no viable alternative."
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Nihat Erim Resigns!"
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            "Nihat Erim's cabinet had inspired hope within the ranks of the military and the old guard of <span style=\"color: var(--party-chp-color);\">",
-            {
-              "type": "emphasis-2",
-              "content": "CHP"
-            },
-            "</span> for its \"modernization\" agenda. However, due to its inability to bring the expected changes, Nihat Erim was cornered between the two major parties <span style=\"color: var(--party-chp-color);\">",
-            {
-              "type": "emphasis-2",
-              "content": "CHP"
-            },
-            "</span> and AP calling for calmness and the military apparatus advocating for rapid \"reforms\" to end political instability. In this situation, Nihat Erim has chosen to resign from his post and Ferit Melen, the Minister of Defence within the Nihat Erim government seems the likeliest candidate to succeed him. Ferit Melen is a prominent member of CGP and it's likely his appointment will entail the continuation of military control over the political affairs."
-          ]
-        }
-      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Nihat Erim Resigns!"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Nihat Erim's cabinet had inspired hope within the ranks of the military and the old guard of <span style=\"color: var(--party-chp-color);\">",
+              {
+                "type": "emphasis-2",
+                "content": "CHP"
+              },
+              "</span> for its \"modernization\" agenda. However, due to its inability to bring the expected changes, Nihat Erim was cornered between the two major parties <span style=\"color: var(--party-chp-color);\">",
+              {
+                "type": "emphasis-2",
+                "content": "CHP"
+              },
+              "</span> and AP calling for calmness and the military apparatus advocating for rapid \"reforms\" to end political instability. In this situation, Nihat Erim has chosen to resign from his post and Ferit Melen, the Minister of Defence within the Nihat Erim government seems the likeliest candidate to succeed him. Ferit Melen is a prominent member of ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " and it's likely his appointment will entail the continuation of military control over the political affairs."
+            ]
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "countVisitsMax": 1
     },
     "gezmis.aftervote": {
@@ -23815,25 +23943,57 @@
           "title": "Continue..."
         }
       ],
-      "content": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "The "
+              },
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              {
+                "type": "magic",
+                "content": " and the AP both have now been successfully induced to support the DP's interpellation. "
+              },
+              {
+                "type": "insert",
+                "insert": 1
+              },
+              {
+                "type": "magic",
+                "content": " had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>"
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
               "type": "magic",
-              "content": "The MGP and the AP both have now been successfully induced to support the DP's interpellation. MGP had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>"
-            },
-            ""
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": {
-            "type": "magic",
-            "content": "Having successfully convinced these two groups to support the interpellation, the Left of the Center has been able to establish a surprising cross-party alliance in Parliament which is opposed to Erim's regime which is supported by the military. Equally crucially we have undermined the power of 1969 elected deputies' chairman, AP Chairman Süleyman Demirel."
+              "content": "Having successfully convinced these two groups to support the interpellation, the Left of the Center has been able to establish a surprising cross-party alliance in Parliament which is opposed to Erim's regime which is supported by the military. Equally crucially we have undermined the power of 1969 elected deputies' chairman, AP Chairman Süleyman Demirel."
+            }
           }
-        }
-      ]
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      }
     },
     "rubicon_erim_parties_law.pass": {
       "id": "rubicon_erim_parties_law.pass",
@@ -25246,7 +25406,7 @@
       "id": "local_elections.local_results",
       "onArrival": [
         {
-          "$code": "var partyDisplayNames = {\n\t'chp': 'CHP',\n\t'TIP': 'TİP',\n\t'AP': 'AP',\n\t'CGP': Q.CGP_name || 'CGP',\n\t'DP': 'DP',\n\t'MSP': 'MSP',\n\t'MHP': 'MHP',\n\t'TKP':'TKP','TSIP':'TSİP','TEP':'TEP','SDP':'SDP','IND':'Independents','KI':'Kurdish Independents','TBP':'TBP','MP':'MP'\n};\nvar parties = Array.isArray(Q.parties) ? Q.parties.slice() : ['chp', 'TIP', 'AP', 'CGP', 'DP', 'MSP', 'MHP', 'other'];\nvar lines = [];\nfor (var party of parties) {\n    if(!AnatolianRules.partyAvailable(Q,party))continue;\n\tvar displayName = partyDisplayNames[party] || party.toUpperCase();\n\tvar votes = Q[party + '_local_votes_disp'];\n\tif (typeof votes === 'undefined') {\n\t\tvar vDec = Q[party + '_local_votes_dec'];\n\t\tvotes = (typeof vDec !== 'undefined') ? Number(vDec).toFixed(1) : '0.0';\n\t}\n\tvar seats = Q[party + '_local_seats'];\n\tif (typeof seats === 'undefined') {\n\t\tseats = 0;\n\t}\n\tlines.push({\n\t\tname: displayName,\n\t\tvotes: votes,\n\t\tseats: seats\n\t});\n}\nQ.local_results_lines = lines;\nQ.local_results_lines_text = lines.map(function(entry) {\n\treturn '**' + entry.name + ':** ' + entry.votes + '%, ' + entry.seats + ' provinces';\n}).join('\\n');\nQ.local_largest_party_display = (partyDisplayNames[Q.local_largest_party_key] || (Q.local_largest_party_key ? Q.local_largest_party_key.toUpperCase() : 'N/A'));\nQ.local_second_party_display = (partyDisplayNames[Q.local_second_party_key] || (Q.local_second_party_key ? Q.local_second_party_key.toUpperCase() : 'N/A'));\nQ.local_chp_seats_display = Q.chp_local_seats || 0;\nQ.local_total_municipalities_display = Q.total_municipalities || Q.local_total_seats || 67;"
+          "$code": "var partyDisplayNames = {\n\t'chp': 'CHP',\n\t'TIP': 'TİP',\n\t'AP': 'AP',\n\t'CGP': AnatolianRules.partyName(Q,'CGP'),\n\t'DP': 'DP',\n\t'MSP': 'MSP',\n\t'MHP': 'MHP',\n\t'TKP':'TKP','TSIP':'TSİP','TEP':'TEP','SDP':'SDP','IND':'Independents','KI':'Kurdish Independents','TBP':'TBP','MP':'MP'\n};\nvar parties = Array.isArray(Q.parties) ? Q.parties.slice() : ['chp', 'TIP', 'AP', 'CGP', 'DP', 'MSP', 'MHP', 'other'];\nvar lines = [];\nfor (var party of parties) {\n    if(!AnatolianRules.partyAvailable(Q,party))continue;\n\tvar displayName = partyDisplayNames[party] || party.toUpperCase();\n\tvar votes = Q[party + '_local_votes_disp'];\n\tif (typeof votes === 'undefined') {\n\t\tvar vDec = Q[party + '_local_votes_dec'];\n\t\tvotes = (typeof vDec !== 'undefined') ? Number(vDec).toFixed(1) : '0.0';\n\t}\n\tvar seats = Q[party + '_local_seats'];\n\tif (typeof seats === 'undefined') {\n\t\tseats = 0;\n\t}\n\tlines.push({\n\t\tname: displayName,\n\t\tvotes: votes,\n\t\tseats: seats\n\t});\n}\nQ.local_results_lines = lines;\nQ.local_results_lines_text = lines.map(function(entry) {\n\treturn '**' + entry.name + ':** ' + entry.votes + '%, ' + entry.seats + ' provinces';\n}).join('\\n');\nQ.local_largest_party_display = (partyDisplayNames[Q.local_largest_party_key] || (Q.local_largest_party_key ? Q.local_largest_party_key.toUpperCase() : 'N/A'));\nQ.local_second_party_display = (partyDisplayNames[Q.local_second_party_key] || (Q.local_second_party_key ? Q.local_second_party_key.toUpperCase() : 'N/A'));\nQ.local_chp_seats_display = Q.chp_local_seats || 0;\nQ.local_total_municipalities_display = Q.total_municipalities || Q.local_total_seats || 67;"
         }
       ],
       "onDisplay": [
@@ -26036,7 +26196,7 @@
       "newPage": true,
       "onArrival": [
         {
-          "$code": "// January 1982 is an ending-screen marker, never another simulation month.\nvar campaignHasEnded = function() {\n    if (!Q.started || Q.year <= 1981) return false;\n    Q.month_actions = 0;\n    Q.endgame_1982_ignored = 0; // Retire continuation flags in older saves.\n    Q.has_event = 0;\n    Q.calculate_economy_health = 0;\n    Q.cyprus_preop_resume = 0;\n    Q.cyprus_campaign_resume = 0;\n    Q.coup_roll_success = !Q.army_in_government && !Q.tsk_pacified && Q.coup_timer >= 15 ? 1 : 0;\n    return true;\n};\nif (campaignHasEnded()) return;\nAnatolianMemorandum.update(Q,this.state.visits);\nif(AnatolianPresidency.beforeAdvance(Q))return;\nAnatolianRules.ensureKurdishIssue(Q);\nif(typeof AnatolianDynamicDemographics!==\"undefined\" && Q.started) AnatolianDynamicDemographics.ensure(Q);\nif (Q.rubicon_mode && (Q.year > 1973 || (Q.year === 1973 && Q.month > 4))) {\n    AnatolianRules.exitRubicon(Q, window.AnatolianRubiconMusic, this.ui);\n}\nvar turnAdvanced = Q.month_actions >= 1 && (!Q.cyprus_mode || Q.cyprus_calendar_advance == 1);\nif (Q.cyprus_mode && !turnAdvanced) Q.month_actions = 0;\nQ.cyprus_calendar_advance = 0;\nif(typeof AnatolianMacro !== \"undefined\") AnatolianMacro.ensure(Q);\nAnatolianRules.refreshEconomy(Q);\nAnatolianRules.refreshFactions(Q);\nQ.last_advisor_action = 0;\nQ.last_cabinet_action = 0;\n// make sure no stat is below 0.\nfor (var c of Q.classes) {\n    for (var party of Q.parties) {\n        if (Q[c+'_'+party] < 0) {\n            Q[c+'_'+party] = 0;\n        }\n    }\n}\n\nQ.pro_republic = Math.round(Q.pro_republic);\nQ.nationalism = Math.round(Q.nationalism);\nQ.socialism = Math.round(Q.socialism);\n\nif (Q.pro_republic < 0) {\n    Q.pro_republic = 0;\n}\nif (Q.pro_republic >= 100) {\n    Q.pro_republic = 99;\n}\n// The economy module owns the monthly tick and published values.\nvar recalcProductionAndHeadlineValues = function() { AnatolianRules.refreshEconomy(Q); };\n\n// Existing saves retain the persistent penalty only for economic sanctions actually imposed.\nif(Q.cyprus_embargo_applied && (Q.cyprus_atilla2_started||Q.cyprus_atilla2_complete) && ![\"Return to the 1960 Constitutional Order\",\"Güneş Plan\",\"Denktaş Plan\"].includes(Q.cyprus_final_result) && (Q.cyprus_poppy_penalty || Q.hashas_done===1 || Q.cyprus_delayed_ceasefire))Q.cyprus_economic_sanctions_active=1;\n// External oil prices and their consequences belong to the monthly ENF08 inputs.\n// 1. update dates\nif (turnAdvanced) {\n    Q.time += 1;\n    Q.month_actions = 0;\n\n    // Use four turns per Rubicon month and retain the legacy half-month field.\n    if (Q.rubicon_mode && Q.rubicon_week < 4) {\n        Q.rubicon_week += 1;\n        Q.week = Q.rubicon_week <= 2 ? 1 : 2;\n    } else if (!Q.rubicon_mode && Q.week == 1) {\n        // Move from week 1 to week 3 of same month\n        Q.week = 2;\n    } else {\n        // Move from week 3 to week 1 of next month\n        Q.week = 1;\n        if (Q.rubicon_mode) Q.rubicon_week = 1;\n        Q.month += 1;\n        if (Q.month >= 13) {\n            Q.month = 1;\n            Q.year += 1;\n            if (campaignHasEnded()) return;\n            if(typeof AnatolianDynamicDemographics!==\"undefined\") AnatolianDynamicDemographics.endYear(Q,Q.year-1);\n            if (Q.CHP_in_government) {\n            }\n            if (Q.historical_mode) {\n                Q.resources += 2;\n            }\n        }\n    }\n\n    // Whole months tick at the month boundary. Any remaining half month ends at midmonth.\n    var newMonth = Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1);\n    var midMonth = Q.week == 2 && (!Q.rubicon_mode || Q.rubicon_week == 3);\n    if (newMonth || midMonth) {\n        for (var timer of new Set(Q.timers.concat(['campaigning_ecevit', 'koykent_rally']))) {\n            var timerKey = timer + '_timer';\n            var remaining = Q[timerKey];\n            if (remaining > 0 && (newMonth || remaining < 1)) {\n                Q[timerKey] = Math.max(0, remaining - (newMonth ? 1 : 0.5));\n            }\n        }\n    }\n\n    // Run monthly economic simulation to keep values current once per month (when the month flips)\n    if (Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1)) {\n        AnatolianMacro.step(Q);\n        recalcProductionAndHeadlineValues();\n    } else {\n        recalcProductionAndHeadlineValues();\n    }\n\n    // Switch the background music playlist when cyprus_mode changes\n    if (Q.cyprus_mode != Q._last_cyprus_mode) {\n        if (Q.cyprus_mode == 1) {\n            this.ui.audio('clear shuffle music/gercekkibris1.m4a music/12.mp3 music/demirkirat.mp3');\n        } else {\n            this.ui.audio('clear shuffle music/50yilmarsi.mp3 music/Yeni_Bir_Turkiye.mp3 music/Oy_Gulum_Oy.mp3 music/Canim_Ecevit.mp3 music/Dısarda_Kar_Yagiyor.mp3 music/Sev_Kardesim_Senay.mp3 music/Neye_Geldim_Dunyaya.mp3 music/Kumsaldaki_Izler_Juanito.mp3 music/Semiramis_Pekkan_Senden_Vazgecemem.mp3 music/Genclik_Basimda_Duman.mp3 music/Ersan_Erdura_Acılar_Surekli_Olamaz.mp3 music/Juanito_Arkadasimin_Askisin.mp3 music/Nilufer_dunya_donuyor.mp3 music/Nilufer_selam_soyle.mp3 music/gozleri_aska_gulen.mp3 music/herkeskendinebenzer.mp3 music/helvaci.mp3 music/gecevakti.mp3 music/dostlarbenihatirlasin.mp3 music/sultanıyegah.mp3 music/omurbiteryolbitmez.mp3 music/Tamirci_Ciragi.mp3');\n        }\n        Q._last_cyprus_mode = Q.cyprus_mode;\n    }\n\n    // Cyprus Problem effects\n    // Check if Cyprus status has changed and apply immediate effects\n    if (Q.cyprus_problem != Q.cyprus_last_status) {\n        // Remove previous positive effects if any\n        if (Q.cyprus_confederation_timer > 0) {\n            Q.cyprus_confederation_timer = 0;\n        }\n        if (Q.cyprus_divided_timer > 0) {\n            Q.cyprus_divided_timer = 0;\n        }\n\n        // Apply new effects based on current status\n        if (Q.cyprus_problem == 1) { // Status Quo\n            // -3% votershare drop in all demographics except Kurds and Capitalists\n            Q.rural_chp -= 3;\n            Q.workers_chp -= 3;\n            Q.state_employees_chp -= 3;\n            Q.alevis_chp -= 3;\n            // -7% among petty bourgeoisie (total -10% for petty bourgeoisie)\n            Q.petty_bourgeoisie_chp -= 10;\n            // Coup timer goes up by 1\n            Q.coup_timer += 1;\n        } else if (Q.cyprus_problem == 2) { // Confederation\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-2',2);\n            // Retire the old demographic-bonus timer.\n            Q.cyprus_confederation_timer = 0;\n        } else if (Q.cyprus_problem == 4) { // Negotiated federal settlement\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-4',Q.cyprus_final_result==='Güneş Plan'?6:4);\n            Q.us_relation+=10;Q.west_relation+=10;\n        } else if (Q.cyprus_problem == 3) { // Divided\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-3',10);\n            // Relations penalties\n            Q.us_relation -= 30;\n            Q.west_relation -= 20;\n            // Coup timer goes down by 1\n            Q.coup_timer -= 1;\n            if (Q.coup_timer < 0) Q.coup_timer = 0;\n            // Retire the old demographic-bonus timer.\n            Q.cyprus_divided_timer = 0;\n        }\n\n        Q.cyprus_last_status = Q.cyprus_problem;\n    }\n\n    // Prestige now decays in National Coalition, never by subtracting old demographic bonuses.\n    Q.cyprus_confederation_timer=0;Q.cyprus_divided_timer=0;\n\n    // DP Collapse - if enabled, DP loses 80% of its support to AP between 1974 and 1977\n    if (Q.DP_collapse && Q.year >= 1974 && Q.year <= 1977) {\n        // Transfer 80% of DP support to AP (AP) over 3 years (1974-1977 inclusive)\n        // Game runs in bi-weekly turns: 3 years × 24 turns/year = 72 turns\n        var TOTAL_TRANSFER_PERCENTAGE = 0.90;\n        var YEARS_OF_TRANSFER = 3;\n        var TURNS_PER_YEAR = 24;\n        var TOTAL_TURNS = YEARS_OF_TRANSFER * TURNS_PER_YEAR;\n        var dp_transfer_rate = TOTAL_TRANSFER_PERCENTAGE / TOTAL_TURNS;\n\n        // Calculate amount to transfer from each demographic\n        var rural_transfer = Q.rural_DP * dp_transfer_rate;\n        var workers_transfer = Q.workers_DP * dp_transfer_rate;\n        var petty_bourgeoisie_transfer = Q.petty_bourgeoisie_DP * dp_transfer_rate;\n        var state_employees_transfer = Q.state_employees_DP * dp_transfer_rate;\n        var capitalists_transfer = Q.capitalists_DP * dp_transfer_rate;\n        var alevis_transfer = Q.alevis_DP * dp_transfer_rate;\n        var kurds_transfer = Q.kurds_DP * dp_transfer_rate;\n\n        // Transfer support from DP to AP (AP)\n        Q.rural_DP -= rural_transfer;\n        Q.rural_AP += rural_transfer;\n\n        Q.workers_DP -= workers_transfer;\n        Q.workers_AP += workers_transfer;\n\n        Q.petty_bourgeoisie_DP -= petty_bourgeoisie_transfer;\n        Q.petty_bourgeoisie_AP += petty_bourgeoisie_transfer;\n\n        Q.state_employees_DP -= state_employees_transfer;\n        Q.state_employees_AP += state_employees_transfer;\n\n        Q.capitalists_DP -= capitalists_transfer;\n        Q.capitalists_AP += capitalists_transfer;\n\n        Q.alevis_DP -= alevis_transfer;\n        Q.alevis_AP += alevis_transfer;\n\n        Q.kurds_DP -= kurds_transfer;\n        Q.kurds_AP += kurds_transfer;\n    }\n\n    // Prices and their status are derived once by AnatolianRules.refreshEconomy.\n    // All ministry actions and monthly simulation use the same shared formula.\n\nif (Q.week === 1 && (!Q.rubicon_mode || Q.rubicon_week === 1)) {\n    // Increment agricultural price timer\n    Q.agricultural_price_timer += 1;\n\n    // Apply agricultural price effects based on timer intervals\n    if (Q.agricultural_product_prices > 1.20 && Q.agricultural_price_timer >= 2) {\n        // Very High: -2% to workers, petty bourgeoisie, state employees every 2 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.workers_chp -= 0.1;\n            Q.petty_bourgeoisie_chp -= 0.1;\n            Q.state_employees_chp -= 0.1;\n        } else if (Q.AP_in_government) {\n            Q.workers_AP -= 2;\n            Q.petty_bourgeoisie_AP -= 2;\n            Q.state_employees_AP -= 2;\n        }\n    } else if (Q.agricultural_product_prices >= 1.10 && Q.agricultural_product_prices <= 1.20 && Q.agricultural_price_timer >= 3) {\n        // High: -1% to workers, petty bourgeoisie, state employees every 3 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.workers_chp -= 0.05;\n            Q.petty_bourgeoisie_chp -= 0.05;\n            Q.state_employees_chp -= 0.05;\n        } else if (Q.AP_in_government) {\n            Q.workers_AP -= 1;\n            Q.petty_bourgeoisie_AP -= 1;\n            Q.state_employees_AP -= 1;\n        }\n    } else if (Q.agricultural_product_prices >= 0.80 && Q.agricultural_product_prices < 0.90 && Q.agricultural_price_timer >= 3) {\n        // Low: -1% to rural every 3 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.rural_chp -= 0.05;\n        } else if (Q.AP_in_government) {\n            Q.rural_AP -= 1;\n        }\n    } else if (Q.agricultural_product_prices < 0.80 && Q.agricultural_price_timer >= 2) {\n        // Very Low: -2% to rural every 2 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.rural_chp -= 0.1;\n        } else if (Q.AP_in_government) {\n            Q.rural_AP -= 2;\n        }\n    }\n\n    // Reset timer if prices are sufficient (no effects)\n    if (Q.agricultural_product_prices >= 0.90 && Q.agricultural_product_prices < 1.10) {\n        Q.agricultural_price_timer = 0;\n    }\n\n}\n//////////////////////////////// Education & Science support/economic changes\n    if (Q.major_curriculum && Q.major_curriculum == \"democratic\") {\n        if (Q.pro_republic < 60) {\n            Q.pro_republic += 0.5;\n        }\n    }\n    if (Q.minor_curriculum && Q.minor_curriculum == \"democratic\") {\n        if (Q.pro_republic < 60) {\n            Q.pro_republic += 0.3;//\n        }\n    }\n    // science bonus to economic growth\n    // education bonus\n    Q.science_bonus = 0;\n    if (Q.education_science) {\n        Q.science_bonus += Q.education_science;\n    }\n    if (Q.science) {\n        if (Q.science >= 1) {\n            Q.science_bonus += 1;\n        } else if (Q.science >= 3) {\n            Q.science_bonus += 2;\n        } else if (Q.science >= 5) {\n            Q.science_bonus += 3;\n        }\n    }\n    if (Q.applied_research && Q.applied_research >= 1) {\n        Q.science_bonus += 0.5*Q.applied_research;\n    }\n    // cap the science bonus at 6\n    if (Q.science_bonus > 6) {\n        Q.science_bonus = 6;\n    }\n    console.log(Q.science_bonus);\n    // Economic education/research effects are settled by their documented action cohorts.\n    AnatolianRules.refreshEconomy(Q);\n    // accumulated economic growth/decline\n    // Maybe there should be differences for positive/negative growth?\n    if (Q.economic_growth < 0) {\n        if (Q.economic_expansion > 0) {\n            Q.economic_expansion = 0;\n        } else {\n            Q.economic_expansion += Q.economic_growth;\n        }\n    }\n else if (Q.economic_growth > 0 && Q.CHP_in_government) {\n        Q.economic_expansion += Q.economic_growth/2;\n    }\n    /////////////////////////////// update opinions based on economy\n    if (Q.unemployed > 15 && Q.pro_republic > 40) {\n        Q.pro_republic -= 1;\n    }\n    if (Q.unemployed > 30 && Q.pro_republic > 20) {\n        Q.pro_republic -= 1;\n    }\n    if (Q.inflation >= 30 && Q.pro_republic > 40) {\n        Q.pro_republic -= 1;\n    }\n\n\n    ////////////////////////// annual support changes\n    AnatolianRules.ensureSecurity(Q);\n    var ohp_growth_before={};\n    ['grey_wolves_strength','grey_wolves_militancy','raiders_strength','raiders_militancy','tit_strength','tit_militancy'].forEach(function(k){ohp_growth_before[k]=AnatolianRules.number(Q[k]);});\n    // Economic health multiplier for paramilitary membership growth\n    var econ_paramilitary_multiplier;\n    if (Q.economy_health > 3) {\n        econ_paramilitary_multiplier = -0.5;\n    } else if (Q.economy_health >= 0) {\n        econ_paramilitary_multiplier = 1;\n    } else if (Q.economy_health >= -5) {\n        econ_paramilitary_multiplier = 1.5;\n    } else {\n        econ_paramilitary_multiplier = 2;\n    }\n    if (Q.year == 1974) {\n        // increase MHP vote share\n        Q.rural_MHP += 1/24;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (12/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n    } else if (Q.year == 1975) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (15/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n    } else if (Q.year == 1976) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (15/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n        Q.raiders_strength += (15/24) * econ_paramilitary_multiplier;\n    } else if (Q.year == 1977) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.08/24;\n        Q.raiders_strength += (20/24) * econ_paramilitary_multiplier;\n    } else if (Q.year == 1978) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.1/24;\n        Q.raiders_strength += (20/12) * econ_paramilitary_multiplier;\n        Q.raiders_militancy += 0.05/24\n        Q.devyol_strength += (25/24) * econ_paramilitary_multiplier;\n        Q.devyol_militancy += 0.08/24\n    } else if (Q.year == 1979) {\n        Q.rural_MHP += 2/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.1/24;\n        Q.raiders_strength += (20/24) * econ_paramilitary_multiplier;\n        Q.raiders_militancy += 0.05/24\n        Q.devyol_strength += (25/24) * econ_paramilitary_multiplier;\n        Q.devyol_militancy += 0.1/24\n    }\n    AnatolianRules.scaleFarRightGrowth(Q,ohp_growth_before);\n    // Ensure economic values remain tied to base paths and modifiers after all adjustments\n    recalcProductionAndHeadlineValues();\n\n    // Coalition pressure is calculated from current conditions below.\n}\nQ.far_left_force = 0;\nQ.far_right_force = 0;\nQ.state_force = 0;\nQ.democracy_force = 0;\n\n// Far left forces calculation (strength × militancy)\nif (!Q.thkpc_destroyed) {\n    Q.thkpc_force = Q.thkpc_strength * Q.thkpc_militancy;\n    Q.far_left_force += Q.thkpc_force;\n} else {\n    Q.thkpc_strength = 0;\n}\nif (Q.devyol_formed) {\n    Q.devyol_force = Q.devyol_strength * Q.devyol_militancy;\n    Q.far_left_force += Q.devyol_force;\n}\nif (Q.tkpml_formed) {\n    Q.tkpml_force = Q.tkpml_strength * Q.tkpml_militancy;\n    Q.far_left_force += Q.tkpml_force;\n}\n\n// Far right forces calculation (strength × militancy)\nQ.grey_wolves_force = Q.grey_wolves_strength * Q.grey_wolves_militancy;\nQ.far_right_force += Q.grey_wolves_force;\n\nif (Q.raiders_formed) {\n    Q.raiders_force = Q.raiders_strength * Q.raiders_militancy;\n    Q.far_right_force += Q.raiders_force;\n}\n\nQ.tit_force = Q.tit_strength * Q.tit_militancy;\nQ.far_right_force += Q.tit_force;\n\n// State forces calculation (strength × militancy)\nQ.police_force = Q.police_strength * Q.police_militancy;\n\nQ.state_force = Q.police_force;\n\n// Democratic forces (state forces when not controlled by extremists)\nQ.democracy_force = Q.state_force;\n\n// Total forces for percentage calculation\nQ.total_forces = Q.far_left_force + Q.far_right_force + Q.state_force;\n\n// Convert to percentages\nif (Q.total_forces > 0) {\n    Q.far_left_force_percent = Math.round((Q.far_left_force / Q.total_forces) * 100);\n    Q.far_right_force_percent = Math.round((Q.far_right_force / Q.total_forces) * 100);\n    Q.state_force_percent = Math.round((Q.state_force / Q.total_forces) * 100);\n    Q.democracy_force_percent = Q.state_force_percent;\n\n    // Individual organization force percentages\n    if (!Q.thkpc_destroyed) {\n        Q.thkpc_force_percent = Math.round((Q.thkpc_force / Q.total_forces) * 100);\n    }\n    if (Q.devyol_formed) {\n        Q.devyol_force_percent = Math.round((Q.devyol_force / Q.total_forces) * 100);\n    }\n    if (Q.tkpml_formed) {\n        Q.tkpml_force_percent = Math.round((Q.tkpml_force / Q.total_forces) * 100);\n    }\n    Q.grey_wolves_force_percent = Math.round((Q.grey_wolves_force / Q.total_forces) * 100);\n    if (Q.raiders_formed) {\n        Q.raiders_force_percent = Math.round((Q.raiders_force / Q.total_forces) * 100);\n    }\n    Q.tit_force_percent = Math.round((Q.tit_force / Q.total_forces) * 100);\n\n    Q.police_force_percent = Math.round((Q.police_force / Q.total_forces) * 100);\n}\n\n// Determine street control levels\nQ.far_right_paramilitary = Q.far_right_force_percent > Q.state_force_percent;\nQ.far_left_paramilitary = Q.far_left_force_percent > Q.state_force_percent;\nQ.democracy_paramilitary = Q.democracy_force_percent >= Math.max(Q.far_left_force_percent, Q.far_right_force_percent);\nQ.state_paramilitary = Q.state_force_percent >= Math.max(Q.far_left_force_percent, Q.far_right_force_percent);\n\n// Determine control intensity levels\n// Reset all control intensity flags first\nQ.far_right_paramilitary_highest = 0;\nQ.far_right_paramilitary_high = 0;\nQ.far_right_paramilitary_med = 0;\nQ.far_right_paramilitary_low = 0;\n\nQ.democracy_paramilitary_highest = 0;\nQ.democracy_paramilitary_high = 0;\nQ.democracy_paramilitary_med = 0;\nQ.democracy_paramilitary_low = 0;\n\nQ.state_paramilitary_highest = 0;\nQ.state_paramilitary_high = 0;\nQ.state_paramilitary_med = 0;\nQ.state_paramilitary_low = 0;\n\n// Set appropriate flags based on current control levels\nif (Q.far_right_paramilitary) {\n    if (Q.far_right_force_percent >= 70) Q.far_right_paramilitary_highest = 1;\n    else if (Q.far_right_force_percent >= 60) Q.far_right_paramilitary_high = 1;\n    else if (Q.far_right_force_percent >= 50) Q.far_right_paramilitary_med = 1;\n    else Q.far_right_paramilitary_low = 1;\n}\n\nif (Q.democracy_paramilitary) {\n    if (Q.democracy_force_percent >= 70) Q.democracy_paramilitary_highest = 1;\n    else if (Q.democracy_force_percent >= 60) Q.democracy_paramilitary_high = 1;\n    else if (Q.democracy_force_percent >= 50) Q.democracy_paramilitary_med = 1;\n    else Q.democracy_paramilitary_low = 1;\n}\n\nif (Q.state_paramilitary) {\n    if (Q.state_force_percent >= 70) Q.state_paramilitary_highest = 1;\n    else if (Q.state_force_percent >= 60) Q.state_paramilitary_high = 1;\n    else if (Q.state_force_percent >= 50) Q.state_paramilitary_med = 1;\n    else Q.state_paramilitary_low = 1;\n}\n\nif (turnAdvanced) {\nif (Q.democracy_paramilitary_low == 1) Q.coup_timer += 2/12;\nif (Q.far_left_paramilitary == 1) Q.coup_timer += 1/12;\nif (Q.grand_coalition == 1) Q.coup_timer -= 1/12;\n\n// ── democracystatus modifiers ──────────────────────────────────────────────\n\n// 1. Economy: per-tick drain (−10/yr in crisis, −5/yr if unhealthy)\nif (Q.economy_health < -5) {\n    Q.democracystatus -= 10/24;\n} else if (Q.economy_health >= -5 && Q.economy_health < 0) {\n    Q.democracystatus -= 5/24;\n}\n\n// 2. Street fighting attrition: yearly decrease of democracystatus based on state control tier.\nif (Q.year >= 1972 && !Q.streetfighting_joever) {\n    if (Q.state_force_percent > 80) {\n        // street fightings are scarce: no decrease\n    } else if (Q.state_force_percent >= 70) {\n        // street fightings are under control: -1 per year\n        Q.democracystatus -= 1/24;\n    } else if (Q.state_force_percent >= 60) {\n        // street fightings are increasing: -2 per year\n        Q.democracystatus -= 2/24;\n    } else if (Q.state_force_percent >= 50) {\n        // street fightings are slipping out of control: -4 per year\n        Q.democracystatus -= 4/24;\n    } else if (Q.state_force_percent >= 30) {\n        // street fightings have split neighborhoods: -6 per year\n        Q.democracystatus -= 6/24;\n    } else if (Q.state_force_percent >= 20) {\n        // street fightings at critical levels: -8 per year\n        Q.democracystatus -= 8/24;\n    } else {\n        // street fightings are anarchic: -12 per year\n        Q.democracystatus -= 12/24;\n    }\n}\n\n// 3. DİSK vs TÜRK-İŞ balance\nif (Q.disk_turkis_conflict >= 0.80) {\n    // Total TÜRK-İŞ Dominance → overwhelming DİSK weakness\n    Q.democracystatus -= 4/24;\n} else if (Q.disk_turkis_conflict >= 0.60) {\n    // TÜRK-İŞ leaning → slightly weaker DİSK\n    Q.democracystatus -= 2/24;\n} else if (Q.disk_turkis_conflict < 0.20) {\n    // Total DİSK Dominance → overwhelming DİSK strength\n    Q.democracystatus += 4/24;\n} else if (Q.disk_turkis_conflict < 0.40) {\n    // DİSK leaning → slightly stronger DİSK\n    Q.democracystatus += 2/24;\n}\n\n// DİSK-TÜRK-İŞ power dynamic yearly drift\nif (!Q.CHP_in_government) {\n    // CHP not in government: drift towards TÜRK-İŞ by 8/year\n    Q.disk_turkis_conflict += 0.08/24;\n} else if (Q.labor_minister_party == 'CHP') {\n    // CHP holds labour ministry: drift towards DİSK by 8/year\n    Q.disk_turkis_conflict -= 0.08/24;\n}\n// CHP in government but not controlling labour ministry: no change\nQ.disk_turkis_conflict = Math.max(0, Math.min(1, Q.disk_turkis_conflict));\n\n\n// Clamp democracystatus to [0, 100]\nQ.democracystatus = Math.max(0, Math.min(100, Q.democracystatus));\n\n// ─────────────────────────────────────────────────────────────────────────\n}\n\nif(turnAdvanced)AnatolianNationalCoalition.governmentTurn(Q);\n\n// AGRICULTURAL_ECONOMY_REWORK_V1\n// Land redistribution runs for the stage-specific duration after the ministry pays for it.\n// Completion, not initiation, grants the economic effects and unlocks the next stage.\n// Stage 3 must be fully completed before the Köykent rural-concentration action.\nif (turnAdvanced && Q.land_distribution_pending_stage > 0 &&\n    Q.year*24 + (Q.month-1)*2 + (Q.week===2 ? 1 : 0) >= Q.land_distribution_due_tick) {\n    var finishedLandStage = Number(Q.land_distribution_pending_stage);\n    if (finishedLandStage === (Number(Q.landreform_done)||0)+1 && finishedLandStage <= 6) {\n        Q.landreform_done = finishedLandStage;\n        Q.land_reform_progress = Math.max(Number(Q.land_reform_progress)||0, finishedLandStage);\n        // Physical and financial effects use the existing action ledger only.\n        Q.rural_chp += 4;\n        Q.AP_relation -= 5;\n        Q.DP_relation -= 5;\n        Q.MSP_relation -= 5;\n        AnatolianNationalCoalition.reform(Q,\"land\",finishedLandStage);\n        AnatolianRules.refreshEconomy(Q);\n    }\n    Q.land_distribution_pending_stage = 0;\n    Q.land_distribution_due_tick = 0;\n}\n\n// ONE-TIME POLICY EFFECTS - Applied once when thresholds are reached\n\n// Land reform effects (applied once)\nif (Q.land_reform_progress >= 3 && !Q.land_reform_effect_applied) {\n    Q.rural_chp += 10;\n    Q.democracystatus += 5;\n    Q.land_reform_effect_applied = true;\n}\n\n// Cooperative effects (applied once)\nif (Q.cooperative_progress >= 3 && !Q.cooperative_effect_applied) {\n    Q.rural_chp += 5;\n    Q.cooperative_effect_applied = true;\n}\n\n// Köykent's +15 rural support / +10 democracy reward is awarded only by\n// events/achievement_of_koykent.scene.dry at progress 7 (exactly once).\n\n// Labour rights reform: set once when at least 3 one-time labour ministry reforms are passed\nif (!Q.labour_rights_reform) {\n    var labour_reforms_count = (Q.nationall ? 1 : 0) + (Q.kitt ? 1 : 0) + (Q.ikincilgrevv ? 1 : 0) + (Q.healthinspectionss ? 1 : 0) + (Q.lokavtt ? 1 : 0);\n    if (labour_reforms_count >= 3) {\n        Q.labour_rights_reform = 1;\n    }\n}\n\n// ─────────────────────────────────────────────────────────────────────────\n\n// Coup trigger: fires automatically when TSK is mutinous and acting (coup_timer >= 15),\n// or with a 25% monthly chance when democracystatus drops below 10.\nQ.coup_roll_success = 0;\nif (turnAdvanced && Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1) && !Q.army_in_government && !Q.tsk_pacified) {\n    if (Q.coup_timer >= 15) {\n        Q.coup_roll_success = 1;\n    } else if (Q.democracystatus < 10 && Math.random() < 0.25) {\n        Q.coup_roll_success = 1;\n        Q.coup_timer = 15;\n    }\n}\nAnatolianPeoplesSector.update(Q);\nAnatolianRules.refreshEconomy(Q);\nQ.apply_economy_effects = turnAdvanced ? 1 : 0;\nthis._runActions(this.game.scenes['economy_health_calculator'].onArrival);\nif(turnAdvanced&&typeof AnatolianNationalCoalition!==\"undefined\")AnatolianNationalCoalition.update(Q);\nAnatolianRules.refreshVotes(Q);\nif(typeof AnatolianKurdishOrganizations!=='undefined')AnatolianKurdishOrganizations.update(Q);\nAnatolianRules.refreshFactions(Q);\nif (turnAdvanced) {\n    // Record weekly dates during Rubicon and half-month dates thereafter.\n    var recordDate = Q.rubicon_mode ? new Date(Q.year, Q.month - 1, 1 + (Q.rubicon_week - 1) * 7) : new Date(Q.year, Q.month - 1, Q.week == 1 ? 1 : 16);\n    var party_support_results = {'date': recordDate};\n    for (var party of Q.parties) {\n        party_support_results[party] = Q[party + '_normalized']*100;\n    }\n    Q.party_support_records.push(party_support_results);\n    Q.economic_records.push({'date': recordDate,\n                             'inflation': Q.inflation,\n                             'unemployment': Q.unemployed});\n\n}\nif(typeof AnatolianSenate!==\"undefined\")AnatolianSenate.update(Q);\nQ.has_event = 0;\nQ.calculate_economy_health = 0;\n// Apply economy health effects every turn for gradual changes\nQ.apply_economy_effects = 0;\n// check if there are any cards in #event, and then go to main if not.\nvar scene = this.game.scenes['post_event.events_choice'];\nvar choices = this._compileChoices(scene);\nif (choices && choices[0].title != \"Continue...\") {\n    Q.has_event = 1;\n} else {\n    Q.has_event = 0;\n}\n// Cyprus stories are dispatched by their daily dates, not the domestic pool.\nif (Q.cyprus_mode) Q.has_event = 0;\n// pre-load all of the event images\nif (this.ui && this.ui.show_portraits) {\n    for (var choice of choices) {\n        var cc = this.game.scenes[choice.id];\n        if (!cc || !cc.cardImage) continue;\n        if (cc.faceImage) {\n            var im = new Image();\n            im.url = cc.faceImage;\n        }\n    }\n}\n\nif (typeof window !== \"undefined\" && window.generateBar) {\n}\n\nif(typeof AnatolianCoalitions!==\"undefined\")AnatolianCoalitions.update(Q);\n// Recalculate paramilitary force effectiveness (strength × militancy) every turn"
+          "$code": "// January 1982 is an ending-screen marker, never another simulation month.\nvar campaignHasEnded = function() {\n    if (!Q.started || Q.year <= 1981) return false;\n    Q.month_actions = 0;\n    Q.endgame_1982_ignored = 0; // Retire continuation flags in older saves.\n    Q.has_event = 0;\n    Q.calculate_economy_health = 0;\n    Q.cyprus_preop_resume = 0;\n    Q.cyprus_campaign_resume = 0;\n    Q.coup_roll_success = !Q.army_in_government && !Q.tsk_pacified && Q.coup_timer >= 15 ? 1 : 0;\n    return true;\n};\nif (campaignHasEnded()) return;\nAnatolianMemorandum.update(Q,this.state.visits);\n// Switch calendars only after the election outcome is settled. Check the\n// mandatory queue in the new calendar before spending the pending turn.\nif(Q.rubicon_mode && AnatolianPresidency.memorandumComplete(Q)) {\n    AnatolianRules.exitRubicon(Q, window.AnatolianRubiconMusic, this.ui);\n}\nif(AnatolianPresidency.beforeAdvance(Q))return;\nAnatolianRules.ensureKurdishIssue(Q);\nif(typeof AnatolianDynamicDemographics!==\"undefined\" && Q.started) AnatolianDynamicDemographics.ensure(Q);\nvar turnAdvanced = Q.month_actions >= 1 && (!Q.cyprus_mode || Q.cyprus_calendar_advance == 1);\nif (Q.cyprus_mode && !turnAdvanced) Q.month_actions = 0;\nQ.cyprus_calendar_advance = 0;\nif(typeof AnatolianMacro !== \"undefined\") AnatolianMacro.ensure(Q);\nAnatolianRules.refreshEconomy(Q);\nAnatolianRules.refreshFactions(Q);\nQ.last_advisor_action = 0;\nQ.last_cabinet_action = 0;\n// make sure no stat is below 0.\nfor (var c of Q.classes) {\n    for (var party of Q.parties) {\n        if (Q[c+'_'+party] < 0) {\n            Q[c+'_'+party] = 0;\n        }\n    }\n}\n\nQ.pro_republic = Math.round(Q.pro_republic);\nQ.nationalism = Math.round(Q.nationalism);\nQ.socialism = Math.round(Q.socialism);\n\nif (Q.pro_republic < 0) {\n    Q.pro_republic = 0;\n}\nif (Q.pro_republic >= 100) {\n    Q.pro_republic = 99;\n}\n// The economy module owns the monthly tick and published values.\nvar recalcProductionAndHeadlineValues = function() { AnatolianRules.refreshEconomy(Q); };\n\n// Existing saves retain the persistent penalty only for economic sanctions actually imposed.\nif(Q.cyprus_embargo_applied && (Q.cyprus_atilla2_started||Q.cyprus_atilla2_complete) && ![\"Return to the 1960 Constitutional Order\",\"Güneş Plan\",\"Denktaş Plan\"].includes(Q.cyprus_final_result) && (Q.cyprus_poppy_penalty || Q.hashas_done===1 || Q.cyprus_delayed_ceasefire))Q.cyprus_economic_sanctions_active=1;\n// External oil prices and their consequences belong to the monthly ENF08 inputs.\n// 1. update dates\nif (turnAdvanced) {\n    Q.time += 1;\n    Q.month_actions = 0;\n\n    // Use four turns per Rubicon month and retain the legacy half-month field.\n    if (Q.rubicon_mode && Q.rubicon_week < 4) {\n        Q.rubicon_week += 1;\n        Q.week = Q.rubicon_week <= 2 ? 1 : 2;\n    } else if (!Q.rubicon_mode && Q.week == 1) {\n        // Move from week 1 to week 3 of same month\n        Q.week = 2;\n    } else {\n        // Move from week 3 to week 1 of next month\n        Q.week = 1;\n        if (Q.rubicon_mode) Q.rubicon_week = 1;\n        Q.month += 1;\n        if (Q.month >= 13) {\n            Q.month = 1;\n            Q.year += 1;\n            if (campaignHasEnded()) return;\n            if(typeof AnatolianDynamicDemographics!==\"undefined\") AnatolianDynamicDemographics.endYear(Q,Q.year-1);\n            if (Q.CHP_in_government) {\n            }\n            if (Q.historical_mode) {\n                Q.resources += 2;\n            }\n        }\n    }\n\n    // Whole months tick at the month boundary. Any remaining half month ends at midmonth.\n    var newMonth = Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1);\n    var midMonth = Q.week == 2 && (!Q.rubicon_mode || Q.rubicon_week == 3);\n    if (newMonth || midMonth) {\n        for (var timer of new Set(Q.timers.concat(['campaigning_ecevit', 'koykent_rally']))) {\n            var timerKey = timer + '_timer';\n            var remaining = Q[timerKey];\n            if (remaining > 0 && (newMonth || remaining < 1)) {\n                Q[timerKey] = Math.max(0, remaining - (newMonth ? 1 : 0.5));\n            }\n        }\n    }\n\n    // Run monthly economic simulation to keep values current once per month (when the month flips)\n    if (Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1)) {\n        AnatolianMacro.step(Q);\n        recalcProductionAndHeadlineValues();\n    } else {\n        recalcProductionAndHeadlineValues();\n    }\n\n    // Switch the background music playlist when cyprus_mode changes\n    if (Q.cyprus_mode != Q._last_cyprus_mode) {\n        if (Q.cyprus_mode == 1) {\n            this.ui.audio('clear shuffle music/gercekkibris1.m4a music/12.mp3 music/demirkirat.mp3');\n        } else {\n            this.ui.audio('clear shuffle music/50yilmarsi.mp3 music/Yeni_Bir_Turkiye.mp3 music/Oy_Gulum_Oy.mp3 music/Canim_Ecevit.mp3 music/Dısarda_Kar_Yagiyor.mp3 music/Sev_Kardesim_Senay.mp3 music/Neye_Geldim_Dunyaya.mp3 music/Kumsaldaki_Izler_Juanito.mp3 music/Semiramis_Pekkan_Senden_Vazgecemem.mp3 music/Genclik_Basimda_Duman.mp3 music/Ersan_Erdura_Acılar_Surekli_Olamaz.mp3 music/Juanito_Arkadasimin_Askisin.mp3 music/Nilufer_dunya_donuyor.mp3 music/Nilufer_selam_soyle.mp3 music/gozleri_aska_gulen.mp3 music/herkeskendinebenzer.mp3 music/helvaci.mp3 music/gecevakti.mp3 music/dostlarbenihatirlasin.mp3 music/sultanıyegah.mp3 music/omurbiteryolbitmez.mp3 music/Tamirci_Ciragi.mp3');\n        }\n        Q._last_cyprus_mode = Q.cyprus_mode;\n    }\n\n    // Cyprus Problem effects\n    // Check if Cyprus status has changed and apply immediate effects\n    if (Q.cyprus_problem != Q.cyprus_last_status) {\n        // Remove previous positive effects if any\n        if (Q.cyprus_confederation_timer > 0) {\n            Q.cyprus_confederation_timer = 0;\n        }\n        if (Q.cyprus_divided_timer > 0) {\n            Q.cyprus_divided_timer = 0;\n        }\n\n        // Apply new effects based on current status\n        if (Q.cyprus_problem == 1) { // Status Quo\n            // -3% votershare drop in all demographics except Kurds and Capitalists\n            Q.rural_chp -= 3;\n            Q.workers_chp -= 3;\n            Q.state_employees_chp -= 3;\n            Q.alevis_chp -= 3;\n            // -7% among petty bourgeoisie (total -10% for petty bourgeoisie)\n            Q.petty_bourgeoisie_chp -= 10;\n            // Coup timer goes up by 1\n            Q.coup_timer += 1;\n        } else if (Q.cyprus_problem == 2) { // Confederation\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-2',2);\n            // Retire the old demographic-bonus timer.\n            Q.cyprus_confederation_timer = 0;\n        } else if (Q.cyprus_problem == 4) { // Negotiated federal settlement\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-4',Q.cyprus_final_result==='Güneş Plan'?6:4);\n            Q.us_relation+=10;Q.west_relation+=10;\n        } else if (Q.cyprus_problem == 3) { // Divided\n            // Legacy settlements share the same temporary prestige ledger.\n            if(!Q.cyprus_poll_reward_paid&&!Q.cyprus_later_poll_reward_paid)AnatolianNationalCoalition.awardCyprusDemographics(Q,'legacy-status-3',10);\n            // Relations penalties\n            Q.us_relation -= 30;\n            Q.west_relation -= 20;\n            // Coup timer goes down by 1\n            Q.coup_timer -= 1;\n            if (Q.coup_timer < 0) Q.coup_timer = 0;\n            // Retire the old demographic-bonus timer.\n            Q.cyprus_divided_timer = 0;\n        }\n\n        Q.cyprus_last_status = Q.cyprus_problem;\n    }\n\n    // Prestige now decays in National Coalition, never by subtracting old demographic bonuses.\n    Q.cyprus_confederation_timer=0;Q.cyprus_divided_timer=0;\n\n    // DP Collapse - if enabled, DP loses 80% of its support to AP between 1974 and 1977\n    if (Q.DP_collapse && Q.year >= 1974 && Q.year <= 1977) {\n        // Transfer 80% of DP support to AP (AP) over 3 years (1974-1977 inclusive)\n        // Game runs in bi-weekly turns: 3 years × 24 turns/year = 72 turns\n        var TOTAL_TRANSFER_PERCENTAGE = 0.90;\n        var YEARS_OF_TRANSFER = 3;\n        var TURNS_PER_YEAR = 24;\n        var TOTAL_TURNS = YEARS_OF_TRANSFER * TURNS_PER_YEAR;\n        var dp_transfer_rate = TOTAL_TRANSFER_PERCENTAGE / TOTAL_TURNS;\n\n        // Calculate amount to transfer from each demographic\n        var rural_transfer = Q.rural_DP * dp_transfer_rate;\n        var workers_transfer = Q.workers_DP * dp_transfer_rate;\n        var petty_bourgeoisie_transfer = Q.petty_bourgeoisie_DP * dp_transfer_rate;\n        var state_employees_transfer = Q.state_employees_DP * dp_transfer_rate;\n        var capitalists_transfer = Q.capitalists_DP * dp_transfer_rate;\n        var alevis_transfer = Q.alevis_DP * dp_transfer_rate;\n        var kurds_transfer = Q.kurds_DP * dp_transfer_rate;\n\n        // Transfer support from DP to AP (AP)\n        Q.rural_DP -= rural_transfer;\n        Q.rural_AP += rural_transfer;\n\n        Q.workers_DP -= workers_transfer;\n        Q.workers_AP += workers_transfer;\n\n        Q.petty_bourgeoisie_DP -= petty_bourgeoisie_transfer;\n        Q.petty_bourgeoisie_AP += petty_bourgeoisie_transfer;\n\n        Q.state_employees_DP -= state_employees_transfer;\n        Q.state_employees_AP += state_employees_transfer;\n\n        Q.capitalists_DP -= capitalists_transfer;\n        Q.capitalists_AP += capitalists_transfer;\n\n        Q.alevis_DP -= alevis_transfer;\n        Q.alevis_AP += alevis_transfer;\n\n        Q.kurds_DP -= kurds_transfer;\n        Q.kurds_AP += kurds_transfer;\n    }\n\n    // Prices and their status are derived once by AnatolianRules.refreshEconomy.\n    // All ministry actions and monthly simulation use the same shared formula.\n\nif (Q.week === 1 && (!Q.rubicon_mode || Q.rubicon_week === 1)) {\n    // Increment agricultural price timer\n    Q.agricultural_price_timer += 1;\n\n    // Apply agricultural price effects based on timer intervals\n    if (Q.agricultural_product_prices > 1.20 && Q.agricultural_price_timer >= 2) {\n        // Very High: -2% to workers, petty bourgeoisie, state employees every 2 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.workers_chp -= 0.1;\n            Q.petty_bourgeoisie_chp -= 0.1;\n            Q.state_employees_chp -= 0.1;\n        } else if (Q.AP_in_government) {\n            Q.workers_AP -= 2;\n            Q.petty_bourgeoisie_AP -= 2;\n            Q.state_employees_AP -= 2;\n        }\n    } else if (Q.agricultural_product_prices >= 1.10 && Q.agricultural_product_prices <= 1.20 && Q.agricultural_price_timer >= 3) {\n        // High: -1% to workers, petty bourgeoisie, state employees every 3 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.workers_chp -= 0.05;\n            Q.petty_bourgeoisie_chp -= 0.05;\n            Q.state_employees_chp -= 0.05;\n        } else if (Q.AP_in_government) {\n            Q.workers_AP -= 1;\n            Q.petty_bourgeoisie_AP -= 1;\n            Q.state_employees_AP -= 1;\n        }\n    } else if (Q.agricultural_product_prices >= 0.80 && Q.agricultural_product_prices < 0.90 && Q.agricultural_price_timer >= 3) {\n        // Low: -1% to rural every 3 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.rural_chp -= 0.05;\n        } else if (Q.AP_in_government) {\n            Q.rural_AP -= 1;\n        }\n    } else if (Q.agricultural_product_prices < 0.80 && Q.agricultural_price_timer >= 2) {\n        // Very Low: -2% to rural every 2 months\n        Q.agricultural_price_timer = 0;\n        if (Q.CHP_in_government) {\n            Q.rural_chp -= 0.1;\n        } else if (Q.AP_in_government) {\n            Q.rural_AP -= 2;\n        }\n    }\n\n    // Reset timer if prices are sufficient (no effects)\n    if (Q.agricultural_product_prices >= 0.90 && Q.agricultural_product_prices < 1.10) {\n        Q.agricultural_price_timer = 0;\n    }\n\n}\n//////////////////////////////// Education & Science support/economic changes\n    if (Q.major_curriculum && Q.major_curriculum == \"democratic\") {\n        if (Q.pro_republic < 60) {\n            Q.pro_republic += 0.5;\n        }\n    }\n    if (Q.minor_curriculum && Q.minor_curriculum == \"democratic\") {\n        if (Q.pro_republic < 60) {\n            Q.pro_republic += 0.3;//\n        }\n    }\n    // science bonus to economic growth\n    // education bonus\n    Q.science_bonus = 0;\n    if (Q.education_science) {\n        Q.science_bonus += Q.education_science;\n    }\n    if (Q.science) {\n        if (Q.science >= 1) {\n            Q.science_bonus += 1;\n        } else if (Q.science >= 3) {\n            Q.science_bonus += 2;\n        } else if (Q.science >= 5) {\n            Q.science_bonus += 3;\n        }\n    }\n    if (Q.applied_research && Q.applied_research >= 1) {\n        Q.science_bonus += 0.5*Q.applied_research;\n    }\n    // cap the science bonus at 6\n    if (Q.science_bonus > 6) {\n        Q.science_bonus = 6;\n    }\n    console.log(Q.science_bonus);\n    // Economic education/research effects are settled by their documented action cohorts.\n    AnatolianRules.refreshEconomy(Q);\n    // accumulated economic growth/decline\n    // Maybe there should be differences for positive/negative growth?\n    if (Q.economic_growth < 0) {\n        if (Q.economic_expansion > 0) {\n            Q.economic_expansion = 0;\n        } else {\n            Q.economic_expansion += Q.economic_growth;\n        }\n    }\n else if (Q.economic_growth > 0 && Q.CHP_in_government) {\n        Q.economic_expansion += Q.economic_growth/2;\n    }\n    /////////////////////////////// update opinions based on economy\n    if (Q.unemployed > 15 && Q.pro_republic > 40) {\n        Q.pro_republic -= 1;\n    }\n    if (Q.unemployed > 30 && Q.pro_republic > 20) {\n        Q.pro_republic -= 1;\n    }\n    if (Q.inflation >= 30 && Q.pro_republic > 40) {\n        Q.pro_republic -= 1;\n    }\n\n\n    ////////////////////////// annual support changes\n    AnatolianRules.ensureSecurity(Q);\n    var ohp_growth_before={};\n    ['grey_wolves_strength','grey_wolves_militancy','raiders_strength','raiders_militancy','tit_strength','tit_militancy'].forEach(function(k){ohp_growth_before[k]=AnatolianRules.number(Q[k]);});\n    // Economic health multiplier for paramilitary membership growth\n    var econ_paramilitary_multiplier;\n    if (Q.economy_health > 3) {\n        econ_paramilitary_multiplier = -0.5;\n    } else if (Q.economy_health >= 0) {\n        econ_paramilitary_multiplier = 1;\n    } else if (Q.economy_health >= -5) {\n        econ_paramilitary_multiplier = 1.5;\n    } else {\n        econ_paramilitary_multiplier = 2;\n    }\n    if (Q.year == 1974) {\n        // increase MHP vote share\n        Q.rural_MHP += 1/24;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (12/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n    } else if (Q.year == 1975) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (15/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n    } else if (Q.year == 1976) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (15/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.05/24;\n        Q.raiders_strength += (15/24) * econ_paramilitary_multiplier;\n    } else if (Q.year == 1977) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.08/24;\n        Q.raiders_strength += (20/24) * econ_paramilitary_multiplier;\n    } else if (Q.year == 1978) {\n        Q.rural_MHP += 1/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.1/24;\n        Q.raiders_strength += (20/12) * econ_paramilitary_multiplier;\n        Q.raiders_militancy += 0.05/24\n        Q.devyol_strength += (25/24) * econ_paramilitary_multiplier;\n        Q.devyol_militancy += 0.08/24\n    } else if (Q.year == 1979) {\n        Q.rural_MHP += 2/12;\n        Q.petty_bourgeoisie_MHP += 2/12;\n        Q.grey_wolves_strength += (24/24) * econ_paramilitary_multiplier;\n        Q.grey_wolves_militancy += 0.1/24;\n        Q.raiders_strength += (20/24) * econ_paramilitary_multiplier;\n        Q.raiders_militancy += 0.05/24\n        Q.devyol_strength += (25/24) * econ_paramilitary_multiplier;\n        Q.devyol_militancy += 0.1/24\n    }\n    AnatolianRules.scaleFarRightGrowth(Q,ohp_growth_before);\n    // Ensure economic values remain tied to base paths and modifiers after all adjustments\n    recalcProductionAndHeadlineValues();\n\n    // Coalition pressure is calculated from current conditions below.\n}\nQ.far_left_force = 0;\nQ.far_right_force = 0;\nQ.state_force = 0;\nQ.democracy_force = 0;\n\n// Far left forces calculation (strength × militancy)\nif (!Q.thkpc_destroyed) {\n    Q.thkpc_force = Q.thkpc_strength * Q.thkpc_militancy;\n    Q.far_left_force += Q.thkpc_force;\n} else {\n    Q.thkpc_strength = 0;\n}\nif (Q.devyol_formed) {\n    Q.devyol_force = Q.devyol_strength * Q.devyol_militancy;\n    Q.far_left_force += Q.devyol_force;\n}\nif (Q.tkpml_formed) {\n    Q.tkpml_force = Q.tkpml_strength * Q.tkpml_militancy;\n    Q.far_left_force += Q.tkpml_force;\n}\n\n// Far right forces calculation (strength × militancy)\nQ.grey_wolves_force = Q.grey_wolves_strength * Q.grey_wolves_militancy;\nQ.far_right_force += Q.grey_wolves_force;\n\nif (Q.raiders_formed) {\n    Q.raiders_force = Q.raiders_strength * Q.raiders_militancy;\n    Q.far_right_force += Q.raiders_force;\n}\n\nQ.tit_force = Q.tit_strength * Q.tit_militancy;\nQ.far_right_force += Q.tit_force;\n\n// State forces calculation (strength × militancy)\nQ.police_force = Q.police_strength * Q.police_militancy;\n\nQ.state_force = Q.police_force;\n\n// Democratic forces (state forces when not controlled by extremists)\nQ.democracy_force = Q.state_force;\n\n// Total forces for percentage calculation\nQ.total_forces = Q.far_left_force + Q.far_right_force + Q.state_force;\n\n// Convert to percentages\nif (Q.total_forces > 0) {\n    Q.far_left_force_percent = Math.round((Q.far_left_force / Q.total_forces) * 100);\n    Q.far_right_force_percent = Math.round((Q.far_right_force / Q.total_forces) * 100);\n    Q.state_force_percent = Math.round((Q.state_force / Q.total_forces) * 100);\n    Q.democracy_force_percent = Q.state_force_percent;\n\n    // Individual organization force percentages\n    if (!Q.thkpc_destroyed) {\n        Q.thkpc_force_percent = Math.round((Q.thkpc_force / Q.total_forces) * 100);\n    }\n    if (Q.devyol_formed) {\n        Q.devyol_force_percent = Math.round((Q.devyol_force / Q.total_forces) * 100);\n    }\n    if (Q.tkpml_formed) {\n        Q.tkpml_force_percent = Math.round((Q.tkpml_force / Q.total_forces) * 100);\n    }\n    Q.grey_wolves_force_percent = Math.round((Q.grey_wolves_force / Q.total_forces) * 100);\n    if (Q.raiders_formed) {\n        Q.raiders_force_percent = Math.round((Q.raiders_force / Q.total_forces) * 100);\n    }\n    Q.tit_force_percent = Math.round((Q.tit_force / Q.total_forces) * 100);\n\n    Q.police_force_percent = Math.round((Q.police_force / Q.total_forces) * 100);\n}\n\n// Determine street control levels\nQ.far_right_paramilitary = Q.far_right_force_percent > Q.state_force_percent;\nQ.far_left_paramilitary = Q.far_left_force_percent > Q.state_force_percent;\nQ.democracy_paramilitary = Q.democracy_force_percent >= Math.max(Q.far_left_force_percent, Q.far_right_force_percent);\nQ.state_paramilitary = Q.state_force_percent >= Math.max(Q.far_left_force_percent, Q.far_right_force_percent);\n\n// Determine control intensity levels\n// Reset all control intensity flags first\nQ.far_right_paramilitary_highest = 0;\nQ.far_right_paramilitary_high = 0;\nQ.far_right_paramilitary_med = 0;\nQ.far_right_paramilitary_low = 0;\n\nQ.democracy_paramilitary_highest = 0;\nQ.democracy_paramilitary_high = 0;\nQ.democracy_paramilitary_med = 0;\nQ.democracy_paramilitary_low = 0;\n\nQ.state_paramilitary_highest = 0;\nQ.state_paramilitary_high = 0;\nQ.state_paramilitary_med = 0;\nQ.state_paramilitary_low = 0;\n\n// Set appropriate flags based on current control levels\nif (Q.far_right_paramilitary) {\n    if (Q.far_right_force_percent >= 70) Q.far_right_paramilitary_highest = 1;\n    else if (Q.far_right_force_percent >= 60) Q.far_right_paramilitary_high = 1;\n    else if (Q.far_right_force_percent >= 50) Q.far_right_paramilitary_med = 1;\n    else Q.far_right_paramilitary_low = 1;\n}\n\nif (Q.democracy_paramilitary) {\n    if (Q.democracy_force_percent >= 70) Q.democracy_paramilitary_highest = 1;\n    else if (Q.democracy_force_percent >= 60) Q.democracy_paramilitary_high = 1;\n    else if (Q.democracy_force_percent >= 50) Q.democracy_paramilitary_med = 1;\n    else Q.democracy_paramilitary_low = 1;\n}\n\nif (Q.state_paramilitary) {\n    if (Q.state_force_percent >= 70) Q.state_paramilitary_highest = 1;\n    else if (Q.state_force_percent >= 60) Q.state_paramilitary_high = 1;\n    else if (Q.state_force_percent >= 50) Q.state_paramilitary_med = 1;\n    else Q.state_paramilitary_low = 1;\n}\n\nif (turnAdvanced) {\nif (Q.democracy_paramilitary_low == 1) Q.coup_timer += 2/12;\nif (Q.far_left_paramilitary == 1) Q.coup_timer += 1/12;\nif (Q.grand_coalition == 1) Q.coup_timer -= 1/12;\n\n// ── democracystatus modifiers ──────────────────────────────────────────────\n\n// 1. Economy: per-tick drain (−10/yr in crisis, −5/yr if unhealthy)\nif (Q.economy_health < -5) {\n    Q.democracystatus -= 10/24;\n} else if (Q.economy_health >= -5 && Q.economy_health < 0) {\n    Q.democracystatus -= 5/24;\n}\n\n// 2. Street fighting attrition: yearly decrease of democracystatus based on state control tier.\nif (Q.year >= 1972 && !Q.streetfighting_joever) {\n    if (Q.state_force_percent > 80) {\n        // street fightings are scarce: no decrease\n    } else if (Q.state_force_percent >= 70) {\n        // street fightings are under control: -1 per year\n        Q.democracystatus -= 1/24;\n    } else if (Q.state_force_percent >= 60) {\n        // street fightings are increasing: -2 per year\n        Q.democracystatus -= 2/24;\n    } else if (Q.state_force_percent >= 50) {\n        // street fightings are slipping out of control: -4 per year\n        Q.democracystatus -= 4/24;\n    } else if (Q.state_force_percent >= 30) {\n        // street fightings have split neighborhoods: -6 per year\n        Q.democracystatus -= 6/24;\n    } else if (Q.state_force_percent >= 20) {\n        // street fightings at critical levels: -8 per year\n        Q.democracystatus -= 8/24;\n    } else {\n        // street fightings are anarchic: -12 per year\n        Q.democracystatus -= 12/24;\n    }\n}\n\n// 3. DİSK vs TÜRK-İŞ balance\nif (Q.disk_turkis_conflict >= 0.80) {\n    // Total TÜRK-İŞ Dominance → overwhelming DİSK weakness\n    Q.democracystatus -= 4/24;\n} else if (Q.disk_turkis_conflict >= 0.60) {\n    // TÜRK-İŞ leaning → slightly weaker DİSK\n    Q.democracystatus -= 2/24;\n} else if (Q.disk_turkis_conflict < 0.20) {\n    // Total DİSK Dominance → overwhelming DİSK strength\n    Q.democracystatus += 4/24;\n} else if (Q.disk_turkis_conflict < 0.40) {\n    // DİSK leaning → slightly stronger DİSK\n    Q.democracystatus += 2/24;\n}\n\n// DİSK-TÜRK-İŞ power dynamic yearly drift\nif (!Q.CHP_in_government) {\n    // CHP not in government: drift towards TÜRK-İŞ by 8/year\n    Q.disk_turkis_conflict += 0.08/24;\n} else if (Q.labor_minister_party == 'CHP') {\n    // CHP holds labour ministry: drift towards DİSK by 8/year\n    Q.disk_turkis_conflict -= 0.08/24;\n}\n// CHP in government but not controlling labour ministry: no change\nQ.disk_turkis_conflict = Math.max(0, Math.min(1, Q.disk_turkis_conflict));\n\n\n// Clamp democracystatus to [0, 100]\nQ.democracystatus = Math.max(0, Math.min(100, Q.democracystatus));\n\n// ─────────────────────────────────────────────────────────────────────────\n}\n\nif(turnAdvanced)AnatolianNationalCoalition.governmentTurn(Q);\n\n// AGRICULTURAL_ECONOMY_REWORK_V1\n// Land redistribution runs for the stage-specific duration after the ministry pays for it.\n// Completion, not initiation, grants the economic effects and unlocks the next stage.\n// Stage 3 must be fully completed before the Köykent rural-concentration action.\nif (turnAdvanced && Q.land_distribution_pending_stage > 0 &&\n    Q.year*24 + (Q.month-1)*2 + (Q.week===2 ? 1 : 0) >= Q.land_distribution_due_tick) {\n    var finishedLandStage = Number(Q.land_distribution_pending_stage);\n    if (finishedLandStage === (Number(Q.landreform_done)||0)+1 && finishedLandStage <= 6) {\n        Q.landreform_done = finishedLandStage;\n        Q.land_reform_progress = Math.max(Number(Q.land_reform_progress)||0, finishedLandStage);\n        // Physical and financial effects use the existing action ledger only.\n        Q.rural_chp += 4;\n        Q.AP_relation -= 5;\n        Q.DP_relation -= 5;\n        Q.MSP_relation -= 5;\n        AnatolianNationalCoalition.reform(Q,\"land\",finishedLandStage);\n        AnatolianRules.refreshEconomy(Q);\n    }\n    Q.land_distribution_pending_stage = 0;\n    Q.land_distribution_due_tick = 0;\n}\n\n// ONE-TIME POLICY EFFECTS - Applied once when thresholds are reached\n\n// Land reform effects (applied once)\nif (Q.land_reform_progress >= 3 && !Q.land_reform_effect_applied) {\n    Q.rural_chp += 10;\n    Q.democracystatus += 5;\n    Q.land_reform_effect_applied = true;\n}\n\n// Cooperative effects (applied once)\nif (Q.cooperative_progress >= 3 && !Q.cooperative_effect_applied) {\n    Q.rural_chp += 5;\n    Q.cooperative_effect_applied = true;\n}\n\n// Köykent's +15 rural support / +10 democracy reward is awarded only by\n// events/achievement_of_koykent.scene.dry at progress 7 (exactly once).\n\n// Labour rights reform: set once when at least 3 one-time labour ministry reforms are passed\nif (!Q.labour_rights_reform) {\n    var labour_reforms_count = (Q.nationall ? 1 : 0) + (Q.kitt ? 1 : 0) + (Q.ikincilgrevv ? 1 : 0) + (Q.healthinspectionss ? 1 : 0) + (Q.lokavtt ? 1 : 0);\n    if (labour_reforms_count >= 3) {\n        Q.labour_rights_reform = 1;\n    }\n}\n\n// ─────────────────────────────────────────────────────────────────────────\n\n// Coup trigger: fires automatically when TSK is mutinous and acting (coup_timer >= 15),\n// or with a 25% monthly chance when democracystatus drops below 10.\nQ.coup_roll_success = 0;\nif (turnAdvanced && Q.week == 1 && (!Q.rubicon_mode || Q.rubicon_week == 1) && !Q.army_in_government && !Q.tsk_pacified) {\n    if (Q.coup_timer >= 15) {\n        Q.coup_roll_success = 1;\n    } else if (Q.democracystatus < 10 && Math.random() < 0.25) {\n        Q.coup_roll_success = 1;\n        Q.coup_timer = 15;\n    }\n}\nAnatolianPeoplesSector.update(Q);\nAnatolianRules.refreshEconomy(Q);\nQ.apply_economy_effects = turnAdvanced ? 1 : 0;\nthis._runActions(this.game.scenes['economy_health_calculator'].onArrival);\nif(turnAdvanced&&typeof AnatolianNationalCoalition!==\"undefined\")AnatolianNationalCoalition.update(Q);\nAnatolianRules.refreshVotes(Q);\nif(typeof AnatolianKurdishOrganizations!=='undefined')AnatolianKurdishOrganizations.update(Q);\nAnatolianRules.refreshFactions(Q);\nif (turnAdvanced) {\n    // Record weekly dates during Rubicon and half-month dates thereafter.\n    var recordDate = Q.rubicon_mode ? new Date(Q.year, Q.month - 1, 1 + (Q.rubicon_week - 1) * 7) : new Date(Q.year, Q.month - 1, Q.week == 1 ? 1 : 16);\n    var party_support_results = {'date': recordDate};\n    for (var party of Q.parties) {\n        party_support_results[party] = Q[party + '_normalized']*100;\n    }\n    Q.party_support_records.push(party_support_results);\n    Q.economic_records.push({'date': recordDate,\n                             'inflation': Q.inflation,\n                             'unemployment': Q.unemployed});\n\n}\nif(typeof AnatolianSenate!==\"undefined\")AnatolianSenate.update(Q);\nQ.has_event = 0;\nQ.calculate_economy_health = 0;\n// Apply economy health effects every turn for gradual changes\nQ.apply_economy_effects = 0;\n// check if there are any cards in #event, and then go to main if not.\nvar scene = this.game.scenes['post_event.events_choice'];\nvar choices = this._compileChoices(scene);\nif (choices && choices[0].title != \"Continue...\") {\n    Q.has_event = 1;\n} else {\n    Q.has_event = 0;\n}\n// Cyprus stories are dispatched by their daily dates, not the domestic pool.\nif (Q.cyprus_mode) Q.has_event = 0;\n// pre-load all of the event images\nif (this.ui && this.ui.show_portraits) {\n    for (var choice of choices) {\n        var cc = this.game.scenes[choice.id];\n        if (!cc || !cc.cardImage) continue;\n        if (cc.faceImage) {\n            var im = new Image();\n            im.url = cc.faceImage;\n        }\n    }\n}\n\nif (typeof window !== \"undefined\" && window.generateBar) {\n}\n\nif(typeof AnatolianCoalitions!==\"undefined\")AnatolianCoalitions.update(Q);\n// Recalculate paramilitary force effectiveness (strength × militancy) every turn"
         }
       ],
       "goTo": [
@@ -29172,14 +29332,25 @@
       "title": "We can form a Kemalist coalition.",
       "subtitle": {
         "content": [
-          "CHP + CGP (",
+          "CHP + ",
           {
             "type": "insert",
             "insert": 0
           },
+          " (",
+          {
+            "type": "insert",
+            "insert": 1
+          },
           " seats)"
         ],
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "insert",
             "fn": {
@@ -29194,7 +29365,24 @@
       "chooseIf": {
         "$code": "return ((Q['CGP_relation'] || 0) >= 40);"
       },
-      "unavailableSubtitle": "Personal feuds between the members of CHP and CGP prevent a coalition arrangement!",
+      "unavailableSubtitle": {
+        "content": [
+          "Personal feuds between the members of CHP and ",
+          {
+            "type": "insert",
+            "insert": 0
+          },
+          " prevent a coalition arrangement!"
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "options": [
         {
           "id": "@national_elections.ministriesa",
@@ -29206,8 +29394,25 @@
         }
       ],
       "content": {
-        "content": "We have the numbers to enter into coalition with the ideologically closest party to our right, CGP!",
-        "type": "paragraph"
+        "content": {
+          "type": "paragraph",
+          "content": [
+            "We have the numbers to enter into coalition with the ideologically closest party to our right, ",
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            "!"
+          ]
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
       }
     },
     "ohp_funding.investigate": {
@@ -29638,8 +29843,25 @@
         }
       ],
       "content": {
-        "content": "Despite managing to gain MGP to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent.",
-        "type": "paragraph"
+        "content": {
+          "type": "paragraph",
+          "content": [
+            "Despite managing to gain ",
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            " to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent."
+          ]
+        },
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
       }
     },
     "rubicon_yalcin_challenge.alternative": {
@@ -30524,21 +30746,32 @@
         "content": {
           "type": "paragraph",
           "content": [
-            "We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or CGP. ",
+            "We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or ",
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            ". ",
             {
               "type": "conditional",
               "content": "The high levels of nationalism among this group make our campaign more difficult. ",
-              "predicate": 0
+              "predicate": 1
             },
             " ",
             {
               "type": "conditional",
               "content": "As a people's party, we have an easier time increasing support among the middle class than before.",
-              "predicate": 1
+              "predicate": 2
             }
           ]
         },
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "predicate",
             "fn": {
@@ -30570,21 +30803,32 @@
         "content": {
           "type": "paragraph",
           "content": [
-            "We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or CGP. ",
+            "We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or ",
+            {
+              "type": "insert",
+              "insert": 0
+            },
+            ". ",
             {
               "type": "conditional",
               "content": "The high levels of nationalism among this group make our campaign more difficult. ",
-              "predicate": 0
+              "predicate": 1
             },
             " ",
             {
               "type": "conditional",
               "content": "As a people's party, we have an easier time increasing support among the middle class than before.",
-              "predicate": 1
+              "predicate": 2
             }
           ]
         },
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "predicate",
             "fn": {
@@ -40014,7 +40258,7 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['prime_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.prime_minister_party);"
             }
           },
           {
@@ -40615,20 +40859,37 @@
           "id": "@cancel_advisor_action"
         }
       ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Remnants of İnönü"
-        },
-        {
-          "type": "paragraph",
-          "content": "Since the party congress which brought Ecevit to the leadership, the cliques who have not yet endorsed the Social Democratic shift in CHP have either migrated to CGP or been left without a head in the party. Such groups are currently disorganized in the party which creates the perfect opportunity for making sure our interpretation of Kemalism is widely accepted throughout the party. If we want to turn CHP truly into a Social Democratic party of the people, we have to abandon our former elitist attitudes. And for this mission the party needs to rid itself of the old guard still powerful in the party and remove the remnants of İnönü. We have to purge such outdated elements as a natural progression now that we hold executive power."
-        },
-        {
-          "type": "paragraph",
-          "content": "If we can decrease the old guard's influence enough, we can dismantle their clique as a whole!"
-        }
-      ]
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Remnants of İnönü"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Since the party congress which brought Ecevit to the leadership, the cliques who have not yet endorsed the Social Democratic shift in CHP have either migrated to ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " or been left without a head in the party. Such groups are currently disorganized in the party which creates the perfect opportunity for making sure our interpretation of Kemalism is widely accepted throughout the party. If we want to turn CHP truly into a Social Democratic party of the people, we have to abandon our former elitist attitudes. And for this mission the party needs to rid itself of the old guard still powerful in the party and remove the remnants of İnönü. We have to purge such outdated elements as a natural progression now that we hold executive power."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "If we can decrease the old guard's influence enough, we can dismantle their clique as a whole!"
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      }
     },
     "shuffle_leadership.remove_baykal": {
       "id": "shuffle_leadership.remove_baykal",
@@ -44056,61 +44317,61 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['labor_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.labor_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['interior_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.interior_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['finance_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.finance_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['economic_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.economic_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['justice_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.justice_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['foreign_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.foreign_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['defense_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.defense_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['agriculture_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.agriculture_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['industrial_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.industrial_minister_party);"
             }
           },
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['education_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.education_minister_party);"
             }
           }
         ]
@@ -49505,67 +49766,9 @@
           {
             "type": "paragraph",
             "content": [
-              "President: ",
               {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
-                    "insert": 27
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/cevdetsunay.jpg\">President Cevdet Sunay. A conservative and a staunch anti communist, he has been president of the republic since 1966 and is currently directing the military junta strangling our democracy.</span></span> "
-                ],
-                "predicate": 26
-              },
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\"><span style=\"color: #929292;\">",
-                  {
-                    "type": "insert",
-                    "insert": 29
-                  },
-                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/fahrikoruturk.jpg\">President Fahri Korutürk. Even though he is a military man like all the others, perhaps he will be more moderate...</span></span> "
-                ],
-                "predicate": 28
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\"> <span style=\"color: #70386D;\">",
-                  {
-                    "type": "insert",
-                    "insert": 31
-                  },
-                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/tekinariburun.jpg\">President Tekin Arıburun. A conservative and a nominal AP ally, his election is a bad signal for us. </span></span> "
-                ],
-                "predicate": 30
-              },
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\"><span style=\"color: #584404;\">",
-                  {
-                    "type": "insert",
-                    "insert": 33
-                  },
-                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/farukgurler.png\">President Faruk Gürler. He became the favourite of the junta after refusing to participate in the earlier Left Kemalist coup. Even though he is more left wing than many of his peers, his presidency still signals the continuation of military oversight over parliamentary democracy.</span></span> "
-                ],
-                "predicate": 32
-              },
-              {
-                "type": "conditional",
-                "content": [
-                  "",
-                  {
-                    "type": "insert",
-                    "insert": 35
-                  },
-                  " "
-                ],
-                "predicate": 34
+                "type": "magic",
+                "content": "<div class=\"presidential-office\">"
               },
               ""
             ]
@@ -49575,8 +49778,71 @@
             "content": [
               {
                 "type": "conditional",
+                "content": "Outgoing President:",
+                "predicate": 26
+              },
+              {
+                "type": "conditional",
+                "content": "President:",
+                "predicate": 27
+              },
+              {
+                "type": "magic",
+                "content": "&nbsp;"
+              },
+              {
+                "type": "conditional",
                 "content": [
-                  "President-elect:",
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 29
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/cevdetsunay.jpg\">President Cevdet Sunay. A conservative and a staunch anti communist, he has been president of the republic since 1966 and is currently directing the military junta strangling our democracy.</span></span> "
+                ],
+                "predicate": 28
+              },
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\"><span style=\"color: #929292;\">",
+                  {
+                    "type": "insert",
+                    "insert": 31
+                  },
+                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/fahrikoruturk.jpg\">President Fahri Korutürk. Even though he is a military man like all the others, perhaps he will be more moderate...</span></span> "
+                ],
+                "predicate": 30
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\"> <span style=\"color: #70386D;\">",
+                  {
+                    "type": "insert",
+                    "insert": 33
+                  },
+                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/tekinariburun.jpg\">President Tekin Arıburun. A conservative and a nominal AP ally, his election is a bad signal for us. </span></span> "
+                ],
+                "predicate": 32
+              },
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\"><span style=\"color: #584404;\">",
+                  {
+                    "type": "insert",
+                    "insert": 35
+                  },
+                  "</span><span class=\"wide_tooltip-tip\"><img src=\"img/farukgurler.png\">President Faruk Gürler. He became the favourite of the junta after refusing to participate in the earlier Left Kemalist coup. Even though he is more left wing than many of his peers, his presidency still signals the continuation of military oversight over parliamentary democracy.</span></span> "
+                ],
+                "predicate": 34
+              },
+              {
+                "type": "conditional",
+                "content": [
+                  "",
                   {
                     "type": "insert",
                     "insert": 37
@@ -49594,14 +49860,46 @@
               {
                 "type": "conditional",
                 "content": [
-                  "Acting President:",
+                  "<div class=\"presidential-transition\"><small>Takes office 29 March 1973</small><br><strong>President-elect:",
+                  {
+                    "type": "magic",
+                    "content": "&nbsp;"
+                  },
                   {
                     "type": "insert",
                     "insert": 39
                   },
-                  " "
+                  "</strong></div> "
                 ],
                 "predicate": 38
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "Acting President:",
+                  {
+                    "type": "insert",
+                    "insert": 41
+                  },
+                  " "
+                ],
+                "predicate": 40
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "magic",
+                "content": "</div>"
               },
               ""
             ]
@@ -49612,7 +49910,7 @@
               "Army’s Approval: ",
               {
                 "type": "insert",
-                "insert": 40
+                "insert": 42
               },
               " / 100"
             ]
@@ -49627,27 +49925,9 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 42
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/nihaterim.jpg\">Prime Minister Nihat Erim. A Right-wing Kemalist who was one of the leading figures against the insurgent Left of Center movement in CHP, he has been chosen by the military junta to lead the government that followed the 12 March 1971 memorandum. </span></span> "
-                ],
-                "predicate": 41
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
                     "insert": 44
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/melen.jpg\">Prime Minister Ferit Melen. A Right-wing Kemalist and a leading figure in ",
-                  {
-                    "type": "insert",
-                    "insert": 45
-                  },
-                  ", he has been chosen by the military junta to lead the next government after the collapse of Nihat Erim's government. </span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/nihaterim.jpg\">Prime Minister Nihat Erim. A Right-wing Kemalist who was one of the leading figures against the insurgent Left of Center movement in CHP, he has been chosen by the military junta to lead the government that followed the 12 March 1971 memorandum. </span></span> "
                 ],
                 "predicate": 43
               },
@@ -49658,16 +49938,16 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 47
+                    "insert": 46
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/NaimTalu.jpg\">Prime Minister Naim Talu. Supported by ",
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/melen.jpg\">Prime Minister Ferit Melen. A Right-wing Kemalist and a leading figure in ",
                   {
                     "type": "insert",
-                    "insert": 48
+                    "insert": 47
                   },
-                  ", he has vowed to lead a \"nonpartisan\" government whose purpose is to lead the nation to the general elections. </span></span> "
+                  ", he has been chosen by the military junta to lead the next government after the collapse of Nihat Erim's government. </span></span> "
                 ],
-                "predicate": 46
+                "predicate": 45
               },
               " ",
               {
@@ -49676,13 +49956,18 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
+                    "insert": 49
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/NaimTalu.jpg\">Prime Minister Naim Talu. Supported by ",
+                  {
+                    "type": "insert",
                     "insert": 50
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim1.webp\">Karaoğlan Ecevit. The leader of our new CHP, a lot about the future of our country and democracy depends on his shoulders shaking with energy. Türk Halkına Layık Ol Karaoğlan! </span></span> "
+                  ", he has vowed to lead a \"nonpartisan\" government whose purpose is to lead the nation to the general elections. </span></span> "
                 ],
-                "predicate": 49
+                "predicate": 48
               },
-              "  ",
+              " ",
               {
                 "type": "conditional",
                 "content": [
@@ -49691,11 +49976,11 @@
                     "type": "insert",
                     "insert": 52
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim.jpg\">Karaoğlan Ecevit. Even though circumstances are deteriorating and the system is resisting not to change, he can't give up now. <br> \"the deer that was shot in the depths of the forest <br>the animals are silent with your pain <br> in their horns, hoofs and eyes, <br> is the love the hunter couldn't extinguish\"</span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim1.webp\">Karaoğlan Ecevit. The leader of our new CHP, a lot about the future of our country and democracy depends on his shoulders shaking with energy. Türk Halkına Layık Ol Karaoğlan! </span></span> "
                 ],
                 "predicate": 51
               },
-              " ",
+              "  ",
               {
                 "type": "conditional",
                 "content": [
@@ -49704,9 +49989,22 @@
                     "type": "insert",
                     "insert": 54
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/demirell.jpg\">Prime Minister Süleyman Demirel. An expert of political survival who by collaboration with the far right is currently killing the democracy for it.</span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim.jpg\">Karaoğlan Ecevit. Even though circumstances are deteriorating and the system is resisting not to change, he can't give up now. <br> \"the deer that was shot in the depths of the forest <br>the animals are silent with your pain <br> in their horns, hoofs and eyes, <br> is the love the hunter couldn't extinguish\"</span></span> "
                 ],
                 "predicate": 53
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 56
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/demirell.jpg\">Prime Minister Süleyman Demirel. An expert of political survival who by collaboration with the far right is currently killing the democracy for it.</span></span> "
+                ],
+                "predicate": 55
               },
               " ",
               {
@@ -49715,16 +50013,16 @@
                   "",
                   {
                     "type": "insert",
-                    "insert": 56
+                    "insert": 58
                   },
                   " "
                 ],
-                "predicate": 55
+                "predicate": 57
               },
               " (",
               {
                 "type": "insert",
-                "insert": 57
+                "insert": 59
               },
               ")"
             ]
@@ -49739,22 +50037,9 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 59
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Memduh Tağmaç. He is the man who coordinated the 12 March 1971 Memorandum as a reaction to the Socialist-Kemalist coup attempt on 9 March. Afterwards, he is known to have purged all the members of the Left Kemalist clique in the army. </span></span> "
-                ],
-                "predicate": 58
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
                     "insert": 61
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/farukgurler.png\">Chief of Staff Faruk Gürler. Normally having leftist tendencies, he nevertheless refused to participate in the coup attempt on 9 March which made him a favourite of the junta.</span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Memduh Tağmaç. He is the man who coordinated the 12 March 1971 Memorandum as a reaction to the Socialist-Kemalist coup attempt on 9 March. Afterwards, he is known to have purged all the members of the Left Kemalist clique in the army. </span></span> "
                 ],
                 "predicate": 60
               },
@@ -49767,7 +50052,7 @@
                     "type": "insert",
                     "insert": 63
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/portraits/SemihSancar.jpg\">Chief of Staff Semih Sancar. </span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/farukgurler.png\">Chief of Staff Faruk Gürler. Normally having leftist tendencies, he nevertheless refused to participate in the coup attempt on 9 March which made him a favourite of the junta.</span></span> "
                 ],
                 "predicate": 62
               },
@@ -49780,9 +50065,22 @@
                     "type": "insert",
                     "insert": 65
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Kenan Evren. Even though appointed on the premise of being a nonpartisan figure, not much is known about his true intentions. </span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/portraits/SemihSancar.jpg\">Chief of Staff Semih Sancar. </span></span> "
                 ],
                 "predicate": 64
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 67
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Kenan Evren. Even though appointed on the premise of being a nonpartisan figure, not much is known about his true intentions. </span></span> "
+                ],
+                "predicate": 66
               },
               ""
             ]
@@ -49799,37 +50097,37 @@
               {
                 "type": "conditional",
                 "content": "is currently in government ",
-                "predicate": 66
-              },
-              {
-                "type": "conditional",
-                "content": "is currently pacified ",
-                "predicate": 67
-              },
-              {
-                "type": "conditional",
-                "content": "is currently hopeful ",
                 "predicate": 68
               },
               {
                 "type": "conditional",
-                "content": "is currently observing the political situation ",
+                "content": "is currently pacified ",
                 "predicate": 69
               },
               {
                 "type": "conditional",
-                "content": "TSK is currently irritated ",
+                "content": "is currently hopeful ",
                 "predicate": 70
               },
               {
                 "type": "conditional",
-                "content": "is currently agitated ",
+                "content": "is currently observing the political situation ",
                 "predicate": 71
               },
               {
                 "type": "conditional",
-                "content": "is currently alarmed ",
+                "content": "TSK is currently irritated ",
                 "predicate": 72
+              },
+              {
+                "type": "conditional",
+                "content": "is currently agitated ",
+                "predicate": 73
+              },
+              {
+                "type": "conditional",
+                "content": "is currently alarmed ",
+                "predicate": 74
               },
               {
                 "type": "conditional",
@@ -49841,7 +50139,7 @@
                   },
                   " "
                 ],
-                "predicate": 73
+                "predicate": 75
               },
               {
                 "type": "conditional",
@@ -49853,7 +50151,7 @@
                   },
                   " "
                 ],
-                "predicate": 74
+                "predicate": 76
               },
               ""
             ]
@@ -49867,11 +50165,11 @@
                   "",
                   {
                     "type": "insert",
-                    "insert": 76
+                    "insert": 78
                   },
                   " "
                 ],
-                "predicate": 75
+                "predicate": 77
               },
               ""
             ]
@@ -49882,12 +50180,12 @@
               "Next general election: ",
               {
                 "type": "insert",
-                "insert": 77
+                "insert": 79
               },
               " ",
               {
                 "type": "insert",
-                "insert": 78
+                "insert": 80
               },
               ""
             ]
@@ -49901,16 +50199,16 @@
                   "Next municipal election: ",
                   {
                     "type": "insert",
-                    "insert": 80
+                    "insert": 82
                   },
                   " ",
                   {
                     "type": "insert",
-                    "insert": 81
+                    "insert": 83
                   },
                   " "
                 ],
-                "predicate": 79
+                "predicate": 81
               },
               ""
             ]
@@ -49921,7 +50219,7 @@
               "Next Senate election: ",
               {
                 "type": "insert",
-                "insert": 82
+                "insert": 84
               },
               ""
             ]
@@ -50097,6 +50395,18 @@
             "type": "insert",
             "fn": {
               "$code": "return AnatolianNationalCoalition.governmentActivityHtml(Q);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!Q.president_elect;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !Q.president_elect;"
             }
           },
           {
@@ -50288,7 +50598,7 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return (Q['prime_minister_party'] || 0);"
+              "$code": "return AnatolianRules.partyName(Q,Q.prime_minister_party);"
             }
           },
           {
@@ -51376,7 +51686,23 @@
       "options": [
         {
           "id": "@inter_party_relationships.liberals",
-          "title": "Strengthen our bonds with our splinter party CGP"
+          "title": {
+            "content": [
+              "Strengthen our bonds with our splinter party ",
+              {
+                "type": "insert",
+                "insert": 0
+              }
+            ],
+            "stateDependencies": [
+              {
+                "type": "insert",
+                "fn": {
+                  "$code": "return (Q['CGP_name'] || 0);"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "@inter_party_relationships.center",
@@ -54270,7 +54596,10 @@
             "content": [
               {
                 "type": "emphasis-2",
-                "content": "CGP (Republican Reliance Party)"
+                "content": {
+                  "type": "insert",
+                  "insert": 11
+                }
               },
               ""
             ]
@@ -54281,7 +54610,7 @@
               "Leader: ",
               {
                 "type": "insert",
-                "insert": 11
+                "insert": 12
               },
               ""
             ]
@@ -54299,7 +54628,7 @@
                   },
                   "</span> member, leads this center-right party advocating for nationalism and \"incorrupt\" Kemalism. "
                 ],
-                "predicate": 12
+                "predicate": 13
               },
               ""
             ]
@@ -54320,7 +54649,7 @@
               "Leader: ",
               {
                 "type": "insert",
-                "insert": 13
+                "insert": 14
               },
               ""
             ]
@@ -54331,7 +54660,7 @@
               {
                 "type": "conditional",
                 "content": "Süleyman Arif Emre leads the conservative religious party, advocating for traditional values and Islamic principles. ",
-                "predicate": 14
+                "predicate": 15
               },
               ""
             ]
@@ -54342,7 +54671,7 @@
               {
                 "type": "conditional",
                 "content": "Necmettin Erbakan, the founding father of political Islam in Turkey, leads this conservative religious movement. ",
-                "predicate": 15
+                "predicate": 16
               },
               ""
             ]
@@ -54363,7 +54692,7 @@
               "Leader: ",
               {
                 "type": "insert",
-                "insert": 16
+                "insert": 17
               },
               ""
             ]
@@ -54448,6 +54777,12 @@
             "type": "predicate",
             "fn": {
               "$code": "return (Q['DP_party_leader'] == \"Bozbeyli\");"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianRules.partyText(Q,\"CGP (Republican Trust Party)\");"
             }
           },
           {
@@ -58469,7 +58804,24 @@
       "viewIf": {
         "$code": "return Q.coalition_formation.year===1973||Q.coalition_formation.round!==\"final\";"
       },
-      "title": "The AP–MSP–CGP Government",
+      "title": {
+        "content": [
+          "The AP–MSP–",
+          {
+            "type": "insert",
+            "insert": 0
+          },
+          " Government"
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
       "newPage": true,
       "onArrival": [
         {
@@ -58486,16 +58838,13 @@
         "content": [
           {
             "type": "heading",
-            "content": "The AP–MSP–CGP Government"
-          },
-          {
-            "type": "paragraph",
             "content": [
+              "The AP–MSP–",
               {
                 "type": "insert",
                 "insert": 0
               },
-              ""
+              " Government"
             ]
           },
           {
@@ -58507,9 +58856,25 @@
               },
               ""
             ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "insert",
+                "insert": 2
+              },
+              ""
+            ]
           }
         ],
         "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
           {
             "type": "insert",
             "fn": {
@@ -75175,7 +75540,6 @@
       "rubicon_ap_government_future": true,
       "rubicon_condemned_to_rule": true,
       "rubicon_cp_formation": true,
-      "rubicon_election_starts": true,
       "rubicon_erim_between_inonu_and_generals": true,
       "rubicon_inonu_demands_justice": true,
       "rubicon_interpellation_fails": true,

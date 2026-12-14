@@ -10,25 +10,25 @@ Do we wish to shuffle our cabinet? This might upset our current coalition.
 
 Current cabinet:
 
-Labor: [+ labor_minister_party +]
+Labor: [+ {! return AnatolianRules.partyName(Q,Q.labor_minister_party); !} +]
 
-Interior: [+ interior_minister_party +]
+Interior: [+ {! return AnatolianRules.partyName(Q,Q.interior_minister_party); !} +]
 
-Finance: [+ finance_minister_party +]
+Finance: [+ {! return AnatolianRules.partyName(Q,Q.finance_minister_party); !} +]
 
-Economic: [+ economic_minister_party +]
+Economic: [+ {! return AnatolianRules.partyName(Q,Q.economic_minister_party); !} +]
 
-Justice: [+ justice_minister_party +]
+Justice: [+ {! return AnatolianRules.partyName(Q,Q.justice_minister_party); !} +]
 
-Foreign: [+ foreign_minister_party +]
+Foreign: [+ {! return AnatolianRules.partyName(Q,Q.foreign_minister_party); !} +]
 
-National Defense: [+ defense_minister_party +]
+National Defense: [+ {! return AnatolianRules.partyName(Q,Q.defense_minister_party); !} +]
 
-Agriculture: [+ agriculture_minister_party +]
+Agriculture: [+ {! return AnatolianRules.partyName(Q,Q.agriculture_minister_party); !} +]
 
-Industrial: [+ industrial_minister_party +]
+Industrial: [+ {! return AnatolianRules.partyName(Q,Q.industrial_minister_party); !} +]
 
-Education: [+ education_minister_party +]
+Education: [+ {! return AnatolianRules.partyName(Q,Q.education_minister_party); !} +]
 
 - @shuffle: Yes, do it.
 - @root: No, there is no need.

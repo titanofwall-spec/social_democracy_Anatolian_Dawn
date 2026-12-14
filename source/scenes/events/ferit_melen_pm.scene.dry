@@ -9,7 +9,7 @@ face-image: img/Nihaterim.png
 
 = Nihat Erim Resigns!
 
-Nihat Erim's cabinet had inspired hope within the ranks of the military and the old guard of <span style="color: var(--party-chp-color);">**CHP**</span> for its "modernization" agenda. However, due to its inability to bring the expected changes, Nihat Erim was cornered between the two major parties <span style="color: var(--party-chp-color);">**CHP**</span> and AP calling for calmness and the military apparatus advocating for rapid "reforms" to end political instability. In this situation, Nihat Erim has chosen to resign from his post and Ferit Melen, the Minister of Defence within the Nihat Erim government seems the likeliest candidate to succeed him. Ferit Melen is a prominent member of CGP and it's likely his appointment will entail the continuation of military control over the political affairs.
+Nihat Erim's cabinet had inspired hope within the ranks of the military and the old guard of <span style="color: var(--party-chp-color);">**CHP**</span> for its "modernization" agenda. However, due to its inability to bring the expected changes, Nihat Erim was cornered between the two major parties <span style="color: var(--party-chp-color);">**CHP**</span> and AP calling for calmness and the military apparatus advocating for rapid "reforms" to end political instability. In this situation, Nihat Erim has chosen to resign from his post and Ferit Melen, the Minister of Defence within the Nihat Erim government seems the likeliest candidate to succeed him. Ferit Melen is a prominent member of [+ CGP_name +] and it's likely his appointment will entail the continuation of military control over the political affairs.
 
 - @reject: We should remain in opposition.
 - @vote: We will tolerate the government, for there is no viable alternative.
@@ -23,4 +23,4 @@ go-to: rubicon_inonu_departure_may
 @vote
 on-arrival: {! AnatolianMemorandum.joinMelen(Q,true); AnatolianMemorandum.cabinet(Q); !}
 
-Ferit Melen begins his government with the parliamentary support of CHP, CGP and AP.
+Ferit Melen begins his government with the parliamentary support of CHP, [+ CGP_name +] and AP.

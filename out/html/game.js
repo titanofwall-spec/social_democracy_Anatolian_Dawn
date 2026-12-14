@@ -879,16 +879,23 @@ function getPartyIdeology(party, Q) {
 }
 
     //To check if extra dynamic or not
-    function getDynamicTooltipContent(searchString, baseTooltip, reopened) {
+    function getDynamicTooltipContent(searchString, baseTooltip, reopened, historical) {
         var Q = window.dendryUI && window.dendryUI.dendryEngine && window.dendryUI.dendryEngine.state ?
                 window.dendryUI.dendryEngine.state.qualities : null;
 
+        if(Q&&!historical&&(searchString==='CGP'||searchString==='MGP')){
+            searchString=AnatolianRules.partyName(Q,searchString);
+            baseTooltip=getPartyLabelIndex().tooltips.get(searchString)||baseTooltip;
+        }
         const flag = AnatolianRules.partyFlag(searchString, reopened ?? !!Q?.socialist_left_formed);
         const authoredText = Q?.president === searchString && baseTooltip.presidentExplanationText ? baseTooltip.presidentExplanationText : Q?.year >= 1978 && baseTooltip.laterExplanationText ? baseTooltip.laterExplanationText : baseTooltip.explanationText;
-        const explanation = flag
+        let explanation = flag
             ? authoredText.replace(/<img\b[^>]*>/i, '<img src="' + flag + '">')
             : authoredText;
         if (!Q) return explanation;
+        // Biography text can mention the current party too. Leave HTML tags,
+        // image paths and styling untouched while resolving those references.
+        if(!historical&&searchString!=='CGP'&&searchString!=='MGP')explanation=explanation.replace(/(<[^>]+>|[^<]+)/g,part=>part.startsWith('<')?part:AnatolianRules.partyText(Q,part));
 
         if (searchString === 'TIP' || searchString === 'TİP') {
             if (Q.TIP_relation === undefined) return explanation;
@@ -995,7 +1002,9 @@ function getPartyIdeology(party, Q) {
             const fragment=document.createDocumentFragment();let cursor=0;
             regex.lastIndex=0;
             for(const match of n.nodeValue.matchAll(regex)){
-                const label=match[0],entry=tooltips.get(label),canonical=entry?.canonicalName||label;
+                const original=match[0],Q=window.dendryUI?.dendryEngine?.state?.qualities;
+                const historical=n.parentElement?.closest('[data-party-history]')||/^(?:cgpformation|election_simulation)(?:\.|$)/.test(window.dendryUI?.dendryEngine?.state?.sceneId||'');
+                const label=Q&&!historical?AnatolianRules.partyName(Q,original):original,entry=tooltips.get(label),canonical=entry?.canonicalName||label;
                 if(entry?.memorandumOnly&&!/^(?:rubicon_|presidential_|chp_fifth_congress|ecevitandworker|rightkemalistsplit|cgpformation|inonuvictory|satirannouncement|ferit_melen_pm)/.test(window.dendryUI?.dendryEngine?.state?.sceneId||''))continue;
                 const colour=colours.get(canonical)||colours.get(label);
                 fragment.append(document.createTextNode(n.nodeValue.slice(cursor,match.index)));
@@ -1007,11 +1016,12 @@ function getPartyIdeology(party, Q) {
                 if(entry){
                     span.className='event-label-formatted mytooltip'+(partyTooltipLabels.has(canonical)?' party-tooltip':entry.kind==='character'?' character-tooltip':'');
                     span.dataset.tooltipTerm=canonical;
+                    if(historical)span.dataset.tooltipHistory='true';
                     span.tabIndex=0;
                     const tip=document.createElement('span');tip.className='mytooltiptext';
-                    tip.innerHTML=getDynamicTooltipContent(canonical,entry,reopened);span.append(tip);
+                    tip.innerHTML=getDynamicTooltipContent(canonical,entry,reopened,historical);span.append(tip);
                 }
-                fragment.append(span);cursor=match.index+label.length;
+                fragment.append(span);cursor=match.index+original.length;
             }
             if(cursor===0)continue; // All matches were context-excluded; leave the original node intact.
             fragment.append(document.createTextNode(n.nodeValue.slice(cursor)));n.replaceWith(fragment);
@@ -1025,9 +1035,9 @@ function getPartyIdeology(party, Q) {
         return output.innerHTML;
     }
     window.formatPartyLabel=applyWholesome;
-    window.partyTooltipHtml=function(name){
+    window.partyTooltipHtml=function(name,historical){
         const entry=getPartyLabelIndex().tooltips.get(name);
-        return entry?getDynamicTooltipContent(entry.canonicalName||name,entry):name;
+        return entry?getDynamicTooltipContent(entry.canonicalName||name,entry,undefined,historical):name;
     };
     function renderEventSeats(host){
         if(!host||!window.d3?.parliament)return;
@@ -1424,7 +1434,7 @@ function getPartyIdeology(party, Q) {
     var tip=target.querySelector('.mytooltiptext,.wide_tooltip-tip,.province-group-tip');if(!tip)return;
     var character=target.classList.contains('character-tooltip')||/^(Archbishop Makarios|Nikos Sampson|Deniz Gezmiş|Hikmet Kıvılcımlı|Henry Kissinger|Kamil Kırıkoğlu|Süleyman Demirel|Ferruh Bozbeyli|Turhan Feyzioğlu|Nihat Erim)/.test(tip.textContent.trim());
     if(owner!==target){hide();owner=target;layer=document.createElement('div');layer.id='leader-tooltip-layer';layer.className='mytooltip wide_tooltip-wrap';layer.classList.toggle('party-tooltip',target.classList.contains('party-tooltip'));layer.classList.toggle('faction-tooltip',target.classList.contains('faction-tooltip'));layer.classList.toggle('character-tooltip',character);layer.setAttribute('role','tooltip');
-      if(target.dataset.tooltipTerm&&window.partyTooltipHtml)tip.innerHTML=window.partyTooltipHtml(target.dataset.tooltipTerm);
+      if(target.dataset.tooltipTerm&&window.partyTooltipHtml)tip.innerHTML=window.partyTooltipHtml(target.dataset.tooltipTerm,target.dataset.tooltipHistory==='true');
       var clone=tip.cloneNode(true),computed=getComputedStyle(tip);
       ['box-sizing','width','max-width','padding','font-size','font-family','line-height','font-weight','background-color','color','border','border-radius','box-shadow','text-align'].forEach(function(k){clone.style.setProperty(k,computed.getPropertyValue(k));});
       clone.style.cssText+=';position:static;display:block;visibility:visible;opacity:1;transform:none;margin:0;transition:none;';

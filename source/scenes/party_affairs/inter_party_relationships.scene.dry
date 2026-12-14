@@ -12,7 +12,7 @@ max-visits: 24
 
 {!<p>Our party does not enjoy the necessary infrastructure in public electorate to achieve an electoral majority, therefore we must court the parties to our Left and the Right alike. And even if we are, intra-party dialogue remains essential for maintaining a democratic framework. In the end CHP may seek to establish additional connections with other parties or pursue a more independent stance.</p>!}
 
-- @liberals: Strengthen our bonds with our splinter party CGP
+- @liberals: Strengthen our bonds with our splinter party [+ CGP_name +]
 - @center: Strengthen our bonds with the AP
 - @TIP: Work towards improving relations with the Socialist movement
 - @MSP: Perhaps we can try contacting MSP?

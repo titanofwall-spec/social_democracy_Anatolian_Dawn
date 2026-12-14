@@ -46,7 +46,7 @@ function ruralRally(Q,level){const s=ensure(Q),target=config.ruralRally[level];i
 function koykentRally(Q){
  if(n(Q.koykent_rally_timer)>0||Q.land_reform!==3)return false;
  const p=P();p.sync(Q);const s=ensure(Q),support=n(Q.rural_chp)/100;
- const points=(.005+.01*clamp((reach(Q,'rural')-support)/.1))*electoralMultiplier(Q);
+ const points=(.005+.01*clamp((reach(Q,'rural')-support)/.1))*electoralMultiplier(Q)*P().popularityGainMultiplier(Q);
  const target=Math.min(.999,p.pollingTotals(Q).fractions.chp+points);
  // Trial calculations must never mutate live votes, attachment or mirrors.
  const trial=JSON.parse(JSON.stringify(Q));
@@ -100,7 +100,7 @@ function governmentTurn(Q){
 }
 
 function temporaryPoints(Q){return (Q.national_coalition?.temporary||[]).reduce((a,e)=>a+Math.max(0,e.points),0);}
-function addTemporary(Q,title,points){if(points>0)points*=electoralMultiplier(Q);const s=ensure(Q);let e=s.temporary.find(e=>e.title===title);if(!e){e={title,points:0,remaining:config.prestigeDurationMonths*2,decayVersion:2,lastTick:now(Q)};s.temporary.push(e);}e.points=Math.max(0,e.points+points);e.remaining=config.prestigeDurationMonths*2;e.lastTick=now(Q);e.decayVersion=2;note(Q,title+': '+(points>=0?'+':'')+points.toFixed(1)+' polling points, temporarily.');return true;}
+function addTemporary(Q,title,points){if(points>0)points*=electoralMultiplier(Q)*(Q.rubicon_mode?.5:1);const s=ensure(Q);let e=s.temporary.find(e=>e.title===title);if(!e){e={title,points:0,remaining:config.prestigeDurationMonths*2,decayVersion:2,lastTick:now(Q)};s.temporary.push(e);}e.points=Math.max(0,e.points+points);e.remaining=config.prestigeDurationMonths*2;e.lastTick=now(Q);e.decayVersion=2;note(Q,title+': '+(points>=0?'+':'')+points.toFixed(1)+' polling points, temporarily.');return true;}
 function awardCyprus(Q,id,points){const s=ensure(Q),key='cyprus-prestige-'+id,settlement=id==='settlement'||id.startsWith('legacy-status-');if(s.hooks[key]||(settlement&&s.hooks['cyprus-prestige-settlement']))return false;s.hooks[key]=true;if(settlement)s.hooks['cyprus-prestige-settlement']=true;addTemporary(Q,'Cyprus Prestige',points);return true;}
 function awardCyprusDemographics(Q,id,points,demographics=['rural','workers','petty_bourgeoisie','state_employees','alevis']){return awardCyprus(Q,id,points*demographics.reduce((a,c)=>a+n(Q[c]),0)/100);}
 function endorsed(Q){if(Q.socialist_left_formed)return false;return Q.disk_endorsement===true||Q.disk_endorsement===1||Q.disk_endorsement==='true';}

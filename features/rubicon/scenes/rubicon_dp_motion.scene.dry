@@ -20,9 +20,9 @@ priority: 100
 subtitle: Ecevit meets with his faction members!
 on-arrival: {! AnatolianMemorandum.submitErim(Q); !}
 
-Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the **MGP** and **AP** parliamentary groups in search of the votes necessary to pass it.
+Ecevit gathers the members of the Left of the Center movement and declares his decision to support the motion. His colleagues see an opportunity to pressure the military regime through Parliament itself. With our support secured, Ecevit approaches the chairmen of the **[+ CGP_name +]** and **AP** parliamentary groups in search of the votes necessary to pass it.
 
-- @negotiate: We secure the support of the **AP** and **MGP** parliamentary groups (2 Resources).
+- @negotiate: We secure the support of the **AP** and **[+ CGP_name +]** parliamentary groups (2 Resources).
 - @fail: We fail to convince the **AP** parliamentary group.
 
 @negotiate
@@ -30,7 +30,7 @@ choose-if: resources >= 2 and AP_relation >= 40
 unavailable-subtitle: Requires 2 resources and at least 40 relations with AP.
 on-arrival: {! AnatolianMemorandum.negotiateErim(Q); !}
 
-{!The MGP and the AP both have now been successfully induced to support the DP's interpellation. MGP had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>!}
+{!The !}[+ CGP_name +]{! and the AP both have now been successfully induced to support the DP's interpellation. !}[+ CGP_name +]{! had already been contemplating such support, therefore it was comparatively simple to get their support. In contrast the AP parliamentary grouping necessitated protracted discussions and inducements, as well as targeted 'gift giving'.<br>!}
 
 {!Having successfully convinced these two groups to support the interpellation, the Left of the Center has been able to establish a surprising cross-party alliance in Parliament which is opposed to Erim's regime which is supported by the military. Equally crucially we have undermined the power of 1969 elected deputies' chairman, AP Chairman Süleyman Demirel.!}
 
@@ -39,7 +39,7 @@ on-arrival: {! AnatolianMemorandum.negotiateErim(Q); !}
 @fail
 on-arrival: {! AnatolianMemorandum.erimFailed(Q); !}
 
-Despite managing to gain MGP to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent.
+Despite managing to gain [+ CGP_name +] to our side for the interpellation, we fail to convince the leadership of AP party group to go against Demirel's authority, therefore DP's motion lacks enough votes to pass and fails. While it is still obvious that Erim's time is very short, we've only succeeded in annoying the Military and making İnönü very angry, who is getting madder and madder at Ecevit and begins to truly sees him as a troublemaker delinquent.
 
 - @post_event: Continue...
 

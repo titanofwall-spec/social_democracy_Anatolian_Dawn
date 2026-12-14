@@ -60,7 +60,7 @@
     for(const [effect,value]of Object.entries(config)){
       if(value===null){pending(Q,key+'.'+effect);continue;}
       if(fields[effect])Q[fields[effect]]=number(Q[fields[effect]])+value;
-      else if(effect==='chpSupportPoints')root.AnatolianProvinces.addPollingPoints(Q,value);
+      else if(effect==='chpSupportPoints')root.AnatolianProvinces.addPollingPoints(Q,value,value<0);
       else if(effect==='dpSupportPoints'||effect==='centristStrength'||effect==='rightStrength')throw Error('An allocation rule is required for '+key+'.'+effect);
     }
   }
@@ -173,7 +173,7 @@
     Q.inonu_advisor=1;Q.gunes_advisor=1;Q.eyuboglu_advisor=1;Q.n_advisors=3;Q.shuffle_leadership_timer=3;
     m.leadershipInstalled=true;
   });}
-  function joinMelen(Q,join){once(Q,'melenDecision',m=>{m.joinedMelen=!!join;Q.rubicon_melen_join=join?1:0;approval(Q,join?5:-10);Q.inonu_relation=number(Q.inonu_relation)+(join?5:-10);});}
+  function joinMelen(Q,join){once(Q,'melenDecision',m=>{m.joinedMelen=!!join;Q.rubicon_melen_join=join?1:0;approval(Q,join?5:-10);Q.inonu_relation=number(Q.inonu_relation)+(join?5:-10);if(join)root.AnatolianProvinces.addPollingPoints(Q,-2,true);});}
   function cabinet(Q){once(Q,'melenCabinet',m=>{
     root.AnatolianMinistryPassives.assignCabinet(Q,'Ferit Melen');Q.CGP_in_government=1;Q.AP_in_government=1;
     if(m.joinedMelen){Q.CHP_in_government=1;for(const ministry of ['labor','energy','health','public_works'])Q[ministry+'_minister_party']='CHP';}

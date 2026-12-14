@@ -1987,3 +1987,7 @@ body.game-asset-screen:is(.national-coalition-open,.province-map-open,.economic-
 .event-seat-vote > svg { display: block; overflow: visible; }
 .event-seat-legend { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-top: .4em; font-size: .9em; }
 #content > p:empty { display: none; }
+
+.presidential-office > p { margin: .55em 0; }
+.presidential-transition { border-left: 2px solid currentColor; margin: .5em 0 .9em; padding: .3em .65em; }
+.presidential-transition small { font-size: .8em; }

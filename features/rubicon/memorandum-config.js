@@ -34,7 +34,7 @@
     confidenceEcevitTransfer: 26,
     taluCooperation: {leftDissent: null, socialistDissent: null},
     developmentPlan: {dpSupportPoints: null},
-    novemberStay: {chpSupportPoints: null, leftDissent: null, socialistDissent: null},
+    novemberStay: {chpSupportPoints: -1, leftDissent: null, socialistDissent: null},
     strongCp: {centristStrength: null, rightStrength: null, apRelation: null, mgpRelation: null, cpRelation: null}
   };
   root.AnatolianMemorandumConfig = config;

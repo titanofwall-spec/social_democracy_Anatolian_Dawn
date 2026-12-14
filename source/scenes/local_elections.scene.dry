@@ -26,7 +26,7 @@ var partyDisplayNames = {
 	'chp': 'CHP',
 	'TIP': 'TİP',
 	'AP': 'AP',
-	'CGP': Q.CGP_name || 'CGP',
+	'CGP': AnatolianRules.partyName(Q,'CGP'),
 	'DP': 'DP',
 	'MSP': 'MSP',
 	'MHP': 'MHP',

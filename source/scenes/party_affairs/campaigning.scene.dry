@@ -43,7 +43,7 @@ choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: {! AnatolianCardActions.commitAdvisor(Q); !} state_employees_chp += 7.5*(1-dissent); resources -= 1
 
-We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or CGP. [? if nationalism >= 51 and peoples_party == 0: The high levels of nationalism among this group make our campaign more difficult. ?] [? if peoples_party > 0: As a people's party, we have an easier time increasing support among the middle class than before. ?]
+We have intensified our campaigning among the bureaucracy. The state and bureaucracy workers have traditionally voted for us or [+ CGP_name +]. [? if nationalism >= 51 and peoples_party == 0: The high levels of nationalism among this group make our campaign more difficult. ?] [? if peoples_party > 0: As a people's party, we have an easier time increasing support among the middle class than before. ?]
 
 @rural
 subtitle: -1 resource.

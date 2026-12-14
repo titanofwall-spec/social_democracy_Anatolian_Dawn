@@ -60,7 +60,6 @@
     "features/rubicon/scenes/rubicon_ap_congress.scene.dry": "source/scenes/events/rubicon_ap_congress.scene.dry",
     "features/rubicon/scenes/rubicon_condemned_to_rule.scene.dry": "source/scenes/events/rubicon_condemned_to_rule.scene.dry",
     "features/rubicon/scenes/rubicon_dp_motion.scene.dry": "source/scenes/events/rubicon_dp_motion.scene.dry",
-    "features/rubicon/scenes/rubicon_election_starts.scene.dry": "source/scenes/events/rubicon_election_starts.scene.dry",
     "features/rubicon/scenes/rubicon_erim_between_inonu_and_generals.scene.dry": "source/scenes/events/rubicon_erim_between_inonu_and_generals.scene.dry",
     "features/rubicon/scenes/rubicon_inonu_demands_justice.scene.dry": "source/scenes/events/rubicon_inonu_demands_justice.scene.dry",
     "features/rubicon/scenes/rubicon_inonu_preparations.scene.dry": "source/scenes/events/rubicon_inonu_preparations.scene.dry",

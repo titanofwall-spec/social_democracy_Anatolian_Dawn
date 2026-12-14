@@ -53,11 +53,24 @@ function parliamentHtml(Q){
 function popular(Q,chpDelta,apDelta){
  const P=root.AnatolianProvinces;P.ensure(Q);const start=P.pollingTotals(Q).fractions;
  const targets={chp:Math.max(0,Math.min(1,n(start.chp)+chpDelta/100)),AP:Math.max(0,Math.min(1,n(start.AP)+apDelta/100))};
- function setShare(p,target){const original=JSON.parse(JSON.stringify(Q.province_pools));let lo=1e-8,hi=1e8;
-  function apply(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const a={...v};a[p]=n(a[p])*f;const sum=Object.values(a).reduce((x,y)=>x+n(y),0);for(const k of Object.keys(a))a[k]=n(a[k])/sum;if(p==='chp')P.transferCHPGain(v,a,Q);Q.province_pools[id].preferences[c]=a;}delete Q.province_aggregate_mirror;P.sync(Q);}
-  for(let i=0;i<36;i++){const mid=Math.sqrt(lo*hi);apply(mid);if(n(P.pollingTotals(Q).fractions[p])<target)lo=mid;else hi=mid;}apply(Math.sqrt(lo*hi));
+ function setShare(p,target){const original=Q.province_pools,cells=Object.entries(original).flatMap(([id,pool])=>Object.entries(pool.preferences).map(([c,v])=>({id,c,v:{...v}})));
+  function apply(logFactor){const f=Math.exp(logFactor);for(const {id,c,v}of cells){const a={...v};a[p]=n(a[p])*f;const sum=Object.values(a).reduce((x,y)=>x+n(y),0);for(const k of Object.keys(a))a[k]=sum?n(a[k])/sum:0;if(p==='chp')P.transferCHPGain(v,a,Q);original[id].preferences[c]=a;}return P.pollingTotals(Q);}
+  // A safeguarded secant solve needs only a few ballot calculations, rather
+  // than rebuilding every national display 36 times for each party/pass.
+  let lo=-19,hi=19,x=0,previousX,previousShare;
+  for(let i=0;i<28;i++){
+   const result=apply(x),share=n(result.fractions[p]),error=target-share;
+   if(Math.abs(error)<=.55/result.totalVotes)break;
+   if(error>0)lo=x;else hi=x;
+   const slope=previousX!==undefined&&x!==previousX?(share-previousShare)/(x-previousX):share*(1-share);
+   let next=x+error/Math.max(1e-8,slope);
+   previousX=x;previousShare=share;
+   if(!Number.isFinite(next)||next<=lo||next>=hi)next=(lo+hi)/2;
+   x=next;
+  }
+  delete Q.province_aggregate_mirror;P.sync(Q);
  }
- for(let i=0;i<12;i++){setShare('chp',targets.chp);setShare('AP',targets.AP);const f=P.pollingTotals(Q).fractions;if(Math.abs(f.chp-targets.chp)<1e-8&&Math.abs(f.AP-targets.AP)<1e-8)break;}
+ for(let i=0;i<12;i++){setShare('chp',targets.chp);setShare('AP',targets.AP);const result=P.pollingTotals(Q),f=result.fractions;if(Math.abs(f.chp-targets.chp)<=1.1/result.totalVotes&&Math.abs(f.AP-targets.AP)<=1.1/result.totalVotes)break;}
  root.AnatolianRules.refreshPolls(Q);
 }
 function effects(Q,route){once(Q,'effects:'+route,()=>{approval(Q,C().armyEffects[route]);Q.democracystatus=n(Q.democracystatus)+C().democracyEffects[route];if(route==='gurler'){popular(Q,-1,-.5);Q.CGP_relation=n(Q.CGP_relation)+10;}if(route==='koruturk'||route==='avci'){popular(Q,.5,.5);Q.AP_relation=n(Q.AP_relation)+5;}});}
@@ -150,7 +163,8 @@ function beforeAdvance(Q){
  Q.presidency_dispatch_pending=1;return true;
 }
 function pending(Q){return !Q.cyprus_mode&&!Q.coup_roll_success&&!!nextScene(Q);}
+function memorandumComplete(Q){const p=state(Q);return !!(p.resolved&&(p.gurlerElected?p.done[3]:p.sunayExtended?p.done[6]:p.done[10]));}
 function activityBlocked(Q){return !!Q.rubicon_mode&&!state(Q).martialLawLifted&&!(Q.rubicon_melen_join&&Q.CHP_in_government&&Q.prime_minister==='Ferit Melen');}
-root.AnatolianPresidency={state,approval,eligible,choose,talks,membership,parliamentHtml,enter,complete,resignSecretary,extensionResult,beginNegotiations,selectCompromise,finishWithdrawal,scheduled,inaugurate,nextScene,beforeAdvance,pending,activityBlocked};
+root.AnatolianPresidency={state,approval,eligible,choose,talks,membership,parliamentHtml,enter,complete,resignSecretary,extensionResult,beginNegotiations,selectCompromise,finishWithdrawal,scheduled,inaugurate,nextScene,beforeAdvance,pending,memorandumComplete,activityBlocked};
 if(typeof module!=='undefined')module.exports=root.AnatolianPresidency;
 })(globalThis);
