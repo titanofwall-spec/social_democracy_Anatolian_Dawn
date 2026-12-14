@@ -323,11 +323,12 @@
       for(const suffix of ['_r','_local_seats','_local_votes','_local_support','_banned'])if(!Number.isFinite(Q['CP'+suffix]))Q['CP'+suffix]=0;
       delete Q.cp_voter_profile;
       const original=copy(Q.province_pools),coalition=copy(Q.national_coalition||null);
-      function setShare(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const moved=number(v.chp)*f;Q.province_pools[id].preferences[c]={...v,chp:number(v.chp)-moved,CP:number(v.CP)+moved};}delete Q.province_aggregate_mirror;P.sync(Q);}
+      function setShare(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const moved=number(v.chp)*f;Q.province_pools[id].preferences[c]={...v,chp:number(v.chp)-moved,CP:number(v.CP)+moved};}delete Q.province_aggregate_mirror;}
+      // pollingTotals synchronizes each trial; avoid aggregating it twice.
       setShare(0);const initial=P.pollingTotals(Q).fractions.CP||0;setShare(1);const maximum=P.pollingTotals(Q).fractions.CP||0;
       if(initial>targetShare+1e-7||maximum<targetShare)throw Error('CHP support cannot fund CP’s approved '+(targetShare*100)+'% share.');
       let lo=0,hi=1;for(let i=0;i<40;i++){const mid=(lo+hi)/2;setShare(mid);if(P.pollingTotals(Q).fractions.CP<targetShare)lo=mid;else hi=mid;}
-      setShare((lo+hi)/2);if(coalition)Q.national_coalition=coalition;
+      setShare((lo+hi)/2);P.sync(Q);if(coalition)Q.national_coalition=coalition;
       Q.chp_seats-=needed;if(prior)Q[cohort.party+'_seats']-=prior;Q.CP_seats=number(Q.CP_seats)+deputies;
       function transferSenators(from,count){let remaining=count;for(const seats of Object.values(Q.senate_state.provinces)){const moved=Math.min(number(seats[from]),remaining);seats[from]=number(seats[from])-moved;seats.CP=number(seats.CP)+moved;remaining-=moved;}if(remaining)throw Error('Recorded senators are missing.');}
       if(priorSenators&&cohort.party!=='CP')transferSenators(cohort.party,priorSenators);

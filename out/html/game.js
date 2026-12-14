@@ -99,11 +99,17 @@ document.addEventListener('click', function(event) {
     var beginOutput = ui.beginOutput.bind(ui), outputPositions = [];
     ui.beginOutput = function() {
       outputPositions.push({x:window.scrollX,y:window.scrollY});
+      ui._contentOutputDepth = outputPositions.length;
       $('html, body').stop(true);
       return beginOutput.apply(ui, arguments);
     };
     ui.endOutput = function() {
       var position = outputPositions.pop();
+      ui._contentOutputDepth = outputPositions.length;
+      if (!outputPositions.length && ui._memorandumContentPending) {
+        ui._memorandumContentPending = false;
+        window.onDisplayContent();
+      }
       $('html, body').stop(true);
       if (position) window.scrollTo(position.x, position.y);
     };
@@ -992,11 +998,15 @@ function getPartyIdeology(party, Q) {
     function decorateText(root, reopened) {
         const {tooltips,colours,regex}=getPartyLabelIndex();
         const skip='.event-label-formatted,.mytooltip,.wide_tooltip-wrap,.tooltip-text,.mytooltiptext,.wide_tooltip-tip,.choice-tooltip,svg,script,style,textarea,select,option,code,[contenteditable]';
-        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-        const nodes=[];let node;
-        while((node=walker.nextNode())) {
-            if(node.parentElement?.closest(skip))continue;
-            regex.lastIndex=0;if(regex.test(node.nodeValue))nodes.push(node);
+        if(root.parentElement?.closest(skip))return;
+        const nodes=[],stack=[root];let node;
+        while((node=stack.pop())) {
+            // Skip completed tooltips and charts as whole subtrees. Walking
+            // all their hidden text again grows costly as events expand.
+            if(node.nodeType===1&&node.matches(skip))continue;
+            if(node.nodeType===3){
+                regex.lastIndex=0;if(regex.test(node.nodeValue))nodes.push(node);
+            }else for(let child=node.lastChild;child;child=child.previousSibling)stack.push(child);
         }
         for(const n of nodes){
             const fragment=document.createDocumentFragment();let cursor=0;
@@ -1238,6 +1248,20 @@ function getPartyIdeology(party, Q) {
   };
 
   window.onDisplayContent = function() {
+      var engine = window.dendryUI.dendryEngine, state = engine.state.qualities;
+      // A single click can pass through several automatic routing scenes.
+      // Keep derived values current for their decisions, but draw only the
+      // final page instead of rebuilding both sidebars after every hop.
+      if (ui._contentOutputDepth && state.started && state.rubicon_mode && !state.cyprus_mode) {
+          var base = engine.game.scenes.status;
+          engine._runActions(base.onArrival);
+          var left = engine.game.scenes[window.statusTab];
+          if (left && left !== base) engine._runActions(left.onArrival);
+          var right = engine.game.scenes[window.statusTabRight || 'status.the_party'];
+          if (right && engine._runPredicate(right.viewIf, true)) engine._runActions(right.onArrival);
+          ui._memorandumContentPending = true;
+          return;
+      }
       decorateEventContent();
       syncEconomyTab();
       if(typeof AnatolianCyprusPresentation!=="undefined")AnatolianCyprusPresentation.sync();

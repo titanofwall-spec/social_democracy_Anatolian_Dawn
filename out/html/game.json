@@ -53249,7 +53249,7 @@
           {
             "type": "insert",
             "fn": {
-              "$code": "return AnatolianActionFinance.summary(Q);"
+              "$code": "return Q.CHP_in_government === 1 ? AnatolianActionFinance.summary(Q) : '';"
             }
           },
           {
