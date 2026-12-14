@@ -980,7 +980,7 @@ function getPartyIdeology(party, Q) {
     // Shared tooltip registry for event prose, raw HTML, expanded pages and choices.
     function decorateText(root, reopened) {
         const {tooltips,colours,regex}=getPartyLabelIndex();
-        const skip='.mytooltip,.wide_tooltip-wrap,.tooltip-text,.mytooltiptext,.wide_tooltip-tip,.choice-tooltip,svg,script,style,textarea,code,[contenteditable]';
+        const skip='.event-label-formatted,.mytooltip,.wide_tooltip-wrap,.tooltip-text,.mytooltiptext,.wide_tooltip-tip,.choice-tooltip,svg,script,style,textarea,select,option,code,[contenteditable]';
         const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
         const nodes=[];let node;
         while((node=walker.nextNode())) {
@@ -992,14 +992,16 @@ function getPartyIdeology(party, Q) {
             regex.lastIndex=0;
             for(const match of n.nodeValue.matchAll(regex)){
                 const label=match[0],entry=tooltips.get(label),canonical=entry?.canonicalName||label;
+                if(entry?.memorandumOnly&&!/^(?:rubicon_|presidential_|chp_fifth_congress|ecevitandworker|rightkemalistsplit|cgpformation|inonuvictory|satirannouncement|ferit_melen_pm)/.test(window.dendryUI?.dendryEngine?.state?.sceneId||''))continue;
                 const colour=colours.get(canonical)||colours.get(label);
                 fragment.append(document.createTextNode(n.nodeValue.slice(cursor,match.index)));
                 const span=document.createElement('span');
+                span.className='event-label-formatted';
                 span.style.cssText=colour?.style||'';
                 if(colour?.img){const img=document.createElement('img');img.src=colour.img;img.className='p_icon';img.alt='';span.append(img);}
                 span.append(document.createTextNode(label==='TIP'?'TİP':label));
                 if(entry){
-                    span.className='mytooltip'+(partyTooltipLabels.has(canonical)?' party-tooltip':entry.kind==='character'?' character-tooltip':'');
+                    span.className='event-label-formatted mytooltip'+(partyTooltipLabels.has(canonical)?' party-tooltip':entry.kind==='character'?' character-tooltip':'');
                     span.tabIndex=0;
                     const tip=document.createElement('span');tip.className='mytooltiptext';
                     tip.innerHTML=getDynamicTooltipContent(canonical,entry,reopened);span.append(tip);
@@ -1455,4 +1457,4 @@ if(document.body)installPrecision();else document.addEventListener('DOMContentLo
 /* Anatolian Dawn: Options, victory margins and provincial tooltip fixes (v7). */
 
 // Content can also be expanded in place; reuse the shared formatter, not a second tooltip implementation.
-(function(){function attach(){const host=document.getElementById('content');if(!host||typeof MutationObserver==='undefined')return;let queued=false;const observer=new MutationObserver(records=>{if(!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('.mytooltip,.event-seat-graph,svg *, .mytooltiptext')&&!n.closest('.mytooltip,svg'))))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;window.decorateEventContent?.();});}});observer.observe(host,{childList:true,subtree:true});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();})();
+(function(){function attach(){const host=document.getElementById('content');if(!host||typeof MutationObserver==='undefined')return;let queued=false;const observer=new MutationObserver(records=>{if(!records.some(r=>!((r.target.nodeType===1?r.target:r.target.parentElement)?.closest('.event-label-formatted,.mytooltip,.wide_tooltip-wrap,svg'))&&Array.from(r.addedNodes).some(n=>n.nodeType===3?n.nodeValue.trim():n.nodeType===1&&!n.matches('.event-label-formatted,.mytooltip,.event-seat-graph,svg *,.mytooltiptext'))))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;window.decorateEventContent?.();});}});observer.observe(host,{childList:true,subtree:true});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();})();

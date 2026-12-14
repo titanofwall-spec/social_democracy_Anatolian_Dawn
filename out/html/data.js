@@ -323,19 +323,25 @@ globalThis.AnatolianGameColourEntries = colourList;
  add('Nermin Neftçi','Nermin Neftçi, CHP politician and participant in the Extraordinary Congress.');
  add('Talat Orhon','Talat Orhon, participant in the Extraordinary Congress.');
  add('Alpan','The head of the alternative government succeeding Ferit Melen.');
- add('Deniz Gezmiş','Deniz Gezmiş, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
+ add('Deniz Gezmiş','Deniz Gezmiş, one of the 3 student revolutionaries whose death sentences are debated in parliament.','img/gezmis.jpg');
  add('Yusuf Aslan','Yusuf Aslan, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
  add('Hüseyin İnan','Hüseyin İnan, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
  add('Ömer İnönü','Ömer İnönü, son of İsmet İnönü.');
  add('Seyfi Öztürk','Seyfi Öztürk, AP spokesman during the parliamentary debate on the death sentences.');
  add('Halit Çelenk','Halit Çelenk, lawyer representing the 3 men sentenced to death.');
  add('Mükerrem Erdoğan','Mükerrem Erdoğan, lawyer representing the 3 men sentenced to death.');
+ add('Necdet Uğur','Necdet Uğur, CHP parliamentarian.','img/portraits/NecdetUgur.jpg');
+ add('Muhsin Batur','Muhsin Batur, commander of the Turkish Air Force during the Memorandum Period.');
+ add('İsmail Hakkı Şengüler','İsmail Hakkı Şengüler, parliamentarian mentioned in the parliamentary disputes.');
+ add('Mustafa Hayri Efendi','Mustafa Hayri Efendi, former Sheikh ul-Islam and father of Suat Hayri Ürgüplü.');
+ add('Ephraim Elrom','Ephraim Elrom, Israeli consul general in Istanbul.');
+ add('Mustafa Kemal Atatürk','Mustafa Kemal Atatürk, founder of the Republic of Turkey and the CHP.');
  const aliases={
-  'Erim':'Nihat Erim','Demirel':'Süleyman Demirel','İnönü':'İsmet İnönü','Ecevit':'Bülent Ecevit','Melen':'Ferit Melen','Sunay':'Cevdet Sunay','Feyzioğlu':'Turhan Feyzioğlu','Ürgüplü':'Suat Hayri Ürgüplü','Kamil Kırıkoğlu':'Kâmil Kırıkoğlu','Kırıkoğlu':'Kâmil Kırıkoğlu','Öktem':'İbrahim Öktem','Bozbeyli':'Ferruh Bozbeyli','Tağmaç':'Memduh Tağmaç','Gürler':'Faruk Gürler','Satır':'Kemal Satır','Talu':'Naim Talu','Korutürk':'Fahri Korutürk','Arıburun':'Tekin Arıburun','Sancar':'Semih Sancar','Avcı':'Sabit Osman Avcı','Taylan':'Muhittin Taylan','Paksüt':'Emin Paksüt','Yalçın':'Aydın Yalçın','Atalay':'Sırrı Atalay','Oral':'Hüdai Oral','Topuz':'Ali Topuz','Eyüboğlu':'Orhan Eyüboğlu','Göğüş':'Ali İhsan Göğüş','Neftçi':'Nermin Neftçi','Orhon':'Talat Orhon','Gezmiş':'Deniz Gezmiş',
+  'Atatürk':'Mustafa Kemal Atatürk','Old Pasha':'İsmet İnönü','old Pasha':'İsmet İnönü','İsmet Pasha':'İsmet İnönü','Morrison':'Süleyman Demirel','Uğur':'Necdet Uğur','Batur':'Muhsin Batur','Şengüler':'İsmail Hakkı Şengüler','Erim':'Nihat Erim','Demirel':'Süleyman Demirel','İnönü':'İsmet İnönü','Ecevit':'Bülent Ecevit','Melen':'Ferit Melen','Sunay':'Cevdet Sunay','Feyzioğlu':'Turhan Feyzioğlu','Ürgüplü':'Suat Hayri Ürgüplü','Kamil Kırıkoğlu':'Kâmil Kırıkoğlu','Kırıkoğlu':'Kâmil Kırıkoğlu','Öktem':'İbrahim Öktem','Bozbeyli':'Ferruh Bozbeyli','Tağmaç':'Memduh Tağmaç','Gürler':'Faruk Gürler','Satır':'Kemal Satır','Talu':'Naim Talu','Korutürk':'Fahri Korutürk','Arıburun':'Tekin Arıburun','Sancar':'Semih Sancar','Avcı':'Sabit Osman Avcı','Taylan':'Muhittin Taylan','Paksüt':'Emin Paksüt','Yalçın':'Aydın Yalçın','Atalay':'Sırrı Atalay','Oral':'Hüdai Oral','Topuz':'Ali Topuz','Eyüboğlu':'Orhan Eyüboğlu','Göğüş':'Ali İhsan Göğüş','Neftçi':'Nermin Neftçi','Orhon':'Talat Orhon','Gezmiş':'Deniz Gezmiş',
   'Justice Party':'AP','Democratic Party':'DP','Republican People’s Party':'CHP',"Republican People's Party":'CHP','Republican Party':'CP','National Trust Party':'MGP','National Reliance Party':'MGP','Republican Trust Party':'CGP','National Salvation Party':'MSP','Nationalist Movement Party':'MHP',"Workers' Party of Turkey":'TİP'
  };
  for(const [label,canonicalName] of Object.entries(aliases)){
    const entry=tooltipList.find(t=>t.searchString===canonicalName);
-   if(entry&&!tooltipList.some(t=>t.searchString===label))tooltipList.push({...entry,searchString:label,canonicalName});
+   if(entry&&!tooltipList.some(t=>t.searchString===label))tooltipList.push({...entry,searchString:label,canonicalName,memorandumOnly:['AP','DP','CHP','CP','MGP','CGP','MSP','MHP','TİP'].includes(canonicalName)});
  }
 })();

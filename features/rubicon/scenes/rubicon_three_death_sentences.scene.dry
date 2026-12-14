@@ -9,4 +9,6 @@ new-page: true
 
 {!<div>On March 10, parliament begins debating the hanging of three revolutionary students, Deniz Gezmiş, Yusuf Aslan and Hüseyin İnan. Many of our CHP colleagues including İnönü and Ecevit are strongly against this repressive measure and believe that the killing of these youths will not really help to solve Turkey’s political violence problem. Unfortunately, a further CHP-AP clash soon occurs during the meeting. An AP spokesman, Seyfi Öztürk, claims that the Left of Center is responsible for instigating the political disturbances that resulted in the March 12 Memorandum.<br><br>Necdet Uğur, CHP deputy, reacts angrily to what he describes as the use of the army’s prosecution system as a tool of repression against our party. Despite our objections, the majority of parliament is in favor of the hangings. Apart from the AP and MGP, some CHP members flocked around Kemal Satır also back the vote. Following a vote, 238 members approve the death penalty compared to just 53 who reject it, six were also absent. However, İnönü is determined not to permit this issue to be concluded so easily...</div>!}
 
+[+ {! return AnatolianMemorandum.seatGraph('National Assembly — recorded votes',[{name:'For',seats:238,color:'#158e33'},{name:'Against',seats:53,color:'#c51313'},{name:'Absent',seats:6,color:'#9e9e9e'}]); !} +]
+
 - @post_event: Continue...
