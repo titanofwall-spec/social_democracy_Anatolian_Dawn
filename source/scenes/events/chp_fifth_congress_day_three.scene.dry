@@ -1,0 +1,18 @@
+title: Extraordinary Congress-Day III
+new-page: true
+max-visits: 1
+on-arrival: {! if(!AnatolianMemorandum.state(Q).speakerVote){this._runActions(this.game.scenes['status.the_party'].onArrival);AnatolianMemorandum.speakerVote(Q);} !}
+
+= Extraordinary Congress-Day III
+
+On the second day of the congress, Kemal Satır criticised our movement (the New Historical Current) for moving away from Kemalism and failing to recognise the achievements of Atatürk and the early years of the Republic. Instead, he claimed that we were trying to create a new party using the remnants of the CHP. Our movement had used the party only to further our own ambitions rather than for the benefit of the country – Satır claimed. Later, General Secretary Kamil Kırıkoğlu spoke on behalf of the Party Council. He pointed out to the congress how our party had been adversely affected by taking part in the Erim government – despite our persistent opposition to this course.
+
+"İsmet Pasha is not a sultan; he is the man who abolished the sultanate."
+
+After hearing further criticisms from Ali İhsan Göğüş, Ecevit then asked to speak (and was granted permission) to answer the many allegations made against him during the congress. Frequently during his speech, however, opposition members disrupted him with shouts. After Ecevit had spoken, there was some argument concerning how the congress should conduct a vote of confidence in the Party Council. Whilst our movement favoured conducting an open vote (by calling out the names of congress delegates), the Satırists insisted on carrying out a secret ballot. İnönü put forward a motion in favour of the latter option. Once again, the congress overwhelmingly supported our suggested method.
+
+Later, İnönü returned to the congress to inform delegates that should our movement succeed in retaining control of the Party Council, the division within the party leadership would continue and party disputes would be further intensified. He then urged delegates to back his suggested list for election to the Party Council – a list which contained ten members belonging to our movement. Voting then began (and lasted until late into the night). To help expedite matters (due to restrictions imposed under martial law), [+ congress_chairman_surname +] intervened. Eventually, İnönü left the congress, stating that he could not remain at the congress until such a late hour without first gaining permission from the relevant martial law authorities. Once voting had finished, [+ congress_chairman_surname +] informed delegates that the votes would be counted at the party headquarters the next day. He then closed the Extraordinary Congress.
+
+Now, the fate of both the Party Council and İsmet İnönü (and possibly also the future course of the Republican People's Party) hangs in the balance as we await the results of the vote...
+
+- @chp_fifth_congress_result: The delegates have spoken. All that remains is to count their votes.

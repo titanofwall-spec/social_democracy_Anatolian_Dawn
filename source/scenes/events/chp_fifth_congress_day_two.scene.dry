@@ -1,0 +1,25 @@
+title: Extraordinary Congress-Day II
+new-page: true
+max-visits: 1
+on-arrival: {! this._runActions(this.game.scenes.status.onArrival); this._runActions(this.game.scenes['status.the_party'].onArrival); AnatolianMemorandum.speakerVote(Q); !}
+
+= Extraordinary Congress-Day II
+
+As İnönü entered the congress building, almost all members stood up to welcome him – except around twenty delegates from İzmir, Kars and Kastamonu. And then, during his speech at the congress, İnönü made statements which were to alter irrevocably the character of our fight within the party…
+
+"The dispute over the replacement of the Party Council and the Central Executive Committee, which has necessitated the convening of this congress, cannot be resolved with both Bülent and myself remaining in office."
+
+Gradually, over recent months, Ecevit had started to consider more seriously the prospect of becoming leader of our party. Aware that as General Chairman of the CHP his comments would carry far greater political significance (and impact) than those of any opponent within the party, he had become more restrained in his criticism of the military. But it was never Ecevit’s intention to replace İnönü. Rather, he sought to maintain power for our movement and to alter our party’s position on the Memorandum. However, after listening to İnönü’s speech, Ecevit recognised what tomorrow’s vote could mean. If delegates reaffirmed their support for the current Party Council, then Ecevit could end up becoming leader of Atatürk’s party.
+
+Whilst the two sides were seeking support for their preferred candidates for congress chairman, abuse was levelled at our candidate (allegedly a member of the MGP) by the Satırists. This led to a confrontation between İnönü and Ali Topuz. Eyüboğlu and others had to step in and lead Topuz away from the podium. The delegates then voted to elect the congress chairman.
+
+[+ {! return AnatolianMemorandum.speakerGraph(Q); !} +]
+
+[? if congress_chairman_surname = "Atalay" : Sırrı Atalay has been elected congress chairman with [+ congress_speaker_atalay_votes +] votes, against [+ congress_speaker_oral_votes +] for Hüdai Oral. ?]
+[? if congress_chairman_surname = "Oral" : Hüdai Oral takes the chair following a divided vote: [+ congress_speaker_oral_votes +] delegates backed him, while [+ congress_speaker_atalay_votes +] supported Sırrı Atalay. ?]
+
+Later, further arguments arose regarding whether newly elected delegates from fifteen provinces should be allowed to attend the congress. Both Nermin Neftçi and Talat Orhon challenged their participation. Again, İnönü maintained that only delegates from the 20th Ordinary Congress (1970) should be allowed to participate in voting – and even went so far as to say that he would call off the congress if the newly elected delegates were allowed to enter. [+ congress_chairman_surname +] succeeded in negotiating with İnönü and reaching an agreement that whilst these delegates could enter the congress, they would not be allowed to vote. Later, İnönü asked [+ congress_chairman_surname +] not to take any important decisions in his absence. Thus, after a tiring first day, proceedings came to a close.
+
+Although we did not come here to unseat İsmet İnönü, the old Pasha has now made the preservation of our majority synonymous with bringing an end to his own tenure as party leader...
+
+- @chp_fifth_congress_day_three: Continue to the next sitting.

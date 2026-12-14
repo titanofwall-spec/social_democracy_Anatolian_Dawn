@@ -143,9 +143,25 @@
     Q.congress_chairman=m.speakerVote.winner;Q.congress_chairman_surname=Q.congress_chairman.split(' ').pop();Q.congress_speaker_atalay_votes=m.speakerVote.atalay;Q.congress_speaker_oral_votes=m.speakerVote.oral;
     return m.speakerVote;
   }
+  // Reuse the game's existing d3.parliament seat renderer. Counts come from saved ballots.
+  function seatGraph(title,groups){
+    const rows=groups.filter(g=>number(g.seats)>0).map((g,i)=>({id:g.id||'ballot-'+i,name:g.name,legend:g.name,seats:number(g.seats),color:g.color}));
+    if(!rows.length)return '';
+    const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    return '<figure class="event-seat-vote" style="margin:1em 0"><figcaption><strong>'+esc(title)+'</strong></figcaption><svg class="event-seat-graph" viewBox="0 0 500 260" style="width:100%;max-width:560px;height:auto" role="img" aria-label="'+esc(rows.map(g=>g.name+': '+g.seats).join('; '))+'" data-event-seats="'+encodeURIComponent(JSON.stringify(rows)).replace(/'/g,'%27')+'"></svg><div class="event-seat-legend">'+rows.map(g=>'<span style="display:inline-block;margin:0 .8em .35em 0"><span style="color:'+esc(g.color)+'">●</span> '+esc(g.name)+': <b>'+g.seats+'</b></span>').join('')+'</div></figure>';
+  }
   function speakerGraph(Q){
-    const vote=speakerVote(Q),total=vote.atalay+vote.oral||1;
-    return '<figure class="congress-speaker-vote" style="margin:1em 0"><figcaption style="font-weight:bold">Election of the congress chairman</figcaption><svg viewBox="0 0 500 120" role="img" aria-label="Sırrı Atalay: '+vote.atalay+' votes; Hüdai Oral: '+vote.oral+' votes" style="width:100%;max-width:560px;height:auto;font-family:inherit"><text x="0" y="23">Sırrı Atalay</text><rect x="140" y="6" width="'+(300*vote.atalay/total)+'" height="25" fill="#ca1010"/><text x="490" y="24" text-anchor="end">'+vote.atalay+'</text><text x="0" y="65">Hüdai Oral</text><rect x="140" y="48" width="'+(300*vote.oral/total)+'" height="25" fill="#9e9e9e"/><text x="490" y="66" text-anchor="end">'+vote.oral+'</text><text x="0" y="107" font-weight="bold">Congress chairman: '+vote.winner+'</text></svg></figure>';
+    const v=speakerVote(Q);
+    return seatGraph('Election of the congress chairman',[{name:'Sırrı Atalay',seats:v.atalay,color:'#ca1010'},{name:'Hüdai Oral',seats:v.oral,color:'#9e9e9e'}]);
+  }
+  function confidenceGraph(Q){
+    const v=state(Q).congressVotes;
+    return v?seatGraph('Vote of confidence in the Party Council',[{name:'Current Party Council',seats:v.ecevit,color:'#ca1010'},{name:'İnönü’s list',seats:v.opposition,color:'#9e9e9e'}]):'';
+  }
+  function yalcinGraph(Q){
+    const yes=number(state(Q).yalcinChallengeVotes);
+    const senate=root.AnatolianSenate;const total=number(Q.AP_seats)+(senate?number(senate.totals(Q).AP):0);
+    return seatGraph('AP parliamentary group — support for Yalçın’s motion',[{name:'Supported the motion',seats:yes,color:'#158e33'},{name:'Other group members',seats:Math.max(0,total-yes),color:'#9e9e9e'}]);
   }
   function leadership(Q){once(Q,'leadership',m=>{
     if(m.congress!=='victory')throw Error('Leadership requires the congress victory.');
@@ -226,7 +242,7 @@
       const cohort=m.ordinaryCohort,prior=number(cohort.deputies),needed=deputies-prior,priorSenators=number(cohort.senators),senatorsNeeded=senators-priorSenators;
       const senateBefore=S.totals(Q),seatKeys=[...new Set([...(Q.parties||[]),cohort.party,'CP'])],assemblyBefore=seatKeys.reduce((n,p)=>n+number(Q[p+'_seats']),0);
       if(needed<0||senatorsNeeded<0||number(Q.chp_seats)<needed||number(Q[cohort.party+'_seats'])<prior||number(senateBefore.chp)<senatorsNeeded||number(senateBefore[cohort.party])<priorSenators)throw Error('The recorded CHP/ordinary-split cohort cannot supply '+deputies+' deputies and '+senators+' senators.');
-      Q.CP_formed=1;if(withInonu)Q.inonu_party='CP';Q.CP_party_leader=Q.CP_party_leader||'Kemal Satır';Q.CP_name='CP';Q.CP_full_name='Republican Party';if(!Q.parties.includes('CP'))Q.parties.push('CP');
+      if(!Q.CP_formed)Q.CP_relation=10;Q.CP_formed=1;if(withInonu)Q.inonu_party='CP';Q.CP_party_leader=Q.CP_party_leader||'Kemal Satır';Q.CP_name='CP';Q.CP_full_name='Republican Party';if(!Q.parties.includes('CP'))Q.parties.push('CP');
       const original=copy(Q.province_pools),coalition=copy(Q.national_coalition||null);
       function setShare(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const moved=number(v.chp)*f;Q.province_pools[id].preferences[c]={...v,chp:number(v.chp)-moved,CP:number(v.CP)+moved};}delete Q.province_aggregate_mirror;P.sync(Q);}
       setShare(0);const initial=P.pollingTotals(Q).fractions.CP||0;setShare(1);const maximum=P.pollingTotals(Q).fractions.CP||0;
@@ -252,6 +268,6 @@
   });}
   function update(Q,visits){const m=migrate(Q,visits);if(Q.year===1972&&m.joinedMelen&&m.cabinetEstablished&&m.inonuMember&&Q.prime_minister==='Ferit Melen'&&!Q.CHP_in_government)depart(Q,'early-withdrawal');}
   function mark(Q,key){once(Q,key,()=>{});}
-  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
+  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,seatGraph,confidenceGraph,yalcinGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
   if(typeof module!=='undefined')module.exports=root.AnatolianMemorandum;
 })(globalThis);

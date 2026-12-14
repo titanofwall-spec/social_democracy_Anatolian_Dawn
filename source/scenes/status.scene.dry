@@ -168,6 +168,8 @@ Next Senate election: [+ {! return AnatolianSenate.nextElectionHtml(Q); !} +]
 
 = Inter-party Relations
 
+[? if CP_formed: <span style="color: var(--party-CP-color);">**CP**</span>: [+ CP_relation : party_relationships +] ?]
+
 <span class="tooltip-text" title="Turkish Worker's Party" style="color: var(--party-TIP-color);">**TİP**</span>: [+ TIP_relation : party_relationships +]
 
 {!<span class="tooltip-text" title="!}[+ CGP_full_name +]{!" style="color: var(--party-CGP-color);"><strong>!}[? if not CGP_name: CGP?][? if CGP_name != 0 : [+ CGP_name +]?]{!</strong></span>!}: [+ CGP_relation : party_relationships +]
@@ -181,6 +183,8 @@ Next Senate election: [+ {! return AnatolianSenate.nextElectionHtml(Q); !} +]
 <span class="tooltip-text" title="Nationalist Movement Party" style="color: var(--party-MHP-color);">**MHP**</span>: [+ MHP_relation : party_relationships +]
 
 {!<details class="status-disclosure" open><summary><h1>Party Leaderships</h1></summary>!}
+
+[? if CP_formed: <span style="color: var(--party-CP-color);">**CP**</span>: Kemalism ([+ CP_party_leader +]) ?]
 
 TBP: Alevi Democracy (Mustafa Timisi)
 
