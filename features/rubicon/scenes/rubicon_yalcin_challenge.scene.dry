@@ -27,6 +27,8 @@ on-arrival: {! AnatolianMemorandum.yalcinChallenge(Q); !}
 
 Only 3 members (including Yalçın) supported Yalçın’s motion. And despite the problems which Demirel has encountered since the Memorandum was issued, Demirel’s political opponents continue to find it difficult to challenge him effectively.
 
+[+ {! return AnatolianMemorandum.yalcinGraph(Q); !} +]
+
 - @post_event: Continue...
 
 @alternative
@@ -36,5 +38,7 @@ on-arrival: {! AnatolianMemorandum.yalcinChallenge(Q); !}
 = Aydın Yalçın Challenges Demirel
 
 14 members (including Yalçın) supported Yalçın’s motion. Although the motion was rejected, recent events relating to the Erim government have clearly boosted those in Demirel’s own party who oppose him. Whether this opposition increases further in the coming months ahead of the AP congress remains to be seen…
+
+[+ {! return AnatolianMemorandum.yalcinGraph(Q); !} +]
 
 - @post_event: Continue...

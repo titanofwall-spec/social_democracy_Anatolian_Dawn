@@ -204,6 +204,7 @@ document.addEventListener('click', function(event) {
     var displayChoices = ui.displayChoices.bind(ui);
     ui.displayChoices = function(choices) {
       displayChoices(choices);
+      decorateEventContent();
       window.renderCyprusCommandPanel();
       var Q=ui.dendryEngine.state.qualities;
       if(!Q.cyprus_atilla2_started&&!Q.cyprus_atilla2_complete){
@@ -213,7 +214,7 @@ document.addEventListener('click', function(event) {
       var tooltips = window.buttonTooltips || {};
       choices.forEach(function(choice, index) {
         var choiceId = String(choice.id || '');
-        var rubiconChoice = /^rubicon_|^ecevitandworker\./.test(ui.dendryEngine.state.sceneId || '');
+        var rubiconChoice = /^(?:rubicon_|presidential_|chp_fifth_congress|ecevitandworker\.)/.test(ui.dendryEngine.state.sceneId || '');
         if (rubiconChoice && window.formatPartyLabel) {
           var li = document.querySelector('#content > ul.choices li:nth-child(' + (index + 1) + ')');
           var label = li && li.querySelector('a, .unavailable');
@@ -830,6 +831,7 @@ function getPartyIdeology(party, Q) {
     if (!Q) return 'Unknown';
     3
     switch(party) {
+        case 'CP': return 'Kemalism';
         case 'TIP':
             if (Q.TIP_party_leader === "Unorganized") return '<span style="color: #C42424;">Left Wing</span> (Disorganized)';
             if (Q.TIP_party_leader === "Behice Boran") return '<span style="color: #780808;">Far Left</span>  (Marxism-Leninism)';
@@ -890,7 +892,7 @@ function getPartyIdeology(party, Q) {
             var relationText = getRelationshipText(Q.TIP_relation);
             return explanation + '<br>Politics: ' + ideology + '<br>Relation: ' + relationText;
         }
-        if(searchString==='CP')return explanation+'<br>Leader: '+(Q.CP_party_leader||'Kemal Satır');
+        if(searchString==='CP')return explanation+'<br>Politics: '+getPartyIdeology('CP',Q)+'<br>Leader: '+(Q.CP_party_leader||'Kemal Satır')+'<br>Relation: '+getRelationshipText(Q.CP_relation);
         if(searchString==='TBP'||searchString==='MP'){return explanation+'<br>Politics: '+(searchString==='TBP'?'Left (Alevi Democracy)':'Right (National Conservatism)')+'<br>Relation: '+getRelationshipText(Q[searchString+'_relation']);}
         if (searchString === 'Socialist Left') {
             var socialistLeftParties = [
@@ -975,46 +977,67 @@ function getPartyIdeology(party, Q) {
 
     const partyTooltipLabels = new Set(['CHP', 'CP', 'AP', 'DP', 'TIP', 'TİP', 'TKP', 'TSİP', 'TEP', 'SDP', 'CGP', 'MGP', 'MSP', 'MNP', 'MHP', 'CKMP', 'TBP', 'MP', 'T-KDP', 'Socialist Left']);
 
-    function applyWholesome(str, reopened) {
-        const {tooltips, colours, regex} = getPartyLabelIndex();
-        return str.replace(/(<(?:span|strong)[^>]*>.*?<\/(?:span|strong)>|<[^>]+>|[^<]+)/g, (segment) => {
-            if (segment.startsWith('<')) {
-                // Plain styled spans and bold text still receive party tooltips.
-                // Existing tooltip containers are preserved to avoid nesting duplicates.
-                if (/^<(?:span|strong)\b/i.test(segment) && !/(?:mytooltip|wide_tooltip|tooltip-text)/.test(segment)) {
-                    const wrapper=segment.match(/^(<[^>]+>)([\s\S]*)(<\/(?:span|strong)>)$/i);
-                    if(wrapper)return wrapper[1]+applyWholesome(wrapper[2], reopened)+wrapper[3];
+    // Shared tooltip registry for event prose, raw HTML, expanded pages and choices.
+    function decorateText(root, reopened) {
+        const {tooltips,colours,regex}=getPartyLabelIndex();
+        const skip='.mytooltip,.wide_tooltip-wrap,.tooltip-text,.mytooltiptext,.wide_tooltip-tip,.choice-tooltip,svg,script,style,textarea,code,[contenteditable]';
+        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+        const nodes=[];let node;
+        while((node=walker.nextNode())) {
+            if(node.parentElement?.closest(skip))continue;
+            regex.lastIndex=0;if(regex.test(node.nodeValue))nodes.push(node);
+        }
+        for(const n of nodes){
+            const fragment=document.createDocumentFragment();let cursor=0;
+            regex.lastIndex=0;
+            for(const match of n.nodeValue.matchAll(regex)){
+                const label=match[0],entry=tooltips.get(label),canonical=entry?.canonicalName||label;
+                const colour=colours.get(canonical)||colours.get(label);
+                fragment.append(document.createTextNode(n.nodeValue.slice(cursor,match.index)));
+                const span=document.createElement('span');
+                span.style.cssText=colour?.style||'';
+                if(colour?.img){const img=document.createElement('img');img.src=colour.img;img.className='p_icon';img.alt='';span.append(img);}
+                span.append(document.createTextNode(label==='TIP'?'TİP':label));
+                if(entry){
+                    span.className='mytooltip'+(partyTooltipLabels.has(canonical)?' party-tooltip':entry.kind==='character'?' character-tooltip':'');
+                    span.tabIndex=0;
+                    const tip=document.createElement('span');tip.className='mytooltiptext';
+                    tip.innerHTML=getDynamicTooltipContent(canonical,entry,reopened);span.append(tip);
                 }
-                return segment;
+                fragment.append(span);cursor=match.index+label.length;
             }
-
-            return segment.replace(regex, (match) => {
-                const tooltip = tooltips.get(match);
-                const colour = colours.get(match);
-
-                let style = colour ? colour.style : '';
-                let innerText = match === 'TIP' ? 'TİP' : match;
-
-                if (colour && colour.img) {
-                    innerText = `<img src="${colour.img}" class="p_icon" alt="">${innerText}`;
-                }
-
-                if (tooltip) {
-                    var tooltipContent = getDynamicTooltipContent(match, tooltip, reopened);
-                    return `<span class='mytooltip${partyTooltipLabels.has(match) ? ' party-tooltip' : tooltip.kind==='character' ? ' character-tooltip' : ''}' style='${style}'>${innerText}<span class='mytooltiptext'>${tooltipContent}</span></span>`;
-                } else if (colour) {
-                    return `<span style='${style}'>${innerText}</span>`;
-                }
-
-                return match;
-            });
-        });
+            fragment.append(document.createTextNode(n.nodeValue.slice(cursor)));n.replaceWith(fragment);
+        }
     }
-  window.formatPartyLabel = applyWholesome;
-  window.partyTooltipHtml = function(name) {
-      const entry = getPartyLabelIndex().tooltips.get(name);
-      return entry ? getDynamicTooltipContent(name, entry) : name;
-  };
+    function applyWholesome(str,reopened) {
+        const template=document.createElement('template');template.innerHTML=String(str);
+        decorateText(template.content,reopened);return template.innerHTML;
+    }
+    window.formatPartyLabel=applyWholesome;
+    window.partyTooltipHtml=function(name){
+        const entry=getPartyLabelIndex().tooltips.get(name);
+        return entry?getDynamicTooltipContent(entry.canonicalName||name,entry):name;
+    };
+    function renderEventSeats(host){
+        if(!host||!window.d3?.parliament)return;
+        for(const svg of host.querySelectorAll('svg.event-seat-graph[data-event-seats]')){
+            if(svg.querySelector('g.parliament'))continue;
+            try{
+                const rows=JSON.parse(decodeURIComponent(svg.dataset.eventSeats));
+                if(!rows.length)continue;
+                const graph=d3.parliament().width(500).height(500).innerRadiusCoef(.4);
+                graph.enter.fromCenter(false).smallToBig(false);graph.update.animate(false);graph.exit.toCenter(false).bigToSmall(false);
+                d3.select(svg).datum(rows).call(graph);
+            }catch(error){console.error('Event seat graph:',error);}
+        }
+    }
+    // A DOM pass also covers content emitted directly by scene expansions and
+    // dynamic text interpolations rather than passed through displayText.
+    function decorateEventContent(){
+        const host=document.getElementById('content');if(!host)return;
+        decorateText(host);renderEventSeats(host);
+    }
+    window.decorateEventContent=decorateEventContent;
   // Sidebar sections remember player choices across tab changes and redraws.
   var sidebarDisclosures = new Map(), sidebarGameState;
   function syncSidebarGame() {
@@ -1180,6 +1203,7 @@ function getPartyIdeology(party, Q) {
   };
 
   window.onDisplayContent = function() {
+      decorateEventContent();
       syncEconomyTab();
       if(typeof AnatolianCyprusPresentation!=="undefined")AnatolianCyprusPresentation.sync();
       // Title screens have no initialized simulation or portraits to display.
@@ -1429,3 +1453,6 @@ function installPrecision(){var observer=new MutationObserver(function(records){
 if(document.body)installPrecision();else document.addEventListener('DOMContentLoaded',installPrecision,{once:true});})();
 
 /* Anatolian Dawn: Options, victory margins and provincial tooltip fixes (v7). */
+
+// Content can also be expanded in place; reuse the shared formatter, not a second tooltip implementation.
+(function(){function attach(){const host=document.getElementById('content');if(!host||typeof MutationObserver==='undefined')return;let queued=false;const observer=new MutationObserver(records=>{if(!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('.mytooltip,.event-seat-graph,svg *, .mytooltiptext')&&!n.closest('.mytooltip,svg'))))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;window.decorateEventContent?.();});}});observer.observe(host,{childList:true,subtree:true});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();})();

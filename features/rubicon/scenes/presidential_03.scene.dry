@@ -14,5 +14,7 @@ With Gürler set to take up the role of President following the end of Sunay’s
 
 **CHP:** −1 pp. **AP:** −0.5 pp. **Army Approval:** +20. **[+ CGP_name +] relations:** +10. **Democracy:** −1.
 
+[+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
+
 - @post_event: A General returns to Çankaya…
 

@@ -303,3 +303,39 @@ globalThis.AnatolianGameColourEntries = colourList;
   if (!tooltipList.some(function(t){return t.searchString===entry[0];}))
     tooltipList.push({searchString:entry[0],explanationText:entry[1],...entry[2],kind:entry[0]==='Çankaya Palace'?undefined:'character'});
 });
+
+// Reuse existing character cards for the shorter forms used in narrative events.
+(function(){
+ const add=(name,description,portrait)=>{if(!tooltipList.some(t=>t.searchString===name))tooltipList.push({searchString:name,kind:'character',explanationText:(portrait?'<img src="'+portrait+'">':'')+description});};
+ add('Naim Talu','Naim Talu, independent politician and prime minister in the Talu government.','img/NaimTalu.jpg');
+ add('Fahri Korutürk','Fahri Korutürk, former Commander of the Naval Forces and presidential candidate.','img/fahrikoruturk.jpg');
+ add('Tekin Arıburun','Tekin Arıburun, President of the Senate and presidential candidate.','img/tekinariburun.jpg');
+ add('Semih Sancar','Semih Sancar, Chief of the General Staff after Faruk Gürler.','img/portraits/SemihSancar.jpg');
+ add('Sabit Osman Avcı','Sabit Osman Avcı, President of the National Assembly and potential presidential candidate.');
+ add('Muhittin Taylan','Muhittin Taylan, President of the Constitutional Court and proposed presidential candidate.');
+ add('Emin Paksüt','Emin Paksüt, deputy chairman of the MGP/CGP.','img/portraits/Eminpaksut.jpeg');
+ add('Aydın Yalçın','Aydın Yalçın, AP parliamentarian and internal opponent of Süleyman Demirel.');
+ add('Sırrı Atalay','Sırrı Atalay, candidate for chairman of the 1972 Extraordinary Congress.');
+ add('Hüdai Oral','Hüdai Oral, candidate for chairman of the 1972 Extraordinary Congress.');
+ add('Ali Topuz','Ali Topuz, CHP politician and participant in the Extraordinary Congress.','img/portraits/AliTopuz.jpeg');
+ add('Orhan Eyüboğlu','Orhan Eyüboğlu, CHP politician and participant in the Extraordinary Congress.','img/portraits/OrhanEyuboglu.jpeg');
+ add('Ali İhsan Göğüş','Ali İhsan Göğüş, CHP politician and participant in the Extraordinary Congress.','img/portraits/AliIhsanGogus.jpg');
+ add('Nermin Neftçi','Nermin Neftçi, CHP politician and participant in the Extraordinary Congress.');
+ add('Talat Orhon','Talat Orhon, participant in the Extraordinary Congress.');
+ add('Alpan','The head of the alternative government succeeding Ferit Melen.');
+ add('Deniz Gezmiş','Deniz Gezmiş, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
+ add('Yusuf Aslan','Yusuf Aslan, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
+ add('Hüseyin İnan','Hüseyin İnan, one of the 3 student revolutionaries whose death sentences are debated in parliament.');
+ add('Ömer İnönü','Ömer İnönü, son of İsmet İnönü.');
+ add('Seyfi Öztürk','Seyfi Öztürk, AP spokesman during the parliamentary debate on the death sentences.');
+ add('Halit Çelenk','Halit Çelenk, lawyer representing the 3 men sentenced to death.');
+ add('Mükerrem Erdoğan','Mükerrem Erdoğan, lawyer representing the 3 men sentenced to death.');
+ const aliases={
+  'Erim':'Nihat Erim','Demirel':'Süleyman Demirel','İnönü':'İsmet İnönü','Ecevit':'Bülent Ecevit','Melen':'Ferit Melen','Sunay':'Cevdet Sunay','Feyzioğlu':'Turhan Feyzioğlu','Ürgüplü':'Suat Hayri Ürgüplü','Kamil Kırıkoğlu':'Kâmil Kırıkoğlu','Kırıkoğlu':'Kâmil Kırıkoğlu','Öktem':'İbrahim Öktem','Bozbeyli':'Ferruh Bozbeyli','Tağmaç':'Memduh Tağmaç','Gürler':'Faruk Gürler','Satır':'Kemal Satır','Talu':'Naim Talu','Korutürk':'Fahri Korutürk','Arıburun':'Tekin Arıburun','Sancar':'Semih Sancar','Avcı':'Sabit Osman Avcı','Taylan':'Muhittin Taylan','Paksüt':'Emin Paksüt','Yalçın':'Aydın Yalçın','Atalay':'Sırrı Atalay','Oral':'Hüdai Oral','Topuz':'Ali Topuz','Eyüboğlu':'Orhan Eyüboğlu','Göğüş':'Ali İhsan Göğüş','Neftçi':'Nermin Neftçi','Orhon':'Talat Orhon','Gezmiş':'Deniz Gezmiş',
+  'Justice Party':'AP','Democratic Party':'DP','Republican People’s Party':'CHP',"Republican People's Party":'CHP','Republican Party':'CP','National Trust Party':'MGP','National Reliance Party':'MGP','Republican Trust Party':'CGP','National Salvation Party':'MSP','Nationalist Movement Party':'MHP',"Workers' Party of Turkey":'TİP'
+ };
+ for(const [label,canonicalName] of Object.entries(aliases)){
+   const entry=tooltipList.find(t=>t.searchString===canonicalName);
+   if(entry&&!tooltipList.some(t=>t.searchString===label))tooltipList.push({...entry,searchString:label,canonicalName});
+ }
+})();

@@ -38,7 +38,15 @@ function membership(Q){
  const base=seats('chp')+seats('AP')+seats('CGP'),cp=Q.CP_formed?seats('CP'):0;
  return {assembly,electedSenate:{...elected},assemblyTotal,senateTotal,required,negotiatingSeats:base,cpSeats:cp,cpRequired:base<required&&cp>0,cpSufficient:base+cp>=required,additionalSupportNeeded:Math.max(0,required-base-cp)};
 }
-function parliamentHtml(Q){const v=membership(Q);return '<p>National Assembly: <b>'+v.assemblyTotal+'</b> · Senate: <b>'+v.senateTotal+'</b> · Absolute majority: <b>'+v.required+'</b></p>'+(v.cpRequired?'<p>CP’s '+v.cpSeats+' parliamentarians are needed alongside the negotiating parties'+(v.cpSufficient?'.':'; further parliamentary support is also needed.')+'</p>':'');}
+function parliamentHtml(Q){
+ const p=state(Q),v=p.parliamentAtElection||membership(Q);
+ const P=root.AnatolianProvinces,colors=root.AnatolianColorPalette?.current?.parties||P?.colors||{};
+ const parties=[...new Set([...Object.keys(v.assembly),...Object.keys(v.electedSenate)])];
+ const rows=parties.map(k=>({id:k,name:P?.label?P.label(Q,k):(k==='chp'?'CHP':k),seats:n(v.assembly[k])+n(v.electedSenate[k]),color:colors[k]||'#808080'}));
+ const extra=v.senateTotal-Object.values(v.electedSenate).reduce((a,b)=>a+n(b),0);
+ if(extra>0)rows.push({id:'other-senators',name:'Other senators',seats:extra,color:'#a78c85'});
+ return '<p>National Assembly: <b>'+v.assemblyTotal+'</b> · Senate: <b>'+v.senateTotal+'</b> · Absolute majority: <b>'+v.required+'</b></p>'+M().seatGraph('Combined parliamentary composition',rows)+(v.cpRequired?'<p>CP’s '+v.cpSeats+' parliamentarians are needed alongside the negotiating parties'+(v.cpSufficient?'.':'; further parliamentary support is also needed.')+'</p>':'');
+}
 // Use the same provincial preference pools, national polling calculation and
 // redistribution rules as the existing popularity system. Solve the two
 // targets together so AP's change does not undo CHP's specified pp change.
