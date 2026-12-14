@@ -1008,6 +1008,7 @@ function getPartyIdeology(party, Q) {
                 }
                 fragment.append(span);cursor=match.index+label.length;
             }
+            if(cursor===0)continue; // All matches were context-excluded; leave the original node intact.
             fragment.append(document.createTextNode(n.nodeValue.slice(cursor)));n.replaceWith(fragment);
         }
     }
