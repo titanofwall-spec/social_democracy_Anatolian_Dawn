@@ -1,0 +1,20 @@
+title: The Presidential Deadlock — Gürler Withdraws
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,4); !}
+
+= The Presidential Deadlock — Gürler Withdraws
+
+Although the presidential election process began on March 13th, none of the 3 candidates were able to gain the required majority of parliamentary support in favor of their candidacy. As a result, parliament is currently deadlocked.
+
+As a result of this, Faruk Gürler announced on March 20th that he was withdrawing as a presidential candidate. Therefore, the military-favored candidate will not be succeeding Sunay as President.
+
+- @resignation: The consequences for our party…
+
+@resignation
+on-arrival: {! AnatolianPresidency.resignSecretary(Q); !}
+
+Kamil Kırıkoğlu (who had supported Gürler for President) has submitted his resignation as General Secretary of the CHP. Kırıkoğlu has worked closely with Ecevit throughout much of our battle against the former party leadership – so his decision to resign marks a significant change within our party leadership.
+
+- @post_event: And so the search for a President continues…
+

@@ -1,0 +1,30 @@
+title: The Formation of the Talu Government
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,16); !}
+face-image: img/NaimTalu.jpg
+
+= The Formation of the Talu Government
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "A"; !}: After Ferit Melen resigned, Naim Talu successfully formed a new government. Again largely maintaining the structure of the previous government, AP will now take on a major role in controlling various ministries. With the extension of President Sunay’s term now secured and a new government formed, the short-term political issues of recent weeks appear to have been resolved. However, our party is not part of the new government. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "B"; !}: Having reached an agreement with AP, Naim Talu has successfully formed a new government which includes both parties. Despite major divergences between our party and AP, especially over the issue of General Amnesty where AP vehemently opposed all of our proposals for the idea, we nevertheless will now jointly take on responsibility for managing the country during the period leading up to the general elections. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "B"; !}: For our party, this marks the 1st time since Ecevit became General Chairman that we will enter a direct coalition with AP. While Demirel’s party takes the majority of ministries, our party has secured control of Labor, National Education and National Defense. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "B"; !}: Now we must utilize this limited period of time before general elections… ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "C"; !}: As successful cooperation with our party to form a government could not be achieved, Naim Talu has formed a new government backed by AP and [+ CGP_name +]. While the recent presidential election has shown that parliament is increasingly able to operate independently of the military, AP continues to refuse to take full responsibility for managing the country before general elections are held. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "C"; !}: Meanwhile, our party will continue to be in opposition. And now our main priority will be to prepare for general elections in October. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "D"; !}: After discussions between [+ {! return Q.CP_formed ? "AP, CP and " + Q.CGP_name : "AP and " + Q.CGP_name; !} +], Naim Talu has successfully formed a new government. CP has been able to play a key role in helping to create this government – benefiting from the enhanced parliamentary representation gained following İnönü’s departure from our party. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "D"; !}: Interestingly, many of those who are now supporting Talu for PM were previously members of our party. While our movement successfully maintained control of CHP, our former colleagues have once again managed to influence the formation of government in our country. ?]
+
+[? if {! return AnatolianPresidency.state(Q).taluOutcome === "D"; !}: Our battle with the old party leadership will therefore continue outside CHP – as we prepare to stand for election in October. ?]
+
+[+ {! return AnatolianCoalitions.cabinetHtml(Q); !} +]
+
+- @post_event: [? if {! return AnatolianPresidency.state(Q).taluOutcome==="A"; !}: Another government under Sunay… ?][? if {! return AnatolianPresidency.state(Q).taluOutcome==="B"; !}: Back in government – but under different circumstances. ?][? if {! return AnatolianPresidency.state(Q).taluOutcome==="C"; !}: Our attention should now center on the elections. ?][? if {! return AnatolianPresidency.state(Q).taluOutcome==="D"; !}: We will meet them at the polls. ?]
+

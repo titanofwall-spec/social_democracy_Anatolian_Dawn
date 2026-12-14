@@ -118,7 +118,30 @@
     "features/rubicon/scenes/rubicon_cp_formation.scene.dry": "source/scenes/events/rubicon_cp_formation.scene.dry",
     "features/rubicon/scenes/rubicon_yalcin_challenge.scene.dry": "source/scenes/events/rubicon_yalcin_challenge.scene.dry",
     "features/rubicon/scenes/rubicon_yalcin_expulsion.scene.dry": "source/scenes/events/rubicon_yalcin_expulsion.scene.dry",
-    "features/rubicon/scenes/rubicon_yalcin_joins_mgp.scene.dry": "source/scenes/events/rubicon_yalcin_joins_mgp.scene.dry"
+    "features/rubicon/scenes/rubicon_yalcin_joins_mgp.scene.dry": "source/scenes/events/rubicon_yalcin_joins_mgp.scene.dry",
+    "features/rubicon/scenes/presidential_01.scene.dry": "source/scenes/events/presidential_01.scene.dry",
+    "features/rubicon/scenes/presidential_02.scene.dry": "source/scenes/events/presidential_02.scene.dry",
+    "features/rubicon/scenes/presidential_03.scene.dry": "source/scenes/events/presidential_03.scene.dry",
+    "features/rubicon/scenes/presidential_04.scene.dry": "source/scenes/events/presidential_04.scene.dry",
+    "features/rubicon/scenes/presidential_05.scene.dry": "source/scenes/events/presidential_05.scene.dry",
+    "features/rubicon/scenes/presidential_06.scene.dry": "source/scenes/events/presidential_06.scene.dry",
+    "features/rubicon/scenes/presidential_07.scene.dry": "source/scenes/events/presidential_07.scene.dry",
+    "features/rubicon/scenes/presidential_08.scene.dry": "source/scenes/events/presidential_08.scene.dry",
+    "features/rubicon/scenes/presidential_09.scene.dry": "source/scenes/events/presidential_09.scene.dry",
+    "features/rubicon/scenes/presidential_10.scene.dry": "source/scenes/events/presidential_10.scene.dry",
+    "features/rubicon/scenes/presidential_11.scene.dry": "source/scenes/events/presidential_11.scene.dry",
+    "features/rubicon/scenes/presidential_12.scene.dry": "source/scenes/events/presidential_12.scene.dry",
+    "features/rubicon/scenes/presidential_13.scene.dry": "source/scenes/events/presidential_13.scene.dry",
+    "features/rubicon/scenes/presidential_14.scene.dry": "source/scenes/events/presidential_14.scene.dry",
+    "features/rubicon/scenes/presidential_15.scene.dry": "source/scenes/events/presidential_15.scene.dry",
+    "features/rubicon/scenes/presidential_16.scene.dry": "source/scenes/events/presidential_16.scene.dry",
+    "features/rubicon/scenes/presidential_17.scene.dry": "source/scenes/events/presidential_17.scene.dry",
+    "features/rubicon/scenes/presidential_18.scene.dry": "source/scenes/events/presidential_18.scene.dry",
+    "features/rubicon/scenes/presidential_19.scene.dry": "source/scenes/events/presidential_19.scene.dry",
+    "features/rubicon/scenes/presidential_20.scene.dry": "source/scenes/events/presidential_20.scene.dry",
+    "features/rubicon/scenes/presidential_21.scene.dry": "source/scenes/events/presidential_21.scene.dry",
+    "features/rubicon/scenes/presidential_22.scene.dry": "source/scenes/events/presidential_22.scene.dry",
+    "features/rubicon/scenes/presidential_dispatch.scene.dry": "source/scenes/events/presidential_dispatch.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",
@@ -212,6 +235,7 @@
     "economy/tcmb.png": "img/tcmb.png",
     "features/rubicon/memorandum-config.js": "memorandum-config.js",
     "features/rubicon/memorandum.js": "memorandum.js",
-    "features/rubicon/assets/party-cp.png": "img/party-cp.png"
+    "features/rubicon/assets/party-cp.png": "img/party-cp.png",
+    "features/rubicon/presidency.js": "presidency.js"
   }
 }

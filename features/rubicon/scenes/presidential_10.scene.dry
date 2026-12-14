@@ -1,0 +1,25 @@
+title: The Election of the President
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,10); !}
+
+= The Election of the President
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Fahri Korutürk"; !}: After lengthy discussions between political parties, our party eventually agreed to support Fahri Korutürk’s candidacy for President. Previously Commander of the Naval Forces, Korutürk has successfully obtained parliamentary support – something which proved elusive for the military-favored candidate last month. ?]
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Fahri Korutürk"; !}: By electing Korutürk as President (the 6th President of the Republic of Turkey), parliament has shown that it can successfully decide upon a presidential candidate – despite facing intense pressure during the presidential election process. ?]
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Fahri Korutürk"; !}: While the military continues to exert strong control over our government, the factors enabling it to do so since March 1971 may soon start to change… ?]
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Sabit Osman Avcı"; !}: Following further discussions between political parties, Sabit Osman Avcı has successfully obtained enough parliamentary support to be elected as President – the 6th President of the Republic of Turkey. ?]
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Sabit Osman Avcı"; !}: Despite earlier military attempts to secure Gürler’s election as President and proposals to extend Sunay’s presidential term, parliament has elected a President who did not come from the military. For the 1st time since the May 27 coup, a civilian will once again hold the office of President of our Republic. While this does not immediately end the military’s control over our government, it does mark a significant change from the situation which has existed during the Memorandum Period. ?]
+
+**CHP:** +0.5 pp. **AP:** +0.5 pp. **AP relations:** +5. **Democracy:** +3.
+
+[? if {! return AnatolianPresidency.state(Q).candidate === "Fahri Korutürk"; !}: **Army Approval:** −5. ?][? if {! return AnatolianPresidency.state(Q).candidate === "Sabit Osman Avcı"; !}: **Army Approval:** −10. ?]
+
+[+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
+
+- @post_event: [? if president = "Fahri Korutürk": Parliament has spoken. ?][? if president = "Sabit Osman Avcı": A civilian in Çankaya once again… ?]
+

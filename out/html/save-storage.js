@@ -9,10 +9,12 @@ async function readMany(ui,slots){let records;try{const db=await open();records=
 function install(ui){if(ui._durableSavesInstalled)return;ui._durableSavesInstalled=true;let queue=Promise.resolve(),lastError='',population=0;
  const engine=ui.dendryEngine;
  const restoreState=engine.setState;
- const removedScene=id=>typeof id==='string'&&/^(?:inonuresignation|nuribayar|cumhurbaskanligi1\.ariburun|TIP_goals(?:_followup)?|(?:TIP_)?vote_of_no_confidence|coalition_affairs|dealing_with_toleration|set_next_election_time|national_elections\.(?:left_coalition|forward|ecevitleft|kirikoglu|no_govt(?:_goals|_2)?|majority|trap|socialism|right_coalition(?:_sure|_2|_post_chp)?|new_elections_chp|bye))(?:\.|$)/.test(id);
+ const removedScene=id=>typeof id==='string'&&/^(?:inonuresignation|nuribayar|cumhurbaskanligi1|naimtalu|semihsencer|TIP_goals(?:_followup)?|(?:TIP_)?vote_of_no_confidence|coalition_affairs|dealing_with_toleration|set_next_election_time|national_elections\.(?:left_coalition|forward|ecevitleft|kirikoglu|no_govt(?:_goals|_2)?|majority|trap|socialism|right_coalition(?:_sure|_2|_post_chp)?|new_elections_chp|bye))(?:\.|$)/.test(id);
  engine.setState=function(state){
   const main=state.qualities.difficulty<0?'main.main_easy':'main';
   const Q=state.qualities;
+  root.AnatolianMemorandum?.migrate(Q,state.visits);
+  root.AnatolianPresidency?.state(Q);
   const campaignEnded=Q.started===1&&Number(Q.year)>1981&&!state.gameOver;
   const retiredCabinet=Q.TIP_in_government||Q.in_left_front||Q.in_popular_front;
   if(retiredCabinet){

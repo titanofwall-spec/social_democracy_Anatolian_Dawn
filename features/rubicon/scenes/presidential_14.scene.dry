@@ -1,0 +1,44 @@
+title: Coalition Talks with AP
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,14); !}
+
+= Coalition Talks with AP
+
+[? if {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}: As general elections are set for October, the political parties need to determine how they will manage the country during the period between now and then. Given that both CHP and AP have a strong presence in parliament, a cooperative arrangement between our party and AP would enable a government to be formed which enjoys strong parliamentary backing. ?]
+
+[? if {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}: While there are significant differences between our party and AP, there are areas where cooperation with Demirel could lead to solutions – notably, overcoming the continuing restrictions on political activity imposed by martial law. ?]
+
+[? if {! return AnatolianMemorandum.state(Q).inonuJoinedCp; !}: With İnönü having left and much of our original parliamentary group also having departed, opportunities for jointly forming a government with AP have significantly declined. Rather than seeking cooperation with our party, Demirel has turned to [+ {! return Q.CP_formed ? "CP and " + Q.CGP_name : Q.CGP_name; !} +] to seek parliamentary support to form a new government. ?]
+
+[? if {! return AnatolianMemorandum.state(Q).inonuJoinedCp; !}: It appears that our party will continue to be in opposition until general elections are held. ?]
+
+- @start: Start coalition talks with AP.
+- @decline: Do not start coalition talks with AP.
+- @cp: We will prepare for October.
+
+@start
+on-arrival: {! AnatolianPresidency.talks(Q,true); !}
+choose-if: {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}
+view-if: {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}
+subtitle: No resource cost.
+
+Our party has initiated talks with AP to form a new government. Neither party is particularly keen to cooperate with the other to govern – but both seem prepared to explore this possibility. However, as yet, it remains unclear who will become PM.
+
+- @post_event: Continue.
+
+@decline
+on-arrival: {! AnatolianPresidency.talks(Q,false); !}
+view-if: {! return !AnatolianMemorandum.state(Q).inonuJoinedCp; !}
+
+We have decided not to start coalition talks with AP. Instead, our party will prepare to stand for election in October – and will not take responsibility for organizing the formation of a new government. Meanwhile, Demirel will need to seek alternative sources of parliamentary backing to form a new government.
+
+- @post_event: Continue.
+
+@cp
+view-if: {! return !!AnatolianMemorandum.state(Q).inonuJoinedCp; !}
+
+
+
+- @post_event: Continue.
+

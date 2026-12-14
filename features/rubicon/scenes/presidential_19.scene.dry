@@ -1,0 +1,15 @@
+title: President Gürler Returns
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,19); !}
+
+= President Gürler Returns
+
+After more than 2 months in Sweden for medical reasons, President Faruk Gürler returned to Turkey on June 26th.
+
+On returning to Turkey, President Gürler reassumed his role as President – with Tekin Arıburun stepping down as Acting President.
+
+While the cause for President Gürler’s temporary absence from office has been addressed, concerns about his health continue to persist.
+
+- @post_event: Gürler returns to Çankaya.
+

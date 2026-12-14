@@ -1,0 +1,22 @@
+title: AP Withdraws Its Support
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,13); !}
+
+= AP Withdraws Its Support
+
+After the completion of the presidential election process, AP has decided to withdraw its support for the [+ {! return /Alpan/.test(AnatolianPresidency.state(Q).previousPrimeMinister || Q.prime_minister) ? "Alpan" : "Melen"; !} +] government. While AP has supported non-party governments since the March 12 Memorandum, Demirel now seems to feel that the favorable political conditions which encouraged such cooperation no longer exist.
+
+Over the last couple of years, AP has successfully achieved many of its desired constitutional reforms. Throughout this period, AP has largely avoided taking responsibility for unpopular economic policies – leaving this to ‘non-party’ governments. Further, AP has been largely successful in blocking policies it opposed which were proposed by successive governments. Now, having largely achieved its aims during the Memorandum Period, AP appears ready to reintroduce party-led government.
+
+- @continue: The government can no longer continue.
+
+@continue
+on-arrival: {! AnatolianPresidency.finishWithdrawal(Q); !}
+
+With AP withdrawing its parliamentary support, the [+ {! return /Alpan/.test(AnatolianPresidency.state(Q).previousPrimeMinister || Q.prime_minister) ? "Alpan" : "Melen"; !} +] government has submitted its resignation. For the 1st time since the March 12 Memorandum, there seems to be real scope for the 2 largest parties in parliament to cooperate to form a new government.
+
+Whether we can achieve this with Demirel remains to be seen…
+
+- @post_event: We must consider our options.
+

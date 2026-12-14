@@ -38,7 +38,7 @@
       m.congress='victory';m.originalLaw='blocked';m.leadershipInstalled=true;m.done.leadership=true;
     }
     if(!m.done.erimMotion&&visits.rubicon_interpellation_passes){m.erimMotionPassed=true;m.apAuthority='weakened';m.done.erimMotion=true;}
-    if(!m.presidentialElection){
+    if(!m.presidentialElection||(!m.presidentialElection.resolved&&!m.presidentialElection.begun)){
       const completed=[['cumhurbaskanligi1.farukgurler','Faruk Gürler'],['cumhurbaskanligi1.fahrikoruturk','Fahri Korutürk'],['cumhurbaskanligi1.sunay','Cevdet Sunay']].find(([id])=>visits[id]);
       if(completed)m.presidentialElection={resolved:true,winner:completed[1]};
     }
@@ -72,8 +72,7 @@
     const m=state(Q);if(Q.game_over||m.congress==='defeat')return false;
     switch(id){
       case 'yalcinChallenge':return after(Q,5,3)&&!m.done.yalcinChallenge;
-      case 'presidentialElection':return Q.year===1973&&(Q.month>3||(Q.month===3&&week(Q)>=3))&&!m.presidentialElection?.resolved;
-      case 'yalcinExpulsion':return Q.year===1973&&(Q.month>3||(Q.month===3&&week(Q)>=4))&&!!m.presidentialElection?.resolved&&!m.done.yalcinExpulsion;
+      case 'yalcinExpulsion':return Q.year===1973&&(Q.month>3||(Q.month===3&&week(Q)>=4))&&!!(m.presidentialElection?.gurlerResolved||m.presidentialElection?.resolved)&&!m.done.yalcinExpulsion;
       case 'yalcinAccession':return Q.year===1973&&Q.month>=5&&m.yalcinCohort?.deputies===14&&m.yalcinCohort.party==='IND'&&!m.done.yalcinAccession;
       case 'originalLaw':return after(Q,5,1)&&m.originalLaw==='pending';
       case 'congress':return after(Q,5,1)&&m.originalLaw!=='pending'&&!m.congress;
@@ -174,12 +173,6 @@
   function apAlternative(Q){const m=state(Q);return !!(m.erimMotionPassed&&m.revisedLawEnacted);}
   function resolveAp(Q){once(Q,'apCongress',m=>{m.apCongress=apAlternative(Q)?'alternative':'historical';m.apAuthority=apAlternative(Q)?'lost':m.erimMotionPassed?'weakened':'intact';});}
   function gurlerEligible(Q){return state(Q).apCongress==='alternative';}
-  function electPresident(Q,winner){
-    const m=state(Q);
-    if(m.presidentialElection?.resolved){if(m.presidentialElection.winner!==winner)throw Error('The presidential election has already been resolved.');return;}
-    if(winner==='Faruk Gürler'&&!gurlerEligible(Q))throw Error('Demirel must first lose control at the AP congress.');
-    m.presidentialElection={resolved:true,winner};Q.president=winner;
-  }
   function transferAssembly(Q,from,to,count){
     if(!Number.isInteger(count)||count<1||number(Q[from+'_seats'])<count)throw Error('The recorded parliamentary cohort is missing.');
     const total=(Q.parties||[]).reduce((sum,p)=>sum+number(Q[p+'_seats']),0);
@@ -187,7 +180,7 @@
     if((Q.parties||[]).reduce((sum,p)=>sum+number(Q[p+'_seats']),0)!==total){Q[from+'_seats']+=count;Q[to+'_seats']-=count;throw Error('Assembly transfers must conserve seats.');}
   }
   function expelYalcin(Q){once(Q,'yalcinExpulsion',m=>{
-    if(!m.presidentialElection?.resolved)throw Error('The presidential election is still unresolved.');
+    if(!m.presidentialElection?.gurlerResolved&&!m.presidentialElection?.resolved)throw Error('Gürler’s candidacy is still unresolved.');
     const collective=gurlerEligible(Q)&&m.presidentialElection.winner==='Faruk Gürler',count=collective?14:1;
     transferAssembly(Q,'AP','IND',count);m.yalcinCohort={deputies:count,party:'IND'};
   });}
@@ -259,6 +252,6 @@
   });}
   function update(Q,visits){const m=migrate(Q,visits);if(Q.year===1972&&m.joinedMelen&&m.cabinetEstablished&&m.inonuMember&&Q.prime_minister==='Ferit Melen'&&!Q.CHP_in_government)depart(Q,'early-withdrawal');}
   function mark(Q,key){once(Q,key,()=>{});}
-  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,electPresident,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
+  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
   if(typeof module!=='undefined')module.exports=root.AnatolianMemorandum;
 })(globalThis);

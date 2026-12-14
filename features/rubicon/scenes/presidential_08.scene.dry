@@ -1,0 +1,22 @@
+title: The End of Sunay’s Presidency
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,8); !}
+
+= The End of Sunay’s Presidency
+
+On March 28th, Cevdet Sunay completed his 7th year as President. However, despite concerted efforts by the political parties over recent weeks, parliament has been unable to elect someone to succeed him.
+
+Therefore, Tekin Arıburun (President of the Senate) has taken on the role of Acting President of the Republic until parliament can elect a new President.
+
+- @continue: Ecevit seeks to revive Taylan’s candidacy.
+
+@continue
+on-arrival: {! AnatolianPresidency.complete(Q,8); !}
+
+With Arıburun now as Acting President, Ecevit again sought to propose that Muhittin Taylan should be appointed to the Senate – so that he can stand for election as President. However, [+ CGP_name +] has objected to this proposal – specifically, Emin Paksüt (deputy chairman of [+ CGP_name +]) voiced his objection.
+
+It seems that our party’s efforts to support Taylan’s candidacy have now come to an end…
+
+- @post_event: The presidential election deadlock continues…
+

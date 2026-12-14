@@ -7,7 +7,7 @@ frequency: 143
 tags: party_affairs
 view-if: CHP_party_leader == "İnönü" and campaigning_timer <= 0
 card-image: img/inonu_campaigning.jpeg
-go-to: memorandum_blocked if rubicon_mode and not (rubicon_melen_join and CHP_in_government and prime_minister = "Ferit Melen")
+go-to: memorandum_blocked if {! return AnatolianPresidency.activityBlocked(Q); !}
 
 = Campaigning
 

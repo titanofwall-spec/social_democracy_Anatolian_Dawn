@@ -2987,46 +2987,6 @@
       ],
       "countVisitsMax": 1
     },
-    "cumhurbaskanligi1.fahrikoruturk": {
-      "id": "cumhurbaskanligi1.fahrikoruturk",
-      "subtitle": "Korutürk is also a former soldier, however he is seen as much of a neutral and unifying candidate.",
-      "chooseIf": {
-        "$code": "return ((Q['AP_relation'] || 0) >= 40);"
-      },
-      "unavailableSubtitle": "No, that didn't happen. AP doesn't trust us enough and we never get the expected cooperation message.",
-      "onArrival": [
-        {
-          "$code": "AnatolianMemorandum.electPresident(Q,\"Fahri Korutürk\");"
-        },
-        {
-          "$code": "Q['AP_relation'] = (Q['AP_relation'] || 0) + 3;\nQ['CGP_relation'] = (Q['CGP_relation'] || 0) + 3;"
-        },
-        {
-          "$code": "Q.president = \"Fahri Korutürk\";\nif(typeof AnatolianSenate!==\"undefined\")AnatolianSenate.recordPresident(Q);"
-        }
-      ],
-      "onDisplay": [
-        {
-          "$code": "data = [\n  {\n      \"id\": \"Koruturk\",\n      \"legend\": \"Koruturk\",\n      \"name\": \"Koruturk\",\n      \"seats\": 365,\n      \"color\": \"#aeaeae\",\n  },\n  {\n      \"id\": \"Gurler\",\n      \"legend\": \"Gurler\",\n      \"name\": \"Gurler\",\n      \"seats\": 87,\n      \"color\": \"#8b0000\",\n  },\n  {\n      \"id\": \"Ariburun\",\n      \"legend\": \"Ariburun\",\n      \"name\": \"Ariburun\",\n      \"seats\": 17,\n      \"color\": \"var(--party-AP-color)\",\n  },\n  {\n      \"id\": \"Bozbeyli\",\n      \"legend\": \"Bozbeyli\",\n      \"name\": \"Bozbeyli\",\n      \"seats\": 51,\n      \"color\": \"var(--party-DP-color)\",\n  },\n  {\n      \"id\": \"Abstain\",\n      \"legend\": \"Abstain\",\n      \"name\": \"Abstain\",\n      \"seats\": 78,\n      \"color\": \"#201919\",\n  },\n];\nif (window && d3) {\n    var width = 500;\n    var height = 500;\n    var screenWidth = document.getElementById('content').offsetWidth;\n    if (screenWidth < width - 50) {\n        width = screenWidth - 50;\n        height = width;\n        document.getElementById(\"parliament\").style.height = screenWidth/2 + \"px\";\n    }\n\n    var parliament = d3.parliament();\n    parliament.width(width).height(height).innerRadiusCoef(0.4);\n    parliament.enter.fromCenter(true).smallToBig(true);\n    parliament.exit.toCenter(false).bigToSmall(true);\n    d3.select(\"#parliament\").datum(data).call(parliament);\n}"
-        }
-      ],
-      "content": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "magic",
-              "content": "<svg id=\"parliament\" style=\"width: 500px; height: 250px;\"> </svg>"
-            },
-            ""
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": "With the support of CHP, CGP and AP; Korutürk has begun his presidency. While he is generally viewed as a mediating force, we will see how his presidency will go."
-        }
-      ]
-    },
     "cyprus_arms_embargo": {
       "id": "cyprus_arms_embargo",
       "type": "scene",
@@ -8719,59 +8679,6 @@
       ],
       "countVisitsMax": 1
     },
-    "naimtalu.vote": {
-      "id": "naimtalu.vote",
-      "goTo": [
-        {
-          "id": "root"
-        }
-      ],
-      "onArrival": [
-        {
-          "$code": "AnatolianRules.resetCabinet(Q);\n  Q.AP_in_government = 1;\n  Q.CGP_in_government = 1;\n  Q.I_in_government = 1;\n  Q.prime_minister = \"Naim Talu\";\n  Q.prime_minister_party = \"I\";\n  AnatolianMinistryPassives.assignCabinet(Q, \"Naim Talu\");\n  if (AnatolianRules.exitRubicon(Q, window.AnatolianRubiconMusic, this.ui)) {\n    this.state.bg = 'img/map_4.jpg';\n    this.ui.setBg(this.state.bg);\n  }"
-        }
-      ],
-      "content": {
-        "content": "",
-        "type": "paragraph"
-      }
-    },
-    "naimtalu": {
-      "id": "naimtalu",
-      "type": "scene",
-      "title": "Ferit Melen resigns from prime ministership!",
-      "subtitle": "Another cabinet to the dustbin of history.",
-      "viewIf": {
-        "$code": "return (((((Q['year'] || 0)===1973) && ((Q['month'] || 0)===4)) && (((((((Q['rubicon_mode'] || 0)) !== 0) && ((Q['rubicon_week'] || 0)===2))) || (((!(((Q['rubicon_mode'] || 0)) !== 0)) && ((Q['week'] || 0)===2)))))) && (Q['prime_minister'] == \"Ferit Melen\"));"
-      },
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "newPage": true,
-      "faceImage": "img/NaimTalu.jpg",
-      "options": [
-        {
-          "id": "@naimtalu.vote",
-          "title": "The Naim Talu cabinet is approved in the parliament."
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Ferit Melen Resigns!"
-        },
-        {
-          "type": "paragraph",
-          "content": "Unable to follow through on the agenda of the military just like his predecessor Nihat Erim, Ferit Melen has handed his resignation to the president. Seeing that technocratic governments prove to be ineffective, the military has allowed for the creation of the Naim Talu cabinet, former independent minister of trade with the support of CGP and AP."
-        },
-        {
-          "type": "paragraph",
-          "content": "Naim Talu has announced the intention of his government to be purely leading the country until the election by the end of the year arrives, with no ideological agenda."
-        }
-      ],
-      "countVisitsMax": 1
-    },
     "national_elections.post_national_elections": {
       "id": "national_elections.post_national_elections",
       "title": "Election Results",
@@ -10301,6 +10208,1716 @@
         "type": "paragraph"
       }
     },
+    "presidential_01": {
+      "id": "presidential_01",
+      "type": "scene",
+      "title": "Gürler Runs for President",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,1);"
+        }
+      ],
+      "faceImage": "img/portraits/SemihSancar.jpg",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Another General in Çankaya?"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Gürler Runs for President"
+        },
+        {
+          "type": "paragraph",
+          "content": "As President Cevdet Sunay completes his 7th year in office, interest grows regarding who will replace him. On March 6th, Faruk Gürler (Chief of the General Staff) submitted his resignation and was appointed to the Cumhuriyet Senatosu by Sunay. This then allows Gürler to stand for election as President."
+        },
+        {
+          "type": "paragraph",
+          "content": "While General Semih Sancar has taken over from Gürler at the General Staff, it remains to be seen whether parliament will accept another military-favored candidate for President. Our party’s actions in relation to the presidential election could prove crucial in determining what happens in the coming months – while the Memorandum Period continues."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_02.accept": {
+      "id": "presidential_02.accept",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"gurler\",true);"
+        }
+      ],
+      "chooseIf": {
+        "$code": "return AnatolianPresidency.eligible(Q,\"gurler\");"
+      },
+      "subtitle": "−2 Resources; CHP −1 pp; AP −0.5 pp; Army Approval +20; MGP/CGP relations +10; Democracy −1.",
+      "unavailableSubtitle": "Requires the alternative AP congress outcome, AP relations ≥50, İnönü outside CP, and 2 resources.",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "Our attempts to obtain parliamentary support for Gürler’s candidacy were successful. Enough members of both chambers of parliament have agreed to support Gürler, and so the military-favored candidate is now set to become President following the completion of Sunay’s presidential term.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_03": {
+      "id": "presidential_03",
+      "type": "scene",
+      "title": "The Election of Faruk Gürler",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,3);"
+        }
+      ],
+      "faceImage": "img/farukgurler.png",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "A General returns to Çankaya…"
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Election of Faruk Gürler"
+          },
+          {
+            "type": "paragraph",
+            "content": "Having successfully obtained parliamentary support for Gürler’s candidacy, we have secured the election of Faruk Gürler as the 6th President of the Republic of Turkey. Despite facing opposition to his candidacy, we have successfully obtained enough parliamentary support for Gürler."
+          },
+          {
+            "type": "paragraph",
+            "content": "While the armed forces welcome our decision, many of our party members are wondering why the movement which has so strongly opposed the Memorandum has now come to play such a key role in ensuring that the former Chief of the General Staff is elected President."
+          },
+          {
+            "type": "paragraph",
+            "content": "With Gürler set to take up the role of President following the end of Sunay’s term, our relationship with the military has entered a new phase."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "emphasis-2",
+                "content": "CHP:"
+              },
+              " −1 pp. ",
+              {
+                "type": "emphasis-2",
+                "content": "AP:"
+              },
+              " −0.5 pp. ",
+              {
+                "type": "emphasis-2",
+                "content": "Army Approval:"
+              },
+              " +20. ",
+              {
+                "type": "emphasis-2",
+                "content": [
+                  {
+                    "type": "insert",
+                    "insert": 0
+                  },
+                  " relations:"
+                ]
+              },
+              " +10. ",
+              {
+                "type": "emphasis-2",
+                "content": "Democracy:"
+              },
+              " −1."
+            ]
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_04.resignation": {
+      "id": "presidential_04.resignation",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.resignSecretary(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "And so the search for a President continues…"
+        }
+      ],
+      "content": {
+        "content": "Kamil Kırıkoğlu (who had supported Gürler for President) has submitted his resignation as General Secretary of the CHP. Kırıkoğlu has worked closely with Ecevit throughout much of our battle against the former party leadership – so his decision to resign marks a significant change within our party leadership.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_04": {
+      "id": "presidential_04",
+      "type": "scene",
+      "title": "The Presidential Deadlock — Gürler Withdraws",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,4);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_04.resignation",
+          "title": "The consequences for our party…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Presidential Deadlock — Gürler Withdraws"
+        },
+        {
+          "type": "paragraph",
+          "content": "Although the presidential election process began on March 13th, none of the 3 candidates were able to gain the required majority of parliamentary support in favor of their candidacy. As a result, parliament is currently deadlocked."
+        },
+        {
+          "type": "paragraph",
+          "content": "As a result of this, Faruk Gürler announced on March 20th that he was withdrawing as a presidential candidate. Therefore, the military-favored candidate will not be succeeding Sunay as President."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_05.accept": {
+      "id": "presidential_05.accept",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"sunay\",true);"
+        }
+      ],
+      "chooseIf": {
+        "$code": "return AnatolianPresidency.eligible(Q,\"sunay\");"
+      },
+      "subtitle": "−1 Resource; Army Approval +10; Democracy +1 if the amendment passes.",
+      "unavailableSubtitle": "Requires AP relations ≥40, İnönü outside CP, and 1 resource.",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "We have declared our support for the proposal to amend the Constitution to extend Sunay’s presidential term. We will endeavor to obtain the necessary parliamentary support for this proposal. Should we achieve this, Sunay will be able to extend his presidential term until March 1975.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_06.interleave": {
+      "id": "presidential_06.interleave",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.state(Q).extensionInterleave=true; AnatolianMemorandum.expelYalcin(Q);"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "rubicon_yalcin_expulsion.historical",
+          "predicate": {
+            "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion.collapsed",
+          "predicate": {
+            "$code": "return AnatolianMemorandum.gurlerEligible(Q);"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "presidential_07.continue": {
+      "id": "presidential_07.continue",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.complete(Q,7);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Time is running out…"
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              "Following Sunay’s refusal to support Taylan’s candidacy, AP proposed that Fahri Korutürk (former Commander of the Naval Forces) should stand for election as President. However, Ecevit continues to push for Taylan to be the presidential candidate. Both AP and ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " have now stated that they are no longer willing to work to get Taylan elected."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "With Sunay’s presidential term nearing its end, the political parties continue to be unable to agree on who should succeed him…"
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_07": {
+      "id": "presidential_07",
+      "type": "scene",
+      "title": "The Search for a Compromise Candidate",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,7);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_07.continue",
+          "title": "AP proposes another candidate."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Search for a Compromise Candidate"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Following the unsuccessful attempt to pass a constitutional amendment to extend Sunay’s presidential term, renewed talks between CHP, AP and ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " took place. On March 26th, agreement was reached on proposing Muhittin Taylan (President of the Constitutional Court) as a presidential candidate. However, Sunay has refused to carry out the action required to enable Taylan to stand for election as President."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Again, our attempts to resolve the current presidential election deadlock have faced resistance – as the military continues to favor a military candidate for President."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_08.continue": {
+      "id": "presidential_08.continue",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.complete(Q,8);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "The presidential election deadlock continues…"
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              "With Arıburun now as Acting President, Ecevit again sought to propose that Muhittin Taylan should be appointed to the Senate – so that he can stand for election as President. However, ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " has objected to this proposal – specifically, Emin Paksüt (deputy chairman of ",
+              {
+                "type": "insert",
+                "insert": 1
+              },
+              ") voiced his objection."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "It seems that our party’s efforts to support Taylan’s candidacy have now come to an end…"
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_08": {
+      "id": "presidential_08",
+      "type": "scene",
+      "title": "The End of Sunay’s Presidency",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,8);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_08.continue",
+          "title": "Ecevit seeks to revive Taylan’s candidacy."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The End of Sunay’s Presidency"
+        },
+        {
+          "type": "paragraph",
+          "content": "On March 28th, Cevdet Sunay completed his 7th year as President. However, despite concerted efforts by the political parties over recent weeks, parliament has been unable to elect someone to succeed him."
+        },
+        {
+          "type": "paragraph",
+          "content": "Therefore, Tekin Arıburun (President of the Senate) has taken on the role of Acting President of the Republic until parliament can elect a new President."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_09.negotiations": {
+      "id": "presidential_09.negotiations",
+      "options": [
+        {
+          "id": "@presidential_09.agree",
+          "title": "Let us put an end to this issue."
+        },
+        {
+          "id": "@post_event",
+          "title": "Return to the game and continue army relations."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "During further meetings between political parties, both AP and",
+                  {
+                    "type": "insert",
+                    "insert": 1
+                  },
+                  " proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. "
+                ],
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy.",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 3
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return Q.army_approval < AnatolianMemorandumConfig.presidency.avciThreshold;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return Q.army_approval >= AnatolianMemorandumConfig.presidency.avciThreshold;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_10": {
+      "id": "presidential_10",
+      "type": "scene",
+      "title": "The Election of the President",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,10);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": {
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Parliament has spoken. ",
+                "predicate": 0
+              },
+              {
+                "type": "conditional",
+                "content": "A civilian in Çankaya once again…",
+                "predicate": 1
+              }
+            ],
+            "stateDependencies": [
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return (Q['president'] == \"Fahri Korutürk\");"
+                }
+              },
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return (Q['president'] == \"Sabit Osman Avcı\");"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Election of the President"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "After lengthy discussions between political parties, our party eventually agreed to support Fahri Korutürk’s candidacy for President. Previously Commander of the Naval Forces, Korutürk has successfully obtained parliamentary support – something which proved elusive for the military-favored candidate last month.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "By electing Korutürk as President (the 6th President of the Republic of Turkey), parliament has shown that it can successfully decide upon a presidential candidate – despite facing intense pressure during the presidential election process.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "While the military continues to exert strong control over our government, the factors enabling it to do so since March 1971 may soon start to change…",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Following further discussions between political parties, Sabit Osman Avcı has successfully obtained enough parliamentary support to be elected as President – the 6th President of the Republic of Turkey.",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Despite earlier military attempts to secure Gürler’s election as President and proposals to extend Sunay’s presidential term, parliament has elected a President who did not come from the military. For the 1st time since the May 27 coup, a civilian will once again hold the office of President of our Republic. While this does not immediately end the military’s control over our government, it does mark a significant change from the situation which has existed during the Memorandum Period.",
+                "predicate": 4
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "emphasis-2",
+                "content": "CHP:"
+              },
+              " +0.5 pp. ",
+              {
+                "type": "emphasis-2",
+                "content": "AP:"
+              },
+              " +0.5 pp. ",
+              {
+                "type": "emphasis-2",
+                "content": "AP relations:"
+              },
+              " +5. ",
+              {
+                "type": "emphasis-2",
+                "content": "Democracy:"
+              },
+              " +3."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "emphasis-2",
+                    "content": "Army Approval:"
+                  },
+                  " −5. "
+                ],
+                "predicate": 5
+              },
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "emphasis-2",
+                    "content": "Army Approval:"
+                  },
+                  " −10. "
+                ],
+                "predicate": 6
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 7
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Fahri Korutürk\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Fahri Korutürk\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Fahri Korutürk\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Sabit Osman Avcı\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Sabit Osman Avcı\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Fahri Korutürk\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).candidate === \"Sabit Osman Avcı\";"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_11": {
+      "id": "presidential_11",
+      "type": "scene",
+      "title": "The Future of the Government",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,11);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "The Memorandum Period continues…"
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Future of the Government"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "As a result of Faruk Gürler’s election as President, the Melen government appears to have ensured that it will continue to run the country for the remainder of the Memorandum Period. Most of the conditions under which non-party governments have run our country have remained in place.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Unless anything further happens, the Melen government will continue to run the country until general elections in October.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "As a result of Faruk Gürler’s election as President, the Alpan government appears to have ensured that it will continue to run the country for the remainder of the Memorandum Period. Despite the fall of the Melen government, most of the conditions under which non-party governments have run our country have remained in place.",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": "Unless anything further happens, the Alpan government will continue to run the country until general elections in October.",
+              "predicate": 3
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !/Alpan/.test(Q.prime_minister);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !/Alpan/.test(Q.prime_minister);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return /Alpan/.test(Q.prime_minister);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return /Alpan/.test(Q.prime_minister);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_12": {
+      "id": "presidential_12",
+      "type": "scene",
+      "title": "Ferit Melen Resigns",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,12);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Another non-party government…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Ferit Melen Resigns"
+        },
+        {
+          "type": "paragraph",
+          "content": "While the extension of President Sunay’s term has ended the immediate presidential crisis, it has resulted in new problems relating to the government. Ferit Melen – who had opposed extending President Sunay’s term – has said that he is not prepared to continue as PM under the current circumstances."
+        },
+        {
+          "type": "paragraph",
+          "content": "And so Melen has resigned. Now parliament must once again deal with forming a new government – despite having successfully resolved the presidential issue."
+        },
+        {
+          "type": "paragraph",
+          "content": "As AP continues to refuse to take sole responsibility for running the country, Naim Talu has become a potential candidate to replace Melen as PM."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_13.continue": {
+      "id": "presidential_13.continue",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.finishWithdrawal(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "We must consider our options."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              "With AP withdrawing its parliamentary support, the ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " government has submitted its resignation. For the 1st time since the March 12 Memorandum, there seems to be real scope for the 2 largest parties in parliament to cooperate to form a new government."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Whether we can achieve this with Demirel remains to be seen…"
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return /Alpan/.test(AnatolianPresidency.state(Q).previousPrimeMinister || Q.prime_minister) ? \"Alpan\" : \"Melen\";"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_13": {
+      "id": "presidential_13",
+      "type": "scene",
+      "title": "AP Withdraws Its Support",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,13);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_13.continue",
+          "title": "The government can no longer continue."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "AP Withdraws Its Support"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "After the completion of the presidential election process, AP has decided to withdraw its support for the ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " government. While AP has supported non-party governments since the March 12 Memorandum, Demirel now seems to feel that the favorable political conditions which encouraged such cooperation no longer exist."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Over the last couple of years, AP has successfully achieved many of its desired constitutional reforms. Throughout this period, AP has largely avoided taking responsibility for unpopular economic policies – leaving this to ‘non-party’ governments. Further, AP has been largely successful in blocking policies it opposed which were proposed by successive governments. Now, having largely achieved its aims during the Memorandum Period, AP appears ready to reintroduce party-led government."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return /Alpan/.test(AnatolianPresidency.state(Q).previousPrimeMinister || Q.prime_minister) ? \"Alpan\" : \"Melen\";"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_14.start": {
+      "id": "presidential_14.start",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.talks(Q,true);"
+        }
+      ],
+      "chooseIf": {
+        "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
+      },
+      "viewIf": {
+        "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
+      },
+      "subtitle": "No resource cost.",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "Our party has initiated talks with AP to form a new government. Neither party is particularly keen to cooperate with the other to govern – but both seem prepared to explore this possibility. However, as yet, it remains unclear who will become PM.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_15.accept": {
+      "id": "presidential_15.accept",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"coalition\",true);"
+        }
+      ],
+      "chooseIf": {
+        "$code": "return AnatolianPresidency.eligible(Q,\"coalition\");"
+      },
+      "subtitle": "−1 Resource; CHP: Labor, Education, Defense; AP: 7 ministries. Martial law ends when the coalition forms.",
+      "unavailableSubtitle": "Requires AP relations ≥50, İnönü outside CP, and 1 resource.",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": [
+        {
+          "type": "paragraph",
+          "content": "An agreement has been reached with AP to form a government under Naim Talu as PM. Our party will gain control of 3 ministries – Labor, National Education and National Defense. The remaining 7 ministries will be allocated to AP."
+        },
+        {
+          "type": "paragraph",
+          "content": "Separately, an agreement has been made with AP to lift martial law prior to general elections. Despite our differing views with AP, our party will benefit from cooperating with them to form a government – gaining something which we have sought throughout much of the Memorandum Period."
+        }
+      ]
+    },
+    "presidential_16": {
+      "id": "presidential_16",
+      "type": "scene",
+      "title": "The Formation of the Talu Government",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,16);"
+        }
+      ],
+      "faceImage": "img/NaimTalu.jpg",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": {
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Another government under Sunay…",
+                "predicate": 0
+              },
+              {
+                "type": "conditional",
+                "content": "Back in government – but under different circumstances.",
+                "predicate": 1
+              },
+              {
+                "type": "conditional",
+                "content": "Our attention should now center on the elections.",
+                "predicate": 2
+              },
+              {
+                "type": "conditional",
+                "content": "We will meet them at the polls.",
+                "predicate": 3
+              }
+            ],
+            "stateDependencies": [
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return AnatolianPresidency.state(Q).taluOutcome===\"A\";"
+                }
+              },
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return AnatolianPresidency.state(Q).taluOutcome===\"B\";"
+                }
+              },
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return AnatolianPresidency.state(Q).taluOutcome===\"C\";"
+                }
+              },
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return AnatolianPresidency.state(Q).taluOutcome===\"D\";"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Formation of the Talu Government"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "After Ferit Melen resigned, Naim Talu successfully formed a new government. Again largely maintaining the structure of the previous government, AP will now take on a major role in controlling various ministries. With the extension of President Sunay’s term now secured and a new government formed, the short-term political issues of recent weeks appear to have been resolved. However, our party is not part of the new government.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Having reached an agreement with AP, Naim Talu has successfully formed a new government which includes both parties. Despite major divergences between our party and AP, especially over the issue of General Amnesty where AP vehemently opposed all of our proposals for the idea, we nevertheless will now jointly take on responsibility for managing the country during the period leading up to the general elections.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "For our party, this marks the 1st time since Ecevit became General Chairman that we will enter a direct coalition with AP. While Demirel’s party takes the majority of ministries, our party has secured control of Labor, National Education and National Defense.",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Now we must utilize this limited period of time before general elections…",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "As successful cooperation with our party to form a government could not be achieved, Naim Talu has formed a new government backed by AP and",
+                  {
+                    "type": "insert",
+                    "insert": 5
+                  },
+                  ". While the recent presidential election has shown that parliament is increasingly able to operate independently of the military, AP continues to refuse to take full responsibility for managing the country before general elections are held. "
+                ],
+                "predicate": 4
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Meanwhile, our party will continue to be in opposition. And now our main priority will be to prepare for general elections in October.",
+                "predicate": 6
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "After discussions between",
+                  {
+                    "type": "insert",
+                    "insert": 8
+                  },
+                  ", Naim Talu has successfully formed a new government. CP has been able to play a key role in helping to create this government – benefiting from the enhanced parliamentary representation gained following İnönü’s departure from our party. "
+                ],
+                "predicate": 7
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Interestingly, many of those who are now supporting Talu for PM were previously members of our party. While our movement successfully maintained control of CHP, our former colleagues have once again managed to influence the formation of government in our country.",
+                "predicate": 9
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Our battle with the old party leadership will therefore continue outside CHP – as we prepare to stand for election in October.",
+                "predicate": 10
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 11
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"A\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"B\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"B\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"B\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"C\";"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"C\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"D\";"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return Q.CP_formed ? \"AP, CP and \" + Q.CGP_name : \"AP and \" + Q.CGP_name;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"D\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).taluOutcome === \"D\";"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianCoalitions.cabinetHtml(Q);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_17": {
+      "id": "presidential_17",
+      "type": "scene",
+      "title": "The Expiration of Sunay’s Extended Presidential Term",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,17);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Another presidential election…"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Expiration of Sunay’s Extended Presidential Term"
+        },
+        {
+          "type": "paragraph",
+          "content": "Sunay’s presidential term was extended in 1973 – following agreement by parliament to amend the Constitution to extend his term. Now, however, the arrangements which concluded the March 1973 presidential crisis have come to a close."
+        },
+        {
+          "type": "paragraph",
+          "content": "With Sunay’s extended presidential term ending on March 28th, parliament must reconvene to elect a new President. Both the composition of parliament and the political context in which this election will occur, however, differ substantially from those which existed 2 years ago."
+        },
+        {
+          "type": "paragraph",
+          "content": "Once again, the political parties must determine who will succeed Sunay as President."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_18": {
+      "id": "presidential_18",
+      "type": "scene",
+      "title": "President Gürler Leaves for Sweden",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,18);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "We wish Gürler a speedy recovery."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "President Gürler Leaves for Sweden"
+        },
+        {
+          "type": "paragraph",
+          "content": "On April 19th, President Faruk Gürler traveled to Sweden for medical reasons. While Gürler is away, Tekin Arıburun (President of the Senate) will act as Acting President of the Republic."
+        },
+        {
+          "type": "paragraph",
+          "content": "While Gürler’s absence is not anticipated to immediately affect the political situation, his long absence from the presidential post may raise questions regarding his ability to continue as President."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_19": {
+      "id": "presidential_19",
+      "type": "scene",
+      "title": "President Gürler Returns",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,19);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Gürler returns to Çankaya."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "President Gürler Returns"
+        },
+        {
+          "type": "paragraph",
+          "content": "After more than 2 months in Sweden for medical reasons, President Faruk Gürler returned to Turkey on June 26th."
+        },
+        {
+          "type": "paragraph",
+          "content": "On returning to Turkey, President Gürler reassumed his role as President – with Tekin Arıburun stepping down as Acting President."
+        },
+        {
+          "type": "paragraph",
+          "content": "While the cause for President Gürler’s temporary absence from office has been addressed, concerns about his health continue to persist."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_20": {
+      "id": "presidential_20",
+      "type": "scene",
+      "title": "Gürler Leaves Office",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,20);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Parliament must elect his replacement."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Gürler Leaves Office"
+        },
+        {
+          "type": "paragraph",
+          "content": "Although President Gürler returned to Turkey after completing medical treatment in Sweden, his health has continued to decline. A medical report dated August 11th has found that Gürler can no longer perform the duties of President."
+        },
+        {
+          "type": "paragraph",
+          "content": "As a result, little more than 2 years after being elected President, Faruk Gürler has stepped down. Once again, Tekin Arıburun assumes the role of Acting President of the Republic. However, in contrast to when Gürler was absent from office previously, it is now necessary for parliament to elect Gürler’s replacement."
+        },
+        {
+          "type": "paragraph",
+          "content": "As a result of the early end to Gürler’s presidency, the political parties must once again negotiate to agree on someone to be elected as President."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_21": {
+      "id": "presidential_21",
+      "type": "scene",
+      "title": "The Death of Faruk Gürler",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,21);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "May he rest in peace."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Death of Faruk Gürler"
+        },
+        {
+          "type": "paragraph",
+          "content": "Former Chief of the General Staff and 6th President of the Republic of Turkey, Faruk Gürler, passed away on August 23rd."
+        },
+        {
+          "type": "paragraph",
+          "content": "After taking on the role of President following political turmoil in March 1973, Gürler had been forced to step down from office earlier this month due to ill health. His passing occurs little more than 2 years after he was elected by parliament to become President."
+        },
+        {
+          "type": "paragraph",
+          "content": "Regardless of how he was elected, both Gürler’s lengthy career in the Turkish military and his time as President form key elements in shaping the recent history of our Republic."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_22": {
+      "id": "presidential_22",
+      "type": "scene",
+      "title": "The 1975 Presidential Election",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,22);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Let the political parties start negotiating for a new President."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The 1975 Presidential Election"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "With the end of Cevdet Sunay’s extended term as President, political parties have started to negotiate on who should be elected as his replacement. Now, however, they must undertake these talks in light of the new political situation which has arisen since general elections were held – unlike during the 1973 presidential crisis.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Depending on the current makeup of parliament, our party’s position, along with its relationships with other political parties, may prove crucial in deciding who is elected as President to sit in Çankaya.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "With Gürler stepping down as President, parliament must now elect someone to replace him as President of the Republic. Again, while the reasons for holding a new presidential election are very different from those which prompted such an election in March 1973, political parties need to renegotiate to agree on a suitable candidate – one who can gain enough support from parliament.",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Both the current government and the political makeup of parliament will largely influence the selection of candidates around whom political parties negotiate.",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 4
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).election1975Reason === \"sunay\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).election1975Reason === \"sunay\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).election1975Reason === \"gurler\";"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).election1975Reason === \"gurler\";"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_dispatch": {
+      "id": "presidential_dispatch",
+      "type": "scene",
+      "title": "Presidential developments",
+      "goTo": [
+        {
+          "id": "presidential_01",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_01\";"
+          }
+        },
+        {
+          "id": "presidential_02",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_02\";"
+          }
+        },
+        {
+          "id": "presidential_03",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_03\";"
+          }
+        },
+        {
+          "id": "presidential_04",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_04\";"
+          }
+        },
+        {
+          "id": "presidential_05",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_05\";"
+          }
+        },
+        {
+          "id": "presidential_06",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_06\";"
+          }
+        },
+        {
+          "id": "presidential_07",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_07\";"
+          }
+        },
+        {
+          "id": "presidential_08",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_08\";"
+          }
+        },
+        {
+          "id": "presidential_09",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_09\";"
+          }
+        },
+        {
+          "id": "presidential_10",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_10\";"
+          }
+        },
+        {
+          "id": "presidential_11",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_11\";"
+          }
+        },
+        {
+          "id": "presidential_12",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_12\";"
+          }
+        },
+        {
+          "id": "presidential_13",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_13\";"
+          }
+        },
+        {
+          "id": "presidential_14",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_14\";"
+          }
+        },
+        {
+          "id": "presidential_15",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_15\";"
+          }
+        },
+        {
+          "id": "presidential_16",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_16\";"
+          }
+        },
+        {
+          "id": "presidential_17",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_17\";"
+          }
+        },
+        {
+          "id": "presidential_18",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_18\";"
+          }
+        },
+        {
+          "id": "presidential_19",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_19\";"
+          }
+        },
+        {
+          "id": "presidential_20",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_20\";"
+          }
+        },
+        {
+          "id": "presidential_21",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_21\";"
+          }
+        },
+        {
+          "id": "presidential_22",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_22\";"
+          }
+        },
+        {
+          "id": "presidential_09.resume",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"presidential_09.resume\";"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion",
+          "predicate": {
+            "$code": "return AnatolianPresidency.nextScene(Q)===\"rubicon_yalcin_expulsion\";"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
     "raiders.ok": {
       "id": "raiders.ok",
       "onArrival": [
@@ -11825,7 +13442,7 @@
       "id": "rubicon_yalcin_expulsion.historical",
       "options": [
         {
-          "id": "@post_event",
+          "id": "@rubicon_yalcin_expulsion.continue",
           "title": "Further divisions within AP…"
         }
       ],
@@ -12049,58 +13666,6 @@
         {
           "type": "paragraph",
           "content": "İnönü has reluctantly accepted the proposal, and the party is now approaching what may be its most significant congress in decades, a meeting that will determine the future direction of both the party and the nation."
-        }
-      ],
-      "countVisitsMax": 1
-    },
-    "semihsencer.sencer": {
-      "id": "semihsencer.sencer",
-      "goTo": [
-        {
-          "id": "root"
-        }
-      ],
-      "onArrival": [
-        {
-          "$code": "Q.generalstaff = \"Semih Sancar\""
-        }
-      ],
-      "content": {
-        "content": "",
-        "type": "paragraph"
-      }
-    },
-    "semihsencer": {
-      "id": "semihsencer",
-      "type": "scene",
-      "title": "Faruk Gürler resigns from the post of the chief of the Turkish Armed Forces.",
-      "viewIf": {
-        "$code": "return ((((Q['year'] || 0)===1973) && ((Q['month'] || 0)===3)) && ((Q['week'] || 0)===1));"
-      },
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "newPage": true,
-      "faceImage": "img/portraits/SemihSancar.jpg",
-      "options": [
-        {
-          "id": "@semihsencer.sencer",
-          "title": "The shadow of the army lingers over the nation."
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Faruk Gürler's Resignation"
-        },
-        {
-          "type": "paragraph",
-          "content": "In a surprising twist of events, the new chief of the general staff, Faruk Gürler, has voluntarily resigned from his post. Even though not much is known about the motive behind such an action, some within our party ranks speculate it may be because Gürler is preparing to run as a candidate in the upcoming presidential election, which has a tradition of electing high-ranking officers."
-        },
-        {
-          "type": "paragraph",
-          "content": "His replacement, General Semih Sancar is a well-known figure within the military establishment and even though he seems willing to work with the future democratic governments, that doesn't mean the military oversight over our democracy is any less powerful."
         }
       ],
       "countVisitsMax": 1
@@ -15944,7 +17509,7 @@
       "chooseIf": {
         "$code": "return Q.resources >= 1 && !(Q.army_private_talks_available_slot > (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2));"
       },
-      "subtitle": "(-1 Resource), will upset the Left greatly",
+      "subtitle": "−1 Resource; Army Approval +5; eases military tension; will upset the Left greatly",
       "unavailableSubtitle": {
         "content": {
           "type": "insert",
@@ -15961,7 +17526,7 @@
       },
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12;"
+          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.privateTalksApproval); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12;"
         },
         {
           "$code": "Q['resources'] = (Q['resources'] || 0) - 1;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 3;\nQ['kemalist_marxists_dissent'] = (Q['kemalist_marxists_dissent'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
@@ -16076,9 +17641,9 @@
       ],
       "goTo": [
         {
-          "id": "cumhurbaskanligi1",
+          "id": "presidential_dispatch",
           "predicate": {
-            "$code": "return !Q.cyprus_mode && !Q.coup_roll_success && AnatolianMemorandum.due(Q,\"presidentialElection\");"
+            "$code": "return !Q.cyprus_mode && !Q.coup_roll_success && !Q.calculate_economy_health && !!AnatolianPresidency.nextScene(Q);"
           }
         },
         {
@@ -17994,88 +19559,6 @@
           }
         ]
       }
-    },
-    "cumhurbaskanligi1.farukgurler": {
-      "id": "cumhurbaskanligi1.farukgurler",
-      "chooseIf": {
-        "$code": "return Q.left_kemalists_strength<=4000 && AnatolianMemorandum.gurlerEligible(Q);"
-      },
-      "unavailableSubtitle": {
-        "content": [
-          {
-            "type": "conditional",
-            "content": "Demirel retains control of AP's parliamentary delegation.",
-            "predicate": 0
-          },
-          {
-            "type": "conditional",
-            "content": "Our reformist delegates are against serving the desires of the military and prevent us from taking such an action!",
-            "predicate": 1
-          }
-        ],
-        "stateDependencies": [
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return ((Q['left_kemalists_strength'] || 0) > 4000);"
-            }
-          }
-        ]
-      },
-      "onArrival": [
-        {
-          "$code": "AnatolianMemorandum.electPresident(Q,\"Faruk Gürler\");"
-        },
-        {
-          "$code": "Q['AP_relation'] = (Q['AP_relation'] || 0) - 10;\nQ['workers_chp'] = (Q['workers_chp'] || 0) - 5;\nQ['rural_chp'] = (Q['rural_chp'] || 0) - 4;\nQ['state_employees_chp'] = (Q['state_employees_chp'] || 0) - 2;\nQ['alevis_chp'] = (Q['alevis_chp'] || 0) - 3;\nQ['kurds_chp'] = (Q['kurds_chp'] || 0) - 3;\nQ['coup_timer'] = (Q['coup_timer'] || 0) - 3;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 15;"
-        },
-        {
-          "$code": "Q.president = \"Faruk Gürler\";\nif(typeof AnatolianSenate!==\"undefined\")AnatolianSenate.recordPresident(Q);"
-        }
-      ],
-      "onDisplay": [
-        {
-          "$code": "data = [\n  {\n      \"id\": \"Gurler\",\n      \"legend\": \"Gurler\",\n      \"name\": \"Gurler\",\n      \"seats\": 321,\n      \"color\": \"#8b0000\",\n  },\n  {\n      \"id\": \"Ariburun\",\n      \"legend\": \"Ariburun\",\n      \"name\": \"Ariburun\",\n      \"seats\": 137,\n      \"color\": \"var(--party-AP-color)\",\n  },\n  {\n      \"id\": \"Bozbeyli\",\n      \"legend\": \"Bozbeyli\",\n      \"name\": \"Bozbeyli\",\n      \"seats\": 51,\n      \"color\": \"var(--party-DP-color)\",\n  },\n  {\n      \"id\": \"Abstain\",\n      \"legend\": \"Abstain\",\n      \"name\": \"Abstain\",\n      \"seats\": 136,\n      \"color\": \"#201919\",\n  },\n];\nif (window && d3) {\n    var width = 500;\n    var height = 500;\n    var screenWidth = document.getElementById('content').offsetWidth;\n    if (screenWidth < width - 50) {\n        width = screenWidth - 50;\n        height = width;\n        document.getElementById(\"parliament\").style.height = screenWidth/2 + \"px\";\n    }\n\n    var parliament = d3.parliament();\n    parliament.width(width).height(height).innerRadiusCoef(0.4);\n    parliament.enter.fromCenter(true).smallToBig(true);\n    parliament.exit.toCenter(false).bigToSmall(true);\n    d3.select(\"#parliament\").datum(data).call(parliament);\n}"
-        }
-      ],
-      "content": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "magic",
-              "content": "<svg id=\"parliament\" style=\"width: 500px; height: 250px;\"> </svg>"
-            },
-            ""
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            "After a meeting with the prime minister and the generals, <span style=\"color: var(--party-chp-color);\">",
-            {
-              "type": "emphasis-2",
-              "content": "CHP"
-            },
-            "</span> announces its support for Faruk Gürler. The news of the military and <span style=\"color: var(--party-chp-color);\">",
-            {
-              "type": "emphasis-2",
-              "content": "CHP"
-            },
-            "</span> agreeing on the Gürler presidency comes as a major shock to many of our supporters and we are accused of hypocrisy."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": "After a number of failed rounds, the military surrounded the lower chamber. Under pressure from all sides, some AP delegates have accepted to vote for Gürler and now he is announced to be the president of Turkey for the next seven years. While Gürler is known for his left-wing tendencies, this maneuver will cost us a lot and Demirel will not forget this."
-        }
-      ]
     },
     "cyprus_air_strike.paratrooper": {
       "id": "cyprus_air_strike.paratrooper",
@@ -21598,6 +23081,507 @@
       ],
       "countVisitsMax": 1
     },
+    "presidential_02.refuse": {
+      "id": "presidential_02.refuse",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"gurler\",false);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "We have decided not to work to get Gürler elected. While this is in line with the approach taken by much of our movement towards the military since the March 12 Memorandum, it has not been well received by some of our party leaders – notably Kamil Kırıkoğlu.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_02": {
+      "id": "presidential_02",
+      "type": "scene",
+      "title": "The Presidential Election Begins",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,2);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_02.accept",
+          "title": "We will work to get Gürler elected President."
+        },
+        {
+          "id": "@presidential_02.refuse",
+          "title": "We cannot support Gürler’s election."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Presidential Election Begins"
+          },
+          {
+            "type": "paragraph",
+            "content": "On March 13th, both chambers of parliament met to elect a new President for our Republic. There are 3 candidates seeking election – Faruk Gürler (supported by the military), Tekin Arıburun (AP’s candidate) and Ferruh Bozbeyli (DP’s candidate). All 3 face challenges if they wish to be elected President – particularly Gürler, as he faces opposition from both AP and DP."
+          },
+          {
+            "type": "paragraph",
+            "content": "Within our own party, General Secretary Kamil Kırıkoğlu supports Gürler as the favored candidate for President. But for many of our party members, it may be difficult to support the military’s favored candidate – particularly following the events which led to Ecevit becoming leader of our party."
+          },
+          {
+            "type": "paragraph",
+            "content": "Whether we can successfully get Gürler elected President will largely depend on how far Demirel has been weakened and our ability to cooperate with AP."
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "As outlined in events relating to last October’s AP congress, Demirel has been significantly weakened in terms of his ability to control his fellow parliamentarians. Under these circumstances, we may be able to successfully obtain enough parliamentary support to ensure that Gürler is elected President.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Despite facing internal opposition, Demirel continues to effectively control AP’s parliamentarians. Without receiving adequate support from AP parliamentarians, our chances of getting Gürler elected President are severely restricted.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 2
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianMemorandum.gurlerEligible(Q);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_05.refuse": {
+      "id": "presidential_05.refuse",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"sunay\",false);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "We have decided not to endeavor to support the passage of the above constitutional amendment. With Sunay’s presidential term coming to an end in just over a week’s time, our prospects of extending his term are now looking increasingly slim.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_05": {
+      "id": "presidential_05",
+      "type": "scene",
+      "title": "Extending Sunay’s Presidential Term",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,5);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_05.accept",
+          "title": "Declare support for extending Sunay’s presidential term."
+        },
+        {
+          "id": "@presidential_05.refuse",
+          "title": "Make no declaration of support."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Extending Sunay’s Presidential Term"
+        },
+        {
+          "type": "paragraph",
+          "content": "As parliament has been unable to agree on who should succeed President Sunay, another option has been suggested to resolve the current political situation. On March 19th, a proposal was put forward to alter the Constitution to enable President Sunay to extend his presidential term by a further 2 years."
+        },
+        {
+          "type": "paragraph",
+          "content": "While this would avoid having to immediately find another candidate acceptable to both parliament and the military, it would also mean prolonging the presidency of someone whose term has largely been marked by political turmoil – and more recently, military interference. With Sunay’s presidential term ending in just over a week’s time, our party must decide its position on this proposal."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_06.senate": {
+      "id": "presidential_06.senate",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.extensionResult(Q);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": {
+            "content": [
+              {
+                "type": "conditional",
+                "content": "2 more years of Sunay…",
+                "predicate": 0
+              },
+              {
+                "type": "conditional",
+                "content": "We must find another candidate.",
+                "predicate": 1
+              }
+            ],
+            "stateDependencies": [
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return AnatolianPresidency.state(Q).sunayExtended;"
+                }
+              },
+              {
+                "type": "predicate",
+                "fn": {
+                  "$code": "return !AnatolianPresidency.state(Q).sunayExtended;"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Having successfully obtained enough parliamentary support for the proposed constitutional amendment, parliament has resolved the issue of who should become President – without needing to elect any of the candidates who stood for election earlier this month.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "As a result of passing this amendment, Cevdet Sunay will continue as President of our Republic until March 28th, 1975.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "emphasis-2",
+                    "content": "Army Approval:"
+                  },
+                  " +10. ",
+                  {
+                    "type": "emphasis-2",
+                    "content": "Democracy:"
+                  },
+                  " +1. "
+                ],
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "Despite proposals to extend Sunay’s presidential term, the proposed constitutional amendment could not gain enough parliamentary support. With the proposal having been considered by the Senate on March 25th, it is now clear that the option of extending Sunay’s presidential term to resolve the current presidential election deadlock has been ruled out.",
+                "predicate": 3
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": "Parliament must again seek to identify a suitable candidate who can gain the required level of support from the various political parties.",
+              "predicate": 4
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).sunayExtended;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).sunayExtended;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianPresidency.state(Q).sunayExtended;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianPresidency.state(Q).sunayExtended;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianPresidency.state(Q).sunayExtended;"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_06": {
+      "id": "presidential_06",
+      "type": "scene",
+      "title": "The Vote on Extending Sunay’s Presidential Term",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,6);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_06.interleave",
+          "title": "The Senate considers the proposal."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "The Vote on Extending Sunay’s Presidential Term"
+        },
+        {
+          "type": "paragraph",
+          "content": "On March 22nd, the proposal to amend the Constitution to extend Sunay’s presidential term was voted upon by the National Assembly."
+        }
+      ],
+      "countVisitsMax": 1
+    },
+    "presidential_09.resume": {
+      "id": "presidential_09.resume",
+      "newPage": true,
+      "options": [
+        {
+          "id": "@presidential_09.agree",
+          "title": "Let us put an end to this issue."
+        },
+        {
+          "id": "@post_event",
+          "title": "Return to the game and continue army relations."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "During further meetings between political parties, both AP and",
+                  {
+                    "type": "insert",
+                    "insert": 1
+                  },
+                  " proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. "
+                ],
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy.",
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "insert",
+              "insert": 3
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return Q.army_approval < AnatolianMemorandumConfig.presidency.avciThreshold;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return Q.army_approval >= AnatolianMemorandumConfig.presidency.avciThreshold;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return AnatolianPresidency.parliamentHtml(Q);"
+            }
+          }
+        ]
+      }
+    },
+    "presidential_14.decline": {
+      "id": "presidential_14.decline",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.talks(Q,false);"
+        }
+      ],
+      "viewIf": {
+        "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
+      },
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "We have decided not to start coalition talks with AP. Instead, our party will prepare to stand for election in October – and will not take responsibility for organizing the formation of a new government. Meanwhile, Demirel will need to seek alternative sources of parliamentary backing to form a new government.",
+        "type": "paragraph"
+      }
+    },
+    "presidential_15.refuse": {
+      "id": "presidential_15.refuse",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.choose(Q,\"coalition\",false);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": [
+        {
+          "type": "paragraph",
+          "content": "Despite attempts to negotiate with AP, we have failed to agree on suitable terms for a joint government. As a result, hopes of establishing an AP–CHP coalition have been abandoned."
+        },
+        {
+          "type": "paragraph",
+          "content": "Continuing to favor appointing Talu as PM, AP will now seek to form a new government – backed by other parties."
+        }
+      ]
+    },
+    "presidential_15": {
+      "id": "presidential_15",
+      "type": "scene",
+      "title": "Negotiating the Terms of the Coalition",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,15);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_15.accept",
+          "title": "Accept AP’s proposal – Talu as PM."
+        },
+        {
+          "id": "@presidential_15.refuse",
+          "title": "Refuse to accept AP’s proposals."
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Negotiating the Terms of the Coalition"
+        },
+        {
+          "type": "paragraph",
+          "content": "Following talks with AP, Demirel has stated that he does not want to become PM. Instead, he has suggested that a coalition government should be formed under Naim Talu – with ministries allocated between our party and AP."
+        },
+        {
+          "type": "paragraph",
+          "content": "While the PM would not come from either party, we would gain control of several ministries. Further, by cooperating with AP to form a government, we may be able to persuade them to lift martial law prior to general elections."
+        },
+        {
+          "type": "paragraph",
+          "content": "We now need to decide whether we are prepared to accept AP’s proposals for a joint government."
+        }
+      ],
+      "countVisitsMax": 1
+    },
     "rubicon_ap_congress.historical": {
       "id": "rubicon_ap_congress.historical",
       "title": "The AP Congress — The Outcome",
@@ -22359,7 +24343,7 @@
       "id": "rubicon_yalcin_expulsion.collapsed",
       "options": [
         {
-          "id": "@post_event",
+          "id": "@rubicon_yalcin_expulsion.continue",
           "title": "Further divisions within AP…"
         }
       ],
@@ -23774,10 +25758,10 @@
     },
     "relations_with_the_army.statements": {
       "id": "relations_with_the_army.statements",
-      "subtitle": "Will help, but at the cost of dissent from the Left",
+      "subtitle": "Army Approval +2.5; eases military tension, at the cost of dissent from the Left",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1);"
+          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.publicReassuranceApproval);"
         },
         {
           "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) - 2;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 4;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
@@ -25986,143 +27970,6 @@
         "type": "paragraph"
       }
     },
-    "cumhurbaskanligi1.sunay": {
-      "id": "cumhurbaskanligi1.sunay",
-      "onArrival": [
-        {
-          "$code": "AnatolianMemorandum.electPresident(Q,\"Cevdet Sunay\");"
-        },
-        {
-          "$code": "Q['coup_timer'] = (Q['coup_timer'] || 0) + 1;"
-        },
-        {
-          "$code": "if(typeof AnatolianSenate!==\"undefined\")AnatolianSenate.recordPresident(Q);"
-        }
-      ],
-      "onDisplay": [
-        {
-          "$code": "data = [\n  {\n      \"id\": \"Nay\",\n      \"legend\": \"Nay\",\n      \"name\": \"Nay\",\n      \"seats\": 143,\n      \"color\": \"#c51313\",\n  },\n  {\n      \"id\": \"Aye\",\n      \"legend\": \"Aye\",\n      \"name\": \"Aye\",\n      \"seats\": 372,\n      \"color\": \"#158e33\",\n  },\n  {\n      \"id\": \"Abstain\",\n      \"legend\": \"Abstain\",\n      \"name\": \"Abstain\",\n      \"seats\": 110,\n      \"color\": \"#9e9e9e\",\n  },\n];\nif (window && d3) {\n    var width = 500;\n    var height = 500;\n    var screenWidth = document.getElementById('content').offsetWidth;\n    if (screenWidth < width - 50) {\n        width = screenWidth - 50;\n        height = width;\n        document.getElementById(\"parliament\").style.height = screenWidth/2 + \"px\";\n    }\n\n    var parliament = d3.parliament();\n    parliament.width(width).height(height).innerRadiusCoef(0.4);\n    parliament.enter.fromCenter(true).smallToBig(true);\n    parliament.exit.toCenter(false).bigToSmall(true);\n    d3.select(\"#parliament\").datum(data).call(parliament);\n}"
-        }
-      ],
-      "content": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "magic",
-              "content": "<svg id=\"parliament\" style=\"width: 500px; height: 250px;\"> </svg>"
-            },
-            ""
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": "After 34 rounds of failed votes, the pressure by the military mounts and CHP, CGP and AP are forced to negotiate an end to the crisis. The option of giving Sunay another term, which lacked the necessary support before, now seems to be the only way out of the crisis without an intervention."
-        },
-        {
-          "type": "paragraph",
-          "content": "Sunay who was preparing to retire is called and barely convinced to serve another term, for the sake of political stability."
-        },
-        {
-          "type": "paragraph",
-          "content": "The political gridlock has been solved with the continuation of the Sunay presidency, even though TBMM's slowness and inaction have been noted by many and especially the military."
-        }
-      ]
-    },
-    "cumhurbaskanligi1": {
-      "id": "cumhurbaskanligi1",
-      "type": "scene",
-      "title": "Presidential Election of 1973",
-      "subtitle": "Sunay's term comes to an end.",
-      "viewIf": {
-        "$code": "return AnatolianMemorandum.due(Q,\"presidentialElection\");"
-      },
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "newPage": true,
-      "faceImage": "img/cumhurbaskani.jpeg",
-      "options": [
-        {
-          "id": "@cumhurbaskanligi1.fahrikoruturk",
-          "title": "In a secret message sent from the AP headquarters, Süleyman Demirel has put forward three names; Naim Talu, Sabahattin Özbek and Fahri Korutürk. While the first two are unacceptable, we may be able to reach an agreement on Korutürk."
-        },
-        {
-          "id": "@cumhurbaskanligi1.farukgurler",
-          "title": "While the military option is not our ideal one, as it stands, out of the possible candidates Faruk Gürler is ideologically the closest one to us. Perhaps we can put our weight behind him and expect the military to put an end to the ensuing parliamentary gridlock."
-        },
-        {
-          "id": "@cumhurbaskanligi1.sunay",
-          "title": "We are unable to take action to solve the crisis."
-        }
-      ],
-      "content": {
-        "content": [
-          {
-            "type": "heading",
-            "content": "Presidential Election of 1973"
-          },
-          {
-            "type": "paragraph",
-            "content": "The seven-year term of president Cevdet Sunay is finally coming to a close and now a new obvious question that is arising is, who is going to replace him?"
-          },
-          {
-            "type": "paragraph",
-            "content": "In the election where both the upper chamber, Senate and the lower chamber, TBMM will participate, a majority of 318 out of the 635 total members is needed to elect the new president; which none of the camps below were able to reach as of yet."
-          },
-          {
-            "type": "paragraph",
-            "content": "From the military camp the now resigned commander of the armed forces Faruk Gürler seems to be the overwhelming choice. One of the names who rejected cooperation with the Socialist putschists in the 9 March attempt, Faruk Gürler has been able to gather the support of the other generals and the military behind him. Though some within our party had chosen to vote for him in the former rounds, he consistently seems unable to get more than a third of the votes. There are rumours that in case Gürler is unable to be elected, the armed forces may begin a second intervention which may signal the death of the Turkish Democracy."
-          },
-          {
-            "type": "paragraph",
-            "content": "AP, with their huge parliamentary presence has stood behind Tekin Arıburun. Also a former soldier with known right leaning tendencies, he has been unable to gather a comfortable majority as some within AP have repeatedly rejected voting for him and many chose to vote for the DP candidate, Ferruh Bozbeyli."
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "conditional",
-                "content": "Whilst still General Chairman, Demirel no longer exercises the same level of control over his party. Indeed, Demirel can no longer expect the large AP parliamentary delegation – which he had previously commanded like his own political army – to follow his lead unconditionally.",
-                "predicate": 0
-              },
-              ""
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": "The only candidate with a civilian background, Ferruh Bozbeyli has repeatedly stolen 40-50 votes from Tekin Arıburun and prevented him from being elected. While normally a civilian candidate would be our choice as well, Bozbeyli is a staunch conservative."
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              "Our party has up until now refused to participate in the elections. However, time is coming to a close and we will need to make a choice. AP seems uncomfortable with another military-appointed candidate for the next seven years just like us, and if our relations are good enough we might be able to agree on a more neutral candidate. ",
-              {
-                "type": "conditional",
-                "content": "It is likely if Faruk Gürler is unable to be elected, the Ferit Melen government will resign in retaliation.",
-                "predicate": 1
-              }
-            ]
-          }
-        ],
-        "stateDependencies": [
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return AnatolianMemorandum.state(Q).apAuthority === \"lost\";"
-            }
-          },
-          {
-            "type": "predicate",
-            "fn": {
-              "$code": "return (Q['prime_minister'] == \"Ferit Melen\");"
-            }
-          }
-        ]
-      },
-      "countVisitsMax": 1
-    },
     "cyprus_air_strike.root": {
       "id": "cyprus_air_strike.root",
       "goTo": [
@@ -27210,6 +29057,210 @@
       },
       "countVisitsMax": 1
     },
+    "presidential_09.agree": {
+      "id": "presidential_09.agree",
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.selectCompromise(Q);"
+        }
+      ],
+      "chooseIf": {
+        "$code": "return ((Q['army_approval'] || 0) >= 40);"
+      },
+      "subtitle": "Requires Army Approval ≥40. Avcı requires ≥70.",
+      "unavailableSubtitle": "Army Approval must reach 40. Improve relations with the army before resuming negotiations.",
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "presidential_09": {
+      "id": "presidential_09",
+      "type": "scene",
+      "title": "The Presidential Election Continues",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,9);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_09.negotiations",
+          "title": "Further negotiations take place on April 4th."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "The Presidential Election Continues"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "On April 2nd, AP proposed changing the Constitution so that the President of the Republic would be directly elected by the people – rather than by parliament. Both CHP and ",
+              {
+                "type": "insert",
+                "insert": 0
+              },
+              " very strongly and fervently objected to this proposal."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "Once again, an alternative method of resolving the presidential election deadlock has been rejected. Political parties then reconvened to discuss the issue further."
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['CGP_name'] || 0);"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
+    "presidential_14.cp": {
+      "id": "presidential_14.cp",
+      "viewIf": {
+        "$code": "return !!AnatolianMemorandum.state(Q).inonuJoinedCp;"
+      },
+      "options": [
+        {
+          "id": "@post_event",
+          "title": "Continue."
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "presidential_14": {
+      "id": "presidential_14",
+      "type": "scene",
+      "title": "Coalition Talks with AP",
+      "newPage": true,
+      "maxVisits": 1,
+      "onArrival": [
+        {
+          "$code": "AnatolianPresidency.enter(Q,14);"
+        }
+      ],
+      "options": [
+        {
+          "id": "@presidential_14.start",
+          "title": "Start coalition talks with AP."
+        },
+        {
+          "id": "@presidential_14.decline",
+          "title": "Do not start coalition talks with AP."
+        },
+        {
+          "id": "@presidential_14.cp",
+          "title": "We will prepare for October."
+        }
+      ],
+      "content": {
+        "content": [
+          {
+            "type": "heading",
+            "content": "Coalition Talks with AP"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "As general elections are set for October, the political parties need to determine how they will manage the country during the period between now and then. Given that both CHP and AP have a strong presence in parliament, a cooperative arrangement between our party and AP would enable a government to be formed which enjoys strong parliamentary backing.",
+                "predicate": 0
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": "While there are significant differences between our party and AP, there are areas where cooperation with Demirel could lead to solutions – notably, overcoming the continuing restrictions on political activity imposed by martial law.",
+                "predicate": 1
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "With İnönü having left and much of our original parliamentary group also having departed, opportunities for jointly forming a government with AP have significantly declined. Rather than seeking cooperation with our party, Demirel has turned to",
+                  {
+                    "type": "insert",
+                    "insert": 3
+                  },
+                  " to seek parliamentary support to form a new government. "
+                ],
+                "predicate": 2
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "type": "conditional",
+              "content": "It appears that our party will continue to be in opposition until general elections are held.",
+              "predicate": 4
+            }
+          }
+        ],
+        "stateDependencies": [
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !AnatolianMemorandum.state(Q).inonuJoinedCp;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianMemorandum.state(Q).inonuJoinedCp;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return Q.CP_formed ? \"CP and \" + Q.CGP_name : Q.CGP_name;"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return AnatolianMemorandum.state(Q).inonuJoinedCp;"
+            }
+          }
+        ]
+      },
+      "countVisitsMax": 1
+    },
     "rubicon_ap_congress.alternative": {
       "id": "rubicon_ap_congress.alternative",
       "title": "The AP Congress — The Outcome",
@@ -27416,7 +29467,7 @@
       "id": "rubicon_yalcin_expulsion.collective",
       "options": [
         {
-          "id": "@post_event",
+          "id": "@rubicon_yalcin_expulsion.continue",
           "title": "Further divisions within AP…"
         }
       ],
@@ -27449,51 +29500,6 @@
           ]
         }
       ]
-    },
-    "rubicon_yalcin_expulsion": {
-      "id": "rubicon_yalcin_expulsion",
-      "type": "scene",
-      "title": "The Expulsion of Aydın Yalçın",
-      "subtitle": "March 23, 1973",
-      "newPage": true,
-      "maxVisits": 1,
-      "tags": [
-        "event"
-      ],
-      "priority": 100,
-      "viewIf": {
-        "$code": "return AnatolianMemorandum.due(Q,\"yalcinExpulsion\");"
-      },
-      "onArrival": [
-        {
-          "$code": "AnatolianMemorandum.expelYalcin(Q);"
-        }
-      ],
-      "goTo": [
-        {
-          "id": "rubicon_yalcin_expulsion.historical",
-          "predicate": {
-            "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
-          }
-        },
-        {
-          "id": "rubicon_yalcin_expulsion.collapsed",
-          "predicate": {
-            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner!==\"Faruk Gürler\";"
-          }
-        },
-        {
-          "id": "rubicon_yalcin_expulsion.collective",
-          "predicate": {
-            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner===\"Faruk Gürler\";"
-          }
-        }
-      ],
-      "content": {
-        "content": "",
-        "type": "paragraph"
-      },
-      "countVisitsMax": 1
     },
     "trade_economic_plan.eoi": {
       "id": "trade_economic_plan.eoi",
@@ -30295,6 +32301,72 @@
           }
         }
       ],
+      "countVisitsMax": 1
+    },
+    "rubicon_yalcin_expulsion.continue": {
+      "id": "rubicon_yalcin_expulsion.continue",
+      "goTo": [
+        {
+          "id": "presidential_06.senate",
+          "predicate": {
+            "$code": "return !!AnatolianPresidency.state(Q).extensionInterleave;"
+          }
+        },
+        {
+          "id": "post_event",
+          "predicate": {
+            "$code": "return !AnatolianPresidency.state(Q).extensionInterleave;"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "rubicon_yalcin_expulsion": {
+      "id": "rubicon_yalcin_expulsion",
+      "type": "scene",
+      "title": "The Expulsion of Aydın Yalçın",
+      "subtitle": "March 23, 1973",
+      "newPage": true,
+      "maxVisits": 1,
+      "tags": [
+        "event"
+      ],
+      "priority": 100,
+      "viewIf": {
+        "$code": "return AnatolianMemorandum.due(Q,\"yalcinExpulsion\");"
+      },
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.expelYalcin(Q);"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "rubicon_yalcin_expulsion.historical",
+          "predicate": {
+            "$code": "return !AnatolianMemorandum.gurlerEligible(Q);"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion.collapsed",
+          "predicate": {
+            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner!==\"Faruk Gürler\";"
+          }
+        },
+        {
+          "id": "rubicon_yalcin_expulsion.collective",
+          "predicate": {
+            "$code": "return AnatolianMemorandum.gurlerEligible(Q) && AnatolianMemorandum.state(Q).presidentialElection.winner===\"Faruk Gürler\";"
+          }
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      },
       "countVisitsMax": 1
     },
     "agricultural_policy.spread": {
@@ -41636,7 +43708,7 @@
         {
           "id": "campaigning.memorandum_blocked",
           "predicate": {
-            "$code": "return ((((Q['rubicon_mode'] || 0)) !== 0) && (!((((((Q['rubicon_melen_join'] || 0)) !== 0) && (((Q['CHP_in_government'] || 0)) !== 0)) && (Q['prime_minister'] == \"Ferit Melen\")))));"
+            "$code": "return AnatolianPresidency.activityBlocked(Q);"
           }
         }
       ],
@@ -41721,7 +43793,7 @@
         {
           "id": "campaigning_ecevit.memorandum_blocked",
           "predicate": {
-            "$code": "return ((((Q['rubicon_mode'] || 0)) !== 0) && (!((((((Q['rubicon_melen_join'] || 0)) !== 0) && (((Q['CHP_in_government'] || 0)) !== 0)) && (Q['prime_minister'] == \"Ferit Melen\")))));"
+            "$code": "return AnatolianPresidency.activityBlocked(Q);"
           }
         }
       ],
@@ -46742,7 +48814,7 @@
       "isSpecial": true,
       "onArrival": [
         {
-          "$code": "AnatolianRules.refreshPartyNames(Q,this.state.visits);\nAnatolianRules.ensureKurdishIssue(Q);\n// Format economic indicators with proper fallbacks only for display\nQ.unemployed_2 = (Q.unemployed !== undefined && Q.unemployed !== null) ? Q.unemployed.toFixed(2) : AnatolianEconomyBaseline.settings.initialUnemployment.toFixed(2);\nQ.inflation_2 = (Q.inflation !== undefined && Q.inflation !== null) ? Q.inflation.toFixed(2) : AnatolianEconomyBaseline.settings.initialInflation.toFixed(2);\nQ.economic_growth_2 = (Q.economic_growth !== undefined && Q.economic_growth !== null) ? Q.economic_growth.toFixed(2) : AnatolianEconomyBaseline.settings.initialGrowth.toFixed(2);\n\nQ.central_bank_interest_rate_formatted = AnatolianRules.number(Q.central_bank_interest_rate).toFixed(2);\n\n// Format production indices\nQ.industrial_index_formatted = AnatolianRules.number(Q.industrial_production_index, 1.0).toFixed(2);\nQ.agricultural_index_formatted = AnatolianRules.number(Q.agricultural_production_index, 1.0).toFixed(2);\n\n// Format agricultural market data\nQ.agricultural_prices_formatted = AnatolianRules.number(Q.agricultural_product_prices, 1.00).toFixed(2);\n\nQ.external_finance_summary = !!(Q.macro_model && Q.macro_model.version >= 4);\nQ.external_reserves_formatted = AnatolianRules.number(Q.external_reserves).toFixed(3);\nQ.external_debt_formatted = AnatolianRules.number(Q.external_debt).toFixed(3);\nQ.import_cover_formatted = Q.import_cover_months == null ? \"no imports required\" : Q.import_cover_months.toFixed(2) + \" months\";\n// Format forex pressure and determine status\nQ.forex_pressure_formatted = AnatolianRules.number(Q.forex_pressure).toFixed(2);\nif (Q.forex_pressure <= 20) {\n    Q.forex_pressure_status = \"Low\";\n} else if (Q.forex_pressure > 20 && Q.forex_pressure <= 40) {\n    Q.forex_pressure_status = \"Manageable\";\n} else if (Q.forex_pressure > 40 && Q.forex_pressure <= 60) {\n    Q.forex_pressure_status = \"Straining\";\n} else if (Q.forex_pressure > 60 && Q.forex_pressure <= 80) {\n    Q.forex_pressure_status = \"Damaging\";\n} else if (Q.forex_pressure > 80) {\n    Q.forex_pressure_status = \"Crushing\";\n}\n\nif (typeof Q.chp_seats === 'undefined') {\n    Q.chp_seats = 143;\n    Q.AP_seats = 227;\n    Q.TIP_seats = 0;\n    Q.CGP_seats = 14;\n    Q.DP_seats = 41;\n    Q.MSP_seats = 0;\n    Q.MHP_seats = 1;\n    Q.IND_seats = 17;Q.TBP_seats = 3;Q.MP_seats = 4;\n}\n\nif (typeof Q.majority_threshold === 'undefined') {\n    Q.majority_threshold = 226;\n}\nif (typeof Q.right_kemalist_split === 'undefined') {\n    Q.right_kemalist_split = 0;\n}\nif (typeof Q.orthodox_kemalist_destruction === 'undefined') {\n    Q.orthodox_kemalist_destruction = 0;\n}\nif (typeof Q.right_kemalist_deal === 'undefined') {\n    Q.right_kemalist_deal = 0;\n}\nif (typeof Q.right_kemalists_resign === 'undefined') {\n    Q.right_kemalists_resign = 0;\n}\n\n// Initialize per-quarter strengths if they don't exist (backward compatibility with saves)\nif (typeof Q.q0_km_str === 'undefined') {\n    var _qWInit = [0.20, 0.15, 0.25, 0.20, 0.10, 0.10];\n    var _fKeysInit = ['km', 'lk', 'ok', 'rk'];\n    var _fGlobalsInit = ['kemalist_marxists_strength', 'left_kemalists_strength', 'orthodox_kemalists_strength', 'right_kemalists_strength'];\n    for (var _fii = 0; _fii < 4; _fii++) {\n        var _val = Q[_fGlobalsInit[_fii]] || 0;\n        for (var _qii = 0; _qii < 6; _qii++) {\n            Q['q' + _qii + '_' + _fKeysInit[_fii] + '_str'] = _val;\n        }\n        Q['_last_' + _fKeysInit[_fii] + '_str'] = _val;\n    }\n}\n\n// Third Worldists: backward compatibility with saves created before this faction existed.\nif (typeof Q.third_worldists_enabled === 'undefined') {\n    Q.third_worldists_enabled = 0;\n}\nif (typeof Q.third_worldists_color === 'undefined') {\n    Q.third_worldists_color = '#b31f3b';\n}\nif (typeof Q.third_worldists_dissent === 'undefined') {\n    Q.third_worldists_dissent = 20;\n}\nif (typeof Q.q0_tw_str === 'undefined') {\n    var _twDefaults = [3, 2, 1, 2, 2, 1];\n    for (var _twi = 0; _twi < 6; _twi++) {\n        Q['q' + _twi + '_tw_str'] = _twDefaults[_twi];\n    }\n}\n\n// Per-quarter faction strengths are the source of truth and are only\n// modified by direct assignment in game events/advisors (not by global sync).\n// Global faction strengths are normalized independently by post_event.\n\nvar factionModel = AnatolianRules.factionModel(Q);\nvar _kmAvg = factionModel.averages.km, _lkAvg = factionModel.averages.lk, _okAvg = factionModel.averages.ok, _rkAvg = factionModel.averages.rk, _twAvg = factionModel.averages.tw;\n\nfunction _strengthLabel(score, myAvg, othersAvg) {\n    if (score >= 5.5 && myAvg > othersAvg) return \"Hegemonic\";\n    if (score >= 4.5) return \"Very High\";\n    if (score >= 3.5) return \"High\";\n    if (score >= 2.5) return \"Medium\";\n    if (score >= 1.5) return \"Weak\";\n    if (score >= 0.5) return \"Very weak\";\n    return \"Nonexistant\";\n}\n\nvar _rkAvgActive = factionModel.active.rk ? _rkAvg : 0;\nvar _okAvgActive = Q.orthodox_kemalist_destruction ? 0 : _okAvg;\nvar _twAvgActive = Q.third_worldists_enabled ? _twAvg : 0;\n\nQ.km_strength_label = _strengthLabel(_kmAvg, _kmAvg, _lkAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.lk_strength_label = _strengthLabel(_lkAvg, _lkAvg, _kmAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.ok_strength_label = Q.orthodox_kemalist_destruction ? \"Nonexistant\" : _strengthLabel(_okAvg, _okAvg, _kmAvg + _lkAvg + _rkAvgActive + _twAvgActive);\nQ.rk_strength_label = !factionModel.active.rk ? \"Nonexistant\" : _strengthLabel(_rkAvg, _rkAvg, _kmAvg + _lkAvg + _okAvgActive + _twAvgActive);\nQ.tw_strength_label = Q.third_worldists_enabled ? _strengthLabel(_twAvg, _twAvg, _kmAvg + _lkAvg + _okAvgActive + _rkAvgActive) : \"Nonexistant\";"
+          "$code": "AnatolianPresidency.state(Q);\nAnatolianRules.refreshPartyNames(Q,this.state.visits);\nAnatolianRules.ensureKurdishIssue(Q);\n// Format economic indicators with proper fallbacks only for display\nQ.unemployed_2 = (Q.unemployed !== undefined && Q.unemployed !== null) ? Q.unemployed.toFixed(2) : AnatolianEconomyBaseline.settings.initialUnemployment.toFixed(2);\nQ.inflation_2 = (Q.inflation !== undefined && Q.inflation !== null) ? Q.inflation.toFixed(2) : AnatolianEconomyBaseline.settings.initialInflation.toFixed(2);\nQ.economic_growth_2 = (Q.economic_growth !== undefined && Q.economic_growth !== null) ? Q.economic_growth.toFixed(2) : AnatolianEconomyBaseline.settings.initialGrowth.toFixed(2);\n\nQ.central_bank_interest_rate_formatted = AnatolianRules.number(Q.central_bank_interest_rate).toFixed(2);\n\n// Format production indices\nQ.industrial_index_formatted = AnatolianRules.number(Q.industrial_production_index, 1.0).toFixed(2);\nQ.agricultural_index_formatted = AnatolianRules.number(Q.agricultural_production_index, 1.0).toFixed(2);\n\n// Format agricultural market data\nQ.agricultural_prices_formatted = AnatolianRules.number(Q.agricultural_product_prices, 1.00).toFixed(2);\n\nQ.external_finance_summary = !!(Q.macro_model && Q.macro_model.version >= 4);\nQ.external_reserves_formatted = AnatolianRules.number(Q.external_reserves).toFixed(3);\nQ.external_debt_formatted = AnatolianRules.number(Q.external_debt).toFixed(3);\nQ.import_cover_formatted = Q.import_cover_months == null ? \"no imports required\" : Q.import_cover_months.toFixed(2) + \" months\";\n// Format forex pressure and determine status\nQ.forex_pressure_formatted = AnatolianRules.number(Q.forex_pressure).toFixed(2);\nif (Q.forex_pressure <= 20) {\n    Q.forex_pressure_status = \"Low\";\n} else if (Q.forex_pressure > 20 && Q.forex_pressure <= 40) {\n    Q.forex_pressure_status = \"Manageable\";\n} else if (Q.forex_pressure > 40 && Q.forex_pressure <= 60) {\n    Q.forex_pressure_status = \"Straining\";\n} else if (Q.forex_pressure > 60 && Q.forex_pressure <= 80) {\n    Q.forex_pressure_status = \"Damaging\";\n} else if (Q.forex_pressure > 80) {\n    Q.forex_pressure_status = \"Crushing\";\n}\n\nif (typeof Q.chp_seats === 'undefined') {\n    Q.chp_seats = 143;\n    Q.AP_seats = 227;\n    Q.TIP_seats = 0;\n    Q.CGP_seats = 14;\n    Q.DP_seats = 41;\n    Q.MSP_seats = 0;\n    Q.MHP_seats = 1;\n    Q.IND_seats = 17;Q.TBP_seats = 3;Q.MP_seats = 4;\n}\n\nif (typeof Q.majority_threshold === 'undefined') {\n    Q.majority_threshold = 226;\n}\nif (typeof Q.right_kemalist_split === 'undefined') {\n    Q.right_kemalist_split = 0;\n}\nif (typeof Q.orthodox_kemalist_destruction === 'undefined') {\n    Q.orthodox_kemalist_destruction = 0;\n}\nif (typeof Q.right_kemalist_deal === 'undefined') {\n    Q.right_kemalist_deal = 0;\n}\nif (typeof Q.right_kemalists_resign === 'undefined') {\n    Q.right_kemalists_resign = 0;\n}\n\n// Initialize per-quarter strengths if they don't exist (backward compatibility with saves)\nif (typeof Q.q0_km_str === 'undefined') {\n    var _qWInit = [0.20, 0.15, 0.25, 0.20, 0.10, 0.10];\n    var _fKeysInit = ['km', 'lk', 'ok', 'rk'];\n    var _fGlobalsInit = ['kemalist_marxists_strength', 'left_kemalists_strength', 'orthodox_kemalists_strength', 'right_kemalists_strength'];\n    for (var _fii = 0; _fii < 4; _fii++) {\n        var _val = Q[_fGlobalsInit[_fii]] || 0;\n        for (var _qii = 0; _qii < 6; _qii++) {\n            Q['q' + _qii + '_' + _fKeysInit[_fii] + '_str'] = _val;\n        }\n        Q['_last_' + _fKeysInit[_fii] + '_str'] = _val;\n    }\n}\n\n// Third Worldists: backward compatibility with saves created before this faction existed.\nif (typeof Q.third_worldists_enabled === 'undefined') {\n    Q.third_worldists_enabled = 0;\n}\nif (typeof Q.third_worldists_color === 'undefined') {\n    Q.third_worldists_color = '#b31f3b';\n}\nif (typeof Q.third_worldists_dissent === 'undefined') {\n    Q.third_worldists_dissent = 20;\n}\nif (typeof Q.q0_tw_str === 'undefined') {\n    var _twDefaults = [3, 2, 1, 2, 2, 1];\n    for (var _twi = 0; _twi < 6; _twi++) {\n        Q['q' + _twi + '_tw_str'] = _twDefaults[_twi];\n    }\n}\n\n// Per-quarter faction strengths are the source of truth and are only\n// modified by direct assignment in game events/advisors (not by global sync).\n// Global faction strengths are normalized independently by post_event.\n\nvar factionModel = AnatolianRules.factionModel(Q);\nvar _kmAvg = factionModel.averages.km, _lkAvg = factionModel.averages.lk, _okAvg = factionModel.averages.ok, _rkAvg = factionModel.averages.rk, _twAvg = factionModel.averages.tw;\n\nfunction _strengthLabel(score, myAvg, othersAvg) {\n    if (score >= 5.5 && myAvg > othersAvg) return \"Hegemonic\";\n    if (score >= 4.5) return \"Very High\";\n    if (score >= 3.5) return \"High\";\n    if (score >= 2.5) return \"Medium\";\n    if (score >= 1.5) return \"Weak\";\n    if (score >= 0.5) return \"Very weak\";\n    return \"Nonexistant\";\n}\n\nvar _rkAvgActive = factionModel.active.rk ? _rkAvg : 0;\nvar _okAvgActive = Q.orthodox_kemalist_destruction ? 0 : _okAvg;\nvar _twAvgActive = Q.third_worldists_enabled ? _twAvg : 0;\n\nQ.km_strength_label = _strengthLabel(_kmAvg, _kmAvg, _lkAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.lk_strength_label = _strengthLabel(_lkAvg, _lkAvg, _kmAvg + _okAvgActive + _rkAvgActive + _twAvgActive);\nQ.ok_strength_label = Q.orthodox_kemalist_destruction ? \"Nonexistant\" : _strengthLabel(_okAvg, _okAvg, _kmAvg + _lkAvg + _rkAvgActive + _twAvgActive);\nQ.rk_strength_label = !factionModel.active.rk ? \"Nonexistant\" : _strengthLabel(_rkAvg, _rkAvg, _kmAvg + _lkAvg + _okAvgActive + _twAvgActive);\nQ.tw_strength_label = Q.third_worldists_enabled ? _strengthLabel(_twAvg, _twAvg, _kmAvg + _lkAvg + _okAvgActive + _rkAvgActive) : \"Nonexistant\";"
         }
       ],
       "content": {
@@ -47001,7 +49073,66 @@
                 ],
                 "predicate": 32
               },
+              {
+                "type": "conditional",
+                "content": [
+                  "",
+                  {
+                    "type": "insert",
+                    "insert": 35
+                  },
+                  " "
+                ],
+                "predicate": 34
+              },
               ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "President-elect:",
+                  {
+                    "type": "insert",
+                    "insert": 37
+                  },
+                  " "
+                ],
+                "predicate": 36
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "conditional",
+                "content": [
+                  "Acting President:",
+                  {
+                    "type": "insert",
+                    "insert": 39
+                  },
+                  " "
+                ],
+                "predicate": 38
+              },
+              ""
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              "Army’s Approval: ",
+              {
+                "type": "insert",
+                "insert": 40
+              },
+              " / 100"
             ]
           },
           {
@@ -47014,57 +49145,13 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 35
+                    "insert": 42
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/nihaterim.jpg\">Prime Minister Nihat Erim. A Right-wing Kemalist who was one of the leading figures against the insurgent Left of Center movement in CHP, he has been chosen by the military junta to lead the government that followed the 12 March 1971 memorandum. </span></span> "
                 ],
-                "predicate": 34
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
-                    "insert": 37
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/melen.jpg\">Prime Minister Ferit Melen. A Right-wing Kemalist and a leading figure in ",
-                  {
-                    "type": "insert",
-                    "insert": 38
-                  },
-                  ", he has been chosen by the military junta to lead the next government after the collapse of Nihat Erim's government. </span></span> "
-                ],
-                "predicate": 36
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
-                    "insert": 40
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/NaimTalu.jpg\">Prime Minister Naim Talu. Supported by CGP and AP, he has vowed to lead a \"nonpartisan\" government whose purpose is to lead the nation to the general elections. </span></span> "
-                ],
-                "predicate": 39
-              },
-              " ",
-              {
-                "type": "conditional",
-                "content": [
-                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
-                  {
-                    "type": "insert",
-                    "insert": 42
-                  },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim1.webp\">Karaoğlan Ecevit. The leader of our new CHP, a lot about the future of our country and democracy depends on his shoulders shaking with energy. Türk Halkına Layık Ol Karaoğlan! </span></span> "
-                ],
                 "predicate": 41
               },
-              "  ",
+              " ",
               {
                 "type": "conditional",
                 "content": [
@@ -47073,7 +49160,12 @@
                     "type": "insert",
                     "insert": 44
                   },
-                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim.jpg\">Karaoğlan Ecevit. Even though circumstances are deteriorating and the system is resisting not to change, he can't give up now. <br> \"the deer that was shot in the depths of the forest <br>the animals are silent with your pain <br> in their horns, hoofs and eyes, <br> is the love the hunter couldn't extinguish\"</span></span> "
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/melen.jpg\">Prime Minister Ferit Melen. A Right-wing Kemalist and a leading figure in ",
+                  {
+                    "type": "insert",
+                    "insert": 45
+                  },
+                  ", he has been chosen by the military junta to lead the next government after the collapse of Nihat Erim's government. </span></span> "
                 ],
                 "predicate": 43
               },
@@ -47084,11 +49176,55 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 46
+                    "insert": 47
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/NaimTalu.jpg\">Prime Minister Naim Talu. Supported by ",
+                  {
+                    "type": "insert",
+                    "insert": 48
+                  },
+                  ", he has vowed to lead a \"nonpartisan\" government whose purpose is to lead the nation to the general elections. </span></span> "
+                ],
+                "predicate": 46
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 50
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim1.webp\">Karaoğlan Ecevit. The leader of our new CHP, a lot about the future of our country and democracy depends on his shoulders shaking with energy. Türk Halkına Layık Ol Karaoğlan! </span></span> "
+                ],
+                "predicate": 49
+              },
+              "  ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 52
+                  },
+                  "<span class=\"wide_tooltip-tip\"><img src=\"img/ecevitim.jpg\">Karaoğlan Ecevit. Even though circumstances are deteriorating and the system is resisting not to change, he can't give up now. <br> \"the deer that was shot in the depths of the forest <br>the animals are silent with your pain <br> in their horns, hoofs and eyes, <br> is the love the hunter couldn't extinguish\"</span></span> "
+                ],
+                "predicate": 51
+              },
+              " ",
+              {
+                "type": "conditional",
+                "content": [
+                  "<span class=\"wide_tooltip-wrap character-tooltip\">",
+                  {
+                    "type": "insert",
+                    "insert": 54
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/demirell.jpg\">Prime Minister Süleyman Demirel. An expert of political survival who by collaboration with the far right is currently killing the democracy for it.</span></span> "
                 ],
-                "predicate": 45
+                "predicate": 53
               },
               " ",
               {
@@ -47097,16 +49233,16 @@
                   "",
                   {
                     "type": "insert",
-                    "insert": 48
+                    "insert": 56
                   },
                   " "
                 ],
-                "predicate": 47
+                "predicate": 55
               },
               " (",
               {
                 "type": "insert",
-                "insert": 49
+                "insert": 57
               },
               ")"
             ]
@@ -47121,11 +49257,11 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 51
+                    "insert": 59
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Memduh Tağmaç. He is the man who coordinated the 12 March 1971 Memorandum as a reaction to the Socialist-Kemalist coup attempt on 9 March. Afterwards, he is known to have purged all the members of the Left Kemalist clique in the army. </span></span> "
                 ],
-                "predicate": 50
+                "predicate": 58
               },
               " ",
               {
@@ -47134,11 +49270,11 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 53
+                    "insert": 61
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/farukgurler.png\">Chief of Staff Faruk Gürler. Normally having leftist tendencies, he nevertheless refused to participate in the coup attempt on 9 March which made him a favourite of the junta.</span></span> "
                 ],
-                "predicate": 52
+                "predicate": 60
               },
               " ",
               {
@@ -47147,11 +49283,11 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 55
+                    "insert": 63
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/portraits/SemihSancar.jpg\">Chief of Staff Semih Sancar. </span></span> "
                 ],
-                "predicate": 54
+                "predicate": 62
               },
               " ",
               {
@@ -47160,11 +49296,11 @@
                   "<span class=\"wide_tooltip-wrap character-tooltip\">",
                   {
                     "type": "insert",
-                    "insert": 57
+                    "insert": 65
                   },
                   "<span class=\"wide_tooltip-tip\"><img src=\"img/tagmac1.png\">Chief of Staff Kenan Evren. Even though appointed on the premise of being a nonpartisan figure, not much is known about his true intentions. </span></span> "
                 ],
-                "predicate": 56
+                "predicate": 64
               },
               ""
             ]
@@ -47181,37 +49317,37 @@
               {
                 "type": "conditional",
                 "content": "is currently in government ",
-                "predicate": 58
+                "predicate": 66
               },
               {
                 "type": "conditional",
                 "content": "is currently pacified ",
-                "predicate": 59
+                "predicate": 67
               },
               {
                 "type": "conditional",
                 "content": "is currently hopeful ",
-                "predicate": 60
+                "predicate": 68
               },
               {
                 "type": "conditional",
                 "content": "is currently observing the political situation ",
-                "predicate": 61
+                "predicate": 69
               },
               {
                 "type": "conditional",
                 "content": "TSK is currently irritated ",
-                "predicate": 62
+                "predicate": 70
               },
               {
                 "type": "conditional",
                 "content": "is currently agitated ",
-                "predicate": 63
+                "predicate": 71
               },
               {
                 "type": "conditional",
                 "content": "is currently alarmed ",
-                "predicate": 64
+                "predicate": 72
               },
               {
                 "type": "conditional",
@@ -47223,7 +49359,7 @@
                   },
                   " "
                 ],
-                "predicate": 65
+                "predicate": 73
               },
               {
                 "type": "conditional",
@@ -47235,7 +49371,7 @@
                   },
                   " "
                 ],
-                "predicate": 66
+                "predicate": 74
               },
               ""
             ]
@@ -47249,11 +49385,11 @@
                   "",
                   {
                     "type": "insert",
-                    "insert": 68
+                    "insert": 76
                   },
                   " "
                 ],
-                "predicate": 67
+                "predicate": 75
               },
               ""
             ]
@@ -47264,12 +49400,12 @@
               "Next general election: ",
               {
                 "type": "insert",
-                "insert": 69
+                "insert": 77
               },
               " ",
               {
                 "type": "insert",
-                "insert": 70
+                "insert": 78
               },
               ""
             ]
@@ -47283,16 +49419,16 @@
                   "Next municipal election: ",
                   {
                     "type": "insert",
-                    "insert": 72
+                    "insert": 80
                   },
                   " ",
                   {
                     "type": "insert",
-                    "insert": 73
+                    "insert": 81
                   },
                   " "
                 ],
-                "predicate": 71
+                "predicate": 79
               },
               ""
             ]
@@ -47303,7 +49439,7 @@
               "Next Senate election: ",
               {
                 "type": "insert",
-                "insert": 74
+                "insert": 82
               },
               ""
             ]
@@ -47529,6 +49665,48 @@
           {
             "type": "predicate",
             "fn": {
+              "$code": "return ((Q['president'] == \"Sabit Osman Avcı\") || (Q['president'] == \"Vacant\"));"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['president'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!Q.president_elect;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['president_elect'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
+              "$code": "return !!Q.acting_president;"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['acting_president'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return (Q['army_approval'] || 0);"
+            }
+          },
+          {
+            "type": "predicate",
+            "fn": {
               "$code": "return (Q['prime_minister'] == \"Nihat Erim\");"
             }
           },
@@ -47566,6 +49744,12 @@
             "type": "insert",
             "fn": {
               "$code": "return (Q['prime_minister'] || 0);"
+            }
+          },
+          {
+            "type": "insert",
+            "fn": {
+              "$code": "return [\"CHP\",\"AP\",\"CP\",\"CGP\"].filter(p=>Q[p+\"_in_government\"]===1).map(p=>p===\"CGP\"?Q.CGP_name:p).join(\" and \");"
             }
           },
           {
@@ -50805,13 +52989,13 @@
         {
           "id": "rally.memorandum_blocked",
           "predicate": {
-            "$code": "return ((((Q['rubicon_mode'] || 0)) !== 0) && (!((((((Q['rubicon_melen_join'] || 0)) !== 0) && (((Q['CHP_in_government'] || 0)) !== 0)) && (Q['prime_minister'] == \"Ferit Melen\")))));"
+            "$code": "return AnatolianPresidency.activityBlocked(Q);"
           }
         },
         {
           "id": "rally.main_rally",
           "predicate": {
-            "$code": "return (!(((((Q['rubicon_mode'] || 0)) !== 0) && (!((((((Q['rubicon_melen_join'] || 0)) !== 0) && (((Q['CHP_in_government'] || 0)) !== 0)) && (Q['prime_minister'] == \"Ferit Melen\")))))));"
+            "$code": "return !AnatolianPresidency.activityBlocked(Q);"
           }
         }
       ],
@@ -72499,7 +74683,6 @@
       "mp_died": true,
       "msp_formation": true,
       "mspcoalition": true,
-      "naimtalu": true,
       "oilcrisis1": true,
       "plane": true,
       "raiders": true,
@@ -72530,7 +74713,6 @@
       "rubicon_three_death_sentences": true,
       "rubicon_yalcin_joins_mgp": true,
       "satirannouncement": true,
-      "semihsencer": true,
       "senate_president_death": true,
       "tip_1975": true,
       "tkpmll": true,
@@ -72552,18 +74734,17 @@
       "rubicon_senate_approves_executions": true,
       "rubicon_talu_motion": true,
       "senate_election": true,
-      "cumhurbaskanligi1": true,
       "cyprusintro": true,
       "kurdish_org_founding_1978": true,
       "ohp_funding": true,
       "rubicon_ap_congress": true,
       "rubicon_development_plan_crisis": true,
       "rubicon_yalcin_challenge": true,
-      "rubicon_yalcin_expulsion": true,
       "trade_economic_plan": true,
       "local_elections": true,
       "gezmis": true,
       "rubicon_dp_motion": true,
+      "rubicon_yalcin_expulsion": true,
       "chp_fifth_congress": true,
       "national_elections": true
     },

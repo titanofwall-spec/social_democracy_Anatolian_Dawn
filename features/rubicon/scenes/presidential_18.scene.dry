@@ -1,0 +1,13 @@
+title: President Gürler Leaves for Sweden
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,18); !}
+
+= President Gürler Leaves for Sweden
+
+On April 19th, President Faruk Gürler traveled to Sweden for medical reasons. While Gürler is away, Tekin Arıburun (President of the Senate) will act as Acting President of the Republic.
+
+While Gürler’s absence is not anticipated to immediately affect the political situation, his long absence from the presidential post may raise questions regarding his ability to continue as President.
+
+- @post_event: We wish Gürler a speedy recovery.
+

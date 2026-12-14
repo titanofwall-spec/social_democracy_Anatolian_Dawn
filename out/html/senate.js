@@ -10,10 +10,15 @@ function initial(){return {version:2,provinces:Object.fromEntries(D.provinces.ma
 function state(Q){return Q.senate_state||initial();}
 function totals(Q){const result={};for(const seats of Object.values(state(Q).provinces))for(const [k,v]of Object.entries(seats))result[k]=(result[k]||0)+v;return result;}
 function ensure(Q){if(Q.senate_state){const s=Q.senate_state;if(s.version<2){for(const p of D.provinces){if(!s.completed.some(id=>id.endsWith(':'+p.group)))s.provinces[p.id]=copy(p.initial);}s.version=2;}return s;}Q.senate_state=initial();P.ensure(Q);return Q.senate_state;}
-function recordPresident(Q){const s=ensure(Q);s.president1973=Q.president;}
-function update(Q){const s=ensure(Q);if(!s.president1973&&stamp(Q)>=19730416)s.president1973=Q.president;}
+function recordPresident(Q){const s=ensure(Q);if(Q.year===1973&&!s.president1973&&Q.president!=="Vacant")s.president1973=Q.president;}
+function update(Q){const s=ensure(Q);if(!Q.memorandum?.presidentialElection?.version&&!s.president1973&&stamp(Q)>=19730416)s.president1973=Q.president;}
 function former(Q){const now=stamp(Q),winner=state(Q).president1973||Q.president,result=[];
  if(now>=19721120&&now<deaths['İsmet İnönü'])result.push({name:'İsmet İnönü',entry:'20 November 1972'});
+ const p=Q.memorandum?.presidentialElection;
+ if(p?.version&&!p.legacy){
+   for(const entry of p.formerPresidents||[])if(!result.some(x=>x.name===entry.name)&&!(entry.name==='Faruk Gürler'&&p.gurlerDead)&&(!deaths[entry.name]||now<deaths[entry.name]))result.push({...entry});
+   return result;
+ }
  if(now>=19730328&&now<deaths['Cevdet Sunay']&&!(winner==='Cevdet Sunay'&&now<19800406))result.push({name:'Cevdet Sunay',entry:'28 March 1973'});
  if(now>=19800406&&winner&&winner!=='Cevdet Sunay'&&deaths[winner]&&now<deaths[winner])result.push({name:winner,entry:'6 April 1980'});
  return result;
@@ -31,7 +36,7 @@ function elect(Q,e=due(Q)){
  snap.fractions=Object.fromEntries(Object.entries(votes).map(([k,v])=>[k,v/(snap.totalVotes||1)]));
  Q.province_election_history.push(copy(snap));if(!s.completed.includes(id))s.completed.push(id);return snap;
 }
-function pendingDeath(Q){const s=state(Q),now=stamp(Q),winner=s.president1973||Q.president;return ['İsmet İnönü','Cevdet Sunay',winner].filter((n,i,a)=>n&&a.indexOf(n)===i).find(n=>deaths[n]&&now>=deaths[n]&&!s.deathEvents.includes(n))||null;}
+function pendingDeath(Q){const s=state(Q),now=stamp(Q),winner=s.president1973||Q.president;if(winner==='Faruk Gürler'&&Q.memorandum?.presidentialElection?.version&&!Q.memorandum.presidentialElection.legacy)return ['İsmet İnönü','Cevdet Sunay'].find(n=>deaths[n]&&now>=deaths[n]&&!s.deathEvents.includes(n))||null;return ['İsmet İnönü','Cevdet Sunay',winner].filter((n,i,a)=>n&&a.indexOf(n)===i).find(n=>deaths[n]&&now>=deaths[n]&&!s.deathEvents.includes(n))||null;}
 function acknowledgeDeath(Q){const n=pendingDeath(Q);if(n)ensure(Q).deathEvents.push(n);}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tip=(label,body)=>'<span class="wide_tooltip-wrap" tabindex="0">'+label+'<span class="wide_tooltip-tip">'+body+'</span></span>';

@@ -16,7 +16,7 @@ On March 23rd, Aydın Yalçın was expelled from AP. Despite openly challenging 
 
 **AP:** −1 deputy. **Independents:** +1 deputy.
 
-- @post_event: Further divisions within AP…
+- @continue: Further divisions within AP…
 
 @collapsed
 
@@ -26,7 +26,7 @@ Despite making good headway at last October’s AP congress, Yalçın and his su
 
 **AP:** −1 deputy. **Independents:** +1 deputy.
 
-- @post_event: Further divisions within AP…
+- @continue: Further divisions within AP…
 
 @collective
 
@@ -38,4 +38,7 @@ Whilst still independent, these 14 deputies may soon allow other right-wing part
 
 **AP:** −14 deputies. **Independents:** +14 deputies.
 
-- @post_event: Further divisions within AP…
+- @continue: Further divisions within AP…
+
+@continue
+go-to: presidential_06.senate if {! return !!AnatolianPresidency.state(Q).extensionInterleave; !}; post_event if {! return !AnatolianPresidency.state(Q).extensionInterleave; !}

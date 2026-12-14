@@ -1,0 +1,22 @@
+title: The Search for a Compromise Candidate
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,7); !}
+
+= The Search for a Compromise Candidate
+
+Following the unsuccessful attempt to pass a constitutional amendment to extend Sunay’s presidential term, renewed talks between CHP, AP and [+ CGP_name +] took place. On March 26th, agreement was reached on proposing Muhittin Taylan (President of the Constitutional Court) as a presidential candidate. However, Sunay has refused to carry out the action required to enable Taylan to stand for election as President.
+
+Again, our attempts to resolve the current presidential election deadlock have faced resistance – as the military continues to favor a military candidate for President.
+
+- @continue: AP proposes another candidate.
+
+@continue
+on-arrival: {! AnatolianPresidency.complete(Q,7); !}
+
+Following Sunay’s refusal to support Taylan’s candidacy, AP proposed that Fahri Korutürk (former Commander of the Naval Forces) should stand for election as President. However, Ecevit continues to push for Taylan to be the presidential candidate. Both AP and [+ CGP_name +] have now stated that they are no longer willing to work to get Taylan elected.
+
+With Sunay’s presidential term nearing its end, the political parties continue to be unable to agree on who should succeed him…
+
+- @post_event: Time is running out…
+

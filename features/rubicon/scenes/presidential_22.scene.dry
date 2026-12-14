@@ -1,0 +1,19 @@
+title: The 1975 Presidential Election
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,22); !}
+
+= The 1975 Presidential Election
+
+[? if {! return AnatolianPresidency.state(Q).election1975Reason === "sunay"; !}: With the end of Cevdet Sunay’s extended term as President, political parties have started to negotiate on who should be elected as his replacement. Now, however, they must undertake these talks in light of the new political situation which has arisen since general elections were held – unlike during the 1973 presidential crisis. ?]
+
+[? if {! return AnatolianPresidency.state(Q).election1975Reason === "sunay"; !}: Depending on the current makeup of parliament, our party’s position, along with its relationships with other political parties, may prove crucial in deciding who is elected as President to sit in Çankaya. ?]
+
+[? if {! return AnatolianPresidency.state(Q).election1975Reason === "gurler"; !}: With Gürler stepping down as President, parliament must now elect someone to replace him as President of the Republic. Again, while the reasons for holding a new presidential election are very different from those which prompted such an election in March 1973, political parties need to renegotiate to agree on a suitable candidate – one who can gain enough support from parliament. ?]
+
+[? if {! return AnatolianPresidency.state(Q).election1975Reason === "gurler"; !}: Both the current government and the political makeup of parliament will largely influence the selection of candidates around whom political parties negotiate. ?]
+
+[+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
+
+- @post_event: Let the political parties start negotiating for a new President.
+

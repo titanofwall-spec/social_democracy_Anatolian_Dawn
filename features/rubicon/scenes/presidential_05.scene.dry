@@ -1,0 +1,31 @@
+title: Extending Sunay’s Presidential Term
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,5); !}
+
+= Extending Sunay’s Presidential Term
+
+As parliament has been unable to agree on who should succeed President Sunay, another option has been suggested to resolve the current political situation. On March 19th, a proposal was put forward to alter the Constitution to enable President Sunay to extend his presidential term by a further 2 years.
+
+While this would avoid having to immediately find another candidate acceptable to both parliament and the military, it would also mean prolonging the presidency of someone whose term has largely been marked by political turmoil – and more recently, military interference. With Sunay’s presidential term ending in just over a week’s time, our party must decide its position on this proposal.
+
+- @accept: Declare support for extending Sunay’s presidential term.
+- @refuse: Make no declaration of support.
+
+@accept
+on-arrival: {! AnatolianPresidency.choose(Q,"sunay",true); !}
+choose-if: {! return AnatolianPresidency.eligible(Q,"sunay"); !}
+subtitle: −1 Resource; Army Approval +10; Democracy +1 if the amendment passes.
+unavailable-subtitle: Requires AP relations ≥40, İnönü outside CP, and 1 resource.
+
+We have declared our support for the proposal to amend the Constitution to extend Sunay’s presidential term. We will endeavor to obtain the necessary parliamentary support for this proposal. Should we achieve this, Sunay will be able to extend his presidential term until March 1975.
+
+- @post_event: Continue.
+
+@refuse
+on-arrival: {! AnatolianPresidency.choose(Q,"sunay",false); !}
+
+We have decided not to endeavor to support the passage of the above constitutional amendment. With Sunay’s presidential term coming to an end in just over a week’s time, our prospects of extending his term are now looking increasingly slim.
+
+- @post_event: Continue.
+

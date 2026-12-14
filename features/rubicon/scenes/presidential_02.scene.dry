@@ -1,0 +1,39 @@
+title: The Presidential Election Begins
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,2); !}
+
+= The Presidential Election Begins
+
+On March 13th, both chambers of parliament met to elect a new President for our Republic. There are 3 candidates seeking election – Faruk Gürler (supported by the military), Tekin Arıburun (AP’s candidate) and Ferruh Bozbeyli (DP’s candidate). All 3 face challenges if they wish to be elected President – particularly Gürler, as he faces opposition from both AP and DP.
+
+Within our own party, General Secretary Kamil Kırıkoğlu supports Gürler as the favored candidate for President. But for many of our party members, it may be difficult to support the military’s favored candidate – particularly following the events which led to Ecevit becoming leader of our party.
+
+Whether we can successfully get Gürler elected President will largely depend on how far Demirel has been weakened and our ability to cooperate with AP.
+
+[? if {! return AnatolianMemorandum.gurlerEligible(Q); !}: As outlined in events relating to last October’s AP congress, Demirel has been significantly weakened in terms of his ability to control his fellow parliamentarians. Under these circumstances, we may be able to successfully obtain enough parliamentary support to ensure that Gürler is elected President. ?]
+
+[? if {! return !AnatolianMemorandum.gurlerEligible(Q); !}: Despite facing internal opposition, Demirel continues to effectively control AP’s parliamentarians. Without receiving adequate support from AP parliamentarians, our chances of getting Gürler elected President are severely restricted. ?]
+
+[+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
+
+- @accept: We will work to get Gürler elected President.
+- @refuse: We cannot support Gürler’s election.
+
+@accept
+on-arrival: {! AnatolianPresidency.choose(Q,"gurler",true); !}
+choose-if: {! return AnatolianPresidency.eligible(Q,"gurler"); !}
+subtitle: −2 Resources; CHP −1 pp; AP −0.5 pp; Army Approval +20; MGP/CGP relations +10; Democracy −1.
+unavailable-subtitle: Requires the alternative AP congress outcome, AP relations ≥50, İnönü outside CP, and 2 resources.
+
+Our attempts to obtain parliamentary support for Gürler’s candidacy were successful. Enough members of both chambers of parliament have agreed to support Gürler, and so the military-favored candidate is now set to become President following the completion of Sunay’s presidential term.
+
+- @post_event: Continue.
+
+@refuse
+on-arrival: {! AnatolianPresidency.choose(Q,"gurler",false); !}
+
+We have decided not to work to get Gürler elected. While this is in line with the approach taken by much of our movement towards the military since the March 12 Memorandum, it has not been well received by some of our party leaders – notably Kamil Kırıkoğlu.
+
+- @post_event: Continue.
+

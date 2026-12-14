@@ -1,0 +1,15 @@
+title: Gürler Leaves Office
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,20); !}
+
+= Gürler Leaves Office
+
+Although President Gürler returned to Turkey after completing medical treatment in Sweden, his health has continued to decline. A medical report dated August 11th has found that Gürler can no longer perform the duties of President.
+
+As a result, little more than 2 years after being elected President, Faruk Gürler has stepped down. Once again, Tekin Arıburun assumes the role of Acting President of the Republic. However, in contrast to when Gürler was absent from office previously, it is now necessary for parliament to elect Gürler’s replacement.
+
+As a result of the early end to Gürler’s presidency, the political parties must once again negotiate to agree on someone to be elected as President.
+
+- @post_event: Parliament must elect his replacement.
+

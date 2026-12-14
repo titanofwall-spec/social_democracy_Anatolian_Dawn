@@ -1,0 +1,17 @@
+title: The Future of the Government
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,11); !}
+
+= The Future of the Government
+
+[? if {! return !/Alpan/.test(Q.prime_minister); !}: As a result of Faruk Gürler’s election as President, the Melen government appears to have ensured that it will continue to run the country for the remainder of the Memorandum Period. Most of the conditions under which non-party governments have run our country have remained in place. ?]
+
+[? if {! return !/Alpan/.test(Q.prime_minister); !}: Unless anything further happens, the Melen government will continue to run the country until general elections in October. ?]
+
+[? if {! return /Alpan/.test(Q.prime_minister); !}: As a result of Faruk Gürler’s election as President, the Alpan government appears to have ensured that it will continue to run the country for the remainder of the Memorandum Period. Despite the fall of the Melen government, most of the conditions under which non-party governments have run our country have remained in place. ?]
+
+[? if {! return /Alpan/.test(Q.prime_minister); !}: Unless anything further happens, the Alpan government will continue to run the country until general elections in October. ?]
+
+- @post_event: The Memorandum Period continues…
+

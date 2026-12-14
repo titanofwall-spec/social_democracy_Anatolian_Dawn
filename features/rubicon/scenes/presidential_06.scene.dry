@@ -1,0 +1,34 @@
+title: The Vote on Extending Sunay’s Presidential Term
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,6); !}
+
+= The Vote on Extending Sunay’s Presidential Term
+
+On March 22nd, the proposal to amend the Constitution to extend Sunay’s presidential term was voted upon by the National Assembly.
+
+- @interleave: The Senate considers the proposal.
+
+@interleave
+on-arrival: {! AnatolianPresidency.state(Q).extensionInterleave=true; AnatolianMemorandum.expelYalcin(Q); !}
+go-to: rubicon_yalcin_expulsion.historical if {! return !AnatolianMemorandum.gurlerEligible(Q); !}; rubicon_yalcin_expulsion.collapsed if {! return AnatolianMemorandum.gurlerEligible(Q); !}
+
+
+
+
+
+@senate
+on-arrival: {! AnatolianPresidency.extensionResult(Q); !}
+
+[? if {! return AnatolianPresidency.state(Q).sunayExtended; !}: Having successfully obtained enough parliamentary support for the proposed constitutional amendment, parliament has resolved the issue of who should become President – without needing to elect any of the candidates who stood for election earlier this month. ?]
+
+[? if {! return AnatolianPresidency.state(Q).sunayExtended; !}: As a result of passing this amendment, Cevdet Sunay will continue as President of our Republic until March 28th, 1975. ?]
+
+[? if {! return AnatolianPresidency.state(Q).sunayExtended; !}: **Army Approval:** +10. **Democracy:** +1. ?]
+
+[? if {! return !AnatolianPresidency.state(Q).sunayExtended; !}: Despite proposals to extend Sunay’s presidential term, the proposed constitutional amendment could not gain enough parliamentary support. With the proposal having been considered by the Senate on March 25th, it is now clear that the option of extending Sunay’s presidential term to resolve the current presidential election deadlock has been ruled out. ?]
+
+[? if {! return !AnatolianPresidency.state(Q).sunayExtended; !}: Parliament must again seek to identify a suitable candidate who can gain the required level of support from the various political parties. ?]
+
+- @post_event: [? if {! return AnatolianPresidency.state(Q).sunayExtended; !}: 2 more years of Sunay… ?][? if {! return !AnatolianPresidency.state(Q).sunayExtended; !}: We must find another candidate. ?]
+

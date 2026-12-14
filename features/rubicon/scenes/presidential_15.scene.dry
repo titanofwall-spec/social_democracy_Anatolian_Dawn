@@ -1,0 +1,37 @@
+title: Negotiating the Terms of the Coalition
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,15); !}
+
+= Negotiating the Terms of the Coalition
+
+Following talks with AP, Demirel has stated that he does not want to become PM. Instead, he has suggested that a coalition government should be formed under Naim Talu – with ministries allocated between our party and AP.
+
+While the PM would not come from either party, we would gain control of several ministries. Further, by cooperating with AP to form a government, we may be able to persuade them to lift martial law prior to general elections.
+
+We now need to decide whether we are prepared to accept AP’s proposals for a joint government.
+
+- @accept: Accept AP’s proposal – Talu as PM.
+- @refuse: Refuse to accept AP’s proposals.
+
+@accept
+on-arrival: {! AnatolianPresidency.choose(Q,"coalition",true); !}
+choose-if: {! return AnatolianPresidency.eligible(Q,"coalition"); !}
+subtitle: −1 Resource; CHP: Labor, Education, Defense; AP: 7 ministries. Martial law ends when the coalition forms.
+unavailable-subtitle: Requires AP relations ≥50, İnönü outside CP, and 1 resource.
+
+An agreement has been reached with AP to form a government under Naim Talu as PM. Our party will gain control of 3 ministries – Labor, National Education and National Defense. The remaining 7 ministries will be allocated to AP.
+
+Separately, an agreement has been made with AP to lift martial law prior to general elections. Despite our differing views with AP, our party will benefit from cooperating with them to form a government – gaining something which we have sought throughout much of the Memorandum Period.
+
+- @post_event: Continue.
+
+@refuse
+on-arrival: {! AnatolianPresidency.choose(Q,"coalition",false); !}
+
+Despite attempts to negotiate with AP, we have failed to agree on suitable terms for a joint government. As a result, hopes of establishing an AP–CHP coalition have been abandoned.
+
+Continuing to favor appointing Talu as PM, AP will now seek to form a new government – backed by other parties.
+
+- @post_event: Continue.
+

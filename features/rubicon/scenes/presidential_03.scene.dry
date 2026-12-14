@@ -1,0 +1,18 @@
+title: The Election of Faruk Gürler
+new-page: true
+max-visits: 1
+on-arrival: {! AnatolianPresidency.enter(Q,3); !}
+face-image: img/farukgurler.png
+
+= The Election of Faruk Gürler
+
+Having successfully obtained parliamentary support for Gürler’s candidacy, we have secured the election of Faruk Gürler as the 6th President of the Republic of Turkey. Despite facing opposition to his candidacy, we have successfully obtained enough parliamentary support for Gürler.
+
+While the armed forces welcome our decision, many of our party members are wondering why the movement which has so strongly opposed the Memorandum has now come to play such a key role in ensuring that the former Chief of the General Staff is elected President.
+
+With Gürler set to take up the role of President following the end of Sunay’s term, our relationship with the military has entered a new phase.
+
+**CHP:** −1 pp. **AP:** −0.5 pp. **Army Approval:** +20. **[+ CGP_name +] relations:** +10. **Democracy:** −1.
+
+- @post_event: A General returns to Çankaya…
+
