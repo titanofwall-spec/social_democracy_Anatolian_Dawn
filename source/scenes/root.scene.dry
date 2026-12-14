@@ -152,6 +152,7 @@ Q.public_works_adopted = 0;
 // people's party support
 Q.peoples_party_support = 0;
 Q.kmd_prosecutions = 0;
+Q.kmd_next_effect_month = Q.year * 12 + Q.month - 1 + 6;
 Q.eastern_crime = 4;
 // support for nationalizations
 Q.nationalization_support = 0;
@@ -755,7 +756,7 @@ Q.timers = ['advisor_action',  'crisis_program',
              'media', 'enemies',
             'party_organizations', 'rally',
             'shuffle_leadership',  'peoples_party',
-            'party_disunity', 'union', 'union_visit', 'campaign', 'campaigning', 'campaigning_ecevit', 'kmd', 'culture', 'municipality', 'kemalizm', 'koykent_rally', 'remnants_of_inonu', 'strategy',
+            'party_disunity', 'union', 'union_visit', 'campaign', 'campaigning', 'campaigning_ecevit', 'culture', 'municipality', 'kemalizm', 'koykent_rally', 'remnants_of_inonu', 'strategy',
             // govt
             'agricultural_policy', 'domestic_enemies', 'fiscal_policy',
             'foreign_policy', 'industrial_policy', 'judiciary', 'labor_affairs', 'military_policy',

@@ -55,7 +55,7 @@ const sections = [
  {id:'judiciary',title:'Judiciary',items:[
   flag('Amnesty','Amnesty'),flag('Judicial Moderation','moderationn'),
   step('State Security Court Resistance','resistt',4),
-  step('Anti-Communist Association Prosecutions','kmd_prosecutions',4)
+  step('Anti-Communist Association Prosecutions','kmd_prosecutions',5)
  ]},
  {id:'religion',title:'Religious Affairs',items:[
   flag('Sectarian Affairs Office','sectarian_affairs_office_founded'),

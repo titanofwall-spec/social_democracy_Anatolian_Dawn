@@ -74,7 +74,7 @@ on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.constitutionalcourt
 Even if the DGMs will not be banned outright now due to the risk of a direct conflict with the military, our efforts contribute to the stability of the republic and the belief in democracy.
 
 @KMD
-choose-if: kmd_prosecutions < 4
+choose-if: kmd_prosecutions < 5
 unavailable-subtitle: The KMD has been neutralized.
 on-arrival: {! AnatolianActionFinance.authorize(Q,"judiciary.KMD",this._financialActionToken); !} {! AnatolianCardActions.commitAdvisor(Q); !} kmd_prosecutions += 1; grey_wolves_strength -= 2; raiders_strength -= 2
 
