@@ -22,6 +22,36 @@ function ensure(Q){if(!Q.started||!Array.isArray(Q.parties)||!Q.parties.includes
  if(Q.province_cell_model_version!==2){Q.province_model_version=1;Q.province_model_enabled=1;Q.province_cell_model_version=2;Q.province_pools=Object.fromEntries(rows.map(p=>[p.id,{demographics:copy(p.demographics),preferences:Object.fromEntries(classes.map(c=>[c,startingPreferences(p,c)]))}]));Q.province_election_history=Q.province_election_history||[];Q.province_initial_parliament=Q.province_initial_parliament||Object.fromEntries(Q.parties.map(k=>[k,n(Q[k+'_seats'])]));delete Q.province_aggregate_mirror;for(const k of ['province_class_drivers','province_last_class_weights','province_preference_baseline','province_tendency_version','province_party_roster','old_demographics'])delete Q[k];}
  if(!Q.province_independent_factors)Q.province_independent_factors=Object.fromEntries(rows.map(p=>[p.id,.5+Math.random()/6]));sync(Q);migrateHistory(Q);if(root.AnatolianNationalCoalition)root.AnatolianNationalCoalition.ensure(Q);
 }
+// CP follows CHP's demographic and regional proportions. Its formation takes
+// voters from CHP; subsequent ballots divide that same electorate, so votes
+// are never created. With İnönü the original relative share may vary within
+// the approved 5–8% band; without him the nationwide share remains 0.5%.
+function initializeCpProfile(Q,withInonu=!!Q.memorandum?.inonuJoinedCp){
+ const config=root.AnatolianMemorandumConfig,shares=pollingTotals(Q).fractions;
+ const target=withInonu?(config?.strongCpVoteShare??.065):(config?.smallCpVoteShare??.005);
+ Q.cp_voter_profile={version:1,withInonu,relativeShare:target/Math.max(1e-12,n(shares.chp)+n(shares.CP))};
+}
+function applyCpProfile(Q,provinces,classVotes){
+ const profile=Q.cp_voter_profile;if(!Q.CP_formed||!profile||Q.memorandum?.cpMerged)return;
+ const total=provinces.reduce((a,p)=>a+sum(p.votes),0);if(!total)return;
+ const joint=provinces.reduce((a,p)=>a+n(p.votes.chp)+n(p.votes.CP),0)/total,config=root.AnatolianMemorandumConfig;
+ const target=profile.withInonu?clamp(joint*profile.relativeShare,config?.strongCpMinimumVoteShare??.05,config?.strongCpMaximumVoteShare??.08):(config?.smallCpVoteShare??.005);
+ // A collapsed CHP must not make the prescribed CP floor mathematically
+// impossible. Only in that edge case, fund the shortfall proportionally from
+// the remaining electorate, preserving every turnout and party total sum.
+ const jointTarget=clamp(joint,target+1e-6,Math.min(1,target+PROVINCE_NATIONAL_EDGE_CAP-1e-9)),topUp=jointTarget>joint?(jointTarget-joint)/(1-joint):0,shrink=jointTarget<joint?jointTarget/joint:1,fraction=target/jointTarget;
+ function divide(values){let combined=n(values.chp)+n(values.CP);const others=Object.keys(values).filter(k=>k!=='chp'&&k!=='CP');if(shrink<1){const freed=combined*(1-shrink),rest=others.reduce((a,k)=>a+n(values[k]),0);for(const k of others)values[k]=n(values[k])+freed*(rest?n(values[k])/rest:k==='AP'?1:0);combined*=shrink;}if(topUp>0){for(const k of others){const moved=n(values[k])*topUp;values[k]-=moved;combined+=moved;}}values.CP=combined*fraction;values.chp=combined*(1-fraction);}
+ for(const p of provinces){divide(p.votes);for(const c of classes)divide(p.classPreferences[c]);}
+ for(const c of classes)divide(classVotes[c]);
+}
+// Commit the current CP electorate before its identity disappears. Solving
+// against real ballots also handles Kurdish consciousness and temporary polls.
+function prepareCpMerger(Q){
+ const target=n(pollingTotals(Q).fractions.CP);delete Q.cp_voter_profile;
+ const cells=rows.flatMap(p=>classes.map(c=>({id:p.id,c,v:{...Q.province_pools[p.id].preferences[c]}})));
+ function set(f){for(const {id,c,v}of cells){const combined=n(v.chp)+n(v.CP);Q.province_pools[id].preferences[c]={...v,chp:combined*(1-f),CP:combined*f};}}
+ let lo=0,hi=1;for(let i=0;i<32;i++){const mid=(lo+hi)/2;set(mid);if(n(pollingTotals(Q).fractions.CP)<target)lo=mid;else hi=mid;}set((lo+hi)/2);delete Q.province_aggregate_mirror;sync(Q);
+}
 // Regional affinity weights gains toward strongholds. As a coalition expands beyond its
 // supplied starting support, further gains deepen local support before spreading into rival territory.
 // The weighted target remains unchanged; no province-win limit or starting-vote rewrite is applied.
@@ -210,6 +240,7 @@ function compute(Q,polling=true,independentFactors,kind='general',includeTempora
   if(!polling&&kind!=='local'&&nc){if(endorsement!==null){const moved=n(pv.TIP)*endorsement;pv.TIP-=moved;pv.chp+=moved;transfer+=moved;}else transfer+=nc.tactical(Q,pv);}
   if(!polling&&Q.TIP_banned){const v=pv.TIP;if(!Q.socialist_left_formed&&Q.disk_endorsement&&(!nc||kind==='local')){pv.chp+=v/2;transfer+=v/2;}pv.TIP=0;}p.votes=pv;
  }
+ applyCpProfile(Q,prov,classVotes);
  applyProvincialVoteBalance(prov,Q.parties);
  const roundTargets=distribute(Object.fromEntries(Q.parties.map(k=>[k,prov.reduce((a,p)=>a+n(p.votes[k]),0)])),Math.round(prov.reduce((a,p)=>a+sum(p.votes),0)));if(totalsOnly)return {votes:roundTargets,fractions:norm(roundTargets),totalVotes:sum(roundTargets),totalPopulation:sum(pop),transfer};roundProvinceVotes(prov,roundTargets);for(const p of prov)for(const k of Q.parties)votes[k]+=p.votes[k];
  const fractions=norm(votes),quota=seatQuotas(y),seats=Object.fromEntries(Q.parties.map(k=>[k,0])),electionVotes={};
@@ -251,7 +282,7 @@ const colors=(root.AnatolianColorPalette||(typeof require==='function'?require('
 const provinceOtherParties=['MP','TBP','IND','KI'];
 function reportingVotes(votes,national,socialistFormed){const keys=national?R.otherPollParties:provinceOtherParties,result={...votes};if(socialistFormed)for(const k of ['TKP','TSIP','TEP','SDP']){result.TIP=n(result.TIP)+n(result[k]);delete result[k];}result.other=0;for(const k of keys){result.other+=n(result[k]);delete result[k];}return result;}
 function label(Q,p){return ({chp:'CHP',TIP:'TİP',TSIP:'TSİP',CGP:R.partyName(Q,'CGP'),MSP:Q.MSP_name||'MNP',IND:'Independents',KI:'Kurdish Independents',other:'Other'})[p]||p;}
-root.AnatolianProvinces={balanceProvincialVotes:applyProvincialVoteBalance,ensure,active,sync,shiftClass,transferCHPGain,compute,pollingTotals,addPollingPoints,popularityGainMultiplier,projectVotes,applyElection,populations,nationalPopulation,demographics,seatQuotas,dhondt,label,colors,reportingVotes,provinceOtherParties,classPreferences,startingPreferences,data:D};
+root.AnatolianProvinces={balanceProvincialVotes:applyProvincialVoteBalance,ensure,active,sync,shiftClass,transferCHPGain,compute,pollingTotals,initializeCpProfile,prepareCpMerger,addPollingPoints,popularityGainMultiplier,projectVotes,applyElection,populations,nationalPopulation,demographics,seatQuotas,dhondt,label,colors,reportingVotes,provinceOtherParties,classPreferences,startingPreferences,data:D};
 if(typeof module!=='undefined')module.exports=root.AnatolianProvinces;
 })(globalThis);
 

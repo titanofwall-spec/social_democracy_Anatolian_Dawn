@@ -20,21 +20,21 @@ Our contacts in the General Staff remain uneasy about the course of civilian pol
 choose-if: {! return Q.resources >= 1 && !(Q.army_private_talks_available_slot > (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2)); !}
 subtitle: −1 Resource; Army Approval +10; eases military tension; will upset the Left greatly
 unavailable-subtitle: [+ {! return Q.army_private_talks_available_slot > (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) ? 'We cannot hope to repeatedly knock on the doors of Junta!' : 'We lack the resources needed for private talks.'; !} +]
-on-arrival: {! AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.privateTalksApproval); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12; !} resources -= 1; left_kemalists_dissent += 3; kemalist_marxists_dissent += 3; month_actions += 1
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.privateTalksApproval); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12; !} resources -= 1; left_kemalists_dissent += 3; kemalist_marxists_dissent += 3; month_actions += 1
 go-to: post_event
 
 Our intermediaries reassure senior officers that the CHP will defend the constitutional order. The conversations ease some of the tension, but news of our concessions spreads through the party, where the Left of the Center movement fears we have given the generals too much ground.
 
 @statements
 subtitle: Army Approval +5; eases military tension, at the cost of dissent from the Left
-on-arrival: {! AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.publicReassuranceApproval); !} workers_chp -= 2; left_kemalists_dissent += 4; month_actions += 1
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.publicReassuranceApproval); !} workers_chp -= 2; left_kemalists_dissent += 4; month_actions += 1
 go-to: post_event
 
 We publicly reaffirm the army's constitutional role while avoiding direct confrontation with its commanders. The conciliatory language offers some reassurance, but workers and party activists who looked to us for a firmer defense of civilian rule are disappointed.
 
 @decline
 subtitle: We will offer no new assurances to the generals this month.
-on-arrival: {! AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); !} month_actions += 1
+on-arrival: {! AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); !} month_actions += 1
 go-to: post_event
 
 We refuse to make concessions merely to satisfy the military leadership.

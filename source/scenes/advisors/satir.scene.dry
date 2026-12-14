@@ -4,6 +4,7 @@ tags: advisor, orthodox_kemalists
 card-image: img/portraits/KemalSatir.png
 view-if: satir_advisor = 1
 new-page: true
+go-to: memorandum if rubicon_mode
 
 = Kemal Satır
 
@@ -26,3 +27,25 @@ We have promised the orthodox right a say in future appointments in exchange for
 on-arrival: {! AnatolianCardActions.startAdvisorCooldown(Q); !}
 choose-if: CHP_in_government = 1 and advisor_action_timer = 0
 unavailable-subtitle: <span style="color: var(--party-chp-color);">**CHP**</span> is not in government. [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+
+
+@memorandum
+title: Kemal Satır
+new-page: true
+
+= Kemal Satır
+
+Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the "Satırists" he and his clique have been falling into irrelevance since the beginning of the 1970s.
+
+- @memorandum_struggle: Challenge Satır’s influence.
+- @root: Return to main
+
+@memorandum_struggle
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"satir_struggle"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"satir_struggle"); !}
+
+Our organizers challenge Satır’s influence and persuade delegates to reconsider their allegiance.
+
+- @root: Return to main

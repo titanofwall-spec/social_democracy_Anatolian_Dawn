@@ -4,6 +4,7 @@ tags: advisor, left_kemalists
 card-image: img/guness.png
 view-if: gunes_advisor = 1
 new-page: true
+go-to: memorandum if rubicon_mode
 
 = Turan Güneş
 
@@ -32,3 +33,36 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 on-arrival: {! AnatolianCardActions.startAdvisorCooldown(Q); !} {! AnatolianRules.adjustFactionStrength(Q, 'lk', 5); !}
 
 With his plain oratory that anyone in the party can comprehend, Güneş is an important asset.
+
+
+@memorandum
+title: Turan Güneş
+new-page: true
+
+= Turan Güneş
+
+Turan Güneş is a member of the left of center movement and specializes in international affairs.
+
+- @memorandum_power: Strengthen our influence among the delegates.
+- @memorandum_grassroots: Strengthen the grassroots quarter.
+- @root: Return to main
+
+@memorandum_power
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"gunes_power"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"gunes_power"); !}
+
+Güneş works to persuade delegates from across the party to support our choice of congress chairman.
+
+- @root: Return to main
+
+@memorandum_grassroots
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"gunes_grassroots"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"gunes_grassroots"); !}
+
+Güneş strengthens the Left of Center movement within the grassroots organizations.
+
+- @root: Return to main

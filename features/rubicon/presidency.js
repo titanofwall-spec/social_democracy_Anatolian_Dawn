@@ -17,7 +17,7 @@ function state(Q){
  if(!Q.senate_president)Q.senate_president='Tekin Arıburun';
  return p;
 }
-function approval(Q,delta){state(Q);Q.army_approval=Math.max(C().armyMinimum,Math.min(C().armyMaximum,Q.army_approval+delta));}
+function approval(Q,delta){state(Q);Q.army_approval+=delta;if(!root.AnatolianCardActions?.advisorEffectsActive(Q))Q.army_approval=Math.max(C().armyMinimum,Math.min(C().armyMaximum,Q.army_approval));}
 function once(Q,key,fn){const p=state(Q);if(p.done[key])return false;fn(p);p.done[key]=true;return true;}
 function complete(Q,id){state(Q).done[id]=true;}
 const cpJoined=Q=>!!M().state(Q).inonuJoinedCp;

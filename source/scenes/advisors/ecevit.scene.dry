@@ -4,12 +4,13 @@ tags: advisor, left_kemalist
 card-image: img/portraits/ecevit3.jpg
 view-if: ecevit_advisor = 1
 new-page: true
+go-to: memorandum if rubicon_mode
 
 = Bülent Ecevit
 
 Bülent Ecevit is the speaker of the party and the current ram of the reformist forces within the party. A poet, former labor minister and also an articulate orator, with his energy and social democratic idealism, he rivals the authoritarian and elitist stance of İsmet İnönü within the party. Opposed firmly to the CHP's indifference towards the 12 March memorandum last year, he has largely pivoted to act independently of the party and İnönü's diktats lately. Things may blow up very soon between the two.
 
-- @partydynamics: Rally the reformists against the party leadership.
+- @partydynamics: Gather support from across the delegates
 - @partydissent: Unite the party!
 - @meeting: Organize Mass Rallies.
 - @partyorganizations: Manage the party organizations.
@@ -47,3 +48,36 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 choose-if: advisor_action_timer = 0
 on-arrival: {! AnatolianCardActions.beginAdvisor(this,'party_organizations'); !} last_advisor_action = 1;
 go-to: party_organizations
+
+
+@memorandum
+title: Bülent Ecevit
+new-page: true
+
+= Bülent Ecevit
+
+Bülent Ecevit is the speaker of the party and the current ram of the reformist forces within the party. A poet, former labor minister and also an articulate orator, with his energy and social democratic idealism, he rivals the authoritarian and elitist stance of İsmet İnönü within the party. Opposed firmly to the CHP's indifference towards the 12 March memorandum last year, he has largely pivoted to act independently of the party and İnönü's diktats lately. Things may blow up very soon between the two.
+
+- @memorandum_rally: Gather support from across the delegates
+- @memorandum_dissent: Reduce Left-Wing Kemalist dissent.
+- @root: Return to main
+
+@memorandum_rally
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"ecevit_rally"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"ecevit_rally"); !}
+
+Ecevit gathers support for our movement among delegates across the party.
+
+- @root: Return to main
+
+@memorandum_dissent
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"ecevit_dissent"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"ecevit_dissent"); !}
+
+Ecevit reassures the Left-Wing Kemalists and helps restore their confidence.
+
+- @root: Return to main

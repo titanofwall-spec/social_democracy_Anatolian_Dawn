@@ -4,6 +4,7 @@ tags: advisor, orthodox_kemalists
 card-image: img/eyubogluu.png
 view-if: eyuboglu_advisor = 1
 new-page: true
+go-to: memorandum if rubicon_mode
 
 = Orhan Eyüboğlu
 
@@ -31,4 +32,53 @@ go-to: party_organizations
 choose-if: advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: {! AnatolianCardActions.beginAdvisor(this,'municipalities'); !} last_advisor_action = 1; last_advisor_action = 1
+go-to: municipalities
+
+
+@memorandum
+title: Orhan Eyüboğlu
+new-page: true
+
+= Orhan Eyüboğlu
+
+Orhan Eyüboğlu is the vice secretary of the <span style="color: var(--party-chp-color);">**CHP**</span> and is in support of İnönü. With a stance favoring party discipline, he seeks reconciliation between the reformists and the old guard.
+
+- @memorandum_dissent: Seek an understanding with the Centrists.
+- @memorandum_delegates: Persuade delegates to accept the new leadership.
+- @memorandum_organizations: Manage the party organizations.
+- @memorandum_municipalities: Manage our municipalities.
+- @root: Return to main
+
+@memorandum_dissent
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"eyuboglu_dissent"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"eyuboglu_dissent"); !}
+
+Eyüboğlu meets the Centrist Kemalists and reassures them that cooperation remains possible.
+
+- @root: Return to main
+
+@memorandum_delegates
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"eyuboglu_delegates"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"eyuboglu_delegates"); !}
+
+Eyüboğlu persuades delegates to support the Left-Wing Kemalists and accept the new leadership.
+
+- @root: Return to main
+
+@memorandum_organizations
+view-if: rubicon_mode
+choose-if: {! return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.party_organizations_timer<=0; !}
+unavailable-subtitle: This action is on cooldown or is currently unavailable.
+on-arrival: {! AnatolianCardActions.beginAdvisor(this,"party_organizations");Q.advisor_pending.memorandumAdvisor="eyuboglu";Q.last_advisor_action=1; !}
+go-to: party_organizations
+
+@memorandum_municipalities
+view-if: rubicon_mode
+choose-if: {! return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.municipality_control_level!==0 && Q.municipality_timer<=0; !}
+unavailable-subtitle: This action is on cooldown or is currently unavailable.
+on-arrival: {! AnatolianCardActions.beginAdvisor(this,"municipalities");Q.advisor_pending.memorandumAdvisor="eyuboglu";Q.last_advisor_action=1; !}
 go-to: municipalities

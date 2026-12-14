@@ -17,6 +17,8 @@
     revisedLawApproval: 15,
     refusalCpApprovalThreshold: 47,
     strongCpVoteShare: 0.065,
+    strongCpMinimumVoteShare: 0.05,
+    strongCpMaximumVoteShare: 0.08,
     strongCpDeputies: 82,
     strongCpSenators: 20,
     smallCpVoteShare: 0.005,
@@ -29,6 +31,15 @@
       walkoutEnd: {lk: -8, km: -4, ok: 8, rk: 4}
     },
     ecevitRallyStrength: 0.25,
+    memorandumAdvisors: {
+      ecevitUses: 3, gunesUses: 3, satirUses: 4, eyubogluUses: 3,
+      delegateTransfer: 5,
+      inonuRelations: 5, republicanSocialistDissent: 5,
+      leftKemalistDissent: 10, centristDissent: 7,
+      grassrootsStrength: 1,
+      // Separate from faction membership: ten speaker votes per net point.
+      speakerPowerGain: 1, speakerVotesPerPoint: 10
+    },
     // The two ballots are separate. The historical no-rally chair path is
     // 674/526 (within 670–680); this transfer makes its confidence vote 700/500.
     confidenceEcevitTransfer: 26,

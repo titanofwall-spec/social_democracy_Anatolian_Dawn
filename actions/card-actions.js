@@ -9,7 +9,7 @@ function advisorEffect(Q,amount){return amount*(advisorContexts.get(Q)||1);}
 function advisorEffectsActive(Q){return advisorContexts.has(Q);}
 // Scale quantitative political effects, not costs, cooldowns, appointments,
 // enactment flags or menu navigation. Faction gains scale at their input below.
-const advisorQuantities=new Set(['inonu_approval','democracystatus','nationalism','socialism','pacifism','chp_law','disk_turkis_conflict','public_works_support','coup_timer']);
+const advisorQuantities=new Set(['inonu_approval','army_approval','democracystatus','nationalism','socialism','pacifism','chp_law','disk_turkis_conflict','public_works_support','coup_timer']);
 const advisorQuantity=key=>advisorQuantities.has(key)||/_(?:relation|dissent|chp)$/.test(key);
 function installAdvisorEffects(e){
  if(e._advisorEffectsInstalled)return;e._advisorEffectsInstalled=true;
@@ -37,6 +37,7 @@ function installAdvisorEffects(e){
    }
    for(const [key,value]of Object.entries(before))if(Number.isFinite(Q[key])&&!(preferences&&key.endsWith('_chp')))Q[key]=value+(Q[key]-value)*.5;
    if(Number.isFinite(resources)&&Q.resources>resources)Q.resources=resources+(Q.resources-resources)*.5;
+   for(const key of ['inonu_approval','army_approval'])if(Number.isFinite(Q[key]))Q[key]=Math.max(0,Math.min(100,Q[key]));
    root.AnatolianRules.refreshFactions(Q);
    return result;
   }finally{advisorContexts.delete(Q);}

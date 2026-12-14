@@ -103,8 +103,52 @@
   function erimPassed(Q){once(Q,'erimMotion',m=>{m.erimMotionPassed=true;m.apAuthority='weakened';approval(Q,-8);Q.inonu_relation=number(Q.inonu_relation)-8;});}
   function erimFailed(Q){submitErim(Q);once(Q,'erimNegotiationFailed',()=>{Q.rubicon_interpellation=3;approval(Q,-5);Q.inonu_relation=number(Q.inonu_relation)-5;});}
   function yalcinChallenge(Q){once(Q,'yalcinChallenge',m=>{m.yalcinChallengeVotes=m.erimMotionPassed?14:3;});}
+  function advisorState(Q){const m=state(Q);return m.advisorActions||(m.advisorActions={uses:{},transfers:[],speakerPower:{lk:0,ok:0}});}
+  function advisorReady(Q,action){
+    if(!Q.rubicon_mode||number(Q.advisor_action_timer)>0)return false;
+    const s=advisorState(Q),c=C.memorandumAdvisors,limits={ecevit_rally:c.ecevitUses,gunes_power:c.gunesUses,satir_struggle:c.satirUses,eyuboglu_delegates:c.eyubogluUses};
+    if(limits[action]&&number(s.uses[action])>=limits[action])return false;
+    if(action==='gunes_power'&&state(Q).speakerVote)return false;
+    const donor=action==='satir_struggle'?(number(s.uses[action])%2?'ok':'rk'):action==='eyuboglu_delegates'?'ok':null;
+    return !donor||number(Q[donor+'_congress_seats'])>=c.delegateTransfer;
+  }
+  function advisorAction(Q,action){
+    if(!advisorReady(Q,action))throw Error('This Memorandum advisor action is unavailable.');
+    const s=advisorState(Q),c=C.memorandumAdvisors,A=root.AnatolianCardActions;
+    A.startAdvisorCooldown(Q);s.uses[action]=number(s.uses[action])+1;
+    switch(action){
+      case 'inonu_relations':Q.inonu_approval=number(Q.inonu_approval)+c.inonuRelations;Q.inonu_relation=number(Q.inonu_relation)+c.inonuRelations;break;
+      case 'kirikoglu_dissent':Q.kemalist_marxists_dissent=number(Q.kemalist_marxists_dissent)-c.republicanSocialistDissent;break;
+      case 'ecevit_rally':{const gain=A.advisorEffect(Q,C.ecevitRallyStrength);Q.q2_lk_str+=gain;Q.q3_lk_str+=gain;break;}
+      case 'ecevit_dissent':Q.left_kemalists_dissent=number(Q.left_kemalists_dissent)-c.leftKemalistDissent;break;
+      case 'gunes_power':s.speakerPower.lk+=A.advisorEffect(Q,c.speakerPowerGain);break;
+      case 'gunes_grassroots':Q.q0_lk_str+=A.advisorEffect(Q,c.grassrootsStrength);break;
+      case 'satir_struggle':{const from=s.uses[action]%2?'rk':'ok',to=s.uses[action]%2?'ok':'lk';transferAdvisorDelegates(Q,from,to,c.delegateTransfer);s.transfers.push({from,to,count:c.delegateTransfer});break;}
+      case 'eyuboglu_dissent':Q.orthodox_kemalists_dissent=number(Q.orthodox_kemalists_dissent)-c.centristDissent;break;
+      case 'eyuboglu_delegates':transferAdvisorDelegates(Q,'ok','lk',c.delegateTransfer);s.transfers.push({from:'ok',to:'lk',count:c.delegateTransfer});break;
+      default:throw Error('Unknown Memorandum advisor action: '+action);
+    }
+  }
+  function advisorMedia(Q){return !!(Q.rubicon_mode&&Q.advisor_pending?.memorandumAdvisor==='kirikoglu');}
+  function transferAdvisorDelegates(Q,from,to,count){
+    const model=root.AnatolianRules.factionModel(Q);
+    const quarters=Array.from({length:6},(_,i)=>({i,count:number(Q['q'+i+'_'+from])}));
+    const available=quarters.reduce((sum,q)=>sum+q.count,0);
+    if(count>available)throw Error('The faction cannot supply these delegates.');
+    const allocations=quarters.map(q=>({...q,exact:count*q.count/available,moved:Math.floor(count*q.count/available)}));
+    let remaining=count-allocations.reduce((sum,q)=>sum+q.moved,0);
+    for(const q of allocations.slice().sort((a,b)=>(b.exact-b.moved)-(a.exact-a.moved)||a.i-b.i))if(remaining>0&&q.moved<q.count){q.moved++;remaining--;}
+    // Convert actual quarter membership once. These changes survive the end
+    // of the Memorandum, while the temporary advisor menus disappear.
+    for(const q of allocations){
+      const total=['km','lk','ok','rk','tw'].reduce((sum,f)=>sum+(model.active[f]?model.effective(q.i,f):0),0);
+      const strength=q.moved*total/number(Q['q'+q.i+'_total']);
+      Q['q'+q.i+'_'+from+'_str']-=strength;Q['q'+q.i+'_'+to+'_str']+=strength;
+    }
+  }
   function applyCongressTransfers(Q){
-    if(!Q.rubicon_mode||Q.year!==1972||!Q.congress_upcoming)return;
+    if(!Q.rubicon_mode)return;
+    if(Q.year!==1972||!Q.congress_upcoming)return;
     // Called only after fresh faction apportionment: these are congress votes,
     // never persistent faction-strength gains or additional admitted delegates.
     function transfer(deltas){
@@ -137,8 +181,14 @@
   function speakerVote(Q){
     const m=state(Q);
     if(!m.speakerVote){
-      const atalay=Math.max(0,number(Q.candidate_1_seats)-(m.originalLaw==='passed'?C.excludedDelegates:0)),oral=number(Q.candidate_2_seats);
-      m.speakerVote={atalay,oral,winner:atalay>oral?'Sırrı Atalay':'Hüdai Oral'};
+      let atalay=Math.max(0,number(Q.candidate_1_seats)-(m.originalLaw==='passed'?C.excludedDelegates:0)),oral=number(Q.candidate_2_seats);
+      const power=advisorState(Q).speakerPower,gap=number(power.lk)-number(power.ok);
+      let switched=0;
+      if(Q.left_kemalists_support===1&&Q.orthodox_kemalists_support===2){
+        if(gap>0){switched=Math.min(oral,number(Q.ok_congress_seats),Math.round(gap*C.memorandumAdvisors.speakerVotesPerPoint));atalay+=switched;oral-=switched;}
+        else if(gap<0){switched=-Math.min(atalay,number(Q.lk_congress_seats),Math.round(-gap*C.memorandumAdvisors.speakerVotesPerPoint));atalay+=switched;oral-=switched;}
+      }
+      m.speakerVote={atalay,oral,winner:atalay>oral?'Sırrı Atalay':'Hüdai Oral',powerTransfer:switched};
     }
     Q.congress_chairman=m.speakerVote.winner;Q.congress_chairman_surname=Q.congress_chairman.split(' ').pop();Q.congress_speaker_atalay_votes=m.speakerVote.atalay;Q.congress_speaker_oral_votes=m.speakerVote.oral;
     return m.speakerVote;
@@ -216,18 +266,45 @@
   function participation(Q,stay){once(Q,'participation',m=>{m.stayedInNovember=!!stay;if(stay){approval(Q,5);configured(Q,'novemberStay',C.novemberStay);}else withdraw(Q);});}
   function ordinarySplit(Q){formCp(Q,'split');}
   function mergeOrdinary(Q){once(Q,'ordinaryMerger',m=>{
-    if(m.cpScheduled||m.inonuJoinedCp||m.inonuIndependentSenator)throw Error('A merger for this alternative CP has not been approved.');
-    const cohort=m.ordinaryCohort,count=cohort.deputies;if(number(Q[cohort.party+'_seats'])<count)throw Error('Ordinary split seats are missing.');
-    Q[cohort.party+'_seats']-=count;Q.CGP_seats=number(Q.CGP_seats)+count;cohort.party='CGP';Q.CGP_formed=1;
-    if(Q.CP_formed){
-      for(const row of Object.values(root.AnatolianSenate.ensure(Q).provinces)){row.CGP=number(row.CGP)+number(row.CP);row.CP=0;}
-      for(const pool of Object.values(Q.province_pools))for(const values of Object.values(pool.preferences)){values.CGP=number(values.CGP)+number(values.CP);values.CP=0;}
-      Q.CP_formed=0;m.cpMerged=true;Q.parties=Q.parties.filter(p=>p!=='CP');delete Q.province_aggregate_mirror;root.AnatolianProvinces.sync(Q);
-    }
-    Q.state_employees_chp-=4;Q.state_employees_CGP+=4;Q.petty_bourgeoisie_chp-=2;Q.petty_bourgeoisie_CGP+=2;root.AnatolianRules.refreshPartyNames(Q);
+    const backup=copy(Q),P=root.AnatolianProvinces,S=root.AnatolianSenate;
+    try{
+      P.ensure(Q);S.ensure(Q);
+      const senators=number(S.totals(Q).CP),deputies=number(Q.CP_seats);
+      const support=Q.CP_formed?number(P.pollingTotals(Q).fractions.CP):0;
+      if(Q.CP_formed)P.prepareCpMerger(Q);
+      // Transfer current representation, not the original 1972 breakaway
+      // cohort: elections may already have replaced those seat totals.
+      Q.CGP_seats=number(Q.CGP_seats)+deputies;Q.CP_seats=0;
+      for(const row of Object.values(Q.senate_state.provinces)){row.CGP=number(row.CGP)+number(row.CP);delete row.CP;}
+      for(const pool of Object.values(Q.province_pools))for(const values of Object.values(pool.preferences)){values.CGP=number(values.CGP)+number(values.CP);delete values.CP;}
+      Q.CGP_local_seats=number(Q.CGP_local_seats)+number(Q.CP_local_seats);
+      for(const suffix of ['_r','_local_votes','_local_support'])Q['CGP'+suffix]=number(Q['CGP'+suffix])+number(Q['CP'+suffix]);
+      Q.CGP_r_disp=Q.use_decimals?Q.CGP_r.toFixed(1):Math.round(Q.CGP_r);Q.CGP_local_votes_disp=Q.CGP_local_votes.toFixed(1);
+      if(Q.CP_in_government)Q.CGP_in_government=1;Q.CP_in_government=0;
+      for(const key of Object.keys(Q))if((/_minister_party$/.test(key)||key==='prime_minister_party'||key==='inonu_party')&&Q[key]==='CP')Q[key]='CGP';
+      const merged=values=>[...new Set(values.map(p=>p==='CP'?'CGP':p))];
+      const replaceOwners=values=>{if(values)for(const key of Object.keys(values))if(values[key]==='CP')values[key]='CGP';};
+      const cabinet=Q.coalition_government;
+      if(cabinet){cabinet.partners=merged(cabinet.partners||[]);replaceOwners(cabinet.ministries);replaceOwners(cabinet.rights);}
+      const formation=Q.coalition_formation;
+      if(formation){
+        const current=formation.attempts?.[formation.index];if(formation.attempts){formation.attempts=merged(formation.attempts);formation.index=Math.max(0,formation.attempts.indexOf(current==='CP'?'CGP':current));}
+        for(const key of ['leader','partner'])if(formation[key]==='CP')formation[key]='CGP';
+        const pending=formation.pending;if(pending){for(const key of ['parties','partners','external'])if(pending[key])pending[key]=merged(pending[key]);replaceOwners(pending.ministries);replaceOwners(pending.rights);for(const key of ['leader','partner','primeMinisterParty'])if(pending[key]==='CP')pending[key]='CGP';}
+      }
+      Q.CP_formed=0;Q.CGP_formed=1;m.cpMerged=true;m.cpArrivalResolved=true;delete Q.cp_voter_profile;
+      m.cpMerger={deputies,senators,support};m.ordinaryCohort={deputies,senators,party:'CGP'};
+      Q.parties=Q.parties.filter(p=>p!=='CP');
+      for(const suffix of ['_poll_votes','_votes','_votes_dec','_votes_disp','_votes_display','_normalized','_support','_r','_r_disp','_local_seats','_local_votes','_local_support','_local_votes_disp'])Q['CP'+suffix]=0;
+      for(const c of Q.classes)for(const suffix of ['','_normalized','_display'])Q[c+'_CP'+suffix]=0;
+      delete Q.province_aggregate_mirror;P.sync(Q);
+      Q.state_employees_chp-=4;Q.state_employees_CGP+=4;Q.petty_bourgeoisie_chp-=2;Q.petty_bourgeoisie_CGP+=2;
+      root.AnatolianRules.refreshPartyNames(Q);root.AnatolianRules.refreshPolls(Q);
+    }catch(error){for(const key of Object.keys(Q))delete Q[key];Object.assign(Q,backup);throw error;}
   });}
   function formCp(Q,phase){
     const m=state(Q),base=phase==='split';
+    if(m.cpMerged)return;
     if(base){if(m.cpFormed)return;if(Q.CHP_party_leader!=='Ecevit'||m.congress==='defeat')throw Error('The right-wing split requires the new CHP leadership.');}
     else{
       if(m.cpArrivalResolved)return;
@@ -243,6 +320,8 @@
       const senateBefore=S.totals(Q),seatKeys=[...new Set([...(Q.parties||[]),cohort.party,'CP'])],assemblyBefore=seatKeys.reduce((n,p)=>n+number(Q[p+'_seats']),0);
       if(needed<0||senatorsNeeded<0||number(Q.chp_seats)<needed||number(Q[cohort.party+'_seats'])<prior||number(senateBefore.chp)<senatorsNeeded||number(senateBefore[cohort.party])<priorSenators)throw Error('The recorded CHP/ordinary-split cohort cannot supply '+deputies+' deputies and '+senators+' senators.');
       if(!Q.CP_formed)Q.CP_relation=10;Q.CP_formed=1;if(withInonu)Q.inonu_party='CP';Q.CP_party_leader=Q.CP_party_leader||'Kemal Satır';Q.CP_name='CP';Q.CP_full_name='Republican Party';if(!Q.parties.includes('CP'))Q.parties.push('CP');
+      for(const suffix of ['_r','_local_seats','_local_votes','_local_support','_banned'])if(!Number.isFinite(Q['CP'+suffix]))Q['CP'+suffix]=0;
+      delete Q.cp_voter_profile;
       const original=copy(Q.province_pools),coalition=copy(Q.national_coalition||null);
       function setShare(f){for(const [id,pool]of Object.entries(original))for(const [c,v]of Object.entries(pool.preferences)){const moved=number(v.chp)*f;Q.province_pools[id].preferences[c]={...v,chp:number(v.chp)-moved,CP:number(v.CP)+moved};}delete Q.province_aggregate_mirror;P.sync(Q);}
       setShare(0);const initial=P.pollingTotals(Q).fractions.CP||0;setShare(1);const maximum=P.pollingTotals(Q).fractions.CP||0;
@@ -259,6 +338,7 @@
       if(base){m.cpBaseTransfer=copy(m.cpTransfer);m.ordinaryCohort={deputies,senators,party:'CP'};m.done.ordinarySplit=true;Q.right_kemalist_split=1;Q.right_kemalists_resign=1;}
       else m.cpArrivalResolved=true;
       if(Q.satir_advisor){Q.satir_advisor=0;Q.n_advisors=Math.max(0,number(Q.n_advisors)-1);}
+      P.initializeCpProfile(Q,withInonu);
       if(withInonu)configured(Q,'strongCp',C.strongCp);root.AnatolianRules.refreshPartyNames(Q);root.AnatolianRules.refreshVotes(Q);root.AnatolianRules.refreshPolls(Q);
     }catch(error){for(const key of Object.keys(Q))delete Q[key];Object.assign(Q,backup);throw error;}
   }
@@ -268,6 +348,6 @@
   });}
   function update(Q,visits){const m=migrate(Q,visits);if(Q.year===1972&&m.joinedMelen&&m.cabinetEstablished&&m.inonuMember&&Q.prime_minister==='Ferit Melen'&&!Q.CHP_in_government)depart(Q,'early-withdrawal');}
   function mark(Q,key){once(Q,key,()=>{});}
-  root.AnatolianMemorandum={state,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,seatGraph,confidenceGraph,yalcinGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
+  root.AnatolianMemorandum={state,advisorState,advisorReady,advisorAction,advisorMedia,migrate,once,mark,pending,configured,due,participating,revisedEligible,originalLaw,submitErim,negotiateErim,erimPassed,erimFailed,yalcinChallenge,applyCongressTransfers,countCongress,speakerVote,speakerGraph,seatGraph,confidenceGraph,yalcinGraph,leadership,joinMelen,cabinet,pursueLaw,enactLaw,taluMotion,apAlternative,resolveAp,gurlerEligible,expelYalcin,yalcinAccession,depart,participation,ordinarySplit,mergeOrdinary,formCp,erimLeadsCp,update};
   if(typeof module!=='undefined')module.exports=root.AnatolianMemorandum;
 })(globalThis);

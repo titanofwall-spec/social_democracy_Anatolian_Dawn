@@ -874,45 +874,6 @@
         "type": "paragraph"
       }
     },
-    "kirikoglu": {
-      "id": "kirikoglu",
-      "type": "scene",
-      "title": "Kamil Kırıkoğlu",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "kemalist_marxist"
-      ],
-      "cardImage": "img/portraits/KamilKirikoglu.jpg",
-      "viewIf": {
-        "$code": "return ((Q['kirikoglu_advisor'] || 0)===1);"
-      },
-      "newPage": true,
-      "options": [
-        {
-          "id": "@kirikoglu.mediaa",
-          "title": "Media"
-        },
-        {
-          "id": "@root",
-          "title": "Return to main"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Kamil Kırıkoğlu"
-        },
-        {
-          "type": "paragraph",
-          "content": "Few have ever been called into the party by Bay İnönü, however Kırıkoğlu is a unique example as someone who despite his Marxist ideology (that he doesn't even hide) has managed to gain the respect of many across the political spectrum. Formerly a doctor, Kırıkoğlu has abandoned his past life as a medic and is pursuing a life in politics to find a remedy for many of the problems the common people face."
-        },
-        {
-          "type": "paragraph",
-          "content": "He has been serving as the party secretary since 1971 and is one of the most powerful figures within the party. His support is crucial for the left of center."
-        }
-      ]
-    },
     "muezzinoglu.ministry": {
       "id": "muezzinoglu.ministry",
       "chooseIf": {
@@ -17760,7 +17721,7 @@
       },
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.privateTalksApproval); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12;"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 2); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.privateTalksApproval); Q.army_private_talks_available_slot = (Q.year * 12 + Q.month) * 4 + (Q.rubicon_mode ? Q.rubicon_week - 1 : (Q.week - 1) * 2) + 12;"
         },
         {
           "$code": "Q['resources'] = (Q['resources'] || 0) - 1;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 3;\nQ['kemalist_marxists_dissent'] = (Q['kemalist_marxists_dissent'] || 0) + 3;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
@@ -19155,6 +19116,39 @@
         "type": "paragraph"
       }
     },
+    "kirikoglu.memorandum": {
+      "id": "kirikoglu.memorandum",
+      "title": "Kamil Kırıkoğlu",
+      "newPage": true,
+      "options": [
+        {
+          "id": "@kirikoglu.memorandum_media",
+          "title": "Use Kırıkoğlu’s media connections."
+        },
+        {
+          "id": "@kirikoglu.memorandum_dissent",
+          "title": "Reduce Republican Socialist dissent."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Kamil Kırıkoğlu"
+        },
+        {
+          "type": "paragraph",
+          "content": "Few have ever been called into the party by Bay İnönü, however Kırıkoğlu is a unique example as someone who despite his Marxist ideology (that he doesn't even hide) has managed to gain the respect of many across the political spectrum. Formerly a doctor, Kırıkoğlu has abandoned his past life as a medic and is pursuing a life in politics to find a remedy for many of the problems the common people face."
+        },
+        {
+          "type": "paragraph",
+          "content": "He has been serving as the party secretary since 1971 and is one of the most powerful figures within the party. His support is crucial for the left of center."
+        }
+      ]
+    },
     "muezzinoglu.europe": {
       "id": "muezzinoglu.europe",
       "chooseIf": {
@@ -19332,45 +19326,6 @@
         "content": "",
         "type": "paragraph"
       }
-    },
-    "satir": {
-      "id": "satir",
-      "type": "scene",
-      "title": "Kemal Satır",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "orthodox_kemalists"
-      ],
-      "cardImage": "img/portraits/KemalSatir.png",
-      "viewIf": {
-        "$code": "return ((Q['satir_advisor'] || 0)===1);"
-      },
-      "newPage": true,
-      "options": [
-        {
-          "id": "@satir.leave",
-          "title": "Satır is one of the leading figures of the anti-left of center front. Perhaps we can convince them to not splinter the party after the congress?"
-        },
-        {
-          "id": "@satir.health",
-          "title": "Satır is a former doctor and can serve as the minister of health in a potential government."
-        },
-        {
-          "id": "@root",
-          "title": "Return to main"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Kemal Satır"
-        },
-        {
-          "type": "paragraph",
-          "content": "Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırists\" he and his clique have been falling into irrelevance since the beginning of the 1970s."
-        }
-      ]
     },
     "sav.diskrelation": {
       "id": "sav.diskrelation",
@@ -26054,7 +26009,7 @@
       "subtitle": "Army Approval +5; eases military tension, at the cost of dissent from the Left",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.publicReassuranceApproval);"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2); Q.coup_timer = Math.max(0, Q.coup_timer - 1); AnatolianPresidency.approval(Q,AnatolianMemorandumConfig.presidency.publicReassuranceApproval);"
         },
         {
           "$code": "Q['workers_chp'] = (Q['workers_chp'] || 0) - 2;\nQ['left_kemalists_dissent'] = (Q['left_kemalists_dissent'] || 0) + 4;\nQ['month_actions'] = (Q['month_actions'] || 0) + 1;"
@@ -27928,56 +27883,6 @@
         "type": "paragraph"
       }
     },
-    "eyuboglu": {
-      "id": "eyuboglu",
-      "type": "scene",
-      "title": "Orhan Eyüboğlu",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "orthodox_kemalists"
-      ],
-      "cardImage": "img/eyubogluu.png",
-      "viewIf": {
-        "$code": "return ((Q['eyuboglu_advisor'] || 0)===1);"
-      },
-      "newPage": true,
-      "options": [
-        {
-          "id": "@eyuboglu.orthodoxdissent",
-          "title": "Even though he favors İnönü, Eyüboğlu isn't inherently against Ecevit's position and prioritizes party stability over petty ideological differences."
-        },
-        {
-          "id": "@eyuboglu.partyorganization",
-          "title": "Having served as the vice speaker of the party, Eyüboğlu can help manage the party organizations."
-        },
-        {
-          "id": "@eyuboglu.localgovernence",
-          "title": "Eyüboğlu has served as the governor of İstanbul between 1963 and 1968. His experience can prove beneficial for managing our municipalities efficiently."
-        },
-        {
-          "id": "@root",
-          "title": "Return to main"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Orhan Eyüboğlu"
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            "Orhan Eyüboğlu is the vice secretary of the <span style=\"color: var(--party-chp-color);\">",
-            {
-              "type": "emphasis-2",
-              "content": "CHP"
-            },
-            "</span> and is in support of İnönü. With a stance favoring party discipline, he seeks reconciliation between the reformists and the old guard."
-          ]
-        }
-      ]
-    },
     "gunes.theory": {
       "id": "gunes.theory",
       "chooseIf": {
@@ -28024,49 +27929,6 @@
         "type": "paragraph"
       }
     },
-    "gunes": {
-      "id": "gunes",
-      "type": "scene",
-      "title": "Turan Güneş",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "left_kemalists"
-      ],
-      "cardImage": "img/guness.png",
-      "viewIf": {
-        "$code": "return ((Q['gunes_advisor'] || 0)===1);"
-      },
-      "newPage": true,
-      "options": [
-        {
-          "id": "@gunes.internationalaffairs",
-          "title": "Turan Güneş can improve our relations with the other democratic left parties of the world."
-        },
-        {
-          "id": "@gunes.foreignministry",
-          "title": "As the foreign minister, Güneş can take care of many tasks."
-        },
-        {
-          "id": "@gunes.theory",
-          "title": "Güneş is one of the chief theorists of Social Democracy within the party and his work can be used to improve the standing of the left kemalists."
-        },
-        {
-          "id": "@root",
-          "title": "Return to main"
-        }
-      ],
-      "content": [
-        {
-          "type": "heading",
-          "content": "Turan Güneş"
-        },
-        {
-          "type": "paragraph",
-          "content": "Turan Güneş is a member of the left of center movement and specializes in international affairs."
-        }
-      ]
-    },
     "inonu.improve_relations": {
       "id": "inonu.improve_relations",
       "viewIf": {
@@ -28098,32 +27960,38 @@
         }
       }
     },
-    "inonu": {
-      "id": "inonu",
-      "type": "scene",
-      "title": "İsmet İnönü",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "orthodox_kemalist"
-      ],
-      "cardImage": "img/portraits/IsmetInonu.jpg",
+    "kirikoglu.memorandum_media": {
+      "id": "kirikoglu.memorandum_media",
       "viewIf": {
-        "$code": "return ((Q['inonu_advisor'] || 0)===1);"
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
       },
+      "chooseIf": {
+        "$code": "return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.media_timer<=0;"
+      },
+      "unavailableSubtitle": "This action is on cooldown or is currently unavailable.",
+      "onArrival": [
+        {
+          "$code": "AnatolianCardActions.beginAdvisor(this,\"media\");Q.advisor_pending.memorandumAdvisor=\"kirikoglu\";Q.last_advisor_action=1;"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "media"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "satir.memorandum": {
+      "id": "satir.memorandum",
+      "title": "Kemal Satır",
       "newPage": true,
       "options": [
         {
-          "id": "@inonu.campaign",
-          "title": "Campaign"
-        },
-        {
-          "id": "@inonu.stay",
-          "title": "Ask İnönü to reassure the party’s old guard"
-        },
-        {
-          "id": "@inonu.improve_relations",
-          "title": "Improve our relations with İnönü"
+          "id": "@satir.memorandum_struggle",
+          "title": "Challenge Satır’s influence."
         },
         {
           "id": "@root",
@@ -28133,24 +28001,11 @@
       "content": [
         {
           "type": "heading",
-          "content": "İsmet İnönü"
+          "content": "Kemal Satır"
         },
         {
           "type": "paragraph",
-          "content": [
-            {
-              "type": "magic",
-              "content": "<div><div><div><div><div></div></div></div></div></div><div><p>İnönü is the old wolf at the helm of the party. Once the right-hand man of Atatürk, as a hero of the war of liberation he has been the party leader for the past 34 years. He is the force that prevented 27th May coup from establishing an authoritarian state, he was the one that stopped Aydemir coups of 62' and 63', and he was the force that prevented the closure of the parliament in the 12th March Coup. He however carries a significantly different stance compared to ours regarding as to how to handle the current memorandum struggle, and it appears this conflict will be the boiling pot of years of increasing tensions within our party...</p></div>"
-            },
-            ""
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": {
-            "type": "magic",
-            "content": "We do not necessarily wish to overthrow İnönü or assume the leadership of the party; our goal remains in keeping our majoritarian influence within the party congress and steer our party to our stance regarding the Memorandum. We must continue talks with our leader to reiterate this fact to avoid unnecessary conflicts."
-          }
+          "content": "Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırists\" he and his clique have been falling into irrelevance since the beginning of the 1970s."
         }
       ]
     },
@@ -31126,7 +30981,7 @@
       "id": "media.commercial",
       "title": "We should commercialize our newspapers by expanding their appeal to audiences beyond existing party supporters.",
       "chooseIf": {
-        "$code": "return ((Q['CHP_party_leader'] == \"Ecevit\") && ((Q['I_in_government'] || 0) == 0));"
+        "$code": "return (Q.CHP_party_leader===\"Ecevit\" && Q.I_in_government===0)||AnatolianMemorandum.advisorMedia(Q);"
       },
       "unavailableSubtitle": {
         "content": [
@@ -31240,7 +31095,7 @@
       "subtitle": "We will offer no new assurances to the generals this month.",
       "onArrival": [
         {
-          "$code": "AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2);"
+          "$code": "AnatolianCardActions.commitAdvisor(Q); AnatolianCardActions.commit(Q); Q.relations_with_the_army_available_time = Q.time + (Q.rubicon_mode ? 4 : 2);"
         },
         {
           "$code": "Q['month_actions'] = (Q['month_actions'] || 0) + 1;"
@@ -31681,36 +31536,26 @@
         "type": "paragraph"
       }
     },
-    "ecevit": {
-      "id": "ecevit",
-      "type": "scene",
-      "title": "Bülent Ecevit",
-      "isPinnedCard": true,
-      "tags": [
-        "advisor",
-        "left_kemalist"
-      ],
-      "cardImage": "img/portraits/ecevit3.jpg",
-      "viewIf": {
-        "$code": "return ((Q['ecevit_advisor'] || 0)===1);"
-      },
+    "eyuboglu.memorandum": {
+      "id": "eyuboglu.memorandum",
+      "title": "Orhan Eyüboğlu",
       "newPage": true,
       "options": [
         {
-          "id": "@ecevit.partydynamics",
-          "title": "Rally the reformists against the party leadership."
+          "id": "@eyuboglu.memorandum_dissent",
+          "title": "Seek an understanding with the Centrists."
         },
         {
-          "id": "@ecevit.partydissent",
-          "title": "Unite the party!"
+          "id": "@eyuboglu.memorandum_delegates",
+          "title": "Persuade delegates to accept the new leadership."
         },
         {
-          "id": "@ecevit.meeting",
-          "title": "Organize Mass Rallies."
-        },
-        {
-          "id": "@ecevit.partyorganizations",
+          "id": "@eyuboglu.memorandum_organizations",
           "title": "Manage the party organizations."
+        },
+        {
+          "id": "@eyuboglu.memorandum_municipalities",
+          "title": "Manage our municipalities."
         },
         {
           "id": "@root",
@@ -31720,11 +31565,223 @@
       "content": [
         {
           "type": "heading",
-          "content": "Bülent Ecevit"
+          "content": "Orhan Eyüboğlu"
         },
         {
           "type": "paragraph",
-          "content": "Bülent Ecevit is the speaker of the party and the current ram of the reformist forces within the party. A poet, former labor minister and also an articulate orator, with his energy and social democratic idealism, he rivals the authoritarian and elitist stance of İsmet İnönü within the party. Opposed firmly to the CHP's indifference towards the 12 March memorandum last year, he has largely pivoted to act independently of the party and İnönü's diktats lately. Things may blow up very soon between the two."
+          "content": [
+            "Orhan Eyüboğlu is the vice secretary of the <span style=\"color: var(--party-chp-color);\">",
+            {
+              "type": "emphasis-2",
+              "content": "CHP"
+            },
+            "</span> and is in support of İnönü. With a stance favoring party discipline, he seeks reconciliation between the reformists and the old guard."
+          ]
+        }
+      ]
+    },
+    "gunes.memorandum": {
+      "id": "gunes.memorandum",
+      "title": "Turan Güneş",
+      "newPage": true,
+      "options": [
+        {
+          "id": "@gunes.memorandum_power",
+          "title": "Strengthen our influence among the delegates."
+        },
+        {
+          "id": "@gunes.memorandum_grassroots",
+          "title": "Strengthen the grassroots quarter."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Turan Güneş"
+        },
+        {
+          "type": "paragraph",
+          "content": "Turan Güneş is a member of the left of center movement and specializes in international affairs."
+        }
+      ]
+    },
+    "inonu.memorandum": {
+      "id": "inonu.memorandum",
+      "title": "İsmet İnönü",
+      "newPage": true,
+      "options": [
+        {
+          "id": "@inonu.memorandum_army",
+          "title": "Use İnönü’s contacts with the army."
+        },
+        {
+          "id": "@inonu.memorandum_relations",
+          "title": "Improve our relations with İnönü."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "İsmet İnönü"
+        },
+        {
+          "type": "paragraph",
+          "content": {
+            "type": "magic",
+            "content": "<div><div><div><div><div></div></div></div></div></div><div><p>İnönü is the old wolf at the helm of the party. Once the right-hand man of Atatürk, as a hero of the war of liberation he has been the party leader for the past 34 years. He is the force that prevented 27th May coup from establishing an authoritarian state, he was the one that stopped Aydemir coups of 62' and 63', and he was the force that prevented the closure of the parliament in the 12th March Coup. He however carries a significantly different stance compared to ours regarding as to how to handle the current memorandum struggle, and it appears this conflict will be the boiling pot of years of increasing tensions within our party...</p></div>"
+          }
+        }
+      ]
+    },
+    "kirikoglu.memorandum_dissent": {
+      "id": "kirikoglu.memorandum_dissent",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"kirikoglu_dissent\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"kirikoglu_dissent\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Kırıkoğlu meets the Republican Socialists and helps settle their disagreements.",
+        "type": "paragraph"
+      }
+    },
+    "kirikoglu": {
+      "id": "kirikoglu",
+      "type": "scene",
+      "title": "Kamil Kırıkoğlu",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "kemalist_marxist"
+      ],
+      "cardImage": "img/portraits/KamilKirikoglu.jpg",
+      "viewIf": {
+        "$code": "return ((Q['kirikoglu_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "kirikoglu.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@kirikoglu.mediaa",
+          "title": "Media"
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Kamil Kırıkoğlu"
+        },
+        {
+          "type": "paragraph",
+          "content": "Few have ever been called into the party by Bay İnönü, however Kırıkoğlu is a unique example as someone who despite his Marxist ideology (that he doesn't even hide) has managed to gain the respect of many across the political spectrum. Formerly a doctor, Kırıkoğlu has abandoned his past life as a medic and is pursuing a life in politics to find a remedy for many of the problems the common people face."
+        },
+        {
+          "type": "paragraph",
+          "content": "He has been serving as the party secretary since 1971 and is one of the most powerful figures within the party. His support is crucial for the left of center."
+        }
+      ]
+    },
+    "satir.memorandum_struggle": {
+      "id": "satir.memorandum_struggle",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"satir_struggle\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"satir_struggle\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Our organizers challenge Satır’s influence and persuade delegates to reconsider their allegiance.",
+        "type": "paragraph"
+      }
+    },
+    "satir": {
+      "id": "satir",
+      "type": "scene",
+      "title": "Kemal Satır",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "orthodox_kemalists"
+      ],
+      "cardImage": "img/portraits/KemalSatir.png",
+      "viewIf": {
+        "$code": "return ((Q['satir_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "satir.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@satir.leave",
+          "title": "Satır is one of the leading figures of the anti-left of center front. Perhaps we can convince them to not splinter the party after the congress?"
+        },
+        {
+          "id": "@satir.health",
+          "title": "Satır is a former doctor and can serve as the minister of health in a potential government."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Kemal Satır"
+        },
+        {
+          "type": "paragraph",
+          "content": "Kemal Satır is a prominent member of the Orthodox wing within the party. Once the leader of the Orthodox clique known as the \"Satırists\" he and his clique have been falling into irrelevance since the beginning of the 1970s."
         }
       ]
     },
@@ -33896,7 +33953,7 @@
       "id": "media.campaign",
       "title": "The primary objective of our media operations is to enhance our prospects in upcoming elections.",
       "chooseIf": {
-        "$code": "return ((Q['CHP_party_leader'] == \"Ecevit\") && ((Q['I_in_government'] || 0) == 0));"
+        "$code": "return (Q.CHP_party_leader===\"Ecevit\" && Q.I_in_government===0)||AnatolianMemorandum.advisorMedia(Q);"
       },
       "unavailableSubtitle": {
         "content": [
@@ -34605,6 +34662,109 @@
             }
           }
         ]
+      }
+    },
+    "ecevit.memorandum": {
+      "id": "ecevit.memorandum",
+      "title": "Bülent Ecevit",
+      "newPage": true,
+      "options": [
+        {
+          "id": "@ecevit.memorandum_rally",
+          "title": "Gather support from across the delegates"
+        },
+        {
+          "id": "@ecevit.memorandum_dissent",
+          "title": "Reduce Left-Wing Kemalist dissent."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Bülent Ecevit"
+        },
+        {
+          "type": "paragraph",
+          "content": "Bülent Ecevit is the speaker of the party and the current ram of the reformist forces within the party. A poet, former labor minister and also an articulate orator, with his energy and social democratic idealism, he rivals the authoritarian and elitist stance of İsmet İnönü within the party. Opposed firmly to the CHP's indifference towards the 12 March memorandum last year, he has largely pivoted to act independently of the party and İnönü's diktats lately. Things may blow up very soon between the two."
+        }
+      ]
+    },
+    "eyuboglu.memorandum_dissent": {
+      "id": "eyuboglu.memorandum_dissent",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"eyuboglu_dissent\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"eyuboglu_dissent\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Eyüboğlu meets the Centrist Kemalists and reassures them that cooperation remains possible.",
+        "type": "paragraph"
+      }
+    },
+    "gunes.memorandum_power": {
+      "id": "gunes.memorandum_power",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"gunes_power\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"gunes_power\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Güneş works to persuade delegates from across the party to support our choice of congress chairman.",
+        "type": "paragraph"
+      }
+    },
+    "inonu.memorandum_army": {
+      "id": "inonu.memorandum_army",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return Q.rubicon_mode && Q.advisor_action_timer<=0 && !(Q.relations_with_the_army_available_time>Q.time);"
+      },
+      "unavailableSubtitle": "This action is on cooldown or is currently unavailable.",
+      "onArrival": [
+        {
+          "$code": "AnatolianCardActions.beginAdvisor(this,\"relations_with_the_army\");Q.advisor_pending.memorandumAdvisor=\"inonu\";Q.last_advisor_action=1;"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "relations_with_the_army"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
       }
     },
     "coalition_negotiations.attempt": {
@@ -37032,7 +37192,7 @@
       "title": "We will motivate our theorists and politicians to write about this.",
       "subtitle": "A party without a vision is not a party but a gathering",
       "chooseIf": {
-        "$code": "return ((Q['CHP_party_leader'] == \"Ecevit\") && ((Q['I_in_government'] || 0) == 0));"
+        "$code": "return (Q.CHP_party_leader===\"Ecevit\" && Q.I_in_government===0)||AnatolianMemorandum.advisorMedia(Q);"
       },
       "unavailableSubtitle": {
         "content": [
@@ -37430,6 +37590,211 @@
           }
         ]
       }
+    },
+    "ecevit.memorandum_rally": {
+      "id": "ecevit.memorandum_rally",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"ecevit_rally\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"ecevit_rally\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Ecevit gathers support for our movement among delegates across the party.",
+        "type": "paragraph"
+      }
+    },
+    "eyuboglu.memorandum_delegates": {
+      "id": "eyuboglu.memorandum_delegates",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"eyuboglu_delegates\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"eyuboglu_delegates\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Eyüboğlu persuades delegates to support the Left-Wing Kemalists and accept the new leadership.",
+        "type": "paragraph"
+      }
+    },
+    "gunes.memorandum_grassroots": {
+      "id": "gunes.memorandum_grassroots",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"gunes_grassroots\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"gunes_grassroots\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Güneş strengthens the Left of Center movement within the grassroots organizations.",
+        "type": "paragraph"
+      }
+    },
+    "gunes": {
+      "id": "gunes",
+      "type": "scene",
+      "title": "Turan Güneş",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "left_kemalists"
+      ],
+      "cardImage": "img/guness.png",
+      "viewIf": {
+        "$code": "return ((Q['gunes_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "gunes.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@gunes.internationalaffairs",
+          "title": "Turan Güneş can improve our relations with the other democratic left parties of the world."
+        },
+        {
+          "id": "@gunes.foreignministry",
+          "title": "As the foreign minister, Güneş can take care of many tasks."
+        },
+        {
+          "id": "@gunes.theory",
+          "title": "Güneş is one of the chief theorists of Social Democracy within the party and his work can be used to improve the standing of the left kemalists."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Turan Güneş"
+        },
+        {
+          "type": "paragraph",
+          "content": "Turan Güneş is a member of the left of center movement and specializes in international affairs."
+        }
+      ]
+    },
+    "inonu.memorandum_relations": {
+      "id": "inonu.memorandum_relations",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"inonu_relations\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"inonu_relations\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "İnönü and our leadership meet to discuss the future of the party.",
+        "type": "paragraph"
+      }
+    },
+    "inonu": {
+      "id": "inonu",
+      "type": "scene",
+      "title": "İsmet İnönü",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "orthodox_kemalist"
+      ],
+      "cardImage": "img/portraits/IsmetInonu.jpg",
+      "viewIf": {
+        "$code": "return ((Q['inonu_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "inonu.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@inonu.campaign",
+          "title": "Campaign"
+        },
+        {
+          "id": "@inonu.stay",
+          "title": "Ask İnönü to reassure the party’s old guard"
+        },
+        {
+          "id": "@inonu.improve_relations",
+          "title": "Improve our relations with İnönü"
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "İsmet İnönü"
+        },
+        {
+          "type": "paragraph",
+          "content": {
+            "type": "magic",
+            "content": "<div><div><div><div><div></div></div></div></div></div><div><p>İnönü is the old wolf at the helm of the party. Once the right-hand man of Atatürk, as a hero of the war of liberation he has been the party leader for the past 34 years. He is the force that prevented 27th May coup from establishing an authoritarian state, he was the one that stopped Aydemir coups of 62' and 63', and he was the force that prevented the closure of the parliament in the 12th March Coup. He however carries a significantly different stance compared to ours regarding as to how to handle the current memorandum struggle, and it appears this conflict will be the boiling pot of years of increasing tensions within our party...</p></div>"
+          }
+        }
+      ]
     },
     "coalition_negotiations.open_talks": {
       "id": "coalition_negotiations.open_talks",
@@ -38586,7 +38951,7 @@
       "title": "We intend to foster vibrant ideological debate within our newspapers.",
       "subtitle": "There will be space for all factions to air their views.",
       "chooseIf": {
-        "$code": "return ((Q['CHP_party_leader'] == \"Ecevit\") && ((Q['I_in_government'] || 0) == 0));"
+        "$code": "return (Q.CHP_party_leader===\"Ecevit\" && Q.I_in_government===0)||AnatolianMemorandum.advisorMedia(Q);"
       },
       "unavailableSubtitle": {
         "content": [
@@ -39247,6 +39612,110 @@
             }
           }
         ]
+      }
+    },
+    "ecevit.memorandum_dissent": {
+      "id": "ecevit.memorandum_dissent",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return AnatolianMemorandum.advisorReady(Q,\"ecevit_dissent\");"
+      },
+      "unavailableSubtitle": "This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.",
+      "onArrival": [
+        {
+          "$code": "AnatolianMemorandum.advisorAction(Q,\"ecevit_dissent\");"
+        }
+      ],
+      "options": [
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": {
+        "content": "Ecevit reassures the Left-Wing Kemalists and helps restore their confidence.",
+        "type": "paragraph"
+      }
+    },
+    "ecevit": {
+      "id": "ecevit",
+      "type": "scene",
+      "title": "Bülent Ecevit",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "left_kemalist"
+      ],
+      "cardImage": "img/portraits/ecevit3.jpg",
+      "viewIf": {
+        "$code": "return ((Q['ecevit_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "ecevit.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@ecevit.partydynamics",
+          "title": "Gather support from across the delegates"
+        },
+        {
+          "id": "@ecevit.partydissent",
+          "title": "Unite the party!"
+        },
+        {
+          "id": "@ecevit.meeting",
+          "title": "Organize Mass Rallies."
+        },
+        {
+          "id": "@ecevit.partyorganizations",
+          "title": "Manage the party organizations."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Bülent Ecevit"
+        },
+        {
+          "type": "paragraph",
+          "content": "Bülent Ecevit is the speaker of the party and the current ram of the reformist forces within the party. A poet, former labor minister and also an articulate orator, with his energy and social democratic idealism, he rivals the authoritarian and elitist stance of İsmet İnönü within the party. Opposed firmly to the CHP's indifference towards the 12 March memorandum last year, he has largely pivoted to act independently of the party and İnönü's diktats lately. Things may blow up very soon between the two."
+        }
+      ]
+    },
+    "eyuboglu.memorandum_organizations": {
+      "id": "eyuboglu.memorandum_organizations",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.party_organizations_timer<=0;"
+      },
+      "unavailableSubtitle": "This action is on cooldown or is currently unavailable.",
+      "onArrival": [
+        {
+          "$code": "AnatolianCardActions.beginAdvisor(this,\"party_organizations\");Q.advisor_pending.memorandumAdvisor=\"eyuboglu\";Q.last_advisor_action=1;"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "party_organizations"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
       }
     },
     "coalition_negotiations.skip_unviable": {
@@ -43478,6 +43947,88 @@
         ]
       }
     },
+    "eyuboglu.memorandum_municipalities": {
+      "id": "eyuboglu.memorandum_municipalities",
+      "viewIf": {
+        "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+      },
+      "chooseIf": {
+        "$code": "return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.municipality_control_level!==0 && Q.municipality_timer<=0;"
+      },
+      "unavailableSubtitle": "This action is on cooldown or is currently unavailable.",
+      "onArrival": [
+        {
+          "$code": "AnatolianCardActions.beginAdvisor(this,\"municipalities\");Q.advisor_pending.memorandumAdvisor=\"eyuboglu\";Q.last_advisor_action=1;"
+        }
+      ],
+      "goTo": [
+        {
+          "id": "municipalities"
+        }
+      ],
+      "content": {
+        "content": "",
+        "type": "paragraph"
+      }
+    },
+    "eyuboglu": {
+      "id": "eyuboglu",
+      "type": "scene",
+      "title": "Orhan Eyüboğlu",
+      "isPinnedCard": true,
+      "tags": [
+        "advisor",
+        "orthodox_kemalists"
+      ],
+      "cardImage": "img/eyubogluu.png",
+      "viewIf": {
+        "$code": "return ((Q['eyuboglu_advisor'] || 0)===1);"
+      },
+      "newPage": true,
+      "goTo": [
+        {
+          "id": "eyuboglu.memorandum",
+          "predicate": {
+            "$code": "return (((Q['rubicon_mode'] || 0)) !== 0);"
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "@eyuboglu.orthodoxdissent",
+          "title": "Even though he favors İnönü, Eyüboğlu isn't inherently against Ecevit's position and prioritizes party stability over petty ideological differences."
+        },
+        {
+          "id": "@eyuboglu.partyorganization",
+          "title": "Having served as the vice speaker of the party, Eyüboğlu can help manage the party organizations."
+        },
+        {
+          "id": "@eyuboglu.localgovernence",
+          "title": "Eyüboğlu has served as the governor of İstanbul between 1963 and 1968. His experience can prove beneficial for managing our municipalities efficiently."
+        },
+        {
+          "id": "@root",
+          "title": "Return to main"
+        }
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "content": "Orhan Eyüboğlu"
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            "Orhan Eyüboğlu is the vice secretary of the <span style=\"color: var(--party-chp-color);\">",
+            {
+              "type": "emphasis-2",
+              "content": "CHP"
+            },
+            "</span> and is in support of İnönü. With a stance favoring party discipline, he seeks reconciliation between the reformists and the old guard."
+          ]
+        }
+      ]
+    },
     "coalition_negotiations.reject_invitation": {
       "id": "coalition_negotiations.reject_invitation",
       "title": "An Invitation Declined",
@@ -46002,7 +46553,7 @@
       "id": "root.start_main",
       "onArrival": [
         {
-          "$code": "if (Q.cyprus_mode == 1) {\n    this.ui.audio('clear shuffle music/gercekkibris1.m4a music/cyprus.m4a music/cyprus1.m4a');\n} else {\n    this.ui.audio('shuffle music/50yilmarsi.mp3 music/Yeni_Bir_Turkiye.mp3 music/Oy_Gulum_Oy.mp3 music/Canim_Ecevit.mp3 music/Dısarda_Kar_Yagiyor.mp3 music/Sev_Kardesim_Senay.mp3 music/Neye_Geldim_Dunyaya.mp3 music/Kumsaldaki_Izler_Juanito.mp3 music/Semiramis_Pekkan_Senden_Vazgecemem.mp3 music/Genclik_Basimda_Duman.mp3 music/Ersan_Erdura_Acılar_Surekli_Olamaz.mp3 music/Juanito_Arkadasimin_Askisin.mp3 music/Nilufer_dunya_donuyor.mp3 music/Nilufer_selam_soyle.mp3 music/gozleri_aska_gulen.mp3 music/herkeskendinebenzer.mp3 music/helvaci.mp3 music/gecevakti.mp3 music/dostlarbenihatirlasin.mp3 music/sultanıyegah.mp3 music/omurbiteryolbitmez.mp3 music/Tamirci_Ciragi.mp3 music/bahceleregeldibahar.mp3 music/gozlerikaradilber.mp3 music/kecivurdumcayira.mp3');\n}"
+          "$code": "if (Q.cyprus_mode == 1) {\n    this.ui.audio('clear shuffle music/gercekkibris1.m4a music/cyprus.m4a music/cyprus1.m4a');\n} else if(Q.rubicon_mode) {\n    if(window.AnatolianRubiconMusic)window.AnatolianRubiconMusic.begin(this.ui);\n} else {\n    this.ui.audio('shuffle music/50yilmarsi.mp3 music/Yeni_Bir_Turkiye.mp3 music/Oy_Gulum_Oy.mp3 music/Canim_Ecevit.mp3 music/Dısarda_Kar_Yagiyor.mp3 music/Sev_Kardesim_Senay.mp3 music/Neye_Geldim_Dunyaya.mp3 music/Kumsaldaki_Izler_Juanito.mp3 music/Semiramis_Pekkan_Senden_Vazgecemem.mp3 music/Genclik_Basimda_Duman.mp3 music/Ersan_Erdura_Acılar_Surekli_Olamaz.mp3 music/Juanito_Arkadasimin_Askisin.mp3 music/Nilufer_dunya_donuyor.mp3 music/Nilufer_selam_soyle.mp3 music/gozleri_aska_gulen.mp3 music/herkeskendinebenzer.mp3 music/helvaci.mp3 music/gecevakti.mp3 music/dostlarbenihatirlasin.mp3 music/sultanıyegah.mp3 music/omurbiteryolbitmez.mp3 music/Tamirci_Ciragi.mp3 music/bahceleregeldibahar.mp3 music/gozlerikaradilber.mp3 music/kecivurdumcayira.mp3');\n}"
         }
       ],
       "newPage": true,
@@ -75458,7 +76009,6 @@
       "celikbas": true,
       "gogus": true,
       "isik": true,
-      "kirikoglu": true,
       "paksut": true,
       "rahsan": true,
       "topuz": true,
@@ -75466,17 +76016,18 @@
       "ustundag": true,
       "erdem": true,
       "muezzinoglu": true,
-      "satir": true,
       "avcioglu": true,
       "baykal": true,
       "belli": true,
-      "eyuboglu": true,
+      "aksoy": true,
+      "kirikoglu": true,
+      "satir": true,
+      "sav": true,
+      "selcuk": true,
       "gunes": true,
       "inonu": true,
-      "aksoy": true,
       "ecevit": true,
-      "sav": true,
-      "selcuk": true
+      "eyuboglu": true
     },
     "right_kemalist": {
       "celikbas": true,
@@ -75485,19 +76036,13 @@
     "right_kemalists": {
       "gogus": true
     },
-    "kemalist_marxist": {
-      "kirikoglu": true,
-      "avcioglu": true,
-      "belli": true,
-      "selcuk": true
-    },
     "left_kemalists": {
       "rahsan": true,
       "topuz": true,
       "ustundag": true,
-      "gunes": true,
       "aksoy": true,
-      "sav": true
+      "sav": true,
+      "gunes": true
     },
     "event": {
       "erbakan": true,
@@ -75673,10 +76218,6 @@
       "shuffle_leadership.add_ugur": true,
       "shuffle_leadership.add_akan": true
     },
-    "orthodox_kemalists": {
-      "satir": true,
-      "eyuboglu": true
-    },
     "dovevsbayonet": {
       "ecevitandworker": true,
       "intrapartyinfluence": true,
@@ -75726,15 +76267,25 @@
       "shuffle_leadership.remove_erdem": true,
       "shuffle_leadership.remove_ugur": true
     },
+    "kemalist_marxist": {
+      "avcioglu": true,
+      "belli": true,
+      "kirikoglu": true,
+      "selcuk": true
+    },
     "left_kemalist": {
       "baykal": true,
       "ecevit": true
     },
-    "orthodox_kemalist": {
-      "inonu": true
+    "orthodox_kemalists": {
+      "satir": true,
+      "eyuboglu": true
     },
     "government_affairs": {
       "land_reform": true
+    },
+    "orthodox_kemalist": {
+      "inonu": true
     },
     "culture": {
       "culture": true

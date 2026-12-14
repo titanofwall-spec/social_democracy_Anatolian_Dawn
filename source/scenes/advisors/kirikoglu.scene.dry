@@ -4,6 +4,7 @@ tags: advisor, kemalist_marxist
 card-image: img/portraits/KamilKirikoglu.jpg
 view-if: kirikoglu_advisor = 1
 new-page: true
+go-to: memorandum if rubicon_mode
 
 = Kamil Kırıkoğlu
 
@@ -20,3 +21,35 @@ choose-if: advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: {! AnatolianCardActions.beginAdvisor(this,'media'); !} last_advisor_action = 1
 go-to: media
+
+
+@memorandum
+title: Kamil Kırıkoğlu
+new-page: true
+
+= Kamil Kırıkoğlu
+
+Few have ever been called into the party by Bay İnönü, however Kırıkoğlu is a unique example as someone who despite his Marxist ideology (that he doesn't even hide) has managed to gain the respect of many across the political spectrum. Formerly a doctor, Kırıkoğlu has abandoned his past life as a medic and is pursuing a life in politics to find a remedy for many of the problems the common people face.
+
+He has been serving as the party secretary since 1971 and is one of the most powerful figures within the party. His support is crucial for the left of center.
+
+- @memorandum_media: Use Kırıkoğlu’s media connections.
+- @memorandum_dissent: Reduce Republican Socialist dissent.
+- @root: Return to main
+
+@memorandum_media
+view-if: rubicon_mode
+choose-if: {! return Q.rubicon_mode && Q.advisor_action_timer<=0 && Q.media_timer<=0; !}
+unavailable-subtitle: This action is on cooldown or is currently unavailable.
+on-arrival: {! AnatolianCardActions.beginAdvisor(this,"media");Q.advisor_pending.memorandumAdvisor="kirikoglu";Q.last_advisor_action=1; !}
+go-to: media
+
+@memorandum_dissent
+view-if: rubicon_mode
+choose-if: {! return AnatolianMemorandum.advisorReady(Q,"kirikoglu_dissent"); !}
+unavailable-subtitle: This advisor action is on cooldown, has reached its limit, or cannot affect the current congress.
+on-arrival: {! AnatolianMemorandum.advisorAction(Q,"kirikoglu_dissent"); !}
+
+Kırıkoğlu meets the Republican Socialists and helps settle their disagreements.
+
+- @root: Return to main
