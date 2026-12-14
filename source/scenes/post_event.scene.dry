@@ -15,6 +15,7 @@ var campaignHasEnded = function() {
 };
 if (campaignHasEnded()) return;
 AnatolianMemorandum.update(Q,this.state.visits);
+if(AnatolianPresidency.beforeAdvance(Q))return;
 AnatolianRules.ensureKurdishIssue(Q);
 if(typeof AnatolianDynamicDemographics!=="undefined" && Q.started) AnatolianDynamicDemographics.ensure(Q);
 if (Q.rubicon_mode && (Q.year > 1973 || (Q.year === 1973 && Q.month > 4))) {
@@ -690,7 +691,7 @@ if(typeof AnatolianCoalitions!=="undefined")AnatolianCoalitions.update(Q);
 // Recalculate paramilitary force effectiveness (strength × militancy) every turn
 
 !}
-go-to: presidential_dispatch if {! return !Q.cyprus_mode && !Q.coup_roll_success && !Q.calculate_economy_health && !!AnatolianPresidency.nextScene(Q); !}; cyprus_campaign_continue if cyprus_mode != 0 and cyprus_campaign_resume == 1 and calculate_economy_health != 1 and coup_roll_success != 1; cyprus_preop_continue if cyprus_mode != 0 and cyprus_preop_resume == 1 and calculate_economy_health != 1 and coup_roll_success != 1; economy_health_calculator if calculate_economy_health = 1; events_choice if has_event = 1; main if has_event = 0 and difficulty >= 0 and not cyprus_preop_resume and not cyprus_campaign_resume and year <= 1981 and coup_roll_success != 1; main.main_easy if has_event = 0 and difficulty < 0 and not cyprus_preop_resume and not cyprus_campaign_resume and year <= 1981 and coup_roll_success != 1; endgame_1982 if {! return Q.started===1 && Q.year>=1982 && !Q.game_over && Q.coup_roll_success!==1; !}; game_over if coup_roll_success = 1
+go-to: presidential_dispatch if {! return AnatolianPresidency.pending(Q); !}; ordinary_routing if {! return !AnatolianPresidency.pending(Q); !}
 
 = [? if cyprus_mode = 0 : [+ month : month +] [+ year +] ?]
 
@@ -699,3 +700,6 @@ go-to: presidential_dispatch if {! return !Q.cyprus_mode && !Q.coup_roll_success
 - #event
 
 # This scene is solely for updating numbers after events, and routing to special events.
+
+@ordinary_routing
+go-to: cyprus_campaign_continue if cyprus_mode != 0 and cyprus_campaign_resume == 1 and calculate_economy_health != 1 and coup_roll_success != 1; cyprus_preop_continue if cyprus_mode != 0 and cyprus_preop_resume == 1 and calculate_economy_health != 1 and coup_roll_success != 1; economy_health_calculator if calculate_economy_health = 1; events_choice if has_event = 1; main if has_event = 0 and difficulty >= 0 and not cyprus_preop_resume and not cyprus_campaign_resume and year <= 1981 and coup_roll_success != 1; main.main_easy if has_event = 0 and difficulty < 0 and not cyprus_preop_resume and not cyprus_campaign_resume and year <= 1981 and coup_roll_success != 1; endgame_1982 if {! return Q.started===1 && Q.year>=1982 && !Q.game_over && Q.coup_roll_success!==1; !}; game_over if coup_roll_success = 1

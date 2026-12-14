@@ -12,33 +12,31 @@ Once again, an alternative method of resolving the presidential election deadloc
 - @negotiations: Further negotiations take place on April 4th.
 
 @negotiations
+on-arrival: {! AnatolianPresidency.beginNegotiations(Q); !}
 
-[? if {! return Q.army_approval < AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, both AP and [+ CGP_name +] proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. ?]
+[? if {! return AnatolianPresidency.state(Q).approvalBeforeElection < AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, both AP and [+ CGP_name +] proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. ?]
 
-[? if {! return Q.army_approval >= AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy. ?]
+[? if {! return AnatolianPresidency.state(Q).approvalBeforeElection >= AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy. ?]
 
 [+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
 
 - @agree: Let us put an end to this issue.
-- @post_event: Return to the game and continue army relations.
 
 @resume
+on-arrival: {! AnatolianPresidency.beginNegotiations(Q); !}
 new-page: true
 
-[? if {! return Q.army_approval < AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, both AP and [+ CGP_name +] proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. ?]
+[? if {! return AnatolianPresidency.state(Q).approvalBeforeElection < AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, both AP and [+ CGP_name +] proposed Fahri Korutürk as a presidential candidate once again. As our previous attempts to support Taylan’s candidacy proved unsuccessful, and given the military’s continued opposition to Taylan being elected President, our party is now ready to consider supporting Korutürk’s candidacy. After much discussion between political parties, it now appears increasingly likely that an agreement can be reached. ?]
 
-[? if {! return Q.army_approval >= AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy. ?]
+[? if {! return AnatolianPresidency.state(Q).approvalBeforeElection >= AnatolianMemorandumConfig.presidency.avciThreshold; !}: During further meetings between political parties, suggestions have been made that Sabit Osman Avcı (President of the National Assembly) should be put forward as a presidential candidate. Unlike when attempting to secure Taylan’s election, our party no longer faces the same problems in relation to obtaining military support for a non-military candidate for President – given our current relationship with the military. Now it appears increasingly likely that an agreement can be reached on Avcı’s candidacy. ?]
 
 [+ {! return AnatolianPresidency.parliamentHtml(Q); !} +]
 
 - @agree: Let us put an end to this issue.
-- @post_event: Return to the game and continue army relations.
 
 @agree
 on-arrival: {! AnatolianPresidency.selectCompromise(Q); !}
-choose-if: army_approval >= 40
-subtitle: Requires Army Approval ≥40. Avcı requires ≥70.
-unavailable-subtitle: Army Approval must reach 40. Improve relations with the army before resuming negotiations.
+subtitle: Army Approval below 70: Korutürk. Army Approval 70 or higher: Avcı.
 
 
 

@@ -6,7 +6,7 @@
   const config = {
     presidency: {
       armyInitial: 20, armyMinimum: 0, armyMaximum: 100,
-      koruturkThreshold: 40, avciThreshold: 70,
+      avciThreshold: 70,
       privateTalksApproval: 10, publicReassuranceApproval: 5,
       armyEffects: {gurler: 20, sunay: 10, koruturk: -5, avci: -10},
       // Provisional democracy effects supplied with the event instructions.

@@ -72,8 +72,8 @@
     const m=state(Q);if(Q.game_over||m.congress==='defeat')return false;
     switch(id){
       case 'yalcinChallenge':return after(Q,5,3)&&!m.done.yalcinChallenge;
-      case 'yalcinExpulsion':return Q.year===1973&&(Q.month>3||(Q.month===3&&week(Q)>=4))&&!!(m.presidentialElection?.gurlerResolved||m.presidentialElection?.resolved)&&!m.done.yalcinExpulsion;
-      case 'yalcinAccession':return Q.year===1973&&Q.month>=5&&m.yalcinCohort?.deputies===14&&m.yalcinCohort.party==='IND'&&!m.done.yalcinAccession;
+      case 'yalcinExpulsion':return Q.year===1973&&Q.month===3&&(Q.rubicon_mode?number(Q.rubicon_week)===4:number(Q.week)===2)&&!!(m.presidentialElection?.gurlerResolved||m.presidentialElection?.resolved)&&!m.done.yalcinExpulsion;
+      case 'yalcinAccession':return Q.year===1973&&Q.month===5&&(Q.rubicon_mode?number(Q.rubicon_week)===1:number(Q.week)===1)&&m.yalcinCohort?.deputies===14&&m.yalcinCohort.party==='IND'&&!m.done.yalcinAccession;
       case 'originalLaw':return after(Q,5,1)&&m.originalLaw==='pending';
       case 'congress':return after(Q,5,1)&&m.originalLaw!=='pending'&&!m.congress;
       case 'newEra':return after(Q,5,3)&&m.congress==='victory'&&!m.leadershipInstalled;

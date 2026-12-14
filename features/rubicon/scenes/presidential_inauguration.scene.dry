@@ -1,0 +1,3 @@
+title: The presidential inauguration
+on-arrival: {! AnatolianPresidency.inaugurate(Q); !}
+go-to: post_event

@@ -141,7 +141,8 @@
     "features/rubicon/scenes/presidential_20.scene.dry": "source/scenes/events/presidential_20.scene.dry",
     "features/rubicon/scenes/presidential_21.scene.dry": "source/scenes/events/presidential_21.scene.dry",
     "features/rubicon/scenes/presidential_22.scene.dry": "source/scenes/events/presidential_22.scene.dry",
-    "features/rubicon/scenes/presidential_dispatch.scene.dry": "source/scenes/events/presidential_dispatch.scene.dry"
+    "features/rubicon/scenes/presidential_dispatch.scene.dry": "source/scenes/events/presidential_dispatch.scene.dry",
+    "features/rubicon/scenes/presidential_inauguration.scene.dry": "source/scenes/events/presidential_inauguration.scene.dry"
   },
   "browser": {
     "economy/action-finance.js": "action-finance.js",

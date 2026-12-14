@@ -103,41 +103,54 @@ function enter(Q,id){const p=state(Q);if(p.done[id])return;
 }
 function resignSecretary(Q){once(Q,'secretaryResigned',p=>{p.kirikogluResigned=true;Q.kirikoglu_advisor=0;if(Q.party_secretary_id==='kirikoglu'){Q.party_secretary='Vacant';Q.party_secretary_id='';}});complete(Q,4);}
 function extensionResult(Q){const p=state(Q);if(p.done[6])return;if(p.sunaySupported){p.sunayExtended=true;p.winner='Cevdet Sunay';p.resolved=true;effects(Q,'sunay');root.AnatolianSenate.recordPresident(Q);}complete(Q,6);p.extensionInterleave=false;}
-function selectCompromise(Q){const p=state(Q);if(p.done[9])return;if(Q.army_approval<C().koruturkThreshold)throw Error('At least 40 Army Approval is required.');p.approvalBeforeElection=Q.army_approval;p.candidate=Q.army_approval>=C().avciThreshold?'Sabit Osman Avcı':'Fahri Korutürk';p.compromiseTalks=false;p.parliamentAtNegotiation=membership(Q);complete(Q,9);}
+function beginNegotiations(Q){const p=state(Q);if(p.approvalBeforeElection===undefined)p.approvalBeforeElection=Q.army_approval;p.candidate=p.approvalBeforeElection>=C().avciThreshold?'Sabit Osman Avcı':'Fahri Korutürk';if(!p.parliamentAtNegotiation)p.parliamentAtNegotiation=membership(Q);}
+function selectCompromise(Q){const p=state(Q);if(p.done[9])return;beginNegotiations(Q);p.compromiseTalks=false;complete(Q,9);}
 function finishWithdrawal(Q){state(Q).governmentResigned=true;complete(Q,13);}
-function reached(Q,y,m,w){if(Q.year!==y)return false;const week=Q.rubicon_mode?n(Q.rubicon_week):(n(Q.week)===1?2:4);return Q.month>m||(Q.month===m&&week>=w);}
+// A historical week occupies exactly one calendar slot. In the fortnightly
+// calendar, weeks 1–2 share the first slot and weeks 3–4 share the second.
+// Eligibility must never survive into the following month or year.
+function scheduled(Q,y,m,w){return Q.year===y&&Q.month===m&&(Q.rubicon_mode?n(Q.rubicon_week)===w:n(Q.week)===Math.ceil(w/2));}
+function inaugurate(Q){const p=state(Q);if(p.gurlerElected&&!p.inaugurated){install(Q,'Faruk Gürler','29 March 1973');p.inaugurated=true;}}
 function nextScene(Q){
  const p=state(Q);if(!Q.started||Q.game_over||M().state(Q).congress==='defeat')return null;
- const due=(id,y,m,w,ok)=>!!ok&&!p.done[id]&&reached(Q,y,m,w);
+ const due=(id,y,m,w,ok)=>!!ok&&!p.done[id]&&scheduled(Q,y,m,w);
  let id=null;
  if(due(1,1973,3,1,true))id=1;
  else if(due(2,1973,3,2,true))id=2;
  else if(due(3,1973,3,2,p.gurlerElected))id=3;
  else if(due(11,1973,3,3,p.gurlerElected))id=11;
- else if(due(5,1973,3,3,!p.gurlerElected))id=5;
+ else if(due(5,1973,3,3,p.done[2]&&!p.gurlerElected))id=5;
  else if(due(4,1973,3,3,!p.gurlerElected&&p.done[5]))id=4;
- else if(due(6,1973,3,4,!p.gurlerElected&&p.done[4]))id=6;
+ else if(due(6,1973,3,4,!p.gurlerElected&&p.done[4]))return p.extensionAssemblyVoted&&M().state(Q).done.yalcinExpulsion?'presidential_06.senate':'presidential_06';
  else if(M().due(Q,'yalcinExpulsion'))return 'rubicon_yalcin_expulsion';
+ else if(p.gurlerElected&&!p.inaugurated&&M().state(Q).done.yalcinExpulsion&&scheduled(Q,1973,3,4))return 'presidential_inauguration';
  else if(due(7,1973,3,4,!p.gurlerElected&&p.done[6]&&!p.sunayExtended))id=7;
  else if(due(8,1973,3,4,p.done[7]&&!p.resolved))id=8;
  else if(due(12,1973,3,4,p.sunayExtended&&Q.prime_minister==='Ferit Melen'))id=12;
- else if(due(9,1973,4,1,p.done[8]&&!p.resolved)&&(!p.compromiseTalks||Q.army_approval>=C().koruturkThreshold))return p.compromiseTalks?'presidential_09.resume':'presidential_09';
+ else if(due(9,1973,4,1,p.done[8]&&!p.resolved))return p.compromiseTalks?'presidential_09.resume':'presidential_09';
  else if(due(10,1973,4,1,p.done[9]&&!p.resolved))id=10;
  else if(due(13,1973,4,1,p.done[10]))id=13;
  else if(due(14,1973,4,2,p.done[13]))id=14;
  else if(due(15,1973,4,2,p.done[14]&&p.coalitionTalks))id=15;
- else if(!p.done[16]&&((p.done[12])||(reached(Q,1973,4,2)&&p.done[14]&&(!p.coalitionTalks||p.done[15]))))id=16;
+ else if(due(16,1973,4,2,p.done[12]||(p.done[14]&&(!p.coalitionTalks||p.done[15]))))id=16;
+ else if(M().due(Q,'yalcinAccession'))return 'rubicon_yalcin_joins_mgp';
  else if(due(17,1975,3,4,p.sunayExtended&&Q.president==='Cevdet Sunay'))id=17;
  else if(due(18,1975,4,3,p.gurlerElected&&Q.president==='Faruk Gürler'))id=18;
  else if(due(19,1975,6,4,p.gurlerMedicalAbsence&&!p.gurlerPermanentlyLeft))id=19;
  else if(due(20,1975,8,2,p.gurlerElected&&Q.president==='Faruk Gürler'))id=20;
  else if(due(22,1975,p.election1975Reason==='sunay'?3:8,p.election1975Reason==='sunay'?4:2,!!p.election1975Reason))id=22;
  else if(due(21,1975,8,4,p.gurlerElected))id=21;
- // March 23 must precede the March 29 inauguration, even within one turn.
- if(!id&&p.gurlerElected&&!p.inaugurated&&M().state(Q).done.yalcinExpulsion&&reached(Q,1973,3,4)){install(Q,'Faruk Gürler','29 March 1973');p.inaugurated=true;}
  return id?'presidential_'+String(id).padStart(2,'0'):null;
 }
+function beforeAdvance(Q){
+ // Returning early from post_event preserves the action already spent. Its
+ // single calendar/economy tick runs only after this slot's whole chain ends.
+ Q.presidency_dispatch_pending=0;
+ if(!pending(Q))return false;
+ Q.presidency_dispatch_pending=1;return true;
+}
+function pending(Q){return !Q.cyprus_mode&&!Q.coup_roll_success&&!!nextScene(Q);}
 function activityBlocked(Q){return !!Q.rubicon_mode&&!state(Q).martialLawLifted&&!(Q.rubicon_melen_join&&Q.CHP_in_government&&Q.prime_minister==='Ferit Melen');}
-root.AnatolianPresidency={state,approval,eligible,choose,talks,membership,parliamentHtml,enter,complete,resignSecretary,extensionResult,selectCompromise,finishWithdrawal,nextScene,activityBlocked};
+root.AnatolianPresidency={state,approval,eligible,choose,talks,membership,parliamentHtml,enter,complete,resignSecretary,extensionResult,beginNegotiations,selectCompromise,finishWithdrawal,scheduled,inaugurate,nextScene,beforeAdvance,pending,activityBlocked};
 if(typeof module!=='undefined')module.exports=root.AnatolianPresidency;
 })(globalThis);
