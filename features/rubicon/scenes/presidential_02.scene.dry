@@ -23,8 +23,8 @@ Whether we can successfully get Gürler elected President will largely depend on
 @accept
 on-arrival: {! AnatolianPresidency.choose(Q,"gurler",true); !}
 choose-if: {! return AnatolianPresidency.eligible(Q,"gurler"); !}
-subtitle: −2 Resources; CHP −1 pp; AP −0.5 pp; Army Approval +20; MGP/CGP relations +10; Democracy −1.
-unavailable-subtitle: Requires the alternative AP congress outcome, AP relations ≥50, İnönü outside CP, and 2 resources.
+subtitle: −2 Resources; CHP −1 pp; AP −0.5 pp; Army Approval +20; [+ CGP_name +] relations +10; Democracy −1.
+unavailable-subtitle: Demirel must have lost control of AP’s parliamentary delegation. Requires AP relations ≥50, İnönü outside CP, and 2 resources.
 
 Our attempts to obtain parliamentary support for Gürler’s candidacy were successful. Enough members of both chambers of parliament have agreed to support Gürler, and so the military-favored candidate is now set to become President following the completion of Sunay’s presidential term.
 

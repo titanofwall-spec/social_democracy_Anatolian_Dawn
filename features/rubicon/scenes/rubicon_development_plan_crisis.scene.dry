@@ -22,7 +22,7 @@ On the following day, Prime Minister Ferit Melen (who opposed the proposals) met
 
 On October 26th, the Third Five-Year Development Plan was approved by the National Assembly (193 for, 98 against). Again, almost half of the Justice Party's parliamentarians did not vote. Both Ecevit and our party have criticised the Development Plan and the government's economic policy. Melen has responded by vigorously defending the Development Plan, thus intensifying differences of opinion between ourselves and the government (with whom we are associated).
 
-[+ {! return AnatolianMemorandum.seatGraph('Third Five-Year Development Plan — recorded votes',[{name:'For',seats:193,color:'#158e33'},{name:'Against',seats:98,color:'#c51313'}]); !} +]
+[+ {! return AnatolianMemorandum.seatGraph('Third Five-Year Development Plan Vote',[{name:'For',seats:193,color:'#158e33'},{name:'Against',seats:98,color:'#c51313'}]); !} +]
 
 - @council: The CHP Party Council discusses withdrawing from the government.
 
